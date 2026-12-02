@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Check, Share2, RefreshCw, UserPlus, Users, ShieldBan, Trash2, Undo2, ChevronDown } from 'lucide-react';
+import { Check, Share2, RefreshCw, UserPlus, Users, ShieldBan, Trash2, Undo2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { GameDialog } from './ui/game-dialog';
@@ -24,7 +24,7 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
     ? createPreviewFriends(day).filter(person=>!removedPreviewFriends.includes(person.id))
     : [];
   useEffect(()=>{
-    if(!open)return;
+    if(!open){setInviteOpen(false);return;}
     let live=true;
     let fresh=false;
     setBusy(true);setError(false);setNotice('');
@@ -48,7 +48,7 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
   },[open,busy,save,day]);
   async function act(action:FriendAction,target?:string) {
     if(busy)return;setBusy(true);setError(false);setNotice('');
-    try {const value=await friendsAction(action,{name,code,target,save,day});setState(value);setName(value.name);if(action==='invite'){setCode('');setNotice(text.sent);}}
+    try {const value=await friendsAction(action,{name,code,target,save,day});setState(value);setName(value.name);if(action==='invite'){setCode('');setNotice(text.sent);setInviteOpen(false);}}
     catch{setError(true);}finally{setBusy(false);}
   }
   async function share() {
@@ -58,22 +58,29 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
   const accepted=state?.people.filter(p=>p.status==='accepted') ?? [];
   const pending=state?.people.filter(p=>p.status==='pending') ?? [];
   const blocked=state?.people.filter(p=>p.status==='blocked') ?? [];
-  return <GameDialog open={open} onClose={close} title={text.friends} description={text.friends} fullscreen>
-    <div className="friends-page">
-      <div className="friends-topbar"><div><h3>{text.mine} · {accepted.length + previewFriends.length}</h3><span>{t('todayWords')}</span></div><Button variant="secondary" aria-expanded={inviteOpen} aria-controls="friends-invite" onClick={()=>setInviteOpen(value=>!value)}><UserPlus />{text.invite}<ChevronDown className={inviteOpen?'friends-chevron-open':''} /></Button><Button variant="ghost" disabled={busy} aria-label={text.refresh} title={text.refresh} onClick={()=>void act('sync')}><RefreshCw className={busy?'friends-loading':''} /></Button></div>
-      {error&&<p className="privacy-error" role="alert">{text.error}</p>}
-      {notice&&<p role="status">{notice}</p>}
-      {inviteOpen&&<section id="friends-invite" className="friends-invite-area">
-      <form onSubmit={e=>{e.preventDefault();void act('name');}}><label htmlFor="friend-name">{text.nickname}</label><div className="friends-input-row"><Input id="friend-name" value={name} maxLength={24} onChange={e=>setName(e.target.value)} autoComplete="nickname" /><Button type="submit" variant="secondary" disabled={busy||!validFriendName(name)} aria-label={text.saveName} title={text.saveName}><Check /></Button></div></form>
-      <section className="friend-code-section"><span>{text.code}</span><strong>{state?.code.match(/.{1,3}/g)?.join(' ') ?? '—'}</strong><Button variant="secondary" disabled={busy||!state} onClick={()=>void share()}><Share2 />{text.inviteFriend}</Button></section>
-      <form onSubmit={e=>{e.preventDefault();void act('invite');}}><label htmlFor="friend-code">{text.addCode}</label><div className="friends-input-row"><Input id="friend-code" value={code} onChange={e=>setCode(e.target.value)} maxLength={16} autoCapitalize="characters" autoCorrect="off" autoComplete="off" /><Button type="submit" disabled={busy||!state?.name||!validFriendCode(code)} aria-label={text.send} title={text.send}><UserPlus /></Button></div></form>
-      </section>}
-      {!!pending.length&&<h3>{text.invitations} · {pending.length}</h3>}
-      {pending.map(person=><div className="friend-row" key={person.id}><div className="friend-details"><strong>{person.name}</strong><span>{person.incoming?text.incoming:text.pending}</span></div>{person.incoming&&<Button variant="secondary" disabled={busy} aria-label={`${text.accept} ${person.name}`} title={text.accept} onClick={()=>void act('accept',person.id)}><Check /></Button>}<Button variant="ghost" disabled={busy} aria-label={`${text.remove} ${person.name}`} title={text.remove} onClick={()=>void act('remove',person.id)}><Trash2 /></Button><Button variant="ghost" disabled={busy} aria-label={`${text.block} ${person.name}`} title={text.block} onClick={()=>void act('block',person.id)}><ShieldBan /></Button></div>)}
-      {previewFriends.map(person=><FriendResults key={person.id} person={person} day={day} language={language} busy={false} test onRemove={()=>setRemovedPreviewFriends(ids=>[...ids,person.id])} />)}
-      {!state&&busy ? <p>{text.refresh}</p> : !accepted.length&&!previewFriends.length&&<div className="friends-empty"><Users /><p>{text.empty}</p></div>}
-      {accepted.map(person=><FriendResults key={person.id} person={person} day={day} language={language} busy={busy} onRemove={()=>void act('remove',person.id)} onBlock={()=>void act('block',person.id)} />)}
-      {!!blocked.length&&<h3>{text.block}</h3>}{blocked.map(person=><div className="friend-row" key={person.id}><strong className="friend-details">{person.name}</strong><Button variant="ghost" disabled={busy} aria-label={`${text.unblock} ${person.name}`} title={text.unblock} onClick={()=>void act('unblock',person.id)}><Undo2 /></Button></div>)}
-    </div>
-  </GameDialog>;
+  return <>
+    <GameDialog open={open} onClose={close} title={text.friends} description={text.friends} fullscreen>
+      <div className="friends-page">
+        <div className="friends-topbar"><div><h3>{text.mine} · {accepted.length + previewFriends.length}</h3><span>{t('todayWords')}</span></div><Button className="friends-invite-button" aria-haspopup="dialog" aria-controls="friends-invite" onClick={()=>setInviteOpen(true)}><UserPlus />{text.invite}</Button><Button variant="ghost" disabled={busy} aria-label={text.refresh} title={text.refresh} onClick={()=>void act('sync')}><RefreshCw className={busy?'friends-loading':''} /></Button></div>
+        {error&&<p className="privacy-error" role="alert">{text.error}</p>}
+        {notice&&<p role="status">{notice}</p>}
+        {!!pending.length&&<h3>{text.invitations} · {pending.length}</h3>}
+        {pending.map(person=><div className="friend-row" key={person.id}><div className="friend-details"><strong>{person.name}</strong><span>{person.incoming?text.incoming:text.pending}</span></div>{person.incoming&&<Button variant="secondary" disabled={busy} aria-label={`${text.accept} ${person.name}`} title={text.accept} onClick={()=>void act('accept',person.id)}><Check /></Button>}<Button variant="ghost" disabled={busy} aria-label={`${text.remove} ${person.name}`} title={text.remove} onClick={()=>void act('remove',person.id)}><Trash2 /></Button><Button variant="ghost" disabled={busy} aria-label={`${text.block} ${person.name}`} title={text.block} onClick={()=>void act('block',person.id)}><ShieldBan /></Button></div>)}
+        {previewFriends.map(person=><FriendResults key={person.id} person={person} day={day} language={language} busy={false} test onRemove={()=>setRemovedPreviewFriends(ids=>[...ids,person.id])} />)}
+        {!state&&busy ? <p>{text.refresh}</p> : !accepted.length&&!previewFriends.length&&<div className="friends-empty"><Users /><p>{text.empty}</p></div>}
+        {accepted.map(person=><FriendResults key={person.id} person={person} day={day} language={language} busy={busy} onRemove={()=>void act('remove',person.id)} onBlock={()=>void act('block',person.id)} />)}
+        {!!blocked.length&&<h3>{text.block}</h3>}{blocked.map(person=><div className="friend-row" key={person.id}><strong className="friend-details">{person.name}</strong><Button variant="ghost" disabled={busy} aria-label={`${text.unblock} ${person.name}`} title={text.unblock} onClick={()=>void act('unblock',person.id)}><Undo2 /></Button></div>)}
+      </div>
+    </GameDialog>
+    <GameDialog open={open&&inviteOpen} onClose={()=>setInviteOpen(false)} title={text.invite} description={text.inviteFriend}>
+      <section id="friends-invite" className="friends-invite-area">
+        <h2>{text.invite}</h2>
+        {error&&<p className="privacy-error" role="alert">{text.error}</p>}
+        {notice&&<p role="status">{notice}</p>}
+        <form onSubmit={e=>{e.preventDefault();void act('name');}}><label htmlFor="friend-name">{text.nickname}</label><div className="friends-input-row"><Input id="friend-name" value={name} maxLength={24} onChange={e=>setName(e.target.value)} autoComplete="nickname" /><Button type="submit" variant="secondary" disabled={busy||!validFriendName(name)} aria-label={text.saveName} title={text.saveName}><Check /></Button></div></form>
+        <section className="friend-code-section"><span>{text.code}</span><strong>{state?.code.match(/.{1,3}/g)?.join(' ') ?? '—'}</strong><Button variant="secondary" disabled={busy||!state} onClick={()=>void share()}><Share2 />{text.inviteFriend}</Button></section>
+        <form onSubmit={e=>{e.preventDefault();void act('invite');}}><label htmlFor="friend-code">{text.addCode}</label><div className="friends-input-row"><Input id="friend-code" value={code} onChange={e=>setCode(e.target.value)} maxLength={16} autoCapitalize="characters" autoCorrect="off" autoComplete="off" /><Button type="submit" disabled={busy||!state?.name||!validFriendCode(code)} aria-label={text.send} title={text.send}><UserPlus /></Button></div></form>
+      </section>
+    </GameDialog>
+  </>;
 }

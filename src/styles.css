@@ -444,9 +444,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friends-input-row { display: flex; gap: 8px; }
 .friends-input-row input { min-width: 0; height: 44px; }
 .friends-input-row button { flex-shrink: 0; width: 44px; height: 44px; }
-.friend-code-section { text-align: center; padding: 24px 0; margin: 20px 0; border-block: 1px solid var(--border); }
+.friend-code-section { text-align: center; padding: 16px 0; margin: 0; border-block: 1px solid var(--border); }
 .friend-code-section > span { color: var(--muted-foreground); font-size: 12px; }
-.friend-code-section > strong { display: block; color: var(--primary); font: 700 23px var(--font-display); margin: 12px 0 18px; overflow-wrap: anywhere; }
+.friend-code-section > strong { display: block; color: var(--primary); font: 700 23px var(--font-display); margin: 8px 0 12px; overflow-wrap: anywhere; }
 .friends-section-title { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
 .friends-page h3 { font: 700 15px var(--font-display); }
 .friends-empty { text-align: center; color: var(--muted-foreground); padding: 24px 0; }
@@ -465,10 +465,12 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friends-topbar button { height: 40px; flex-shrink: 0; padding: 0 8px; font-size: 12px; }
 .friends-topbar button svg { width: 15px; height: 15px; }
 .friends-topbar .friends-chevron-open { transform: rotate(180deg); }
-.friends-invite-area { padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.friends-topbar .friends-invite-button { background: var(--primary); color: var(--primary-foreground); font-weight: 700; box-shadow: var(--shadow); }
+.friends-invite-area { display: grid; gap: 16px; padding: 4px 0 0; }
+.friends-invite-area h2 { margin: 0; font: 700 22px var(--font-display); }
 .friend-action-menu { z-index: 100; background: var(--card); color: var(--foreground); box-shadow: var(--shadow); }
 .friend-action-menu [role="menuitem"] { min-height: 44px; }
-.friend-player { padding: 16px; margin-top: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.friend-player { padding: 12px; margin-top: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
 .friend-player-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .friend-avatar { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--secondary); color: var(--primary); font: 700 19px var(--font-display); }
 .friend-player-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -479,26 +481,26 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-player-tools { display: flex; flex-shrink: 0; }
 .friend-player-tools button { width: 32px; height: 44px; padding: 0; color: var(--muted-foreground); }
 .friend-player-tools svg { width: 16px; height: 16px; }
-.friend-day-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted-foreground); margin: 15px 0 12px; }
+.friend-day-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted-foreground); margin: 10px 0 8px; }
 .friend-day-status.complete { color: var(--correct); }
 .friend-day-status svg { width: 15px; height: 15px; }
 .friend-results-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
-.friend-result { text-align: center; padding: 10px 2px; border-radius: 6px; background: var(--secondary); border: 1px solid var(--border); min-width: 0; }
+.friend-result { text-align: center; padding: 7px 2px; border-radius: 6px; background: var(--secondary); border: 1px solid var(--border); min-width: 0; }
 .friend-result.won { background: color-mix(in srgb,var(--correct) 10%,var(--card)); border-color: color-mix(in srgb,var(--correct) 35%,var(--border)); }
 .friend-result.lost { background: color-mix(in srgb,var(--destructive) 10%,var(--card)); border-color: color-mix(in srgb,var(--destructive) 35%,var(--border)); }
 .friend-result-label { font-size: 10px; color: var(--muted-foreground); }
-.friend-result-value { height: 32px; display: flex; align-items: center; justify-content: center; gap: 3px; }
+.friend-result-value { height: 28px; display: flex; align-items: center; justify-content: center; gap: 3px; }
 .friend-result-value strong { font: 700 19px var(--font-display); }
 .friend-result-value svg { width: 14px; height: 14px; }
 .friend-result.won .friend-result-value { color: var(--correct); }
 .friend-result.lost .friend-result-value { color: var(--key-wrong-ink); }
 .friend-result.waiting .friend-result-value { color: var(--muted-foreground); }
 .friend-result-score { display: block; font-size: 10px; color: var(--muted-foreground); overflow-wrap: anywhere; }
-.friend-day-total { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 11px; color: var(--muted-foreground); }
+.friend-day-total { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 11px; color: var(--muted-foreground); }
 .friend-day-total svg { width: 14px; height: 14px; color: var(--primary); }
 .friend-day-total strong { margin-left: auto; color: var(--primary); font: 700 17px var(--font-display); }
 .friend-last-update { margin: 12px 0 0; font-size: 10px; color: var(--muted-foreground); }
-.monthly-leaderboard { border-block: 1px solid var(--border); padding: 18px 0; margin: 18px 0; }
+.monthly-leaderboard { border-block: 1px solid var(--border); padding: 12px 0; margin: 12px 0; }
 .monthly-heading { display: flex; align-items: center; gap: 8px; }
 .monthly-heading > svg { width: 18px; color: var(--primary); }
 .monthly-heading h3 { flex: 1; margin: 0; font: 700 16px var(--font-display); }
@@ -509,11 +511,11 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .monthly-navigation strong { font-size: 12px; text-transform: capitalize; text-align: center; }
 .monthly-country { margin: 6px 0 12px; font-size: 13px; color: var(--muted-foreground); }
 .monthly-list { list-style: none; margin: 0; padding: 0; }
-.monthly-list li { display: flex; align-items: center; gap: 10px; padding: 12px 8px; border-bottom: 1px solid var(--border); }
+.monthly-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border-bottom: 1px solid var(--border); }
 .monthly-list li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .monthly-list li strong { font-size: 13px; }
 .monthly-list li > strong { color: var(--primary); }
-.monthly-list small { display: block; color: var(--muted-foreground); font-size: 10px; margin-top: 3px; }
+.monthly-list small { display: block; color: var(--muted-foreground); font-size: 10px; margin-top: 2px; }
 .monthly-place { width: 26px; flex-shrink: 0; text-align: center; font: 700 16px var(--font-display); }
 .monthly-self { background: var(--secondary); }
 .monthly-own { display: flex; justify-content: space-between; gap: 8px; padding: 14px 0; font-size: 13px; }
