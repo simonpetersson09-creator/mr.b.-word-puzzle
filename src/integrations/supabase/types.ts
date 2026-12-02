@@ -96,6 +96,7 @@ export type Database = {
           country: string
           device_id: string
           enabled: boolean
+          first_seen_at: string | null
           name: string
           platform: string
         }
@@ -104,6 +105,7 @@ export type Database = {
           country: string
           device_id: string
           enabled?: boolean
+          first_seen_at?: string | null
           name: string
           platform: string
         }
@@ -111,6 +113,7 @@ export type Database = {
           country?: string
           device_id?: string
           enabled?: boolean
+          first_seen_at?: string | null
           name?: string
           platform?: string
         }

@@ -10,6 +10,7 @@ export interface AdminDay {
   adIos?: number;
   adAndroid?: number;
   adTest?: number;
+  newDevices?: number;
 }
 
 export const ADMIN_START_DAY = '2026-12-01';
