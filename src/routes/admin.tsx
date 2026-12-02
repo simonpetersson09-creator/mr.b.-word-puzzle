@@ -75,7 +75,20 @@ function Admin() {
   const maximum = Math.max(1, ...days.map(day => day.played));
   const mean = (day: string, key: 'played' | 'ios' | 'android' | 'finished' | 'wins') => adminRollingAverage(days, day, key)?.toLocaleString('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) ?? null;
   const fmtDay = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', timeZone: 'Europe/Stockholm' });
-  const columns = ['Enheter som spelade', 'Nya enheter', 'iPhone', 'Android', 'Färdiga ord totalt', 'Vinster', 'Vinst %', 'Snittpoäng', 'Annonser', 'Annons iPhone', 'Annons Android', 'Testannonser'];
+  const columns = [
+    { label: 'Enheter som spelade', title: 'Unika telefoner som spelade färdigt minst ett ord den dagen.' },
+    { label: 'Nya enheter', title: 'Telefoner som öppnade appen första gången den dagen, även utan avslutat ord.' },
+    { label: 'iPhone', title: 'Av enheterna som spelade: unika iPhone-telefoner som spelade färdigt minst ett ord den dagen.' },
+    { label: 'Android', title: 'Av enheterna som spelade: unika Android-telefoner som spelade färdigt minst ett ord den dagen.' },
+    { label: 'Färdiga ord totalt', title: 'Antal ord som spelades färdigt den dagen. Ett ord kan kräva flera försök.' },
+    { label: 'Vinster', title: 'Av de färdiga orden: ord som löstes inom fyra försök.' },
+    { label: 'Vinst %', title: 'Vinster dividerat med färdiga ord den dagen.' },
+    { label: 'Snittpoäng', title: 'Medel av ordpoängen för dagens färdiga ord.' },
+    { label: 'Annonser', title: 'Bekräftat visade mellanannonser den dagen, iPhone och Android tillsammans.' },
+    { label: 'Annons iPhone', title: 'Bekräftat visade mellanannonser på iPhone den dagen.' },
+    { label: 'Annons Android', title: 'Bekräftat visade mellanannonser på Android den dagen.' },
+    { label: 'Testannonser', title: 'Visade annonser från test-ID:n, inte från butiksversionen.' },
+  ];
   return <main className="yatzy-admin min-h-screen max-h-screen overflow-y-auto overscroll-contain bg-background text-foreground p-4 md:p-8">
     <header className="flex flex-wrap items-center justify-between gap-4 mb-4">
       <div><h1 className="text-xl font-semibold">{diagram ? 'Linjediagram – 1 december och hit' : '1 december och hit, per dag'}</h1>
@@ -97,7 +110,7 @@ function Admin() {
     </section> : null}
     {!diagram && <div className="relative overflow-x-auto rounded-lg border border-border">
       <table className="relative w-full text-sm">
-        <thead className="bg-card"><tr><th className="text-left px-2 py-1.5 font-medium align-bottom">Datum</th>{columns.map(label => <th key={label} className="px-2 py-1.5 font-medium align-bottom leading-tight max-w-[7.5rem] text-right">{label}</th>)}</tr></thead>
+        <thead className="bg-card"><tr><th className="text-left px-2 py-1.5 font-medium align-bottom">Datum</th>{columns.map(column => <th key={column.label} title={column.title} className="px-2 py-1.5 font-medium align-bottom leading-tight max-w-[7.5rem] text-right cursor-help">{column.label}</th>)}</tr></thead>
         <tbody>{days.map(day => <tr key={day.day} className="border-t border-border"><td className="px-2 py-1 whitespace-nowrap">{fmtDay(day.day)}</td>
           <td className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day.played} average={mean(day.day, 'played')} /></td>
           <td className="px-2 py-1 text-right tabular-nums">{day.newDevices ?? 0}</td>
@@ -119,6 +132,7 @@ function Admin() {
         </tr></tfoot>
       </table>
     </div>}
+    <p className="text-xs text-muted-foreground mt-3">iPhone och Android är enheter som spelat: unika telefoner som spelade färdigt minst ett ord den dagen, fördelade på plattform. Nya enheter är telefoner som öppnade appen första gången, även utan avslutat ord.</p>
     <p className="text-xs text-muted-foreground mt-3">Registrerade ordresultat, inte alla appöppningar. Spelarnas lokala speldatum används. Enhetssummor visas inte eftersom samma enhet spelar flera dagar.</p>
     <p className="text-xs text-muted-foreground mt-2">Annonser: bekräftat visade mellanannonser, inte bara försök. Testannonser räknas separat. Visningsdatum följer svensk tid. Loggningen kräver den nya appversionen; äldre visningar saknar underlag. AdMob ansvarar för intäktsstatistiken.</p>
   </main>;
