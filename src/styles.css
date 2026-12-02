@@ -457,6 +457,17 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .stats-overview .stats-hcp-hero .hcp-word > strong { font-size: 15px; line-height: 1.2; }
   .stats-overview .next-puzzle { font-size: 10px; line-height: 1.2; }
   .stats-overview .welcome-play { padding-block: 8px; }
+  .stats-overview .result-banner { padding: 5px 8px; margin-bottom: 6px; }
+  .stats-overview .result-banner img { height: 32px; }
+  .stats-overview .today-words { padding: 4px 8px; margin-bottom: 4px; }
+  .stats-overview .today-words i { width: 28px; height: 28px; }
+  .stats-overview .distribution { padding-top: 5px; padding-bottom: 3px; }
+  .stats-overview .distribution-row { margin: 1px 0; }
+  .stats-overview .stats-hcp-hero { padding-block: 5px 3px; }
+}
+@media (max-width: 360px) {
+  .player-name-row { flex-wrap: wrap; }
+  .player-name-row .player-name-controls { flex: 1 1 100%; min-width: 0; }
 }
 .friends-topbar { flex-wrap: wrap; }
 .friends-topbar > div { min-width: 130px; }
