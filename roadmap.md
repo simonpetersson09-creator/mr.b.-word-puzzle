@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Din statistik omformad till sex kompakta kortytor för HCP, tre huvudtal, dagens ord och diskreta vinststaplar. Tomt och spelat läge granskade i bilder; 394×852 och 360×640 utan vertikal/horisontell scroll eller körfel, beräkningar oförändrade.
 - [x] Världstoppens 30-ordskrav borttaget i app, databas och samtliga språktexter; appar kvalificerar från ett avslutat ord. Testrad med ett ord/plats 20 och borttagen regeltext verifierad i mobilvyn; 224 tester godkända, snittpoängsrankning oförändrad.
 - [x] Landsflagga bredvid varje spelare och egen placering i Världstoppen; riktiga svar inkluderar landet, äldre cache visar glob tills uppdatering. 20 mobila rader och 13 relevanta tester verifierade; rankning och poäng oförändrade.
 - [x] Gul/orange inbjudningsknapp i popupen, uttrycklig bekräftelse av spelarnamn och omedelbar tangentbordsinmatning vid touch; mobilflöden verifierade utan dubbelinmatning och 224 tester godkända.
