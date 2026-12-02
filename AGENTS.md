@@ -45,6 +45,7 @@ use the editor.
 - Keep the normal TanStack Start bootstrap; native packaging substitutes a game-only route tree and client-only root so web admin/server functions cannot enter offline bundles. Local assets and word lists allow offline mobile play.
 - Share Android IDs via JSON; explicit release uses production, otherwise tests. UMP gates requests; missing ads never block play.
 - Compute game-day keys from the device timezone's wall-clock parts; this preserves the daily boundary across daylight-saving transitions.
+- Derive countdown deadlines from the next actual gameDate transition and refresh against wall-clock time; this keeps local releases correct across DST, timezone changes and suspended apps.
 - Use a frozen seeded answer shuffle from the new schedule epoch while retaining existing saved answers; offline restarts must not reroll puzzles.
 - Isolate interstitial policy behind an injectable adapter keyed by dated round slot; consent precedes per-round preload (including resumed words), and result exit awaits ready-ad dismissal before unlocking the next word to avoid cross-round inventory races; unavailable ads never block play.
 - Keep iOS default; explicit Capacitor CLI targets override inherited platform env, and reject untargeted platform commands to avoid cross-app identity writes. SDK 36/Java 21 and complete source/offline-asset sync receipts guard Android releases. Signing stays external.

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Centrerad nedräkning över spelplanen efter tre avslutade ord; fyra knappar, omstart och upplåsning vid lokal 03.00 verifierade. Tidszoner, halvtimmes-/kvartsoffset och sommartid testade; 256 tester passerar. Kräver ny appversion för installerade appar.
 - [x] Slutkontroll före ny version: kör samtliga tester samt granska spel, resultat, statistik, topplista, inställningar, vänner och samtliga UI-/spelspråk på små och stora mobilskärmar; rätta överlapp, text utanför skärm och körfel.
 - [x] Månadens topp 20: eget månadskort, Världen/Vänner-filter, lokal placeringsförändring mot föregående kalenderdag, föregående månad och mjuk automatisk uppdatering efter avslutat ord. Privat vänranking verifierad med två vänner och en utomstående utan enhets-ID:n; 233 tester och mobilbilder för värld/vänner/månadsbyte godkända.
 - [x] Förbättra färgerna för Vinster per försök och visa ordpoäng −3, −2, −1, Par 0, +1 och +2 vid respektive stapel; verifiera på mobil utan scroll.

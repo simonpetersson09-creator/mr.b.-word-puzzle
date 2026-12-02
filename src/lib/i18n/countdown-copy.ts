@@ -1,0 +1,48 @@
+import type { Language } from './languages';
+
+const copy: Partial<Record<Language, readonly [string, string]>> = {
+  sv: ['Dagens 3 ord klara', 'Nästa omgång om'],
+  en: ['Today’s 3 words complete', 'Next round in'],
+  no: ['Dagens 3 ord er ferdige', 'Neste runde om'],
+  da: ['Dagens 3 ord er færdige', 'Næste runde om'],
+  fi: ['Päivän 3 sanaa valmiina', 'Seuraava kierros alkaa'],
+  es: ['Los 3 de hoy completados', 'Próxima ronda en'],
+  fr: ['Les 3 mots du jour terminés', 'Prochaine partie dans'],
+  it: ['Le 3 parole di oggi completate', 'Prossimo turno tra'],
+  de: ['Die 3 Wörter heute sind fertig', 'Nächste Runde in'],
+  nl: ['De 3 woorden van vandaag klaar', 'Volgende ronde over'],
+  ca: ['Les 3 paraules d’avui completades', 'Propera ronda en'],
+  ro: ['Cele 3 cuvinte de azi încheiate', 'Următoarea rundă în'],
+  tr: ['Bugünün 3 kelimesi tamamlandı', 'Sonraki tura kalan'],
+  pl: ['Dzisiejsze 3 słowa ukończone', 'Następna runda za'],
+  cs: ['Dnešní 3 slova dokončena', 'Další kolo za'],
+  sk: ['Dnešné 3 slová dokončené', 'Ďalšie kolo o'],
+  sl: ['Današnje 3 besede končane', 'Naslednji krog čez'],
+  hr: ['Današnje 3 riječi završene', 'Sljedeća runda za'],
+  hu: ['A mai 3 szó kész', 'Következő kör ennyi múlva'],
+  pt: ['As 3 palavras de hoje concluídas', 'Próxima ronda em'],
+  'pt-BR': ['As 3 palavras de hoje concluídas', 'Próxima rodada em'],
+  id: ['3 kata hari ini selesai', 'Putaran berikutnya dalam'],
+  ms: ['3 perkataan hari ini selesai', 'Pusingan seterusnya dalam'],
+  vi: ['Đã hoàn thành 3 từ hôm nay', 'Vòng tiếp theo sau'],
+  el: ['Τα 3 σημερινά ολοκληρώθηκαν', 'Επόμενος γύρος σε'],
+  ru: ['Все 3 слова на сегодня завершены', 'Следующий раунд через'],
+  uk: ['Усі 3 слова на сьогодні завершено', 'Наступний раунд через'],
+  ja: ['今日の3単語は完了', '次のラウンドまで'],
+  ko: ['오늘의 단어 3개 완료', '다음 라운드까지'],
+  th: ['ครบ 3 คำของวันนี้แล้ว', 'รอบถัดไปใน'],
+  hi: ['आज के 3 शब्द पूरे', 'अगला दौर शुरू होने में'],
+  bn: ['আজকের ৩টি শব্দ সম্পূর্ণ', 'পরের পর্ব শুরু হতে'],
+  gu: ['આજના 3 શબ્દો પૂર્ણ', 'આગલો રાઉન્ડ શરૂ થવામાં'],
+  kn: ['ಇಂದಿನ 3 ಪದಗಳು ಪೂರ್ಣ', 'ಮುಂದಿನ ಸುತ್ತಿಗೆ ಉಳಿದ ಸಮಯ'],
+  ml: ['ഇന്നത്തെ 3 വാക്കുകൾ പൂർത്തിയായി', 'അടുത്ത റൗണ്ടിന് ശേഷിക്കുന്നത്'],
+  mr: ['आजचे 3 शब्द पूर्ण', 'पुढील फेरी सुरू होण्यासाठी'],
+  or: ['ଆଜିର 3ଟି ଶବ୍ଦ ସମ୍ପୂର୍ଣ୍ଣ', 'ପରବର୍ତ୍ତୀ ରାଉଣ୍ଡ ପାଇଁ'],
+  pa: ['ਅੱਜ ਦੇ 3 ਸ਼ਬਦ ਪੂਰੇ', 'ਅਗਲਾ ਦੌਰ ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ'],
+  ta: ['இன்றைய 3 சொற்கள் முடிந்தன', 'அடுத்த சுற்றுக்கு மீதமுள்ள நேரம்'],
+  te: ['ఈరోజు 3 పదాలు పూర్తయ్యాయి', 'తదుపరి రౌండ్‌కు మిగిలిన సమయం'],
+};
+
+export function countdownCopy(language: Language): readonly [string, string] {
+  return copy[language] ?? ['Today’s 3 words complete', 'Next round in'];
+}
