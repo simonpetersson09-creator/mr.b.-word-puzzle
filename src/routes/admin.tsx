@@ -75,7 +75,7 @@ function Admin() {
   const maximum = Math.max(1, ...days.map(day => day.played));
   const mean = (day: string, key: 'played' | 'ios' | 'android' | 'finished' | 'wins') => adminRollingAverage(days, day, key)?.toLocaleString('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) ?? null;
   const fmtDay = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', timeZone: 'Europe/Stockholm' });
-  const columns = ['Nya enheter', 'Enheter som spelade', 'iPhone', 'Android', 'Färdiga ord totalt', 'Vinster', 'Vinst %', 'Snittpoäng', 'Annonser', 'Annons iPhone', 'Annons Android', 'Testannonser'];
+  const columns = ['Enheter som spelade', 'Nya enheter', 'iPhone', 'Android', 'Färdiga ord totalt', 'Vinster', 'Vinst %', 'Snittpoäng', 'Annonser', 'Annons iPhone', 'Annons Android', 'Testannonser'];
   return <main className="yatzy-admin min-h-screen max-h-screen overflow-y-auto overscroll-contain bg-background text-foreground p-4 md:p-8">
     <header className="flex flex-wrap items-center justify-between gap-4 mb-4">
       <div><h1 className="text-xl font-semibold">{diagram ? 'Linjediagram – 1 december och hit' : '1 december och hit, per dag'}</h1>
@@ -98,15 +98,18 @@ function Admin() {
     {!diagram && <div className="relative overflow-x-auto rounded-lg border border-border">
       <table className="relative w-full text-sm">
         <thead className="bg-card"><tr><th className="text-left px-2 py-1.5 font-medium align-bottom">Datum</th>{columns.map(label => <th key={label} className="px-2 py-1.5 font-medium align-bottom leading-tight max-w-[7.5rem] text-right">{label}</th>)}</tr></thead>
-        <tbody>{days.map(day => <tr key={day.day} className="border-t border-border"><td className="px-2 py-1 whitespace-nowrap">{fmtDay(day.day)}</td><td className="px-2 py-1 text-right tabular-nums">{day.newDevices ?? 0}</td>
-          {(['played', 'ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day[key]} average={mean(day.day, key)} /></td>)}
+        <tbody>{days.map(day => <tr key={day.day} className="border-t border-border"><td className="px-2 py-1 whitespace-nowrap">{fmtDay(day.day)}</td>
+          <td className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day.played} average={mean(day.day, 'played')} /></td>
+          <td className="px-2 py-1 text-right tabular-nums">{day.newDevices ?? 0}</td>
+          {(['ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day[key]} average={mean(day.day, key)} /></td>)}
           <td className="px-2 py-1 text-right tabular-nums">{adminWinPercent(day) === null ? '—' : adminWinPercent(day)}</td><td className="px-2 py-1 text-right tabular-nums">{day.average === null || day.average === undefined ? '—' : day.average.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
           <td className="px-2 py-1 text-right tabular-nums">{day.adShown ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adIos ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adAndroid ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adTest ?? 0}</td>
         </tr>)}</tbody>
         <tfoot className="bg-card font-medium"><tr className="border-t border-border">
           <td className="px-2 py-1.5 whitespace-nowrap">Summa</td>
+          <td className="px-2 py-1.5 whitespace-nowrap text-right"><AdminNumber value={days.reduce((sum, day) => sum + day.played, 0)} average={null} /></td>
           <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.newDevices ?? 0), 0)}</td>
-          {(['played', 'ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1.5 whitespace-nowrap text-right"><AdminNumber value={days.reduce((sum, day) => sum + day[key], 0)} average={null} /></td>)}
+          {(['ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1.5 whitespace-nowrap text-right"><AdminNumber value={days.reduce((sum, day) => sum + day[key], 0)} average={null} /></td>)}
           <td className="px-2 py-1.5 text-right tabular-nums">{adminWinPercent({ finished, wins }) === null ? '—' : adminWinPercent({ finished, wins })}</td>
           <td className="px-2 py-1.5 text-right tabular-nums">—</td>
           <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.adShown ?? 0), 0)}</td>
