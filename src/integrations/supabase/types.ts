@@ -237,6 +237,31 @@ export type Database = {
           },
         ]
       }
+      word_board_calls: {
+        Row: {
+          action: string
+          called_at: string
+          device_id: string
+          id: number
+          platform: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          called_at?: string
+          device_id: string
+          id?: never
+          platform: string
+        }
+        Update: {
+          action?: string
+          called_at?: string
+          device_id?: string
+          id?: never
+          platform?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

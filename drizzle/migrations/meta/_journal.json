@@ -120,6 +120,13 @@
       "when": 1796237925176,
       "tag": "0016_admin_new_devices",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796243939530,
+      "tag": "0017_register_app_devices_on_any_board_call",
+      "breakpoints": true
     }
   ]
 }
