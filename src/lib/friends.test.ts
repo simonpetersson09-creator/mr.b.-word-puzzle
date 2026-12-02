@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {friendSummary,friendToday,normalizeFriendCode,validFriendCode,validFriendName, type Friend} from './friends';
+import {canSendFriendInvitation,friendSummary,friendToday,normalizeFriendCode,validFriendCode,validFriendName, type Friend} from './friends';
 import {emptySave} from './ord/engine';
 describe('friends',()=>{
   it('accepts six-character codes and retains old invitations',()=>{expect(validFriendCode('ABC 123')).toBe(true);expect(validFriendCode('ABCDEF123456')).toBe(true);expect(validFriendCode('ABCDE')).toBe(false);expect(validFriendCode('ZZZ123')).toBe(false);});
@@ -26,4 +26,9 @@ describe('friends',()=>{
     expect(validFriendName('Simon')).toBe(true);expect(validFriendName(' ')).toBe(false);expect(validFriendName('a'.repeat(25))).toBe(false);expect(validFriendName('A\nB')).toBe(false);
   });
   it('normalizes friend codes for entry',()=>{expect(normalizeFriendCode('abcd ef12 3456')).toBe('ABCDEF123456');});
+  it('allows sending with only a valid friend code, without a saved nickname',()=>{
+    expect(canSendFriendInvitation('ABC 123')).toBe(true);
+    expect(canSendFriendInvitation('ABC 123',true)).toBe(false);
+    expect(canSendFriendInvitation('ABC12')).toBe(false);
+  });
 });

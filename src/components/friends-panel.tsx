@@ -6,7 +6,7 @@ import { Input } from './ui/input';
 import { GameDialog } from './ui/game-dialog';
 import { FriendResults } from './friend-results';
 import { useTranslation } from '@/lib/i18n';
-import { cachedFriends, friendsAction, shareFriendCode, validFriendCode, validFriendName, type FriendAction, type FriendsState } from '@/lib/friends';
+import { cachedFriends, canSendFriendInvitation, friendsAction, shareFriendCode, validFriendName, type FriendAction, type FriendsState } from '@/lib/friends';
 import {friendCopy} from '@/lib/i18n/friends-copy';
 import {t} from '@/lib/i18n';
 import type { Save } from '@/lib/ord/engine';
@@ -79,7 +79,7 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
         {notice&&<p role="status">{notice}</p>}
         <form onSubmit={e=>{e.preventDefault();void act('name');}}><label htmlFor="friend-name">{text.nickname}</label><div className="friends-input-row"><Input id="friend-name" value={name} maxLength={24} onChange={e=>setName(e.target.value)} autoComplete="nickname" /><Button type="submit" variant="secondary" disabled={busy||!validFriendName(name)} aria-label={text.saveName} title={text.saveName}><Check /></Button></div></form>
         <section className="friend-code-section"><span>{text.code}</span><strong>{state?.code.match(/.{1,3}/g)?.join(' ') ?? '—'}</strong><Button className="friends-invite-friend-button" disabled={busy||!state} onClick={()=>void share()}><Share2 />{text.inviteFriend}</Button></section>
-        <form onSubmit={e=>{e.preventDefault();void act('invite');}}><label htmlFor="friend-code">{text.addCode}</label><div className="friends-input-row"><Input id="friend-code" value={code} onChange={e=>setCode(e.target.value)} maxLength={16} autoCapitalize="characters" autoCorrect="off" autoComplete="off" /><Button type="submit" disabled={busy||!state?.name||!validFriendCode(code)} aria-label={text.send} title={text.send}><UserPlus /></Button></div></form>
+        <form onSubmit={e=>{e.preventDefault();void act('invite');}}><label htmlFor="friend-code">{text.addCode}</label><div className="friends-input-row"><Input id="friend-code" value={code} onChange={e=>setCode(e.target.value)} maxLength={16} autoCapitalize="characters" autoCorrect="off" autoComplete="off" /><Button type="submit" disabled={!canSendFriendInvitation(code,busy)} aria-label={text.send} title={text.send}><UserPlus /></Button></div></form>
       </section>
     </GameDialog>
   </>;

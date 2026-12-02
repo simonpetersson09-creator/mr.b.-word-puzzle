@@ -14,6 +14,7 @@ const CACHE = 'mrb-word-puzzle:friends-v1';
 export function validFriendName(name: string) { return name.trim().length >= 1 && name.trim().length <= 24 && !/[\x00-\x1f\x7f]/.test(name); }
 export function normalizeFriendCode(code: string) { return code.replace(/\s/g, '').toUpperCase(); }
 export function validFriendCode(code: string) { return /^(?:[A-F0-9]{6}|[A-F0-9]{12})$/.test(normalizeFriendCode(code)); }
+export function canSendFriendInvitation(code: string, busy = false) { return !busy && validFriendCode(code); }
 export function friendSummary(save: Save, day: string) {
   const results = Array.from({length: DAILY_WORDS}, (_, slot) => {
     const round = save.rounds[roundKey(day, slot)];
