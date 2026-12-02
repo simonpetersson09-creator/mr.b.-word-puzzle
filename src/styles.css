@@ -65,12 +65,12 @@
   --tile-turn-highlight: hsl(38 30% 98% / 0.22);
   --tile-turn-sheen: linear-gradient(115deg, transparent 30%, hsl(38 30% 98% / 0.05) 42%, hsl(38 30% 98% / 0.25) 50%, hsl(38 30% 98% / 0.05) 58%, transparent 70%);
   --tile-turn-depth: inset 0 -3px 0 hsl(195 50% 6% / 0.16), inset 0 1px 0 hsl(38 30% 98% / 0.18);
-  --distribution-one: hsl(160 48% 59%);
-  --distribution-two: hsl(178 43% 59%);
-  --distribution-three: hsl(199 60% 67%);
-  --distribution-four: hsl(42 72% 65%);
-  --distribution-five: hsl(25 72% 68%);
-  --distribution-six: hsl(351 49% 70%);
+  --distribution-one: hsl(158 68% 48%);
+  --distribution-two: hsl(174 70% 46%);
+  --distribution-three: hsl(203 82% 60%);
+  --distribution-four: hsl(42 90% 58%);
+  --distribution-five: hsl(24 86% 59%);
+  --distribution-six: hsl(351 76% 63%);
   --distribution-depth: inset 0 1px 0 hsl(38 30% 98% / 0.2), inset 0 -1px 0 hsl(195 50% 6% / 0.12);
 }
 * { box-sizing: border-box; border-color: var(--border); letter-spacing: 0; }
@@ -398,9 +398,14 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .stats-overview .country-flag { font-size: 26px; }
 .stats-overview .distribution { padding: 9px 12px 7px; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in srgb, var(--card) 72%, var(--background)); }
 .stats-overview .distribution h3 { margin: 0 0 5px; color: var(--muted-foreground); }
-.stats-overview .distribution-row { margin: 4px 0; font-size: 11px; }
-.stats-overview .bar { height: 15px; min-width: 24px; padding: 0 6px; font-size: 10px; line-height: 15px; }
-.stats-overview .distribution-row .bar { border-radius: 4px; box-shadow: none; }
+.stats-overview .distribution-row { margin: 5px 0; font-size: 11px; }
+.stats-overview .distribution-row > span.distribution-attempt { display: flex; align-items: center; gap: 6px; width: 58px; flex-shrink: 0; }
+.stats-overview .distribution-attempt strong { font-size: 12px; color: var(--foreground); }
+.stats-overview .distribution-attempt small { font-size: 11px; font-weight: 700; color: var(--bar-color); font-variant-numeric: tabular-nums; }
+.stats-overview .bar-track { padding: 2px; border-radius: 6px; background: color-mix(in srgb, var(--bar-color) 10%, transparent); }
+.stats-overview .bar { height: 15px; min-width: 30px; padding: 0 6px; font-size: 10px; line-height: 15px; }
+.stats-overview .distribution-row .bar { border-radius: 4px; background: color-mix(in oklch, var(--bar-color) 24%, var(--secondary)); color: var(--foreground); box-shadow: none; }
+.stats-overview .distribution-row .bar.nonzero { background: linear-gradient(100deg, var(--bar-color), color-mix(in oklch, var(--bar-color) 78%, var(--foreground))); color: var(--primary-foreground); box-shadow: var(--distribution-depth); }
 .stats-overview .welcome-play { margin-top: 12px; }
 .stats-overview .next-puzzle { margin: 8px 0 0; }
 @media (max-height: 740px) {

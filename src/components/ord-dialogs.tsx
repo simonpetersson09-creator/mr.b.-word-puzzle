@@ -4,7 +4,7 @@ import { playerCopy, PLAYER_NAME_MAX, cleanPlayerName, defaultPlayerName } from 
 import { friendCopy } from '@/lib/i18n/friends-copy';
 import * as Switch from '@radix-ui/react-switch';
 import { Vibrate, Check, ArrowRight, Globe2, ShieldCheck, ChevronRight, Sparkles, LockKeyhole, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import mrB from '@/assets/mr-b.png';
 import { Button } from './ui/button';
 import { GameDialog } from './ui/game-dialog';
@@ -21,6 +21,7 @@ import { dailyAds, getAdConsentChoices, initializeAds, nativeAdsEnabled, needsAd
 import { readAdConsentChoices } from '@/lib/native/ad-consent';
 import { feedback } from '@/lib/native/feedback';
 import { HandicapResult } from './handicap-result';
+import { golfName } from '@/lib/ord/handicap';
 import { MonthlyLeaderboard } from './monthly-leaderboard';
 import {monthlyCopy} from '@/lib/i18n/monthly-copy';
 import {monthlyBoard,currentMonth} from '@/lib/ranking/monthly';
@@ -135,7 +136,11 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
       {done && <div className="result-banner"><img src={mrB} alt="Mr. B" /><div><h2>{hasWon(round) ? t('won') : t('lost')}</h2><p>{hasWon(round) ? t('found',{word:round.answer,count:round.guesses.length}) : t('answer',{word:round.answer})}</p></div></div>}
       <div className="today-words"><span>{t('todayWords')}</span><div>{today.map((r,i)=><i key={i} className={!r || !isFinished(r) ? '' : hasWon(r) ? 'won' : 'lost'}>{r && isFinished(r) ? (hasWon(r) ? r.guesses.length : '×') : ''}</i>)}</div></div>
       {stats.played > 0 && <div className="country-rank-slot">{rank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(rank.country)}</span><div><strong>{t('betterThan',{pct: rank.betterThan})}</strong><span>{t('inCountry',{country: new Intl.DisplayNames([document.documentElement.lang || 'en'],{type:'region'}).of(rank.country) ?? rank.country})}</span></div></div>}</div>}
-      <div className="distribution"><h3>{t('distribution')}</h3>{stats.distribution.map((count, i) => <div className="distribution-row" key={i}><span>{i+1}</span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{width: `${Math.max(9, count / Math.max(1,...stats.distribution) * 100)}%`}}>{count}</div></div></div>)}</div>
+      <div className="distribution"><h3>{t('distribution')}</h3>{stats.distribution.map((count, i) => {
+        const score = i - 3;
+        const scoreLabel = score === 0 ? 'Par 0' : score > 0 ? `+${score}` : `−${Math.abs(score)}`;
+        return <div className="distribution-row" style={{ '--bar-color': `var(--distribution-${['one', 'two', 'three', 'four', 'five', 'six'][i]})` } as CSSProperties} key={i} title={`${golfName(score)} · ${scoreLabel}`}><span className="distribution-attempt"><strong>{i + 1}</strong><small>{scoreLabel}</small></span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{ width: `${count ? Math.max(8, count / Math.max(1, ...stats.distribution) * 100) : 0}%` }}>{count}</div></div></div>;
+      })}</div>
       {done && <>{!dailyDone && <Button className="welcome-play" onClick={()=>{void Promise.resolve(close()).then(nextWord);}}><ArrowRight />{t('nextWord')}</Button>}<p className="next-puzzle">{t('next')}</p></>}
       </>}
     </GameDialog>
