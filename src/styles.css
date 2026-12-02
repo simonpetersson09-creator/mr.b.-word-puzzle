@@ -598,3 +598,15 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .yatzy-admin .rounded-lg { border-radius: 14px; }
 .yatzy-admin [data-slot], .yatzy-admin button { box-shadow: none; }
 .yatzy-admin button:hover { background: var(--primary); color: var(--primary-foreground); }
+
+/* Premium game surface: engraved tiles, clear active row, letter landing and guess readiness. */
+.board .tile { box-shadow: inset 0 1px 0 hsl(38 40% 96% / .05), inset 0 -2px 0 hsl(195 50% 4% / .22); }
+.board .tile.correct, .board .tile.present, .board .tile.absent, .board .tile.filled { text-shadow: 0 1px 0 hsl(38 40% 96% / .22), 0 -1px 0 hsl(195 50% 4% / .35); }
+.board .tile.active { border-color: color-mix(in oklch, var(--primary) 55%, var(--border)); box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary) 22%, transparent), 0 0 12px color-mix(in oklch, var(--primary) 14%, transparent), inset 0 -2px 0 hsl(195 50% 4% / .22); }
+.board .tile.filled { border-color: var(--primary); animation: tile-land 150ms cubic-bezier(.2,.9,.3,1.3); }
+.board .tile.correct, .board .tile.present, .board .tile.absent { filter: saturate(.92); }
+@keyframes tile-land { 0% { transform: scale(.88); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.guess-button { transition: box-shadow 180ms ease, filter 180ms ease, transform 120ms ease; }
+.guess-button.guess-ready { animation: guess-ready 1.8s ease-in-out infinite; }
+@keyframes guess-ready { 0%,100% { box-shadow: var(--shadow), 0 0 0 0 color-mix(in oklch, var(--primary) 0%, transparent); } 50% { box-shadow: var(--shadow), 0 0 14px 2px color-mix(in oklch, var(--primary) 45%, transparent); } }
+.guess-button:active { transform: scale(.97); }
