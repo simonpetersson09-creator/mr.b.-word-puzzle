@@ -10,6 +10,9 @@ const scores = [-0.82, -0.64, -0.48, -0.35, -0.21, -0.08, 0.04, 0.16, 0.29, 0.38
 const played = [64, 58, 72, 46, 61, 39, 54, 67, 43, 50, 36, 59, 48, 69, 41, 56, 33, 62, 45, 1];
 const countries = ['SE', 'NO', 'DK', 'FI', 'GB', 'US', 'DE', 'FR', 'ES', 'IT', 'NL', 'PL', 'JP', 'KR', 'BR', 'PT', 'CA', 'AU', 'IN', 'UA'];
 
+/** Visual fixture only; callers gate this behind DEV and non-native platform. */
+export const previewWinDistribution = [4, 7, 10, 12, 6, 2];
+
 export function previewMonthlyBoard(month: string): MonthlyBoard {
   const leaders: MonthlyEntry[] = names.map((name, index) => ({
     name: `${name} · Test`,

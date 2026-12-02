@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { previewFriends, previewMonthlyBoard } from './preview-social';
+import { previewFriends, previewMonthlyBoard, previewWinDistribution } from './preview-social';
 
 describe('preview social fixtures', () => {
+  it('shows distinct win counts for all six attempts', () => {
+    expect(previewWinDistribution).toEqual([4, 7, 10, 12, 6, 2]);
+  });
   it('fills the monthly top 20 with eligible, ranked test players', () => {
     const board = previewMonthlyBoard('2026-12');
     expect(board.month).toBe('2026-12');
