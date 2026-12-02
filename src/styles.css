@@ -379,6 +379,8 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .stats-summary > div + div { border-left: 1px solid var(--border); }
 .stats-summary strong { font-size: 22px; color: var(--foreground); }
 .stats-summary span { font-size: 10px; line-height: 1.5; }
+.stats-overview .fullscreen-panel-header { align-items: flex-start; }
+.stats-overview .fullscreen-panel-header h2 { align-self: center; }
 .stats-overview .fullscreen-panel-scroll { overflow-anchor: none; padding-top: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
 .stats-overview .stats-hcp-hero { margin-bottom: 10px; padding: 12px 14px 9px; border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border)); border-radius: 12px; background: linear-gradient(145deg, color-mix(in srgb, var(--card) 94%, var(--primary)), var(--card)); }
 .stats-overview .stats-hcp-hero .hcp-result { padding: 0; gap: 4px; border: 0; }
@@ -553,7 +555,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .monthly-trend svg,.monthly-friend-leader { width: 13px; height: 13px; }
 .monthly-friend-leader { color: var(--primary); }
 .monthly-empty { text-align: center; padding: 18px 12px; }
-.monthly-header-button { flex-shrink: 0; max-width: 42%; min-height: 44px; height: auto; padding: 8px; font-size: 12px; white-space: normal; overflow-wrap: anywhere; color: var(--primary); }
+.monthly-header-button { flex: 0 0 112px; width: 112px; min-height: 44px; height: 44px; padding: 6px 8px; overflow: hidden; font-size: 12px; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; color: var(--primary); }
 .monthly-heading button,.monthly-navigation button { width: 40px; height: 40px; padding: 0; flex-shrink: 0; }
 .monthly-navigation { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
 .monthly-navigation strong { flex: 1; font-size: 12px; text-transform: capitalize; text-align: center; }
