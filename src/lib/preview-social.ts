@@ -15,13 +15,25 @@ export const previewWinDistribution = [4, 7, 10, 12, 6, 2];
 
 export function previewMonthlyBoard(month: string): MonthlyBoard {
   const leaders: MonthlyEntry[] = names.map((name, index) => ({
-    name: `${name} · Test`,
-    country: countries[index] ?? 'SE',
+    name: index === 7 ? 'Spelare 1234 · Test' : `${name} · Test`,
+    country: index === 7 ? 'SE' : countries[index] ?? 'SE',
     played: played[index] ?? 30,
     average: scores[index] ?? 0,
     place: index + 1,
+    ...(index === 7 ? {self: true} : {}),
   }));
-  return { month, country: 'ZZ', joined: false, name: '', leaders, self: null };
+  return { month, country: 'SE', joined: true, name: 'Spelare 1234 · Test', leaders, self: leaders[7] ?? null };
+}
+
+export function previewFriendMonthlyBoard(month: string): MonthlyBoard {
+  const entries = [
+    {name: 'Alex · Test', country: 'SE', played: 42, average: -0.4},
+    {name: 'Emma · Test', country: 'NO', played: 36, average: 0.1},
+    {name: 'Spelare 1234 · Test', country: 'SE', played: 39, average: 0.16, self: true},
+    {name: 'Noah · Test', country: 'DK', played: 28, average: 0.8},
+  ];
+  const leaders = entries.map((entry, index) => ({...entry, place: index + 1}));
+  return {month, country: 'SE', joined: true, name: 'Spelare 1234 · Test', leaders, self: leaders[2] ?? null};
 }
 
 export function previewFriends(day: string): Friend[] {

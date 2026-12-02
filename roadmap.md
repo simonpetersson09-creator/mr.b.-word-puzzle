@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Månadens topp 20: eget månadskort, Världen/Vänner-filter, lokal placeringsförändring mot föregående kalenderdag, föregående månad och mjuk automatisk uppdatering efter avslutat ord. Privat vänranking verifierad med två vänner och en utomstående utan enhets-ID:n; 233 tester och mobilbilder för värld/vänner/månadsbyte godkända.
 - [x] Förbättra färgerna för Vinster per försök och visa ordpoäng −3, −2, −1, Par 0, +1 och +2 vid respektive stapel; verifiera på mobil utan scroll.
 - [x] Din statistik omformad till sex kompakta kortytor för HCP, tre huvudtal, dagens ord och diskreta vinststaplar. Tomt och spelat läge granskade i bilder; 394×852 och 360×640 utan vertikal/horisontell scroll eller körfel, beräkningar oförändrade.
 - [x] Världstoppens 30-ordskrav borttaget i app, databas och samtliga språktexter; appar kvalificerar från ett avslutat ord. Testrad med ett ord/plats 20 och borttagen regeltext verifierad i mobilvyn; 224 tester godkända, snittpoängsrankning oförändrad.

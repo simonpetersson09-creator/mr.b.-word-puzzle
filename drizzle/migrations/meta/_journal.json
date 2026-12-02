@@ -92,6 +92,13 @@
       "when": 1796198601677,
       "tag": "0012_qualify_monthly_board_from_one_word",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796200349949,
+      "tag": "0013_friends_monthly_leaderboard",
+      "breakpoints": true
     }
   ]
 }

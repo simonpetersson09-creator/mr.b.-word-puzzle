@@ -15,5 +15,13 @@ it('still uploads completed results when the native language lookup fails',async
   const save=emptySave();save.rounds['2026-11-16']={date:'2026-11-16',answer:'KANEL',guesses:['KANEL']};
   expect(await monthlyBoard('2026-11',save,'2026-11-16','join','Player 1234')).toEqual(board);
   expect(mocks.rpc).toHaveBeenCalledWith('global_monthly_board',expect.objectContaining({p_platform:'ios',p_action:'join',p_name:'Player 1234',p_rounds:[{day:'2026-11-16',slot:0,score:-3}]}));
-  expect(mocks.cache).toHaveBeenCalledWith(board);
+  expect(mocks.cache).toHaveBeenCalledWith(board,'world');
+});
+it('reads only the accepted-friends aggregate when the friend filter is selected',async()=>{
+  const board={month:'2026-11',country:'SE',joined:true,name:'Player 1234',leaders:[],self:null};
+  mocks.locale.mockResolvedValue({value:'sv-SE'});mocks.rpc.mockResolvedValue({data:board,error:null});
+  expect(await monthlyBoard('2026-11',emptySave(),'2026-11-16','list','','friends')).toEqual(board);
+  expect(mocks.rpc).toHaveBeenCalledOnce();
+  expect(mocks.rpc).toHaveBeenCalledWith('friends_monthly_board',{p_device:'test-device',p_token:'test-capability',p_month:'2026-11'});
+  expect(mocks.cache).toHaveBeenCalledWith(board,'friends');
 });

@@ -268,6 +268,10 @@ export type Database = {
         }
         Returns: Json
       }
+      friends_monthly_board: {
+        Args: { p_device: string; p_month: string; p_token: string }
+        Returns: Json
+      }
       global_monthly_board: {
         Args: {
           p_action?: string

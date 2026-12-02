@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { previewFriends, previewMonthlyBoard, previewWinDistribution } from './preview-social';
+import { previewFriends, previewFriendMonthlyBoard, previewMonthlyBoard, previewWinDistribution } from './preview-social';
 
 describe('preview social fixtures', () => {
   it('shows distinct win counts for all six attempts', () => {
@@ -13,6 +13,16 @@ describe('preview social fixtures', () => {
     expect(board.leaders.every((entry, index) => entry.place === index + 1 && entry.played >= 1)).toBe(true);
     expect(board.leaders.some(entry => entry.played === 1 && entry.place !== null)).toBe(true);
     expect(board.leaders.every((entry, index) => index === 0 || entry.average >= (board.leaders[index - 1]?.average ?? Infinity))).toBe(true);
+  });
+
+  it('shows an own-month summary and a separate ranked friend board', () => {
+    const world = previewMonthlyBoard('2026-12');
+    const friends = previewFriendMonthlyBoard('2026-12');
+    expect(world.self?.place).toBe(8);
+    expect(world.leaders.filter(entry => entry.self)).toHaveLength(1);
+    expect(friends.leaders).toHaveLength(4);
+    expect(friends.self?.name).toBe('Spelare 1234 · Test');
+    expect(friends.leaders.map(entry => entry.place)).toEqual([1, 2, 3, 4]);
   });
 
   it('shows several test friends with complete, partial and unplayed states', () => {
