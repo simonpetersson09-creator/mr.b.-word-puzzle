@@ -1,12 +1,12 @@
 import {useEffect,useState} from 'react';
 import {Capacitor} from '@capacitor/core';
-import {RefreshCw,Trophy} from 'lucide-react';
+import {Crown,RefreshCw,Trophy} from 'lucide-react';
 import {Button} from './ui/button';
 import {playerDisplayName} from '@/lib/i18n/player-copy';
 import {useTranslation} from '@/lib/i18n';
 import {monthlyBoard,currentMonth,type MonthlyBoard} from '@/lib/ranking/monthly';
 import type {Save} from '@/lib/ord/engine';
-import {monthlyCopy} from '@/lib/i18n/monthly-copy';
+import {monthlyCopy,monthlyLeaderCopy} from '@/lib/i18n/monthly-copy';
 import {readMonthlyCache} from '@/lib/ranking/monthly-cache';
 import {previewMonthlyBoard} from '@/lib/preview-social';
 import {flagFor} from '@/lib/ranking/country';
@@ -31,7 +31,7 @@ export function MonthlyLeaderboard({save,day,open}:{save:Save;day:string;open:bo
     <div className="monthly-navigation"><strong>{label}</strong></div>
     {error&&<p role="alert" className="privacy-error">{failed}</p>}
     {!visible&&busy&&<p className="monthly-note" role="status">{loading}</p>}
-    {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry,i)=><li key={i} className={entry.self?'monthly-self':''}><span className="monthly-place">{entry.place&&entry.place<=3?['🥇','🥈','🥉'][entry.place-1]:entry.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(entry.country)}</span><div><strong>{entry.name}</strong><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
+    {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry,i)=><li key={i} className={entry.self?'monthly-self':''}><span className="monthly-place">{entry.place&&entry.place<=3?['🥇','🥈','🥉'][entry.place-1]:entry.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(entry.country)}</span><div><span className="monthly-player-name"><strong>{entry.name}</strong>{entry.place===1&&<span className="monthly-world-best"><Crown aria-hidden="true" />{monthlyLeaderCopy[language]}</span>}</span><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
     {visible?.joined&&<div className="monthly-own"><span className="monthly-own-label"><span className="monthly-player-flag" aria-hidden="true">{countryFlag(visible.self?.country ?? visible.country)}</span>{position}</span><strong>{visible.self?.place?`#${visible.self.place} · ${number.format(visible.self.average)}`:'—'}</strong></div>}
   </section>;
 }
