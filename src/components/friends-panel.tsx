@@ -72,7 +72,7 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
         {!!blocked.length&&<h3>{text.block}</h3>}{blocked.map(person=><div className="friend-row" key={person.id}><strong className="friend-details">{person.name}</strong><Button variant="ghost" disabled={busy} aria-label={`${text.unblock} ${person.name}`} title={text.unblock} onClick={()=>void act('unblock',person.id)}><Undo2 /></Button></div>)}
       </div>
     </GameDialog>
-    <GameDialog open={open&&inviteOpen} onClose={()=>setInviteOpen(false)} title={text.invite} description={text.inviteFriend}>
+    <GameDialog open={open&&inviteOpen} onClose={()=>setInviteOpen(false)} title={text.invite} description={text.inviteFriend} className="friends-invite-modal" overlayClassName="friends-invite-overlay">
       <section id="friends-invite" className="friends-invite-area">
         <h2>{text.invite}</h2>
         {error&&<p className="privacy-error" role="alert">{text.error}</p>}
