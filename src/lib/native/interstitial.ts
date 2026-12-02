@@ -123,8 +123,18 @@ export async function showAdPrivacyOptions(){
   if(!module || !privacyRequired || privacyChanging || fullscreenBusy || initialization)return false;
   privacyChanging=true;dailyAds.invalidate();initialized=false;
   try {
+    const mod=module;
     await discardInventory();
-    await nativeDialog(()=>module ? module.AdMob.showPrivacyOptionsForm() : Promise.reject(new Error('unavailable')));
+    try {
+      await nativeDialog(()=>mod.AdMob.showPrivacyOptionsForm());
+    }catch(formError) {
+      // Match Chess: a stale cached form can recover after one UMP refresh.
+      const info=await withDeadline(mod.AdMob.requestConsentInfo(),AD_REQUEST_TIMEOUT);
+      privacyRequired=privacyOptionsRequired(info.privacyOptionsRequirementStatus,privacyRequired);
+      if(info.privacyOptionsRequirementStatus==='REQUIRED')await nativeDialog(()=>mod.AdMob.showPrivacyOptionsForm());
+      else if(info.isConsentFormAvailable && info.status===mod.AdmobConsentStatus.REQUIRED)await nativeDialog(()=>mod.AdMob.showConsentForm());
+      else throw formError;
+    }
     await discardInventory();await initializeAds();return true;
   }catch{ return false; }
   finally {privacyChanging=false;}

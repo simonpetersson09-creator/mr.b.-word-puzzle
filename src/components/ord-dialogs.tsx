@@ -155,7 +155,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
       <div className="setting-detail"><span>{t('changes')}</span><span>{t('localTime')}</span></div>
       <Button variant="secondary" className="privacy-toggle" aria-expanded={privacyOpen} aria-controls="saved-ad-choices" onClick={() => setPrivacyOpen(open => !open)}><ShieldCheck /><span className="flex-1">{t('adPrivacy')}</span><ChevronRight className={privacyOpen ? 'rotate-90' : ''} /></Button>
       {privacyOpen && <div className="privacy-content" id="saved-ad-choices">
-        {!nativeAdsEnabled() ? <p>{t('adsOff')}</p> : <>
+        {!nativeAdsEnabled() ? <p>{t(Capacitor.isNativePlatform() ? 'adsOff' : 'adPrivacyWeb')}</p> : <>
           {Object.values(choices).some(value => value !== 'unknown') ? <><strong>{t('adPrivacySaved')}</strong><p>{t('adPrivacySource')}</p><dl>{([['storage','adPrivacyStorage'],['adProfile','adPrivacyProfile'],['useAdProfile','adPrivacyUseProfile']] as const).filter(([key]) => choices[key] !== 'unknown').map(([key,label]) => <div key={key}><dt>{t(label)}</dt><dd>{t(choices[key] === 'allowed' ? 'adPrivacyAllowed' : 'adPrivacyDenied')}</dd></div>)}</dl></> : <p>{t('adPrivacyUnknown')}</p>}
           {privacyRequired && <Button variant="secondary" className="privacy-toggle" disabled={privacyBusy} aria-busy={privacyBusy} onClick={() => { void changePrivacy(); }}><ShieldCheck />{t('adPrivacyChange')}</Button>}
           {privacyError && <p className="privacy-error" role="alert">{t('adPrivacyFailed')}</p>}

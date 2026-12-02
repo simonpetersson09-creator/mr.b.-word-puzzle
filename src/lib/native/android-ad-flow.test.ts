@@ -68,6 +68,22 @@ describe('Android native AdMob contract',()=>{
     await app.dailyAds.afterResult('2026-11-16',true);expect(native.showInterstitial).not.toHaveBeenCalled();
     expect(native.requestConsentInfo).toHaveBeenCalledTimes(2);
   });
+  it('refreshes UMP and retries a stale privacy form like Chess',async()=>{
+    const {app,native}=await nativeHarness();await app.initializeAds();
+    native.showPrivacyOptionsForm.mockRejectedValueOnce(new Error('stale form'));
+    native.requestConsentInfo.mockResolvedValueOnce({status:'OBTAINED',isConsentFormAvailable:false,canRequestAds:false,privacyOptionsRequirementStatus:'REQUIRED'});
+    await expect(app.showAdPrivacyOptions()).resolves.toBe(true);
+    expect(native.showPrivacyOptionsForm).toHaveBeenCalledTimes(2);
+    expect(native.requestConsentInfo).toHaveBeenCalledTimes(3);
+  });
+  it('opens the required consent form when privacy options are no longer required',async()=>{
+    const {app,native}=await nativeHarness();await app.initializeAds();
+    native.showPrivacyOptionsForm.mockRejectedValueOnce(new Error('not required'));
+    native.requestConsentInfo.mockResolvedValueOnce({status:'REQUIRED',isConsentFormAvailable:true,canRequestAds:false,privacyOptionsRequirementStatus:'NOT_REQUIRED'}).mockResolvedValueOnce({status:'OBTAINED',isConsentFormAvailable:false,canRequestAds:true,privacyOptionsRequirementStatus:'NOT_REQUIRED'});
+    await expect(app.showAdPrivacyOptions()).resolves.toBe(true);
+    expect(native.showConsentForm).toHaveBeenCalledTimes(2);
+    expect(app.needsAdPrivacyOptions()).toBe(false);
+  });
   it('continues from completed results if Android has no fill or presentation fails',async()=>{
     const {app,native,record}=await nativeHarness();await app.initializeAds();
     native.prepareInterstitial.mockRejectedValueOnce(new Error('no fill'));
