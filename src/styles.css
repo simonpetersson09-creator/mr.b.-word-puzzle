@@ -132,12 +132,12 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .key-row:last-of-type { margin-inline: 0; grid-template-columns: repeat(var(--row-columns,7), var(--key-w)) minmax(0,1fr); justify-content: stretch; }
 .keyboard.narrow-actions .key-row:last-of-type { grid-template-columns: repeat(var(--row-columns), var(--key-w)); }
 .keyboard.narrow-actions .erase-key { grid-column: 1 / -1; justify-self: end; width: 110px; }
-.key { padding: 0; min-width: 0; height: 46px; font-family: var(--font-display); font-size: 13px; font-weight: 700; border-radius: 5px; background: var(--key); color: var(--key-ink); border: 1px solid var(--key-border); box-shadow: var(--key-shadow); }
+.key { padding: 0; min-width: 0; height: 46px; font-family: var(--font-display); font-size: 13px; font-weight: 700; border-radius: 5px; background: var(--key); color: var(--key-ink); border: 1px solid var(--key-border); box-shadow: var(--key-shadow); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 70ms cubic-bezier(.2,.8,.2,1), background-color 80ms ease, color 80ms ease, border-color 80ms ease, box-shadow 80ms ease; }
 .key:hover { filter: brightness(1.08); }
 .key { position: relative; overflow: hidden; }
 .key-letter { position: relative; z-index: 1; }
-.key-pulse { position: absolute; inset: 2px; border: 2px solid var(--primary-foreground); border-radius: inherit; pointer-events: none; animation: key-pulse .22s ease-out; }
-@keyframes key-pulse { from { transform: scale(.55); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.key-pulse { position: absolute; inset: 1px; border: 1.5px solid var(--primary-foreground); border-radius: inherit; background: radial-gradient(circle, color-mix(in srgb, var(--primary-foreground) 14%, transparent), transparent 72%); pointer-events: none; animation: key-pulse .16s cubic-bezier(.2,.8,.2,1); }
+@keyframes key-pulse { 0% { transform: scale(.55); opacity: .95; } 60% { opacity: .45; } 100% { transform: scale(1.12); opacity: 0; } }
 .word-celebration { position: fixed; inset: 0; z-index: 49; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 18px; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--background) 0%, var(--background) 38%, transparent 62%); }
 .celebration-actions { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: min(100%, 360px); }
 .word-celebration canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -154,7 +154,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .word-celebration .hcp-result { max-width: 360px; }
 @media (max-height: 600px) { .word-celebration { gap: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); } .word-celebration-copy h2 { font-size: 20px; margin-bottom: 0; } .word-celebration-copy strong { font-size: 24px; } .hcp-result { padding-block: 6px; } }
 @keyframes word-win-pop { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
-.key:active, .key.key-pressed { transform: translateY(2px); }
+.key:active, .key.key-pressed { transform: translateY(1px) scale(.93); }
 .key:disabled { opacity: .65; }
 .key svg { width: 19px; height: 19px; }
 .key.erase-key { width: 100%; max-width: none; }
@@ -344,7 +344,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .keyboard { max-height: 100%; overflow-y: auto; scrollbar-width: none; }
   .keyboard::-webkit-scrollbar { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .key:active, .key.key-pressed { transform: translateY(1px); } .key-pulse { display: none; } }
 
 .streak-hero { display:flex; align-items:center; gap:14px; margin-top:12px; padding:12px 16px; border-radius:18px; background:linear-gradient(135deg, color-mix(in oklab, var(--primary) 22%, var(--card)), var(--card)); border:1px solid color-mix(in oklab, var(--primary) 40%, transparent); }
 .streak-flame { width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:color-mix(in oklab, var(--muted-foreground) 18%, transparent); color:var(--muted-foreground); flex-shrink:0; }

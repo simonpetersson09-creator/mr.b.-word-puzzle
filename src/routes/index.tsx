@@ -67,7 +67,7 @@ function Index() {
   function flashKey(letter: string) {
     const prior=pressTimers.current.get(letter); if (prior) clearTimeout(prior);
     setPressedKeys(keys=>({...keys,[letter]:(keys[letter] ?? 0)+1}));
-    pressTimers.current.set(letter,setTimeout(()=>{setPressedKeys(keys=>{const next={...keys};delete next[letter];return next;});pressTimers.current.delete(letter);},220));
+    pressTimers.current.set(letter,setTimeout(()=>{setPressedKeys(keys=>{const next={...keys};delete next[letter];return next;});pressTimers.current.delete(letter);},140));
   }
   const saveRef = useRef(save);
   const saveNeedsRetry = useRef(false);
@@ -178,8 +178,8 @@ function Index() {
     setMessage(''); setInput(''); commit(mergeRound({...latest,rounds:{...saveRef.current.rounds,...latest.rounds},settings:saveRef.current.settings},result.round));
     void initializeAds().then(() => dailyAds.preload(key,result.round.guesses.length));
   }
-  function type(letter: string) { if(!ready || done || welcome || panel || friendsOpen || celebrating || reveal.busy.current || !available || marks[letter]==='absent') return; flashKey(letter); setMessage(''); setInput(prior => letters(prior).length < 5 ? prior+letter : prior); }
-  function erase() { if(!ready || done || welcome || panel || friendsOpen || celebrating || reveal.busy.current) return; flashKey('erase'); setMessage(''); setInput(prior => letters(prior).slice(0,-1).join('')); }
+  function type(letter: string) { if(!ready || done || welcome || panel || friendsOpen || celebrating || reveal.busy.current || !available || marks[letter]==='absent') return; flashKey(letter); void feedback(saveRef.current.settings); setMessage(''); setInput(prior => letters(prior).length < 5 ? prior+letter : prior); }
+  function erase() { if(!ready || done || welcome || panel || friendsOpen || celebrating || reveal.busy.current) return; flashKey('erase'); void feedback(saveRef.current.settings); setMessage(''); setInput(prior => letters(prior).slice(0,-1).join('')); }
   function closePanel() {
     if (resultExit.current) return resultExit.current;
     const showAd = (panel === 'stats' || celebrating) && done;
