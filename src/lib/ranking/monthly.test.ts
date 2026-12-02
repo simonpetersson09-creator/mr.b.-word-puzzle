@@ -1,10 +1,15 @@
 import {describe,it,expect} from 'vitest';
-import {MONTHLY_MINIMUM,monthlyRounds,previousMonth,currentMonth} from './monthly';
+import {MONTHLY_MINIMUM,monthlyRounds,previousMonth,currentMonth,canViewPreviousMonth} from './monthly';
 import {emptySave} from '../ord/engine';
 describe('monthly ranking',()=>{
   it('qualifies from one completed word without the former 30-word threshold',()=>expect(MONTHLY_MINIMUM).toBe(1));
   it('selects only the current game month',()=>{expect(currentMonth('2026-11-16')).toBe('2026-11');expect(currentMonth('2026-12-01')).toBe('2026-12');});
   it('retains the previous month across year boundaries',()=>expect(previousMonth('2027-01')).toBe('2026-12'));
+  it('allows only one month back from the current month',()=>{
+    expect(canViewPreviousMonth('2026-12','2026-12')).toBe(true);
+    expect(canViewPreviousMonth('2026-11','2026-12')).toBe(false);
+    expect(canViewPreviousMonth('2026-10','2026-12')).toBe(false);
+  });
   it('shares only completed bounded slots, preserves failure +3 and par 0',()=>{
     const save=emptySave();
     save.rounds['2026-11-16']={date:'2026-11-16',answer:'KANEL',guesses:['TIGER','SKOPA','VATTN','KANEL']};

@@ -12,6 +12,7 @@ export interface MonthlyEntry { name:string;country?:string;played:number;averag
 export interface MonthlyBoard { month:string;country:string;joined:boolean;name:string;leaders:MonthlyEntry[];self:MonthlyEntry|null }
 export function previousMonth(month:string) { const date=new Date(`${month}-01T12:00:00Z`);date.setUTCMonth(date.getUTCMonth()-1);return date.toISOString().slice(0,7); }
 export function currentMonth(day:string) { return day.slice(0,7); }
+export function canViewPreviousMonth(month:string,current:string) { return month===current; }
 export function monthlyRounds(save:Save,day:string) {
   const earliest=previousMonth(day.slice(0,7));
   return Object.entries(save.rounds).flatMap(([key,round])=>{

@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Crown, Globe2, RefreshCw
 import { Button } from './ui/button';
 import { playerDisplayName } from '@/lib/i18n/player-copy';
 import { useTranslation } from '@/lib/i18n';
-import { monthlyBoard, currentMonth, previousMonth, type MonthlyBoard, type MonthlyScope } from '@/lib/ranking/monthly';
+import { monthlyBoard, currentMonth, previousMonth, canViewPreviousMonth, type MonthlyBoard, type MonthlyScope } from '@/lib/ranking/monthly';
 import type { Save } from '@/lib/ord/engine';
 import { monthlyCopy, monthlyLeaderCopy } from '@/lib/i18n/monthly-copy';
 import { monthlyFeatureCopy } from '@/lib/i18n/monthly-feature-copy';
@@ -23,6 +23,7 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
   const [world, title, refresh, failed, loading, played, position] = monthlyCopy[language];
   const [previous, next, noFriends] = monthlyFeatureCopy[language];
   const current = currentMonth(day);
+  const earliest = previousMonth(current);
   const [month, setMonth] = useState(current);
   const [scope, setScope] = useState<MonthlyScope>('world');
   const key = `${scope}:${month}`;
@@ -97,7 +98,7 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
       <Button variant="ghost" disabled={busy} aria-label={refresh} title={refresh} onClick={() => void act()}><RefreshCw className={busy ? 'friends-loading' : ''} /></Button>
     </div>
     <div className="monthly-navigation">
-      <Button variant="ghost" aria-label={previous} title={previous} onClick={() => setMonth(previousMonth(month))}><ChevronLeft /></Button>
+      <Button variant="ghost" disabled={!canViewPreviousMonth(month, current)} aria-label={previous} title={previous} onClick={() => { if (canViewPreviousMonth(month, current)) setMonth(earliest); }}><ChevronLeft /></Button>
       <strong>{label}</strong>
       <Button variant="ghost" disabled={month === current} aria-label={next} title={next} onClick={() => setMonth(current)}><ChevronRight /></Button>
     </div>
