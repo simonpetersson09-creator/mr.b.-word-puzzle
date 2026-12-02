@@ -598,6 +598,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .yatzy-admin .rounded-lg { border-radius: 14px; }
 .yatzy-admin [data-slot], .yatzy-admin button { box-shadow: none; }
 .yatzy-admin button:hover { background: var(--primary); color: var(--primary-foreground); }
+.yatzy-admin table { font-variant-numeric: tabular-nums; }
+.yatzy-admin .admin-num { display: inline-block; min-width: 3ch; text-align: right; }
+.yatzy-admin .admin-mean { display: inline-block; min-width: 7ch; margin-left: 4px; text-align: left; color: var(--muted-foreground); font-size: 11px; font-weight: 400; }
 
 /* Premium game surface: engraved tiles, clear active row, letter landing and guess readiness. */
 .board .tile { box-shadow: inset 0 1px 0 hsl(38 40% 96% / .05), inset 0 -2px 0 hsl(195 50% 4% / .22); }

@@ -73,13 +73,13 @@ function Admin() {
   const wins = days.reduce((sum, day) => sum + day.wins, 0);
   const chronological = [...days].reverse();
   const maximum = Math.max(1, ...days.map(day => day.played));
-  const mean = (day: string, key: 'played' | 'ios' | 'android' | 'finished' | 'wins') => adminRollingAverage(days, day, key)?.toLocaleString('sv-SE', { maximumFractionDigits: 1 }) ?? '—';
+  const mean = (day: string, key: 'played' | 'ios' | 'android' | 'finished' | 'wins') => adminRollingAverage(days, day, key)?.toLocaleString('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) ?? null;
   const fmtDay = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', timeZone: 'Europe/Stockholm' });
-  const columns = ['Nya enheter', 'Enheter som spelade', 'iPhone / Android', 'Färdiga ord totalt', 'Vinster', 'Vinst %', 'Snittpoäng', 'Annonser', 'Annons iPhone / Android', 'Testannonser'];
+  const columns = ['Nya enheter', 'Enheter som spelade', 'iPhone', 'Android', 'Färdiga ord totalt', 'Vinster', 'Vinst %', 'Snittpoäng', 'Annonser', 'Annons iPhone', 'Annons Android', 'Testannonser'];
   return <main className="yatzy-admin min-h-screen max-h-screen overflow-y-auto overscroll-contain bg-background text-foreground p-4 md:p-8">
     <header className="flex flex-wrap items-center justify-between gap-4 mb-4">
-      <div><h1 className="text-xl font-semibold">{diagram ? 'Linjediagram – 19 november och hit' : '19 november och hit, per dag'}</h1>
-        <p className="text-sm text-muted-foreground">Bara appen (iPhone/Android). Dagens rad är inte komplett. Parentes: dagsmedel för upp till 30 dagar från 19 november.</p></div>
+      <div><h1 className="text-xl font-semibold">{diagram ? 'Linjediagram – 1 december och hit' : '1 december och hit, per dag'}</h1>
+        <p className="text-sm text-muted-foreground">Bara appen (iPhone/Android). Dagens rad är inte komplett. Parentes: dagsmedel för upp till 30 dagar från 1 december.</p></div>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" className="h-9 text-sm shadow-none" variant="outline" onClick={() => setDiagram(!diagram)}>{diagram ? <ArrowLeft /> : <ChartLine />}{diagram ? 'Till tabellen' : 'Diagram'}</Button>
         <Button size="sm" className="h-9 text-sm shadow-none" variant="outline" disabled={busy} onClick={() => void load(credential.current)}><RefreshCw className={busy ? 'motion-safe:animate-spin' : ''} />{busy ? 'Uppdaterar…' : 'Uppdatera'}</Button>
@@ -99,14 +99,29 @@ function Admin() {
       <table className="relative w-full text-sm">
         <thead className="bg-card"><tr><th className="text-left px-2 py-1.5 font-medium align-bottom">Datum</th>{columns.map(label => <th key={label} className="px-2 py-1.5 font-medium align-bottom leading-tight max-w-[7.5rem] text-right">{label}</th>)}</tr></thead>
         <tbody>{days.map(day => <tr key={day.day} className="border-t border-border"><td className="px-2 py-1 whitespace-nowrap">{fmtDay(day.day)}</td><td className="px-2 py-1 text-right tabular-nums">{day.newDevices ?? 0}</td>
-          {(['played', 'ios', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1 whitespace-nowrap text-right tabular-nums">{day[key]} <span className="text-muted-foreground">({mean(day.day, key)})</span>{key === 'ios' && <> / {day.android} <span className="text-muted-foreground">({mean(day.day, 'android')})</span></>}</td>)}
-          <td className="px-2 py-1 text-right whitespace-nowrap">{adminWinPercent(day) === null ? '—' : `${adminWinPercent(day)} %`}</td><td className="px-2 py-1 text-right">{day.average?.toLocaleString('sv-SE', { maximumFractionDigits: 2 }) ?? '—'}</td>
-          <td className="px-2 py-1 text-right tabular-nums">{day.adShown ?? 0}</td><td className="px-2 py-1 text-right whitespace-nowrap tabular-nums">{day.adIos ?? 0} / {day.adAndroid ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adTest ?? 0}</td>
+          {(['played', 'ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day[key]} average={mean(day.day, key)} /></td>)}
+          <td className="px-2 py-1 text-right tabular-nums">{adminWinPercent(day) === null ? '—' : adminWinPercent(day)}</td><td className="px-2 py-1 text-right tabular-nums">{day.average === null || day.average === undefined ? '—' : day.average.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          <td className="px-2 py-1 text-right tabular-nums">{day.adShown ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adIos ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adAndroid ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adTest ?? 0}</td>
         </tr>)}</tbody>
-        <tfoot className="bg-card font-medium"><tr className="border-t border-border">{['Summa', days.reduce((sum, day) => sum + (day.newDevices ?? 0), 0), '—', '—', finished, wins, adminWinPercent({ finished, wins }) === null ? '—' : `${adminWinPercent({ finished, wins })} %`, '—', days.reduce((sum, day) => sum + (day.adShown ?? 0), 0), `${days.reduce((sum, day) => sum + (day.adIos ?? 0), 0)} / ${days.reduce((sum, day) => sum + (day.adAndroid ?? 0), 0)}`, days.reduce((sum, day) => sum + (day.adTest ?? 0), 0)].map((value, index) => <td key={index} className="px-2 py-1.5 whitespace-nowrap text-right first:text-left">{value}</td>)}</tr></tfoot>
+        <tfoot className="bg-card font-medium"><tr className="border-t border-border">
+          <td className="px-2 py-1.5 whitespace-nowrap">Summa</td>
+          <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.newDevices ?? 0), 0)}</td>
+          {(['played', 'ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1.5 whitespace-nowrap text-right"><AdminNumber value={days.reduce((sum, day) => sum + day[key], 0)} average={null} /></td>)}
+          <td className="px-2 py-1.5 text-right tabular-nums">{adminWinPercent({ finished, wins }) === null ? '—' : adminWinPercent({ finished, wins })}</td>
+          <td className="px-2 py-1.5 text-right tabular-nums">—</td>
+          <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.adShown ?? 0), 0)}</td>
+          <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.adIos ?? 0), 0)}</td>
+          <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.adAndroid ?? 0), 0)}</td>
+          <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.adTest ?? 0), 0)}</td>
+        </tr></tfoot>
       </table>
     </div>}
     <p className="text-xs text-muted-foreground mt-3">Registrerade ordresultat, inte alla appöppningar. Spelarnas lokala speldatum används. Enhetssummor visas inte eftersom samma enhet spelar flera dagar.</p>
     <p className="text-xs text-muted-foreground mt-2">Annonser: bekräftat visade mellanannonser, inte bara försök. Testannonser räknas separat. Visningsdatum följer svensk tid. Loggningen kräver den nya appversionen; äldre visningar saknar underlag. AdMob ansvarar för intäktsstatistiken.</p>
   </main>;
+}
+
+// Every value ends at the same x position in its column, so the digits line up vertically.
+function AdminNumber({ value, average }: { value: number; average: string | null }) {
+  return <><span className="admin-num">{value}</span><span className="admin-mean">{average === null ? '' : `(${average})`}</span></>;
 }
