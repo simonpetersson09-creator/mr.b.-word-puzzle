@@ -81,10 +81,11 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
   const stats = statistics(save.rounds, round.date);
   const distribution = import.meta.env.DEV && !Capacitor.isNativePlatform() ? previewWinDistribution : stats.distribution;
   const winsTotal = stats.distribution.reduce((a, b) => a + b, 0);
-  const [rank, setRank] = useState<CountryRank | null>(null);
+  // Use the last valid rank in the first render so the reserved card never
+  // appears a frame later and shifts the result page under the player's finger.
+  const [rank, setRank] = useState<CountryRank | null>(() => readCachedRank());
   useEffect(() => {
     let live = true;
-    setRank(readCachedRank());
     void restoreCachedRank().then(r => { if (live && r) setRank(previous => previous ?? r); });
     return () => { live = false; };
   }, []);
