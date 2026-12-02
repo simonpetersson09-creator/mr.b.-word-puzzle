@@ -138,8 +138,8 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
       {stats.played > 0 && <div className="country-rank-slot">{rank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(rank.country)}</span><div><strong>{t('betterThan',{pct: rank.betterThan})}</strong><span>{t('inCountry',{country: new Intl.DisplayNames([document.documentElement.lang || 'en'],{type:'region'}).of(rank.country) ?? rank.country})}</span></div></div>}</div>}
       <div className="distribution"><h3>{t('distribution')}</h3>{stats.distribution.map((count, i) => {
         const score = i - 3;
-        const scoreLabel = score === 0 ? 'Par 0' : score > 0 ? `+${score}` : `−${Math.abs(score)}`;
-        return <div className="distribution-row" style={{ '--bar-color': `var(--distribution-${['one', 'two', 'three', 'four', 'five', 'six'][i]})` } as CSSProperties} key={i} title={`${golfName(score)} · ${scoreLabel}`}><span className="distribution-attempt"><strong>{i + 1}</strong><small>{scoreLabel}</small></span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{ width: `${count ? Math.max(8, count / Math.max(1, ...stats.distribution) * 100) : 0}%` }}>{count}</div></div></div>;
+        const scoreLabel = score > 0 ? `+${score}` : score < 0 ? `−${Math.abs(score)}` : '0';
+        return <div className="distribution-row" style={{ '--bar-color': `var(--distribution-${['one', 'two', 'three', 'four', 'five', 'six'][i]})` } as CSSProperties} key={i} title={`${golfName(score)} · ${scoreLabel}`}><span className="distribution-attempt"><strong>{i + 1}</strong><small>{golfName(score)}</small><em>{scoreLabel}</em></span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{ width: `${count ? Math.max(8, count / Math.max(1, ...stats.distribution) * 100) : 0}%` }}>{count}</div></div></div>;
       })}</div>
       {done && <>{!dailyDone && <Button className="welcome-play" onClick={()=>{void Promise.resolve(close()).then(nextWord);}}><ArrowRight />{t('nextWord')}</Button>}<p className="next-puzzle">{t('next')}</p></>}
       </>}

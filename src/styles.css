@@ -399,9 +399,10 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .stats-overview .distribution { padding: 9px 12px 7px; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in srgb, var(--card) 72%, var(--background)); }
 .stats-overview .distribution h3 { margin: 0 0 5px; color: var(--muted-foreground); }
 .stats-overview .distribution-row { margin: 5px 0; font-size: 11px; }
-.stats-overview .distribution-row > span.distribution-attempt { display: flex; align-items: center; gap: 6px; width: 58px; flex-shrink: 0; }
+.stats-overview .distribution-row > span.distribution-attempt { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 5px; width: 108px; flex-shrink: 0; }
 .stats-overview .distribution-attempt strong { font-size: 12px; color: var(--foreground); }
-.stats-overview .distribution-attempt small { font-size: 11px; font-weight: 700; color: var(--bar-color); font-variant-numeric: tabular-nums; }
+.stats-overview .distribution-attempt small { overflow: hidden; font-size: 10px; font-weight: 650; color: var(--bar-color); white-space: nowrap; }
+.stats-overview .distribution-attempt em { font-size: 11px; font-style: normal; font-weight: 700; color: var(--bar-color); font-variant-numeric: tabular-nums; }
 .stats-overview .bar-track { padding: 2px; border-radius: 6px; background: color-mix(in srgb, var(--bar-color) 10%, transparent); }
 .stats-overview .bar { height: 15px; min-width: 30px; padding: 0 6px; font-size: 10px; line-height: 15px; }
 .stats-overview .distribution-row .bar { border-radius: 4px; background: color-mix(in oklch, var(--bar-color) 24%, var(--secondary)); color: var(--foreground); box-shadow: none; }
