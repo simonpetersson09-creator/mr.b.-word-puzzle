@@ -127,6 +127,13 @@
       "when": 1796243939530,
       "tag": "0017_register_app_devices_on_any_board_call",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796244195577,
+      "tag": "0018_register_device_on_app_open",
+      "breakpoints": true
     }
   ]
 }

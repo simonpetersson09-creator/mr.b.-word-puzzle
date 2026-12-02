@@ -16,6 +16,7 @@ import { deviceLanguage, setAppLanguage, useTranslation } from '@/lib/i18n';
 import { type Language } from '@/lib/i18n/languages';
 import { keyboardRows, letters, uppercase, wordPacks } from '@/lib/ord/words/localized';
 import { installOpeningListener } from '@/lib/native/opening';
+import { registerAppOpen } from '@/lib/ranking/open-registration';
 import { dailyAds, initializeAds, isAdFlowBusy } from '@/lib/native/interstitial';
 import {syncSocialResults} from '@/lib/social-sync';
 import {friendCopy} from '@/lib/i18n/friends-copy';
@@ -132,6 +133,7 @@ function Index() {
     void Promise.all([initializeSave(),deviceLanguage()]).then(([loaded,lang]) => {
       if (!mounted) return;
       saveRef.current = loaded; setSave(loaded); setPhoneLanguage(lang); setAppLanguage(loaded.settings.language && loaded.settings.language!=='auto' ? loaded.settings.language : lang); setDate(gameDate()); setSlot(activeSlot(loaded,gameDate())); setReady(true);
+      void registerAppOpen();
       void initializeAds().then(() => {
         const active = loaded.rounds[roundKey(gameDate(),activeSlot(loaded,gameDate()))];
         if (active && !isFinished(active)) dailyAds.preload(roundKey(active.date,active.slot), active.guesses.length);
@@ -151,7 +153,7 @@ function Index() {
       }).catch(() => { if(mounted) setMessage(t('storage')); }).finally(() => {recovering.current=false;});
     }
     const cleanup = installViewportSync();
-    const cleanupOpening=installOpeningListener(openWelcome);
+    const cleanupOpening=installOpeningListener(() => { openWelcome(); void registerAppOpen(); });
     const languageChanged=()=>openWelcome();
     window.addEventListener('languagechange',languageChanged);
     function refreshDay() {

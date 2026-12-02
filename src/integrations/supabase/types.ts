@@ -362,6 +362,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      word_register_open: {
+        Args: {
+          p_country: string
+          p_device: string
+          p_platform: string
+          p_token: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
