@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Landsflagga bredvid varje spelare och egen placering i Världstoppen; riktiga svar inkluderar landet, äldre cache visar glob tills uppdatering. 20 mobila rader och 13 relevanta tester verifierade; rankning och poäng oförändrade.
 - [x] Gul/orange inbjudningsknapp i popupen, uttrycklig bekräftelse av spelarnamn och omedelbar tangentbordsinmatning vid touch; mobilflöden verifierade utan dubbelinmatning och 224 tester godkända.
 - [x] MrB. Admin-hub: HUB_SHARED_SECRET sparad säkert; HMAC och utgångstid verifieras per anrop utan kakor. Annan domäns iframe, uppdatering, utloggning och identiska siffror via vanlig inloggning verifierade; fel signatur/utgången token avvisas. 222 tester godkända, inga blockerande iframe-headers i /admin; webbpublicering återstår.
 - [x] Syskonflöden lästa: direkt Gradle/Studio debug, Capacitor copy/update/run/build och native-paketering. Releaseflagga på test-APK avvisas och båda Gradle-varianterna skyddas mot inaktuella/felaktiga paket. Test/release och avvisning i båda riktningar körda; 217 tester passerar. Lokal Gradle/Studio/AAB/telefon/UMP-verifiering återstår; iOS, signering och speldata oförändrade.

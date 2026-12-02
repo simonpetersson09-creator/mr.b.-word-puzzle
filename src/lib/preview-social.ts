@@ -8,10 +8,12 @@ const names = [
 
 const scores = [-0.82, -0.64, -0.48, -0.35, -0.21, -0.08, 0.04, 0.16, 0.29, 0.38, 0.47, 0.55, 0.63, 0.72, 0.81, 0.94, 1.08, 1.21, 1.36, 1.52];
 const played = [64, 58, 72, 46, 61, 39, 54, 67, 43, 50, 36, 59, 48, 69, 41, 56, 33, 62, 45, 52];
+const countries = ['SE', 'NO', 'DK', 'FI', 'GB', 'US', 'DE', 'FR', 'ES', 'IT', 'NL', 'PL', 'JP', 'KR', 'BR', 'PT', 'CA', 'AU', 'IN', 'UA'];
 
 export function previewMonthlyBoard(month: string): MonthlyBoard {
   const leaders: MonthlyEntry[] = names.map((name, index) => ({
     name: `${name} · Test`,
+    country: countries[index] ?? 'SE',
     played: played[index] ?? 30,
     average: scores[index] ?? 0,
     place: index + 1,

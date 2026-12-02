@@ -78,6 +78,13 @@
       "when": 1795206795223,
       "tag": "0010_native_ad_display_logging",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796198464413,
+      "tag": "0011_add_country_flags_to_global_monthly_board",
+      "breakpoints": true
     }
   ]
 }

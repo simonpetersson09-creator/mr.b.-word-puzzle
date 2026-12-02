@@ -10,6 +10,9 @@ import {monthlyCopy} from '@/lib/i18n/monthly-copy';
 import {monthlyRuleCopy} from '@/lib/i18n/monthly-rule-copy';
 import {readMonthlyCache} from '@/lib/ranking/monthly-cache';
 import {previewMonthlyBoard} from '@/lib/preview-social';
+import {flagFor} from '@/lib/ranking/country';
+
+function countryFlag(country?:string) {return country&&/^[A-Z]{2}$/.test(country)&&country!=='ZZ'?flagFor(country):'🌐';}
 
 export function MonthlyLeaderboard({save,day,open}:{save:Save;day:string;open:boolean}) {
   const {language}=useTranslation();
@@ -30,7 +33,7 @@ export function MonthlyLeaderboard({save,day,open}:{save:Save;day:string;open:bo
     <p className="monthly-note">{monthlyRuleCopy[language].replace('{n}',String(MONTHLY_MINIMUM))}</p>
     {error&&<p role="alert" className="privacy-error">{failed}</p>}
     {!visible&&busy&&<p className="monthly-note" role="status">{loading}</p>}
-    {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry,i)=><li key={i} className={entry.self?'monthly-self':''}><span className="monthly-place">{entry.place&&entry.place<=3?['🥇','🥈','🥉'][entry.place-1]:entry.place}</span><div><strong>{entry.name}</strong><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
-    {visible?.joined&&<div className="monthly-own"><span>{position}</span><strong>{visible.self?.place?`#${visible.self.place} · ${number.format(visible.self.average)}`:`${visible.self?.played??0}/${MONTHLY_MINIMUM}`}</strong></div>}
+    {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry,i)=><li key={i} className={entry.self?'monthly-self':''}><span className="monthly-place">{entry.place&&entry.place<=3?['🥇','🥈','🥉'][entry.place-1]:entry.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(entry.country)}</span><div><strong>{entry.name}</strong><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
+    {visible?.joined&&<div className="monthly-own"><span className="monthly-own-label"><span className="monthly-player-flag" aria-hidden="true">{countryFlag(visible.self?.country ?? visible.country)}</span>{position}</span><strong>{visible.self?.place?`#${visible.self.place} · ${number.format(visible.self.average)}`:`${visible.self?.played??0}/${MONTHLY_MINIMUM}`}</strong></div>}
   </section>;
 }

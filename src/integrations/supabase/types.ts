@@ -28,6 +28,7 @@ export type Database = {
           token_hash: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code?: string
           completed?: number
@@ -62,6 +63,7 @@ export type Database = {
           sender: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           recipient: string
           sender: string
@@ -97,6 +99,7 @@ export type Database = {
           name: string
           platform: string
         }
+        ComputedFields: never
         Insert: {
           country: string
           device_id: string
@@ -128,6 +131,7 @@ export type Database = {
           score: number
           slot: number
         }
+        ComputedFields: never
         Insert: {
           day: string
           device_id: string
@@ -159,6 +163,7 @@ export type Database = {
           wins: number
           write_token_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           country: string
           device_id: string
@@ -182,6 +187,7 @@ export type Database = {
           device_id: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           token_hash: string
@@ -201,6 +207,7 @@ export type Database = {
           received_at: string
           round_id: string
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           displayed_at: string
@@ -287,7 +294,7 @@ export type Database = {
         }
         Returns: Json
       }
-      new_friend_code: { Args: never; Returns: string }
+      new_friend_code: { Args: Record<PropertyKey, never>; Returns: string }
       submit_score:
         | {
             Args: {
@@ -308,7 +315,10 @@ export type Database = {
             }
             Returns: Json
           }
-      word_admin_daily_stats: { Args: never; Returns: Json }
+      word_admin_daily_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       word_record_ad_display: {
         Args: {
           p_device: string
