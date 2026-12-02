@@ -5,7 +5,8 @@ import { wordScore } from '../ord/handicap';
 import { roundKey, type Save } from '../ord/engine';
 import { cacheMonthlyBoard, restoreMonthlyCache } from './monthly-cache';
 
-export const MONTHLY_MINIMUM = 30;
+// One completed word qualifies; there is no longer a 30-word threshold.
+export const MONTHLY_MINIMUM = 1;
 export interface MonthlyEntry { name:string;country?:string;played:number;average:number;place:number|null;self?:boolean }
 export interface MonthlyBoard { month:string;country:string;joined:boolean;name:string;leaders:MonthlyEntry[];self:MonthlyEntry|null }
 export function previousMonth(month:string) { const date=new Date(`${month}-01T12:00:00Z`);date.setUTCMonth(date.getUTCMonth()-1);return date.toISOString().slice(0,7); }

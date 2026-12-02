@@ -7,7 +7,8 @@ describe('preview social fixtures', () => {
     expect(board.month).toBe('2026-12');
     expect(board.leaders).toHaveLength(20);
     expect(new Set(board.leaders.map(entry => entry.name)).size).toBe(20);
-    expect(board.leaders.every((entry, index) => entry.place === index + 1 && entry.played >= 30)).toBe(true);
+    expect(board.leaders.every((entry, index) => entry.place === index + 1 && entry.played >= 1)).toBe(true);
+    expect(board.leaders.some(entry => entry.played === 1 && entry.place !== null)).toBe(true);
     expect(board.leaders.every((entry, index) => index === 0 || entry.average >= (board.leaders[index - 1]?.average ?? Infinity))).toBe(true);
   });
 

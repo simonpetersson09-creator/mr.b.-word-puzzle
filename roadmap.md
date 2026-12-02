@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Världstoppens 30-ordskrav borttaget i app, databas och samtliga språktexter; appar kvalificerar från ett avslutat ord. Testrad med ett ord/plats 20 och borttagen regeltext verifierad i mobilvyn; 224 tester godkända, snittpoängsrankning oförändrad.
 - [x] Landsflagga bredvid varje spelare och egen placering i Världstoppen; riktiga svar inkluderar landet, äldre cache visar glob tills uppdatering. 20 mobila rader och 13 relevanta tester verifierade; rankning och poäng oförändrade.
 - [x] Gul/orange inbjudningsknapp i popupen, uttrycklig bekräftelse av spelarnamn och omedelbar tangentbordsinmatning vid touch; mobilflöden verifierade utan dubbelinmatning och 224 tester godkända.
 - [x] MrB. Admin-hub: HUB_SHARED_SECRET sparad säkert; HMAC och utgångstid verifieras per anrop utan kakor. Annan domäns iframe, uppdatering, utloggning och identiska siffror via vanlig inloggning verifierade; fel signatur/utgången token avvisas. 222 tester godkända, inga blockerande iframe-headers i /admin; webbpublicering återstår.
