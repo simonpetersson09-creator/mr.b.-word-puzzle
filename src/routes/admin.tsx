@@ -76,8 +76,8 @@ function Admin() {
   const mean = (day: string, key: 'played' | 'ios' | 'android' | 'finished' | 'wins') => adminRollingAverage(days, day, key)?.toLocaleString('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) ?? null;
   const fmtDay = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', timeZone: 'Europe/Stockholm' });
   const columns = [
-    { label: 'Enheter som spelade', title: 'Unika telefoner som spelade färdigt minst ett ord den dagen.' },
     { label: 'Nya enheter', title: 'Telefoner som öppnade appen första gången den dagen, även utan avslutat ord.' },
+    { label: 'Enheter som spelade', title: 'Unika telefoner som spelade färdigt minst ett ord den dagen.' },
     { label: 'iPhone', title: 'Av enheterna som spelade: unika iPhone-telefoner som spelade färdigt minst ett ord den dagen.' },
     { label: 'Android', title: 'Av enheterna som spelade: unika Android-telefoner som spelade färdigt minst ett ord den dagen.' },
     { label: 'Färdiga ord totalt', title: 'Antal ord som spelades färdigt den dagen. Ett ord kan kräva flera försök.' },
@@ -112,16 +112,16 @@ function Admin() {
       <table className="relative w-full text-sm">
         <thead className="bg-card"><tr><th className="text-left px-2 py-1.5 font-medium align-bottom">Datum</th>{columns.map(column => <th key={column.label} title={column.title} className="px-2 py-1.5 font-medium align-bottom leading-tight max-w-[7.5rem] text-right cursor-help">{column.label}</th>)}</tr></thead>
         <tbody>{days.map(day => <tr key={day.day} className="border-t border-border"><td className="px-2 py-1 whitespace-nowrap">{fmtDay(day.day)}</td>
-          <td className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day.played} average={mean(day.day, 'played')} /></td>
           <td className="px-2 py-1 text-right tabular-nums">{day.newDevices ?? 0}</td>
+          <td className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day.played} average={mean(day.day, 'played')} /></td>
           {(['ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1 whitespace-nowrap text-right"><AdminNumber value={day[key]} average={mean(day.day, key)} /></td>)}
           <td className="px-2 py-1 text-right tabular-nums">{adminWinPercent(day) === null ? '—' : adminWinPercent(day)}</td><td className="px-2 py-1 text-right tabular-nums">{day.average === null || day.average === undefined ? '—' : day.average.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
           <td className="px-2 py-1 text-right tabular-nums">{day.adShown ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adIos ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adAndroid ?? 0}</td><td className="px-2 py-1 text-right tabular-nums">{day.adTest ?? 0}</td>
         </tr>)}</tbody>
         <tfoot className="bg-card font-medium"><tr className="border-t border-border">
           <td className="px-2 py-1.5 whitespace-nowrap">Summa</td>
-          <td className="px-2 py-1.5 whitespace-nowrap text-right"><AdminNumber value={days.reduce((sum, day) => sum + day.played, 0)} average={null} /></td>
           <td className="px-2 py-1.5 text-right tabular-nums">{days.reduce((sum, day) => sum + (day.newDevices ?? 0), 0)}</td>
+          <td className="px-2 py-1.5 whitespace-nowrap text-right"><AdminNumber value={days.reduce((sum, day) => sum + day.played, 0)} average={null} /></td>
           {(['ios', 'android', 'finished', 'wins'] as const).map(key => <td key={key} className="px-2 py-1.5 whitespace-nowrap text-right"><AdminNumber value={days.reduce((sum, day) => sum + day[key], 0)} average={null} /></td>)}
           <td className="px-2 py-1.5 text-right tabular-nums">{adminWinPercent({ finished, wins }) === null ? '—' : adminWinPercent({ finished, wins })}</td>
           <td className="px-2 py-1.5 text-right tabular-nums">—</td>
@@ -132,7 +132,7 @@ function Admin() {
         </tr></tfoot>
       </table>
     </div>}
-    <p className="text-xs text-muted-foreground mt-3">iPhone och Android är enheter som spelat: unika telefoner som spelade färdigt minst ett ord den dagen, fördelade på plattform. Nya enheter är telefoner som öppnade appen första gången, även utan avslutat ord.</p>
+    <p className="text-xs text-muted-foreground mt-3">Nya enheter är telefoner som öppnade appen första gången, även utan avslutat ord. Enheter som spelade är de som spelade färdigt minst ett ord den dagen, varav iPhone och Android visar fördelningen på plattform.</p>
     <p className="text-xs text-muted-foreground mt-3">Registrerade ordresultat, inte alla appöppningar. Spelarnas lokala speldatum används. Enhetssummor visas inte eftersom samma enhet spelar flera dagar.</p>
     <p className="text-xs text-muted-foreground mt-2">Annonser: bekräftat visade mellanannonser, inte bara försök. Testannonser räknas separat. Visningsdatum följer svensk tid. Loggningen kräver den nya appversionen; äldre visningar saknar underlag. AdMob ansvarar för intäktsstatistiken.</p>
   </main>;
