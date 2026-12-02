@@ -132,7 +132,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
          <Button className="guess-button rules-continue" onClick={close}><ArrowRight />{t('resume')}</Button>
        </div>
     </GameDialog>
-    <GameDialog open={panel === 'stats'} onClose={monthlyOpen?()=>setMonthlyOpen(false):close} title={monthlyOpen?monthlyTitle:t('stats')} description={monthlyOpen?monthlyTitle:t('stats')} className={`stats-modal ${monthlyOpen ? '' : 'stats-overview'}`} fullscreen headerAction={!monthlyOpen&&<Button variant="secondary" className="monthly-header-button" title={monthlyTitle} disabled={monthlyPreparing} aria-busy={monthlyPreparing} onClick={()=>void openMonthly()}>{worldTitle}</Button>}>
+    <GameDialog open={panel === 'stats'} onClose={monthlyOpen?()=>setMonthlyOpen(false):close} title={monthlyOpen?monthlyTitle:t('stats')} description={monthlyOpen?monthlyTitle:t('stats')} className={`stats-modal ${monthlyOpen ? '' : 'stats-overview'}`} fullscreen headerAction={!monthlyOpen&&<Button variant="secondary" className="monthly-header-button" title={monthlyTitle} disabled={monthlyPreparing} aria-busy={monthlyPreparing} onClick={()=>void openMonthly()}>{worldTitle}</Button>} footer={!monthlyOpen && done && !dailyDone ? <><Button className="welcome-play result-next-button" onClick={()=>{void Promise.resolve(close()).then(nextWord);}}><ArrowRight />{t('nextWord')}</Button><p className="next-puzzle">{t('next')}</p></> : null}>
       {monthlyOpen ? <MonthlyLeaderboard save={save} day={round.date} open /> : <>
       <div className="stats-hcp-hero"><HandicapResult round={round} rounds={save.rounds} showWindow={false} showTrend showWordScore={false} /></div>
       <div className="stat-metrics stats-summary">{([['played',stats.played],['wins',stats.percentage+'%'],['longest',stats.longest]] as const).map(([key,value])=><div key={key}><strong>{value}</strong><span>{t(key)}{key === 'wins' ? ' %' : ''}</span></div>)}</div>
@@ -144,7 +144,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
         const scoreLabel = score > 0 ? `+${score}` : score < 0 ? `−${Math.abs(score)}` : '0';
         return <div className="distribution-row" style={{ '--bar-color': `var(--distribution-${['one', 'two', 'three', 'four', 'five', 'six'][i]})` } as CSSProperties} key={i} title={`${golfName(score)} · ${scoreLabel}`}><span className="distribution-attempt"><strong>{i + 1}</strong><small>{golfName(score)}</small><em>{scoreLabel}</em></span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{ width: `${count ? Math.max(8, count / Math.max(1, ...distribution) * 100) : 0}%` }}>{count}</div></div></div>;
       })}</div>
-      {done && <>{!dailyDone && <Button className="welcome-play" onClick={()=>{void Promise.resolve(close()).then(nextWord);}}><ArrowRight />{t('nextWord')}</Button>}<p className="next-puzzle">{t('next')}</p></>}
+      {done && dailyDone && <p className="next-puzzle">{t('next')}</p>}
       </>}
     </GameDialog>
     <GameDialog open={panel === 'settings' && !licensesOpen} onClose={close} title={t('settings')} description={t('settingsIntro')}>

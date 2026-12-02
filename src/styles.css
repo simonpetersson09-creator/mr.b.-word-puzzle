@@ -228,6 +228,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .fullscreen-panel-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 20px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
 .fullscreen-panel-scroll::-webkit-scrollbar { display: none; }
 .fullscreen-panel-body { width: 100%; max-width: 480px; margin-inline: auto; }
+.fullscreen-panel-footer { flex-shrink: 0; padding: 12px max(20px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--border); background: var(--background); box-shadow: var(--shadow); }
+.fullscreen-panel-footer-body { width: 100%; max-width: 480px; margin-inline: auto; }
+.stats-overview .fullscreen-panel-footer .welcome-play { margin-top: 0; }
 .country-rank-slot { height: 78px; overflow: hidden; }
 .country-rank-slot .country-rank { height: 68px; min-width: 0; }
 .country-rank-slot .country-rank > div { min-width: 0; }
