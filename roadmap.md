@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Flytta automatiska UMP-/ATT-frågor från första start; inväntar om återkomst får visa dem före tre avslutade ord. Inga annonser före giltig behörighet, inga upprepade ATT-frågor efter Apples sparade val.
+- [x] Automatiska UMP-/ATT-frågor väntar till första omgången med tre avslutade ord; därefter nytt försök vid återkomst om något återstår. Tyst start/inställningar, bevarade val, iOS/Android-spärrar och tredje ordets flöde testade; 275 tester godkända och tre ord/omstart verifierade i mobilförhandsvisningen. Kräver ny appversion och fysisk kontroll av de inbyggda frågorna.
 - [x] Vännotiser mitt på skärmen för inkommande förfrågan och accepterad utgående förfrågan; båda verifierade med två riktiga testspelare, utan upprepning efter omladdning. Uppdateras var 15:e sekund i förgrunden; kräver ny appversion.
 - [x] Välkomstsidan återkommer efter minst 30 minuters frånvaro eller ny speldag; korta appbyten behåller aktuell sida. Korta/långa avbrott verifierade i förhandsvisningen; native-lyssnaren testad, fysisk telefonkontroll återstår.
 - [x] Kontrollera månadens topp 20: SQL rankar medelpoäng för alla avslutade ord under vald månad, inte glidande HCP.

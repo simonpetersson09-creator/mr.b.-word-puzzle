@@ -29,9 +29,15 @@ async function nativeHarness(release=false) {
 }
 afterEach(()=>{vi.unstubAllEnvs();vi.doUnmock('@capacitor/core');vi.doUnmock('@capacitor-community/admob');vi.doUnmock('./ad-display-log');vi.resetModules();});
 describe('Android native AdMob contract',()=>{
+  it('does not show the Android consent form or request ads before the milestone',async()=>{
+    const {app,native}=await nativeHarness();await app.initializeAds();
+    app.dailyAds.preload('2026-12-03',1);await app.dailyAds.settled();
+    expect(native.showConsentForm).not.toHaveBeenCalled();expect(native.prepareInterstitial).not.toHaveBeenCalled();
+    expect(native.initialize).not.toHaveBeenCalled();expect(native.requestTrackingAuthorization).not.toHaveBeenCalled();
+  });
   it('requests UMP before preload and offers one ad only at each completed word’s exit',async()=>{
     const {app,native,events,record}=await nativeHarness();
-    await app.initializeAds();
+    await app.initializeAds({allowPrompts:true});
     expect(events).toEqual(['consent','form','initialize']);
     for(const key of ['2026-11-16','2026-11-16:2','2026-11-16:3']) {
       const loaded=native.prepareInterstitial.mock.calls.length;
@@ -47,7 +53,7 @@ describe('Android native AdMob contract',()=>{
     expect(native.trackingAuthorizationStatus).not.toHaveBeenCalled();expect(native.requestTrackingAuthorization).not.toHaveBeenCalled();
   });
   it('uses the supplied production unit only in an explicit non-development release',async()=>{
-    const {app,native,record}=await nativeHarness(true);await app.initializeAds();
+    const {app,native,record}=await nativeHarness(true);await app.initializeAds({allowPrompts:true});
     app.dailyAds.preload('2026-11-16',1);await app.dailyAds.settled();
     expect(native.prepareInterstitial).toHaveBeenCalledWith({adId:'ca-app-pub-7448540924654868/3980826116',isTesting:false});
     expect(native.initialize).toHaveBeenCalledWith({initializeForTesting:false});
@@ -61,7 +67,7 @@ describe('Android native AdMob contract',()=>{
     expect(native.initialize).not.toHaveBeenCalled();expect(native.prepareInterstitial).not.toHaveBeenCalled();expect(app.needsAdPrivacyOptions()).toBe(true);
   });
   it('reads actual purpose choices and invalidates prepared ads when privacy options change',async()=>{
-    const {app,native}=await nativeHarness();await app.initializeAds();
+    const {app,native}=await nativeHarness();await app.initializeAds({allowPrompts:true});
     app.dailyAds.preload('2026-11-16',1);await app.dailyAds.settled();
     expect(await app.getAdConsentChoices()).toEqual({storage:'allowed',adProfile:'denied',useAdProfile:'denied'});
     expect(await app.showAdPrivacyOptions()).toBe(true);expect(native.showPrivacyOptionsForm).toHaveBeenCalledTimes(1);
@@ -69,7 +75,7 @@ describe('Android native AdMob contract',()=>{
     expect(native.requestConsentInfo).toHaveBeenCalledTimes(2);
   });
   it('refreshes UMP and retries a stale privacy form like Chess',async()=>{
-    const {app,native}=await nativeHarness();await app.initializeAds();
+    const {app,native}=await nativeHarness();await app.initializeAds({allowPrompts:true});
     native.showPrivacyOptionsForm.mockRejectedValueOnce(new Error('stale form'));
     native.requestConsentInfo.mockResolvedValueOnce({status:'OBTAINED',isConsentFormAvailable:false,canRequestAds:false,privacyOptionsRequirementStatus:'REQUIRED'});
     await expect(app.showAdPrivacyOptions()).resolves.toBe(true);
@@ -77,7 +83,7 @@ describe('Android native AdMob contract',()=>{
     expect(native.requestConsentInfo).toHaveBeenCalledTimes(3);
   });
   it('opens the required consent form when privacy options are no longer required',async()=>{
-    const {app,native}=await nativeHarness();await app.initializeAds();
+    const {app,native}=await nativeHarness();await app.initializeAds({allowPrompts:true});
     native.showPrivacyOptionsForm.mockRejectedValueOnce(new Error('not required'));
     native.requestConsentInfo.mockResolvedValueOnce({status:'REQUIRED',isConsentFormAvailable:true,canRequestAds:false,privacyOptionsRequirementStatus:'NOT_REQUIRED'}).mockResolvedValueOnce({status:'OBTAINED',isConsentFormAvailable:false,canRequestAds:true,privacyOptionsRequirementStatus:'NOT_REQUIRED'});
     await expect(app.showAdPrivacyOptions()).resolves.toBe(true);
@@ -85,7 +91,7 @@ describe('Android native AdMob contract',()=>{
     expect(app.needsAdPrivacyOptions()).toBe(false);
   });
   it('continues from completed results if Android has no fill or presentation fails',async()=>{
-    const {app,native,record}=await nativeHarness();await app.initializeAds();
+    const {app,native,record}=await nativeHarness();await app.initializeAds({allowPrompts:true});
     native.prepareInterstitial.mockRejectedValueOnce(new Error('no fill'));
     app.dailyAds.preload('2026-11-16',1);await app.dailyAds.settled();
     await expect(app.dailyAds.afterResult('2026-11-16',true)).resolves.toBeUndefined();expect(native.showInterstitial).not.toHaveBeenCalled();

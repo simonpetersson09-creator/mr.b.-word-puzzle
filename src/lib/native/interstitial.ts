@@ -47,6 +47,7 @@ type NativeSafety={
 };
 let module: AdModule | null=null;
 let fullscreenBusy=false, privacyChanging=false;
+let allowAutomaticPrompts=false;
 export const isAdFlowBusy=()=>fullscreenBusy || privacyChanging;
 const testAds=import.meta.env.DEV;
 export const ORD_IOS_APP_ID='ca-app-pub-7448540924654868~2156468939';
@@ -70,7 +71,10 @@ const adapter:AdAdapter={
     let canRequest=false;
     try {
       let info=await withDeadline(mod.AdMob.requestConsentInfo(),AD_REQUEST_TIMEOUT);
-      if(info.isConsentFormAvailable && info.status===mod.AdmobConsentStatus.REQUIRED)info=await nativeDialog(()=>mod.AdMob.showConsentForm());
+      if(info.status===mod.AdmobConsentStatus.REQUIRED) {
+        if(!allowAutomaticPrompts || !info.isConsentFormAvailable) {privacyRequired=true;return false;}
+        info=await nativeDialog(()=>mod.AdMob.showConsentForm());
+      }
       privacyRequired=privacyOptionsRequired(info.privacyOptionsRequirementStatus,privacyRequired);canRequest=info.canRequestAds;
     } catch {
       privacyRequired=true;
@@ -81,7 +85,10 @@ const adapter:AdAdapter={
     if(!canRequest)return false;
     if(Capacitor.getPlatform()==='ios') {
       const tracking=await withDeadline(mod.AdMob.trackingAuthorizationStatus(),AD_REQUEST_TIMEOUT);
-      if(tracking.status==='notDetermined')await nativeDialog(()=>mod.AdMob.requestTrackingAuthorization());
+      if(tracking.status==='notDetermined') {
+        if(!allowAutomaticPrompts)return false;
+        await nativeDialog(()=>mod.AdMob.requestTrackingAuthorization());
+      }
     }
     await withDeadline(mod.AdMob.initialize({initializeForTesting:useTestAds()}),AD_REQUEST_TIMEOUT);
     return true;
@@ -105,10 +112,16 @@ const adapter:AdAdapter={
 export const dailyAds=createDailyAds(adapter);
 let initialization:Promise<void>|null=null;
 let initialized=false;
-export function initializeAds(){
+export function initializeAds(options: {allowPrompts?: boolean} = {}): Promise<void> {
   startAdDisplayLog();
   if(initialized)return Promise.resolve();
-  if(!initialization)initialization=dailyAds.initialize().then(ok=>{initialized=ok;}).finally(()=>{initialization=null;});
+  // A quiet startup/settings refresh must never swallow the later milestone request.
+  if(initialization) {
+    if(options.allowPrompts && !allowAutomaticPrompts)return initialization.then(()=>initializeAds(options));
+    return initialization;
+  }
+  allowAutomaticPrompts=options.allowPrompts===true;
+  initialization=dailyAds.initialize().then(ok=>{initialized=ok;}).finally(()=>{initialization=null;allowAutomaticPrompts=false;});
   return initialization;
 }
 export async function getAdConsentChoices():Promise<AdConsentChoices>{

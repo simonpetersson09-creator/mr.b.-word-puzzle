@@ -20,6 +20,7 @@ import { keyboardRows, letters, uppercase, wordPacks } from '@/lib/ord/words/loc
 import { installOpeningListener, shouldShowWelcome } from '@/lib/native/opening';
 import { registerAppOpen } from '@/lib/ranking/open-registration';
 import { dailyAds, initializeAds, isAdFlowBusy } from '@/lib/native/interstitial';
+import { consentMilestoneReached } from '@/lib/native/consent-milestone';
 import {syncSocialResults} from '@/lib/social-sync';
 import {friendCopy} from '@/lib/i18n/friends-copy';
 import {installAndroidBack, type BackActions} from '@/lib/native/android-back';
@@ -56,6 +57,7 @@ function Index() {
   useEffect(() => { dateRef.current = date; }, [date]);
   const [slot,setSlot]=useState(0);
   const [ready,setReady] = useState(false);
+  const [consentVisit,setConsentVisit]=useState(0);
   const [input,setInput] = useState('');
   const composing = useRef(false);
   const [message,setMessage] = useState('');
@@ -83,6 +85,15 @@ function Index() {
   const dailyLanguage=todayRounds[0]?.language ?? (todayRounds.length ? 'sv' : desiredLanguage);
   const round = useMemo(()=>save.rounds[key] ?? newRound(date,dailyLanguage,slot,todayRounds.map(r=>r.answer)),[save.rounds,key,date,dailyLanguage,slot,todayRounds]);
   const dailyDone=todayRounds.filter(isFinished).length===DAILY_WORDS;
+  const consentMature=useMemo(()=>consentMilestoneReached(save),[save.rounds]);
+  const consentAttempt=useRef('');
+  useEffect(()=>{
+    if(!ready || !consentMature || welcome || celebrating || reveal.row!==null || friendNoticeOpen || friendsOpen || panel==='settings' || panel==='rules' || document.hidden || isAdFlowBusy())return;
+    const attempt=String(consentVisit);
+    if(consentAttempt.current===attempt)return;
+    consentAttempt.current=attempt;
+    void initializeAds({allowPrompts:true});
+  },[ready,consentMature,consentVisit,welcome,celebrating,reveal.row,friendNoticeOpen,friendsOpen,panel]);
   function nextWord() { setSlot(activeSlot(saveRef.current,date));setInput('');setMessage('');setPanel(null); }
   const wordLanguage=round.language ?? 'sv';
   const available=wordLanguage === 'sv' || !!wordPacks[wordLanguage];
@@ -156,7 +167,7 @@ function Index() {
       }).catch(() => { if(mounted) setMessage(t('storage')); }).finally(() => {recovering.current=false;});
     }
     const cleanup = installViewportSync();
-    const cleanupOpening=installOpeningListener(awayMs => { if(shouldShowWelcome(awayMs,dateRef.current,gameDate())) openWelcome(); void registerAppOpen(); });
+    const cleanupOpening=installOpeningListener(awayMs => { if(isAdFlowBusy() || resultExit.current)return;setConsentVisit(visit=>visit+1);if(shouldShowWelcome(awayMs,dateRef.current,gameDate())) openWelcome(); void registerAppOpen(); });
     const languageChanged=()=>openWelcome();
     window.addEventListener('languagechange',languageChanged);
     function refreshDay() {
