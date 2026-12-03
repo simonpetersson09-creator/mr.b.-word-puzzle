@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {answerPool,ANSWER_POLICY_EPOCH,excludedAnswers,unsafeAnswerWords,isUnsafeAnswer,unsavedAnswerPool,scheduledPool} from './words/answer-policy';
-import {wordPacks} from './words/localized';
-import {newRound,submitGuess} from './engine';
+import {acceptsWord,wordPacks} from './words/localized';
+import {dictionarySet,newRound,submitGuess} from './engine';
 import type {Language} from '@/lib/i18n/languages';
 import {approvedAnswers} from './words/approved-answers';
 import {answers} from './words/answers';
@@ -65,6 +65,16 @@ describe('future daily answer quality and compatibility',()=>{
      for(const answer of pool) {
        expect(approvedAnswers[language]?.includes(answer),`${language}: ${answer}`).toBe(true);
        expect(submitGuess({date:'2026-11-14',language,answer,guesses:[]},answer).error).toBeUndefined();
+     }
+   }
+ });
+ it('accepts every frozen scheduled answer through its language dictionary without using the answer exception',()=>{
+   for(const language of ['sv',...Object.keys(wordPacks)] as Language[]) {
+     for(const date of ['2026-11-12','2026-11-13','2026-11-14','2026-11-18','2026-11-20']) {
+       for(const word of scheduledPool(date,language)) {
+         const accepted=language==='sv' ? dictionarySet.has(word) : acceptsWord(word,language);
+         expect(accepted,`${date}:${language}:${word}`).toBe(true);
+       }
      }
    }
  });

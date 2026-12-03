@@ -44,8 +44,9 @@ describe('Languages and word quality',()=>{
   expect(resolveLanguage(['zz','fr-CA'])).toBe('fr');
  });
  it('accepts verified Swedish inflections but not random letters',()=>{
-  expect(submitGuess(newRound('2026-11-12'),'bilar').error).toBeUndefined();
-  expect(submitGuess(newRound('2026-11-12'),'huset').error).toBeUndefined();
+  for(const word of ['bilar','huset','agade','benar','bilor']) {
+   expect(submitGuess(newRound('2026-11-12'),word).error,word).toBeUndefined();
+  }
   expect(submitGuess(newRound('2026-11-12'),'ZZZZZ').error).toBe('unknown');
  });
  it('validates each localized answer and retains it on restart',()=>{
