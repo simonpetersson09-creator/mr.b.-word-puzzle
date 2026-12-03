@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, waitFor, cleanup } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { emptySave, gameDate, roundKey } from '@/lib/ord/engine';
-const mocks=vi.hoisted(()=>({initialize:vi.fn(async(_options?:{allowPrompts?:boolean})=>{}),save:null as import('@/lib/ord/engine').Save | null,opening:null as ((awayMs:number)=>void) | null}));
-vi.mock('@/lib/native/interstitial',()=>({initializeAds:mocks.initialize,isAdFlowBusy:()=>false,dailyAds:{preload:vi.fn(),afterResult:vi.fn(async()=>{})}}));
+const mocks=vi.hoisted(()=>({initialize:vi.fn(async(_options?:{allowPrompts?:boolean})=>{}),afterResult:vi.fn(async(_key:string,_done:boolean)=>{}),save:null as import('@/lib/ord/engine').Save | null,opening:null as ((awayMs:number)=>void) | null}));
+vi.mock('@/lib/native/interstitial',()=>({initializeAds:mocks.initialize,isAdFlowBusy:()=>false,dailyAds:{preload:vi.fn(),afterResult:mocks.afterResult}}));
 vi.mock('@/lib/ord/storage',async importOriginal=>({...(await importOriginal<typeof import('@/lib/ord/storage')>()),SAVE_KEY:'test-save',initializeSave:async()=>mocks.save,loadSave:()=>mocks.save,persistSave:(save:import('@/lib/ord/engine').Save)=>{mocks.save=save;return true;},flushNativeSave:async()=>{},retrySave:async()=>mocks.save,onSaveError:()=>()=>{}}));
 vi.mock('@/lib/native/opening',()=>({installOpeningListener:(cb:(awayMs:number)=>void)=>{mocks.opening=cb;return ()=>{};},shouldShowWelcome:()=>false}));
 vi.mock('@/lib/native/viewport',()=>({installViewportSync:()=>()=>{}}));
@@ -12,10 +12,10 @@ vi.mock('@/lib/ranking/open-registration',()=>({registerAppOpen:async()=>{}}));
 vi.mock('@/lib/social-sync',()=>({syncSocialResults:async()=>true}));
 vi.mock('@/components/friends-panel',()=>({FriendsPanel:()=>null}));
 vi.mock('@/components/friend-notifications',()=>({FriendNotifications:()=>null}));
-vi.mock('@/components/ord-dialogs',()=>({OrdDialogs:({welcome,dismissWelcome}:{welcome:boolean;dismissWelcome:()=>void})=>welcome?<button onClick={dismissWelcome}>Start test game</button>:null}));
+vi.mock('@/components/ord-dialogs',()=>({OrdDialogs:({welcome,dismissWelcome,panel,close}:{welcome:boolean;dismissWelcome:()=>void;panel:string|null;close:()=>Promise<void>})=>welcome?<button onClick={dismissWelcome}>Start test game</button>:panel==='stats'?<button onClick={()=>void close()}>Close test result</button>:null}));
 vi.mock('@/components/word-celebration',()=>({WordCelebration:({onResult}:{onResult:()=>void})=><button onClick={onResult}>Finish celebration</button>}));
 import { Route } from '@/routes/index';
-afterEach(()=>{cleanup();mocks.initialize.mockClear();mocks.opening=null;});
+afterEach(()=>{cleanup();mocks.initialize.mockClear();mocks.afterResult.mockReset();mocks.opening=null;});
 it('plays the third word before allowing prompts and retries only on a later foreground visit',async()=>{
   const save=emptySave();save.settings.language='sv';save.settings.gameLanguage='sv';
   const day=gameDate();
@@ -33,4 +33,33 @@ it('plays the third word before allowing prompts and retries only on a later for
   expect(mocks.save?.rounds[roundKey(day,2)]?.guesses).toEqual(['KANEL']);
   act(()=>{mocks.opening?.(1000);});
   await waitFor(()=>expect(mocks.initialize.mock.calls.filter(call=>call[0]?.allowPrompts)).toHaveLength(2));
+});
+it('advances from the completed board only after the dated result ad finishes',async()=>{
+  const save=emptySave();save.settings.language='sv';save.settings.gameLanguage='sv';
+  const day=gameDate();mocks.save=save;
+  const Component=Route.options.component;if(!Component)throw new Error('Missing game');
+  render(<Component />);
+  fireEvent.click(await screen.findByRole('button',{name:'Start test game'}));
+  for(const key of 'KANEL')fireEvent.keyDown(window,{key});
+  fireEvent.keyDown(window,{key:'Enter'});
+  const answer=mocks.save?.rounds[roundKey(day,0)]?.answer;
+  if(!answer)throw new Error('Missing saved answer');
+  await waitFor(()=>expect(document.querySelector('.tile-flipping')).toBeNull(),{timeout:5000});
+  if(answer!=='KANEL'){
+    for(const key of answer)fireEvent.keyDown(window,{key});
+    fireEvent.keyDown(window,{key:'Enter'});
+  }
+  fireEvent.click(await screen.findByRole('button',{name:'Finish celebration'},{timeout:5000}));
+  fireEvent.click(await screen.findByRole('button',{name:'Close test result'}));
+  const next=await screen.findByRole('button',{name:'Nästa ord'});
+  let dismissAd: (()=>void) | undefined;
+  mocks.afterResult.mockImplementationOnce(()=>new Promise<void>(resolve=>{dismissAd=resolve;}));
+  fireEvent.click(next);
+  await waitFor(()=>expect(dismissAd).toBeTypeOf('function'));
+  expect(mocks.afterResult).toHaveBeenLastCalledWith(roundKey(day,0),true);
+  expect(screen.getByRole('heading',{level:1}).parentElement?.textContent).toContain('Ord 1/3');
+  expect(mocks.save?.rounds[roundKey(day,1)]).toBeUndefined();
+  await act(async()=>{dismissAd?.();});
+  await waitFor(()=>expect(screen.getByRole('heading',{level:1}).parentElement?.textContent).toContain('Ord 2/3'));
+  expect(mocks.save?.rounds[roundKey(day,0)]?.guesses.at(-1)).toBe(answer);
 });
