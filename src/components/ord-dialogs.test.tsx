@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { emptySave, type Round } from '@/lib/ord/engine';
+import { emptySave, type Round, type Settings } from '@/lib/ord/engine';
 import { setAppLanguage } from '@/lib/i18n';
 
 const mocks=vi.hoisted(()=>({monthly:vi.fn()}));
@@ -18,7 +18,7 @@ import { OrdDialogs } from './ord-dialogs';
 import { PlayerNameTakenError } from '@/lib/ranking/monthly';
 
 const round:Round={date:'2026-12-03',slot:0,language:'sv',answer:'KANEL',guesses:[]};
-function renderSettings(setSettings:vi.Mock) {
+function renderSettings(setSettings:(settings:Settings)=>void) {
   const save=emptySave();save.settings.language='sv';save.settings.gameLanguage='sv';save.settings.playerName='Simon';
   render(<OrdDialogs panel="settings" close={()=>{}} save={save} round={round} setSettings={setSettings} welcome={false} dismissWelcome={()=>{}} phoneLanguage="sv" nextWord={()=>{}} dailyDone={false} />);
   fireEvent.change(screen.getByLabelText('Spelarnamn'),{target:{value:'Alex'}});
