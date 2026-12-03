@@ -49,9 +49,9 @@
   --key-wrong: hsl(0 55% 40%);
   --key-wrong-ink: hsl(0 40% 88%);
   --destructive: hsl(0 65% 48%);
-  --reject-fill: var(--destructive);
-  --reject-ink: hsl(0 0% 98%);
-  --reject-ring: 0 0 0 1.5px var(--destructive), 0 0 14px color-mix(in srgb, var(--destructive) 45%, transparent);
+  --reject-fill: linear-gradient(180deg, color-mix(in srgb, var(--destructive) 34%, transparent), color-mix(in srgb, var(--destructive) 15%, transparent));
+  --reject-ink: hsl(0 62% 92%);
+  --reject-ring: 0 0 0 1.5px color-mix(in srgb, var(--destructive) 72%, transparent), 0 0 16px color-mix(in srgb, var(--destructive) 26%, transparent), inset 0 1px 0 hsl(38 40% 96% / .05), inset 0 -2px 0 hsl(195 50% 4% / .22);
   --key: hsl(195 35% 26%);
   --key-ink: var(--foreground);
   --key-border: hsl(195 28% 34%);
@@ -632,7 +632,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .board .tile.correct, .board .tile.present, .board .tile.absent { filter: saturate(.92); }
 @keyframes tile-land { 0% { transform: scale(.88); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
 /* Rejected word: the row flashes red and shakes briefly. Reduced motion keeps the colour, drops the shake. */
-.board .tile.tile-reject { border-color: var(--destructive); background: var(--reject-fill); color: var(--reject-ink); box-shadow: var(--reject-ring); animation: tile-reject-shake 0.42s cubic-bezier(.36,.07,.19,.97) both; }
+.board .tile.tile-reject { border-color: color-mix(in srgb, var(--destructive) 82%, var(--border)); background: var(--reject-fill); color: var(--reject-ink); box-shadow: var(--reject-ring); animation: tile-reject-shake 0.42s cubic-bezier(.36,.07,.19,.97) both; }
 @keyframes tile-reject-shake {
   0%, 100% { transform: translateX(0); }
   15% { transform: translateX(-6px); }
