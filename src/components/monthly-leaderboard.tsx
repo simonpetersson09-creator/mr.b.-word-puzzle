@@ -4,7 +4,8 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Crown, Globe2, RefreshCw
 import { Button } from './ui/button';
 import { playerDisplayName } from '@/lib/i18n/player-copy';
 import { useTranslation } from '@/lib/i18n';
-import { monthlyBoard, currentMonth, previousMonth, canViewPreviousMonth, type MonthlyBoard, type MonthlyScope } from '@/lib/ranking/monthly';
+import { monthlyBoard, currentMonth, previousMonth, canViewPreviousMonth, isPlayerNameTakenError, type MonthlyBoard, type MonthlyScope } from '@/lib/ranking/monthly';
+import { playerNameTakenCopy } from '@/lib/i18n/player-name-error-copy';
 import type { Save } from '@/lib/ord/engine';
 import { monthlyCopy, monthlyLeaderCopy } from '@/lib/i18n/monthly-copy';
 import { monthlyFeatureCopy } from '@/lib/i18n/monthly-feature-copy';
@@ -32,7 +33,7 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
     return board ? {key: `world:${current}`, board} : null;
   });
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<'generic' | 'taken' | null>(null);
   const [trend, setTrend] = useState<number | null>(null);
   const name = playerDisplayName(save.settings, language);
   const auto = Capacitor.isNativePlatform() ? 'join' : 'sync';
@@ -42,12 +43,12 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
     if (!open) return;
     let live = true;
     setBusy(true);
-    setError(false);
+    setError(null);
     const action = month === current ? auto : 'list';
     void monthlyBoard(month, save, day, action, name, scope).then(value => {
       if (live) setState({key, board: value});
-    }).catch(() => {
-      if (live) setError(true);
+    }).catch(reason => {
+      if (live) setError(isPlayerNameTakenError(reason) ? 'taken' : 'generic');
     }).finally(() => {
       if (live) setBusy(false);
     });
@@ -67,11 +68,11 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
   async function act() {
     if (busy) return;
     setBusy(true);
-    setError(false);
+    setError(null);
     try {
       const value = await monthlyBoard(month, save, day, month === current ? auto : 'list', name, scope);
       setState({key, board: value});
-    } catch { setError(true); }
+    } catch (reason) { setError(isPlayerNameTakenError(reason) ? 'taken' : 'generic'); }
     finally { setBusy(false); }
   }
 
@@ -106,7 +107,7 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
       <strong>{label}</strong>
       <Button variant="ghost" disabled={month === current} aria-label={next} title={next} onClick={() => setMonth(current)}><ChevronRight /></Button>
     </div>
-    {error && <p role="alert" className="privacy-error">{failed}</p>}
+    {error && <p role="alert" className="privacy-error">{error === 'taken' ? playerNameTakenCopy[language] : failed}</p>}
     {!visible && busy && <p className="monthly-note" role="status">{loading}</p>}
     {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry, i) => <li key={`${entry.name}-${entry.place}-${i}`} className={entry.self ? 'monthly-self' : ''}><span className="monthly-place">{entry.place && entry.place <= 3 ? ['🥇', '🥈', '🥉'][entry.place - 1] : entry.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(entry.country)}</span><div><span className="monthly-player-name"><strong>{entry.name}</strong>{entry.place === 1 && (scope === 'world' ? <span className="monthly-world-best"><Crown aria-hidden="true" />{monthlyLeaderCopy[language]}</span> : <Crown className="monthly-friend-leader" aria-hidden="true" />)}</span><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
     {visible && scope === 'friends' && !visible.leaders.length && <p className="monthly-note monthly-empty">{noFriends}</p>}

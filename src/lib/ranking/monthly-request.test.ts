@@ -6,7 +6,7 @@ vi.mock('@capacitor/device',()=>({Device:{getLanguageTag:mocks.locale}}));
 vi.mock('./identity',()=>({rankingIdentity:async()=>({id:'test-device',token:'test-capability'})}));
 vi.mock('./monthly-cache',()=>({restoreMonthlyCache:async()=>null,cacheMonthlyBoard:mocks.cache}));
 vi.mock('@/integrations/supabase/client',()=>({supabase:{rpc:mocks.rpc}}));
-import {monthlyBoard} from './monthly';
+import {isPlayerNameTakenError,monthlyBoard,PlayerNameTakenError} from './monthly';
 beforeEach(()=>{vi.clearAllMocks();});
 it('still uploads completed results when the native language lookup fails',async()=>{
   mocks.locale.mockRejectedValue(new Error('Device unavailable'));
@@ -24,4 +24,12 @@ it('reads only the accepted-friends aggregate when the friend filter is selected
   expect(mocks.rpc).toHaveBeenCalledOnce();
   expect(mocks.rpc).toHaveBeenCalledWith('friends_monthly_board',{p_device:'test-device',p_token:'test-capability',p_month:'2026-11'});
   expect(mocks.cache).toHaveBeenCalledWith(board,'friends');
+});
+it('reports a duplicate player name separately from connection failures',async()=>{
+  mocks.locale.mockResolvedValue({value:'sv-SE'});
+  mocks.rpc.mockResolvedValue({data:null,error:{code:'23505',message:'player name already taken'}});
+  await expect(monthlyBoard('2026-12',emptySave(),'2026-12-03','join','Simon')).rejects.toBeInstanceOf(PlayerNameTakenError);
+  expect(mocks.cache).not.toHaveBeenCalled();
+  expect(isPlayerNameTakenError({code:'23505'})).toBe(true);
+  expect(isPlayerNameTakenError({code:'PGRST116',message:'connection failed'})).toBe(false);
 });

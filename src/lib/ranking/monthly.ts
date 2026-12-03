@@ -10,6 +10,16 @@ export const MONTHLY_MINIMUM = 1;
 export type MonthlyScope = 'world' | 'friends';
 export interface MonthlyEntry { name:string;country?:string;played:number;average:number;place:number|null;self?:boolean }
 export interface MonthlyBoard { month:string;country:string;joined:boolean;name:string;leaders:MonthlyEntry[];self:MonthlyEntry|null }
+export class PlayerNameTakenError extends Error {
+  constructor() { super('player name already taken'); this.name='PlayerNameTakenError'; }
+}
+export function isPlayerNameTakenError(error:unknown) {
+  if(error instanceof PlayerNameTakenError)return true;
+  if(!error||typeof error!=='object')return false;
+  const code='code' in error?error.code:undefined;
+  const message='message' in error?error.message:undefined;
+  return code==='23505'||(typeof message==='string'&&/player name already taken|monthly_players_unique_enabled_name/i.test(message));
+}
 export function previousMonth(month:string) { const date=new Date(`${month}-01T12:00:00Z`);date.setUTCMonth(date.getUTCMonth()-1);return date.toISOString().slice(0,7); }
 export function currentMonth(day:string) { return day.slice(0,7); }
 export function canViewPreviousMonth(month:string,current:string) { return month===current; }
@@ -42,7 +52,7 @@ export async function monthlyBoard(month:string,save:Save,day:string,action:'lis
   if(!country) country='ZZ';
   const identity=await rankingIdentity();const {supabase}=await import('@/integrations/supabase/client');
   const {data,error}=await supabase.rpc('global_monthly_board',{p_device:identity.id,p_token:identity.token,p_month:month,p_country:country,p_action:action,p_name:name,p_platform:Capacitor.getPlatform(),p_rounds:monthlyRounds(save,day)});
-  if(error)throw error;
+  if(error){if(isPlayerNameTakenError(error))throw new PlayerNameTakenError();throw error;}
   const board=data as unknown as MonthlyBoard;
   if(!board||!Array.isArray(board.leaders)||board.month!==month)throw new Error('Invalid board');
   await cacheMonthlyBoard(board,scope);

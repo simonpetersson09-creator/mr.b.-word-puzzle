@@ -1,6 +1,7 @@
 import { Input } from './ui/input';
 import { UserRound } from 'lucide-react';
-import { playerCopy, PLAYER_NAME_MAX, cleanPlayerName, defaultPlayerName } from '@/lib/i18n/player-copy';
+import { playerCopy, PLAYER_NAME_MAX, cleanPlayerName, defaultPlayerName, playerDisplayName } from '@/lib/i18n/player-copy';
+import { playerNameTakenCopy } from '@/lib/i18n/player-name-error-copy';
 import { friendCopy } from '@/lib/i18n/friends-copy';
 import * as Switch from '@radix-ui/react-switch';
 import { Vibrate, Check, ArrowRight, Globe2, ShieldCheck, ChevronRight, Sparkles, LockKeyhole, X } from 'lucide-react';
@@ -26,7 +27,7 @@ import { Capacitor } from '@capacitor/core';
 import { previewWinDistribution } from '@/lib/preview-social';
 import { MonthlyLeaderboard } from './monthly-leaderboard';
 import {monthlyCopy} from '@/lib/i18n/monthly-copy';
-import {monthlyBoard,currentMonth} from '@/lib/ranking/monthly';
+import {monthlyBoard,currentMonth,isPlayerNameTakenError} from '@/lib/ranking/monthly';
 import {restoreMonthlyCache} from '@/lib/ranking/monthly-cache';
 
 const PRIVACY_POLICY_URL = 'https://mr-b-word-puzzle-legal-guide.lovable.app';
@@ -50,8 +51,24 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
     finally {setMonthlyPreparing(false);setMonthlyOpen(true);}
   }
   const [nameDraft,setNameDraft]=useState(save.settings.playerName ?? '');
-  useEffect(()=>{setNameDraft(save.settings.playerName ?? '');},[save.settings.playerName,panel]);
-  function saveName(){const name=cleanPlayerName(nameDraft);setNameDraft(name);if(name!==(save.settings.playerName ?? '')){const {playerName:_,...rest}=save.settings;setSettings(name?{...rest,playerName:name}:rest);}}
+  const [nameSaving,setNameSaving]=useState(false);
+  const [nameError,setNameError]=useState<'taken'|'generic'|null>(null);
+  useEffect(()=>{setNameDraft(save.settings.playerName ?? '');setNameError(null);},[save.settings.playerName,panel]);
+  async function saveName(){
+    const name=cleanPlayerName(nameDraft);
+    setNameDraft(name);
+    if(name===(save.settings.playerName ?? '')||nameSaving)return;
+    const {playerName:_,...rest}=save.settings;
+    const settings:Settings=name?{...rest,playerName:name}:rest;
+    if(!Capacitor.isNativePlatform()){setSettings(settings);return;}
+    setNameSaving(true);setNameError(null);
+    try {
+      const nextSave={...save,settings};
+      await monthlyBoard(currentMonth(round.date),nextSave,round.date,'join',playerDisplayName(settings,language));
+      setSettings(settings);
+    }catch(reason){setNameError(isPlayerNameTakenError(reason)?'taken':'generic');}
+    finally{setNameSaving(false);}
+  }
   useEffect(()=>{if(panel!=='stats')setMonthlyOpen(false);},[panel]);
   const [worldTitle,monthlyTitle]=monthlyCopy[language];
   const [licensesOpen, setLicensesOpen] = useState(false);
@@ -151,7 +168,8 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
     <GameDialog open={panel === 'settings' && !licensesOpen} onClose={close} title={t('settings')} description={t('settingsIntro')}>
       <h2>{t('settings')}</h2><p className="modal-description">{t('settingsIntro')}</p>
       <div className="setting-row"><span className="setting-label"><Vibrate />{t('haptics')}</span><Switch.Root className="switch" checked={save.settings.haptics} onCheckedChange={checked => {const settings={...save.settings,haptics:checked};setSettings(settings);if(checked) void feedback(settings);}} aria-label={t('haptics')}><Switch.Thumb className="switch-thumb" /></Switch.Root></div>
-      <form className="setting-row player-name-row" onSubmit={event=>{event.preventDefault();saveName();}}><label className="setting-label" htmlFor="player-name"><UserRound />{playerCopy[language][1]}</label><div className="player-name-controls"><Input id="player-name" value={nameDraft} maxLength={PLAYER_NAME_MAX} placeholder={defaultPlayerName(save.settings,language)} aria-label={playerCopy[language][1]} enterKeyHint="done" autoComplete="nickname" onChange={e=>setNameDraft(e.target.value)} /><Button type="submit" className="player-name-save" disabled={cleanPlayerName(nameDraft)===(save.settings.playerName ?? '')} aria-label={friendCopy(language).saveName} title={friendCopy(language).saveName}><Check /></Button></div></form>
+      <form className="setting-row player-name-row" onSubmit={event=>{event.preventDefault();void saveName();}}><label className="setting-label" htmlFor="player-name"><UserRound />{playerCopy[language][1]}</label><div className="player-name-controls"><Input id="player-name" value={nameDraft} maxLength={PLAYER_NAME_MAX} placeholder={defaultPlayerName(save.settings,language)} aria-label={playerCopy[language][1]} enterKeyHint="done" autoComplete="nickname" onChange={e=>{setNameDraft(e.target.value);setNameError(null);}} /><Button type="submit" className="player-name-save" disabled={nameSaving||cleanPlayerName(nameDraft)===(save.settings.playerName ?? '')} aria-busy={nameSaving} aria-label={friendCopy(language).saveName} title={friendCopy(language).saveName}><Check /></Button></div></form>
+      {nameError&&<p className="privacy-error player-name-error" role="alert">{nameError==='taken'?playerNameTakenCopy[language]:friendCopy(language).error}</p>}
       <div className="setting-row language-row"><span className="setting-label"><Globe2 />{t('language')}</span>{languagePicker('language')}</div><div className="setting-row language-row"><span>{t('gameLanguage')}</span>{languagePicker('gameLanguage')}</div>{started && <p className="license-note">{t('lockedLanguage')}</p>}
       <div className="setting-detail"><span>{t('changes')}</span><span>{t('localTime')}</span></div>
       <Button variant="secondary" className="privacy-toggle" aria-expanded={privacyOpen} aria-controls="saved-ad-choices" onClick={() => setPrivacyOpen(open => !open)}><ShieldCheck /><span className="flex-1">{t('adPrivacy')}</span><ChevronRight className={privacyOpen ? 'rotate-90' : ''} /></Button>

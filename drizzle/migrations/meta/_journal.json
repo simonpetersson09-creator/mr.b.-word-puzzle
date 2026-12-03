@@ -134,6 +134,13 @@
       "when": 1796244195577,
       "tag": "0018_register_device_on_app_open",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796333203146,
+      "tag": "0019_unique_monthly_player_names",
+      "breakpoints": true
     }
   ]
 }
