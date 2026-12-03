@@ -90,6 +90,10 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
   const number = new Intl.NumberFormat(language === 'no' ? 'nb' : language, {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const label = new Intl.DateTimeFormat(language === 'no' ? 'nb' : language, {month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(`${month}-01T12:00:00Z`));
   return <section className="monthly-leaderboard">
+    {visible?.joined && <section className="monthly-summary" aria-label={position}>
+      <div className="monthly-summary-name"><span className="monthly-player-flag" aria-hidden="true">{countryFlag(visible.self?.country ?? visible.country)}</span><div><span>{position}</span><strong>{visible.self?.name || visible.name}</strong></div>{trend !== null && trend !== 0 && <span className={`monthly-trend ${trend > 0 ? 'up' : 'down'}`} aria-label={`${position}: ${trend > 0 ? '+' : ''}${trend}`} title={`${position}: ${trend > 0 ? '+' : ''}${trend}`}>{trend > 0 ? <ArrowUp /> : <ArrowDown />}{Math.abs(trend)}</span>}</div>
+      <div className="monthly-summary-metrics"><div><strong>{visible.self?.place ? `#${visible.self.place}` : '—'}</strong><span>{position}</span></div><div><strong>{visible.self ? number.format(visible.self.average) : '—'}</strong><span>Ø</span></div><div><strong>{visible.self?.played ?? 0}</strong><span>{played}</span></div></div>
+    </section>}
     <div className="monthly-heading">
       <div className="monthly-scope" aria-label={title}>
         <Button variant="ghost" aria-pressed={scope === 'world'} className={scope === 'world' ? 'active' : ''} onClick={() => setScope('world')}><Globe2 />{world}</Button>
@@ -104,10 +108,6 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
     </div>
     {error && <p role="alert" className="privacy-error">{failed}</p>}
     {!visible && busy && <p className="monthly-note" role="status">{loading}</p>}
-    {visible?.joined && <section className="monthly-summary" aria-label={position}>
-      <div className="monthly-summary-name"><span className="monthly-player-flag" aria-hidden="true">{countryFlag(visible.self?.country ?? visible.country)}</span><div><span>{position}</span><strong>{visible.self?.name || visible.name}</strong></div>{trend !== null && trend !== 0 && <span className={`monthly-trend ${trend > 0 ? 'up' : 'down'}`} aria-label={`${position}: ${trend > 0 ? '+' : ''}${trend}`} title={`${position}: ${trend > 0 ? '+' : ''}${trend}`}>{trend > 0 ? <ArrowUp /> : <ArrowDown />}{Math.abs(trend)}</span>}</div>
-      <div className="monthly-summary-metrics"><div><strong>{visible.self?.place ? `#${visible.self.place}` : '—'}</strong><span>{position}</span></div><div><strong>{visible.self ? number.format(visible.self.average) : '—'}</strong><span>Ø</span></div><div><strong>{visible.self?.played ?? 0}</strong><span>{played}</span></div></div>
-    </section>}
     {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry, i) => <li key={`${entry.name}-${entry.place}-${i}`} className={entry.self ? 'monthly-self' : ''}><span className="monthly-place">{entry.place && entry.place <= 3 ? ['🥇', '🥈', '🥉'][entry.place - 1] : entry.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(entry.country)}</span><div><span className="monthly-player-name"><strong>{entry.name}</strong>{entry.place === 1 && (scope === 'world' ? <span className="monthly-world-best"><Crown aria-hidden="true" />{monthlyLeaderCopy[language]}</span> : <Crown className="monthly-friend-leader" aria-hidden="true" />)}</span><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
     {visible && scope === 'friends' && !visible.leaders.length && <p className="monthly-note monthly-empty">{noFriends}</p>}
   </section>;
