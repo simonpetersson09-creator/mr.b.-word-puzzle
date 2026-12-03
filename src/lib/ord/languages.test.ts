@@ -2,7 +2,7 @@ import { describe,it,expect } from 'vitest';
 import { languages,resolveLanguage } from '@/lib/i18n/languages';
 import { emptySave,newRound,submitGuess,statistics,evaluate,welcomeState } from './engine';
 import { persistSave,loadSave,mergeRound } from './storage';
-import { letters,wordPacks,uppercase,keyboardRows } from './words/localized';
+import { acceptsWord,letters,wordPacks,uppercase,keyboardRows } from './words/localized';
 describe('Languages and word quality',()=>{
  it('every frozen Greek answer can be entered and won without removing its accents',()=>{
   const pack=wordPacks.el;
@@ -57,6 +57,22 @@ describe('Languages and word quality',()=>{
    expect(newRound(round.date,language).answer).toBe(round.answer);
   }
  });
+ it('accepts every international dictionary entry typed in lowercase or decomposed Unicode without an answer exception',()=>{
+  expect(Object.keys(wordPacks)).toHaveLength(31);
+  for(const language of Object.keys(wordPacks) as (keyof typeof languages)[]) {
+   const pack=wordPacks[language];
+   if(!pack) throw new Error(`Missing word pack: ${language}`);
+   const locale=language==='no' ? 'nb' : language;
+   for(const word of pack.guesses) {
+    const raw=word.toLocaleLowerCase(locale).normalize('NFD');
+    const typed=uppercase(raw,language);
+    expect(letters(typed).length,`${language}:${word}`).toBe(5);
+    expect(acceptsWord(typed,language),`${language}:${word}`).toBe(true);
+    // The sentinel cannot match any five-grapheme guess, so dictionary validation is mandatory.
+    expect(submitGuess({date:'2026-12-03',language,answer:'',guesses:[]},raw).error,`${language}:${word}`).toBeUndefined();
+   }
+  }
+ },30000);
  it('changing language cannot replace a completed daily result',()=>{
   localStorage.clear();
   const en=newRound('2026-11-12','en');
