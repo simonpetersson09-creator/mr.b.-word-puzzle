@@ -72,3 +72,4 @@ use the editor.
 - Screen unsaved legacy answers through frozen approvals; preserve saved answers and schedules. New approvals require editorial/native-speaker review.
 - Generate ATT variant resources from the 40-language registry; preserve UMP REQUIRED on unknown refresh status and return native privacy eligibility.
 - Register iOS/Android devices as hidden monthly_players on any leaderboard RPC contact (enabled=false until join) and log board calls in word_board_calls; admin "new devices" must not depend on the client sending join.
+- Detect friend notices from cached transitions; foreground polling keeps gameplay independent.

@@ -5,6 +5,7 @@ import { handicap, wordScore } from './ord/handicap';
 import { DAILY_WORDS, hasWon, isFinished, roundKey, type Save } from './ord/engine';
 import {appLanguage} from './i18n';
 import {playerDisplayName} from './i18n/player-copy';
+import { publishFriends } from './friend-notifications';
 
 export interface FriendResult { won: boolean; attempts: number; score: number }
 export interface Friend { id: string; name: string; status: 'pending' | 'accepted' | 'blocked'; incoming: boolean; hcp: number | null; day: string | null; completed: number | null; results?: (FriendResult | null)[] | null }
@@ -59,6 +60,7 @@ export async function friendsAction(action: FriendAction, data: { name?: string;
     if (Capacitor.isNativePlatform()) { const {Preferences} = await import('@capacitor/preferences'); await Preferences.set({key:CACHE,value:JSON.stringify(state)}); }
     else localStorage.setItem(CACHE,JSON.stringify(state));
   } catch { /* A cache failure must not hide a successful invitation. */ }
+  publishFriends(state);
   return state;
 }
 export async function shareFriendCode(text: string) {

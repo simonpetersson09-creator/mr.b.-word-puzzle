@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Vännotiser mitt på skärmen för inkommande förfrågan och accepterad utgående förfrågan; båda verifierade med två riktiga testspelare, utan upprepning efter omladdning. Uppdateras var 15:e sekund i förgrunden; kräver ny appversion.
+- [x] Välkomstsidan återkommer efter minst 30 minuters frånvaro eller ny speldag; korta appbyten behåller aktuell sida. Korta/långa avbrott verifierade i förhandsvisningen; native-lyssnaren testad, fysisk telefonkontroll återstår.
+- [x] Kontrollera månadens topp 20: SQL rankar medelpoäng för alla avslutade ord under vald månad, inte glidande HCP.
 - [x] Centrerad nedräkning över spelplanen efter tre avslutade ord; fyra knappar, omstart och upplåsning vid lokal 03.00 verifierade. Tidszoner, halvtimmes-/kvartsoffset och sommartid testade; 256 tester passerar. Kräver ny appversion för installerade appar.
 - [x] Slutkontroll före ny version: kör samtliga tester samt granska spel, resultat, statistik, topplista, inställningar, vänner och samtliga UI-/spelspråk på små och stora mobilskärmar; rätta överlapp, text utanför skärm och körfel.
 - [x] Månadens topp 20: eget månadskort, Världen/Vänner-filter, lokal placeringsförändring mot föregående kalenderdag, föregående månad och mjuk automatisk uppdatering efter avslutat ord. Privat vänranking verifierad med två vänner och en utomstående utan enhets-ID:n; 233 tester och mobilbilder för värld/vänner/månadsbyte godkända.

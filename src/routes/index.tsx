@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChartNoAxesColumnIncreasing, CircleHelp, Settings, Delete, ArrowRight, Users } from 'lucide-react';
 import { FriendsPanel } from '@/components/friends-panel';
+import { FriendNotifications } from '@/components/friend-notifications';
 import { Button } from '@/components/ui/button';
 import { OrdDialogs, type Panel } from '@/components/ord-dialogs';
 import { WordCelebration } from '@/components/word-celebration';
@@ -16,7 +17,7 @@ import { feedback } from '@/lib/native/feedback';
 import { deviceLanguage, setAppLanguage, useTranslation } from '@/lib/i18n';
 import { type Language } from '@/lib/i18n/languages';
 import { keyboardRows, letters, uppercase, wordPacks } from '@/lib/ord/words/localized';
-import { installOpeningListener } from '@/lib/native/opening';
+import { installOpeningListener, shouldShowWelcome } from '@/lib/native/opening';
 import { registerAppOpen } from '@/lib/ranking/open-registration';
 import { dailyAds, initializeAds, isAdFlowBusy } from '@/lib/native/interstitial';
 import {syncSocialResults} from '@/lib/social-sync';
@@ -60,6 +61,7 @@ function Index() {
   const [message,setMessage] = useState('');
   const [panel,setPanel] = useState<Panel>(null);
   const [friendsOpen,setFriendsOpen]=useState(false);
+  const [friendNoticeOpen,setFriendNoticeOpen]=useState(false);
   const reveal = useGuessReveal();
   const pressTimers = useRef(new Map<string,ReturnType<typeof setTimeout>>());
   const resultExit = useRef<Promise<void> | null>(null);
@@ -154,13 +156,13 @@ function Index() {
       }).catch(() => { if(mounted) setMessage(t('storage')); }).finally(() => {recovering.current=false;});
     }
     const cleanup = installViewportSync();
-    const cleanupOpening=installOpeningListener(() => { openWelcome(); void registerAppOpen(); });
+    const cleanupOpening=installOpeningListener(awayMs => { if(shouldShowWelcome(awayMs,dateRef.current,gameDate())) openWelcome(); void registerAppOpen(); });
     const languageChanged=()=>openWelcome();
     window.addEventListener('languagechange',languageChanged);
     function refreshDay() {
       if (!document.hidden) recover();
       const current = gameDate();
-      if (dateRef.current !== current) { dateRef.current=current; reveal.cancel(); setCelebrating(false); setDate(current); setSlot(activeSlot(saveRef.current,current)); setInput(''); setMessage(''); setPanel(null); }
+      if (!document.hidden && dateRef.current !== current) openWelcome();
     }
     function reload(event: StorageEvent) { if (event.key === SAVE_KEY) { reveal.cancel(); let updated=loadSave(); for (const round of Object.values(saveRef.current.rounds)) updated=mergeRound(updated,round); saveRef.current=updated; setSave(updated); setSlot(activeSlot(updated,gameDate())); setInput(''); } }
     const timer=setInterval(refreshDay,1000);
@@ -168,7 +170,7 @@ function Index() {
     return () => { mounted = false; unsubscribeErrors(); cleanup(); cleanupOpening(); window.removeEventListener('languagechange',languageChanged); clearInterval(timer); pressTimers.current.forEach(clearTimeout); window.removeEventListener('online',recover); window.removeEventListener('focus',refreshDay); document.removeEventListener('visibilitychange',refreshDay); window.removeEventListener('storage',reload); };
   },[]);
   function enter() {
-    if (!ready || done || welcome || panel || friendsOpen || celebrating || reveal.busy.current || !available || composing.current) return;
+    if (!ready || done || welcome || panel || friendsOpen || friendNoticeOpen || celebrating || reveal.busy.current || !available || composing.current) return;
     const currentDate=gameDate();
     if (currentDate !== date) { setDate(currentDate); setSlot(activeSlot(saveRef.current,currentDate)); setInput(''); setMessage(t('newWord')); return; }
     const latest=loadSave(), active=latest.rounds[key] ?? saveRef.current.rounds[key] ?? round;
@@ -181,8 +183,8 @@ function Index() {
     setMessage(''); setInput(''); commit(mergeRound({...latest,rounds:{...saveRef.current.rounds,...latest.rounds},settings:saveRef.current.settings},result.round));
     void initializeAds().then(() => dailyAds.preload(key,result.round.guesses.length));
   }
-  function type(letter: string) { if(!ready || done || welcome || panel || friendsOpen || celebrating || reveal.busy.current || !available || marks[letter]==='absent') return; flashKey(letter); void feedback(saveRef.current.settings); setMessage(''); setInput(prior => letters(prior).length < 5 ? prior+letter : prior); }
-  function erase() { if(!ready || done || welcome || panel || friendsOpen || celebrating || reveal.busy.current) return; flashKey('erase'); void feedback(saveRef.current.settings); setMessage(''); setInput(prior => letters(prior).slice(0,-1).join('')); }
+  function type(letter: string) { if(!ready || done || welcome || panel || friendsOpen || friendNoticeOpen || celebrating || reveal.busy.current || !available || marks[letter]==='absent') return; flashKey(letter); void feedback(saveRef.current.settings); setMessage(''); setInput(prior => letters(prior).length < 5 ? prior+letter : prior); }
+  function erase() { if(!ready || done || welcome || panel || friendsOpen || friendNoticeOpen || celebrating || reveal.busy.current) return; flashKey('erase'); void feedback(saveRef.current.settings); setMessage(''); setInput(prior => letters(prior).slice(0,-1).join('')); }
   const eraseHold=useRef<{delay?:ReturnType<typeof setTimeout>;repeat?:ReturnType<typeof setInterval>}>({});
   function stopEraseHold() { clearTimeout(eraseHold.current.delay); clearInterval(eraseHold.current.repeat); eraseHold.current={}; }
   // Holding Erase removes letters repeatedly after a short pause; a tap still erases exactly one.
@@ -214,7 +216,7 @@ function Index() {
   useEffect(()=>installAndroidBack({busy:()=>backActions.current.busy(),dismissOverlay:()=>backActions.current.dismissOverlay(),save:()=>backActions.current.save()}),[]);
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
-      if(panel || friendsOpen || welcome || celebrating || !rows || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+      if(panel || friendsOpen || friendNoticeOpen || welcome || celebrating || !rows || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
       if(event.key === 'Enter') { event.preventDefault(); enter(); }
       else if(event.key === 'Backspace') { event.preventDefault(); erase(); }
       else if(/^[\p{L}\p{M}]$/u.test(event.key)) { event.preventDefault(); type(uppercase(event.key,wordLanguage)); }
@@ -243,6 +245,7 @@ function Index() {
       </main>
       {celebrating && <WordCelebration round={round} rounds={save.rounds} dailyDone={dailyDone} onNext={()=>{void Promise.resolve(closePanel()).then(nextWord);}} onResult={finishCelebration} />}
       <FriendsPanel open={friendsOpen} close={()=>setFriendsOpen(false)} save={save} day={date} />
+      <FriendNotifications enabled={ready} blocked={welcome || !!panel || friendsOpen || celebrating || reveal.row!==null} openFriends={()=>setFriendsOpen(true)} onActiveChange={setFriendNoticeOpen} />
       <OrdDialogs welcome={ready && welcome && !panel} dismissWelcome={()=>{setWelcome(false); if(done) setPanel('stats');}} nextWord={nextWord} dailyDone={dailyDone} phoneLanguage={phoneLanguage} panel={panel} close={closePanel} save={save} round={round} setSettings={settings => {commit({...saveRef.current,settings});setAppLanguage(settings.language && settings.language!=='auto' ? settings.language : phoneLanguage);setInput('');}} />
     </div>
   );
