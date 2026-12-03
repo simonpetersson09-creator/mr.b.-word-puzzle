@@ -70,6 +70,14 @@ function Index() {
   const [exitingResult,setExitingResult] = useState(false);
   const [pressedKeys,setPressedKeys] = useState<Record<string,number>>({});
   const [celebrating,setCelebrating] = useState(false);
+  // A rejected word marks its row red for a short moment; the guess itself is never saved.
+  const [rejectedRow, setRejectedRow] = useState<number | null>(null);
+  const rejectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function flashReject(row: number) {
+    if (rejectTimer.current) clearTimeout(rejectTimer.current);
+    setRejectedRow(row);
+    rejectTimer.current = setTimeout(() => { rejectTimer.current = null; setRejectedRow(null); }, 520);
+  }
   const finishCelebration = useCallback(() => {setCelebrating(false);setPanel('stats');},[]);
   function flashKey(letter: string) {
     const prior=pressTimers.current.get(letter); if (prior) clearTimeout(prior);
@@ -179,7 +187,7 @@ function Index() {
     function reload(event: StorageEvent) { if (event.key === SAVE_KEY) { reveal.cancel(); let updated=loadSave(); for (const round of Object.values(saveRef.current.rounds)) updated=mergeRound(updated,round); saveRef.current=updated; setSave(updated); setSlot(activeSlot(updated,gameDate())); setInput(''); } }
     const timer=setInterval(refreshDay,1000);
     window.addEventListener('online',recover); window.addEventListener('focus',refreshDay); document.addEventListener('visibilitychange',refreshDay); window.addEventListener('storage',reload);
-    return () => { mounted = false; unsubscribeErrors(); cleanup(); cleanupOpening(); window.removeEventListener('languagechange',languageChanged); clearInterval(timer); pressTimers.current.forEach(clearTimeout); window.removeEventListener('online',recover); window.removeEventListener('focus',refreshDay); document.removeEventListener('visibilitychange',refreshDay); window.removeEventListener('storage',reload); };
+    return () => { mounted = false; unsubscribeErrors(); cleanup(); cleanupOpening(); window.removeEventListener('languagechange',languageChanged); clearInterval(timer); pressTimers.current.forEach(clearTimeout); if (rejectTimer.current) clearTimeout(rejectTimer.current); window.removeEventListener('online',recover); window.removeEventListener('focus',refreshDay); document.removeEventListener('visibilitychange',refreshDay); window.removeEventListener('storage',reload); };
   },[]);
   function enter() {
     if (!ready || done || welcome || panel || friendsOpen || friendNoticeOpen || celebrating || reveal.busy.current || !available || composing.current) return;
@@ -187,7 +195,7 @@ function Index() {
     if (currentDate !== date) { setDate(currentDate); setSlot(activeSlot(saveRef.current,currentDate)); setInput(''); setMessage(t('newWord')); return; }
     const latest=loadSave(), active=latest.rounds[key] ?? saveRef.current.rounds[key] ?? round;
     const result=submitGuess(active,input);
-    if(result.error) { setMessage(t(result.error)); return; }
+    if(result.error) { setMessage(t(result.error)); flashReject(active.guesses.length); return; }
     reveal.start(result.round.guesses.length-1, () => {
       void feedback(saveRef.current.settings,hasWon(result.round));
       if (isFinished(result.round)) { if (hasWon(result.round)) setCelebrating(true); else setPanel('stats'); }
@@ -250,7 +258,7 @@ function Index() {
         <div className="board-zone"><div className="board" role="grid" aria-label={t('board')}>{Array.from({length:6},(_,row) => {
           const guess=round.guesses[row], active=reveal.row === null && !done && row===round.guesses.length;
           const chars=letters(guess ?? (active ? input : '')); const colors=guess ? evaluate(guess,round.answer) : [];
-          return Array.from({length:5},(_,col) => <GuessTile key={`${row}-${col}`} letter={chars[col]} mark={colors[col]} active={active} revealing={reveal.row===row} column={col} label={t('cell',{row:row+1,col:col+1,letter:chars[col] ?? t('empty')})+(reveal.row===null && colors[col] ? ', '+t(colors[col]) : '')} />);
+          return Array.from({length:5},(_,col) => <GuessTile key={`${row}-${col}`} letter={chars[col]} mark={colors[col]} active={active} revealing={reveal.row===row} reject={rejectedRow===row && reveal.row===null} column={col} label={t('cell',{row:row+1,col:col+1,letter:chars[col] ?? t('empty')})+(reveal.row===null && colors[col] ? ', '+t(colors[col]) : '')} />);
         })}</div>{ready && done && !dailyDone && !welcome && !panel && !friendsOpen && !friendNoticeOpen && !celebrating && reveal.row===null && <Button className="board-next-word" disabled={exitingResult} onClick={()=>{if(resultExit.current || isAdFlowBusy())return;void closePanel(true).then(nextWord);}}><span>{t('nextWord')}</span><ArrowRight aria-hidden="true" /></Button>}{ready && dailyDone && !welcome && !panel && !friendsOpen && !celebrating && reveal.row===null && <DailyCountdown />}</div>
         <div className={`game-message ${message ? 'error' : ''}`} aria-live="polite">{message || (done && reveal.row===null ? (hasWon(round) ? t('found',{word:round.answer,count:round.guesses.length}) : t('answer',{word:round.answer})) : '')}<span className="sr-only">{!done && !message && reveal.row===null ? t('attempt',{count:round.guesses.length+1}) : ''}</span></div>
         {!available ? <p className="game-message">{t('unavailable')}</p> : rows ? <div className={`keyboard ${eraseColumns < 2 ? 'narrow-actions' : ''}`} aria-label={t('keyboard')} style={{'--key-columns':keyColumns,'--erase-columns':eraseColumns} as React.CSSProperties}>{rows.map((row,i) => <div className="key-row" key={i} style={{'--row-columns':row.length} as React.CSSProperties}>{row.map(c => <Button key={c} variant="secondary" className={`key ${marks[c] ?? ''} ${pressedKeys[c] ? 'key-pressed' : ''}`} disabled={!ready || done || welcome || reveal.row!==null || marks[c]==='absent'} onPointerDown={event=>pressOnPointer(event,()=>type(c))} onTouchStart={event=>pressOnTouch(event,()=>type(c))} onClick={event => {if(event.detail===0) type(c);}} aria-label={t('letter',{letter:c})}><span className="key-letter">{c}</span>{pressedKeys[c] && <span className="key-pulse" key={pressedKeys[c]} aria-hidden="true" />}</Button>)}{i===rows.length-1 && <Button variant="secondary" className={`key erase-key ${pressedKeys['erase'] ? 'key-pressed' : ''}`} disabled={done || !ready || welcome || reveal.row!==null} onPointerDown={event=>pressOnPointer(event,startEraseHold)} onTouchStart={event=>pressOnTouch(event,startEraseHold)} onPointerUp={stopEraseHold} onPointerLeave={stopEraseHold} onPointerCancel={stopEraseHold} onTouchEnd={stopEraseHold} onTouchCancel={stopEraseHold} onClick={event=>{if(event.detail===0) erase();}} aria-label={t('erase')} title={t('erase')}><Delete />{pressedKeys['erase'] && <span className="key-pulse" key={pressedKeys['erase']} aria-hidden="true" />}</Button>}</div>)}<Button className={`guess-button ${!done && letters(input).length===5 ? 'guess-ready' : ''}`} disabled={!ready || !available || welcome || reveal.row!==null} onClick={done ? () => setPanel('stats') : enter}>{done ? <ChartNoAxesColumnIncreasing /> : <ArrowRight />}{done ? t('result') : t('guess')}</Button></div> : <input className="word-input" value={input} disabled={!ready || done || welcome || reveal.row!==null} aria-label={t('typeWord')} autoCapitalize="characters" autoCorrect="off" autoComplete="off" spellCheck={false} onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={event=>{composing.current=false;setInput(letters(uppercase(event.currentTarget.value,wordLanguage)).slice(0,5).join(''));}} onChange={event=>{const value=event.target.value;setInput(composing.current ? value : letters(uppercase(value,wordLanguage)).slice(0,5).join(''));}} onKeyDown={event=>{if (event.key==='Enter' && !event.nativeEvent.isComposing) enter();}} />}

@@ -34,6 +34,18 @@ it('plays the third word before allowing prompts and retries only on a later for
   act(()=>{mocks.opening?.(1000);});
   await waitFor(()=>expect(mocks.initialize.mock.calls.filter(call=>call[0]?.allowPrompts)).toHaveLength(2));
 });
+it('flashes the rejected row red and clears it without saving the guess',async()=>{
+  const save=emptySave();save.settings.language='sv';save.settings.gameLanguage='sv';
+  const day=gameDate();mocks.save=save;
+  const Component=Route.options.component;if(!Component)throw new Error('Missing game');
+  render(<Component />);
+  fireEvent.click(await screen.findByRole('button',{name:'Start test game'}));
+  for(const key of 'QWERT')fireEvent.keyDown(window,{key});
+  fireEvent.keyDown(window,{key:'Enter'});
+  await waitFor(()=>expect(document.querySelectorAll('.tile-reject')).toHaveLength(5));
+  expect(Object.values(mocks.save?.rounds ?? {}).some(r => r.guesses.length > 0)).toBe(false);
+  await waitFor(()=>expect(document.querySelectorAll('.tile-reject')).toHaveLength(0),{timeout:3000});
+});
 it('advances from the completed board only after the dated result ad finishes',async()=>{
   const save=emptySave();save.settings.language='sv';save.settings.gameLanguage='sv';
   const day=gameDate();mocks.save=save;
