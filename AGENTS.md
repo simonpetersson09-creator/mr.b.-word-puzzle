@@ -73,3 +73,4 @@ use the editor.
 - Generate ATT variant resources from the 40-language registry; preserve UMP REQUIRED on unknown refresh status and return native privacy eligibility.
 - Register iOS/Android devices as hidden monthly_players on any leaderboard RPC contact (enabled=false until join) and log board calls in word_board_calls; admin "new devices" must not depend on the client sending join.
 - Detect friend notices from cached transitions; foreground polling keeps gameplay independent.
+- Show month-place drop notices from cached world-board transitions with a persisted per-month baseline; first sight and new months never notify.

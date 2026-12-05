@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { randomPlayerNumber } from '@/lib/i18n/player-copy';
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -22,6 +23,8 @@ import { registerAppOpen } from '@/lib/ranking/open-registration';
 import { dailyAds, initializeAds, isAdFlowBusy } from '@/lib/native/interstitial';
 import { consentMilestoneReached } from '@/lib/native/consent-milestone';
 import {syncSocialResults} from '@/lib/social-sync';
+import { PlaceNotice } from '@/components/place-notice';
+import { monthlyBoard, currentMonth } from '@/lib/ranking/monthly';
 import {friendCopy} from '@/lib/i18n/friends-copy';
 import {installAndroidBack, type BackActions} from '@/lib/native/android-back';
 
@@ -64,6 +67,7 @@ function Index() {
   const [panel,setPanel] = useState<Panel>(null);
   const [friendsOpen,setFriendsOpen]=useState(false);
   const [friendNoticeOpen,setFriendNoticeOpen]=useState(false);
+  const [monthlyRequest,setMonthlyRequest]=useState(0);
   const reveal = useGuessReveal();
   const pressTimers = useRef(new Map<string,ReturnType<typeof setTimeout>>());
   const resultExit = useRef<Promise<void> | null>(null);
@@ -267,7 +271,8 @@ function Index() {
       {celebrating && <WordCelebration round={round} rounds={save.rounds} dailyDone={dailyDone} onNext={()=>{void Promise.resolve(closePanel()).then(nextWord);}} onResult={finishCelebration} />}
       <FriendsPanel open={friendsOpen} close={()=>setFriendsOpen(false)} save={save} day={date} />
       <FriendNotifications enabled={ready} blocked={welcome || !!panel || friendsOpen || celebrating || reveal.row!==null} openFriends={()=>setFriendsOpen(true)} onActiveChange={setFriendNoticeOpen} />
-      <OrdDialogs welcome={ready && welcome && !panel} dismissWelcome={()=>{setWelcome(false); if(done) setPanel('stats');}} nextWord={nextWord} dailyDone={dailyDone} phoneLanguage={phoneLanguage} panel={panel} close={closePanel} save={save} round={round} setSettings={settings => {commit({...saveRef.current,settings});setAppLanguage(settings.language && settings.language!=='auto' ? settings.language : phoneLanguage);setInput('');}} />
+      <PlaceNotice enabled={ready && Capacitor.isNativePlatform()} blocked={welcome || !!panel || friendsOpen || friendNoticeOpen || celebrating || reveal.row!==null} refresh={()=>monthlyBoard(currentMonth(gameDate()),saveRef.current,gameDate(),'list')} show={()=>{setPanel('stats');setMonthlyRequest(n=>n+1);}} />
+      <OrdDialogs welcome={ready && welcome && !panel} dismissWelcome={()=>{setWelcome(false); if(done) setPanel('stats');}} nextWord={nextWord} dailyDone={dailyDone} monthlyRequest={monthlyRequest} phoneLanguage={phoneLanguage} panel={panel} close={closePanel} save={save} round={round} setSettings={settings => {commit({...saveRef.current,settings});setAppLanguage(settings.language && settings.language!=='auto' ? settings.language : phoneLanguage);setInput('');}} />
     </div>
   );
 }

@@ -646,3 +646,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .guess-button.guess-ready { animation: guess-ready 1.8s ease-in-out infinite; }
 @keyframes guess-ready { 0%,100% { box-shadow: var(--shadow), 0 0 0 0 color-mix(in oklch, var(--primary) 0%, transparent); } 50% { box-shadow: var(--shadow), 0 0 14px 2px color-mix(in oklch, var(--primary) 45%, transparent); } }
 .guess-button:active { transform: scale(.97); }
+.place-notice-body { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding-top: 8px; }
+.place-notice-icon { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 999px; background: color-mix(in oklab, var(--primary) 15%, transparent); color: var(--primary); }
+.place-notice-icon svg { width: 28px; height: 28px; }
+.place-notice-body h2 { margin: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.place-notice-actions { display: flex; width: 100%; gap: 12px; margin-top: 8px; }
+.place-notice-actions button { flex: 1; min-height: 44px; }

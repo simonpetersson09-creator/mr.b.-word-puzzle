@@ -33,7 +33,7 @@ import {restoreMonthlyCache} from '@/lib/ranking/monthly-cache';
 const PRIVACY_POLICY_URL = 'https://mr-b-word-puzzle-legal-guide.lovable.app';
 
 export type Panel = 'rules' | 'stats' | 'settings' | null;
-export function OrdDialogs({ panel, close, save, round, setSettings, welcome, dismissWelcome, phoneLanguage, nextWord, dailyDone }: { panel: Panel; close: () => void | Promise<void>; save: Save; round: Round; setSettings: (settings: Settings) => void; welcome:boolean; dismissWelcome:()=>void; phoneLanguage:Language; nextWord:()=>void; dailyDone:boolean }) {
+export function OrdDialogs({ panel, close, save, round, setSettings, welcome, dismissWelcome, phoneLanguage, nextWord, dailyDone, monthlyRequest = 0 }: { panel: Panel; close: () => void | Promise<void>; save: Save; round: Round; setSettings: (settings: Settings) => void; welcome:boolean; dismissWelcome:()=>void; phoneLanguage:Language; nextWord:()=>void; dailyDone:boolean; monthlyRequest?:number }) {
   const {t,language}=useTranslation();
   const [monthlyOpen,setMonthlyOpen]=useState(false);
   const [monthlyPreparing,setMonthlyPreparing]=useState(false);
@@ -50,6 +50,8 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
     }catch { /* The page offers retry without hiding a saved board. */ }
     finally {setMonthlyPreparing(false);setMonthlyOpen(true);}
   }
+  useEffect(()=>{if(monthlyRequest>0)void openMonthly();// eslint-disable-next-line react-hooks/exhaustive-deps
+  },[monthlyRequest]);
   const [nameDraft,setNameDraft]=useState(save.settings.playerName ?? '');
   const [nameSaving,setNameSaving]=useState(false);
   const [nameError,setNameError]=useState<'taken'|'generic'|null>(null);
