@@ -4,11 +4,11 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Crown, Globe2, RefreshCw
 import { Button } from './ui/button';
 import { playerDisplayName } from '@/lib/i18n/player-copy';
 import { useTranslation } from '@/lib/i18n';
-import { monthlyBoard, currentMonth, previousMonth, canViewPreviousMonth, isPlayerNameTakenError, type MonthlyBoard, type MonthlyScope } from '@/lib/ranking/monthly';
+import { monthlyBoard, currentMonth, previousMonth, canViewPreviousMonth, isPlayerNameTakenError, isOwnMonthlyEntry, type MonthlyBoard, type MonthlyScope } from '@/lib/ranking/monthly';
 import { playerNameTakenCopy } from '@/lib/i18n/player-name-error-copy';
 import type { Save } from '@/lib/ord/engine';
 import { monthlyCopy, monthlyLeaderCopy } from '@/lib/i18n/monthly-copy';
-import { monthlyFeatureCopy } from '@/lib/i18n/monthly-feature-copy';
+import { monthlyFeatureCopy, monthlyYouCopy } from '@/lib/i18n/monthly-feature-copy';
 import { friendCopy } from '@/lib/i18n/friends-copy';
 import { MONTHLY_BOARD_EVENT, readMonthlyCache } from '@/lib/ranking/monthly-cache';
 import { readMonthlyPlaceChange, recordMonthlyPlace } from '@/lib/ranking/monthly-trend';
@@ -109,7 +109,7 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
     </div>
     {error && <p role="alert" className="privacy-error">{error === 'taken' ? playerNameTakenCopy[language] : failed}</p>}
     {!visible && busy && <p className="monthly-note" role="status">{loading}</p>}
-    {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry, i) => <li key={`${entry.name}-${entry.place}-${i}`} className={entry.self ? 'monthly-self' : ''}><span className="monthly-place">{entry.place && entry.place <= 3 ? ['🥇', '🥈', '🥉'][entry.place - 1] : entry.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(entry.country)}</span><div><span className="monthly-player-name"><strong>{entry.name}</strong>{entry.place === 1 && (scope === 'world' ? <span className="monthly-world-best"><Crown aria-hidden="true" />{monthlyLeaderCopy[language]}</span> : <Crown className="monthly-friend-leader" aria-hidden="true" />)}</span><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
+    {!!visible?.leaders.length && <ol className="monthly-list">{visible.leaders.map((entry, i) => <li key={`${entry.name}-${entry.place}-${i}`} className={isOwnMonthlyEntry(entry) ? 'monthly-self' : ''}><span className="monthly-place">{entry.place && entry.place <= 3 ? ['🥇', '🥈', '🥉'][entry.place - 1] : entry.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(entry.country)}</span><div><span className="monthly-player-name"><strong>{entry.name}{isOwnMonthlyEntry(entry) ? ` (${monthlyYouCopy[language]})` : ''}</strong>{entry.place === 1 && (scope === 'world' ? <span className="monthly-world-best"><Crown aria-hidden="true" />{monthlyLeaderCopy[language]}</span> : <Crown className="monthly-friend-leader" aria-hidden="true" />)}</span><small>{entry.played} {played}</small></div><strong>{number.format(entry.average)}</strong></li>)}</ol>}
     {visible && scope === 'friends' && !visible.leaders.length && <p className="monthly-note monthly-empty">{noFriends}</p>}
   </section>;
 }

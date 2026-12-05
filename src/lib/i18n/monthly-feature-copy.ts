@@ -1,5 +1,16 @@
 import type { Language } from './languages';
 
+export const monthlyYouCopy: Record<Language, string> = {
+  sv: 'du', en: 'you', no: 'du', da: 'du', fi: 'sinä',
+  es: 'tú', fr: 'toi', it: 'tu', de: 'du', nl: 'jij',
+  ca: 'tu', ro: 'tu', tr: 'sen', pl: 'ty', cs: 'ty',
+  sk: 'ty', sl: 'ti', hr: 'ti', hu: 'te', pt: 'tu', 'pt-BR': 'você',
+  id: 'kamu', ms: 'anda', vi: 'bạn', el: 'εσύ', ru: 'вы', uk: 'ви',
+  ja: 'あなた', ko: '나', th: 'คุณ', hi: 'आप', bn: 'আপনি', gu: 'તમે',
+  kn: 'ನೀವು', ml: 'നിങ്ങൾ', mr: 'तुम्ही', or: 'ଆପଣ', pa: 'ਤੁਸੀਂ',
+  ta: 'நீங்கள்', te: 'మీరు',
+};
+
 // Previous month, next month, empty friends leaderboard.
 export const monthlyFeatureCopy: Record<Language, readonly [string, string, string]> = {
   sv: ['Föregående månad', 'Nästa månad', 'Inga vänner har spelat den här månaden ännu.'],

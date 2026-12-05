@@ -1,7 +1,13 @@
 import {describe,it,expect} from 'vitest';
-import {MONTHLY_MINIMUM,monthlyRounds,previousMonth,currentMonth,canViewPreviousMonth} from './monthly';
+import {MONTHLY_MINIMUM,monthlyRounds,previousMonth,currentMonth,canViewPreviousMonth,isOwnMonthlyEntry} from './monthly';
 import {emptySave} from '../ord/engine';
 describe('monthly ranking',()=>{
+  it('marks only the caller’s own entry, never another player with the same name or place',()=>{
+    const entry = {name:'Simon',country:'SE',played:3,average:0,place:2};
+    expect(isOwnMonthlyEntry({...entry,self:true})).toBe(true);
+    expect(isOwnMonthlyEntry({...entry,self:false})).toBe(false);
+    expect(isOwnMonthlyEntry(entry)).toBe(false);
+  });
   it('qualifies from one completed word without the former 30-word threshold',()=>expect(MONTHLY_MINIMUM).toBe(1));
   it('selects only the current game month',()=>{expect(currentMonth('2026-11-16')).toBe('2026-11');expect(currentMonth('2026-12-01')).toBe('2026-12');});
   it('retains the previous month across year boundaries',()=>expect(previousMonth('2027-01')).toBe('2026-12'));

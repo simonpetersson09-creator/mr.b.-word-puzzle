@@ -10,6 +10,8 @@ export const MONTHLY_MINIMUM = 1;
 export type MonthlyScope = 'world' | 'friends';
 export interface MonthlyEntry { name:string;country?:string;played:number;average:number;place:number|null;self?:boolean }
 export interface MonthlyBoard { month:string;country:string;joined:boolean;name:string;leaders:MonthlyEntry[];self:MonthlyEntry|null }
+// The caller-specific flag is authoritative; names and shared positions are not identities.
+export function isOwnMonthlyEntry(entry: MonthlyEntry) { return entry.self === true; }
 export class PlayerNameTakenError extends Error {
   constructor() { super('player name already taken'); this.name='PlayerNameTakenError'; }
 }
