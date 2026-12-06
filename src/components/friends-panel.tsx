@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Check, Search, Share2, RefreshCw, UserPlus, Users, ShieldBan, Trash2, Undo2 } from 'lucide-react';
+import { Check, Copy, Pencil, Search, Share2, RefreshCw, UserPlus, Users, ShieldBan, Trash2, Undo2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { GameDialog } from './ui/game-dialog';
 import { FriendResults } from './friend-results';
 import { useTranslation } from '@/lib/i18n';
-import { cachedFriends, canSendFriendInvitation, friendsAction, shareFriendCode, validFriendName, type FriendAction, type FriendsState } from '@/lib/friends';
+import { cachedFriends, canSendFriendInvitation, copyFriendCode, friendsAction, shareFriendCode, validFriendName, type FriendAction, type FriendsState } from '@/lib/friends';
 import {friendCopy} from '@/lib/i18n/friends-copy';
 import {t} from '@/lib/i18n';
 import type { Save } from '@/lib/ord/engine';
 import { previewFriends as createPreviewFriends } from '@/lib/preview-social';
 import { searchFriends, validFriendSearch, type FriendSearchMatch } from '@/lib/friend-search';
-import { friendSearchCopy } from '@/lib/i18n/friend-search-copy';
+import { friendInviteCopy, friendSearchCopy } from '@/lib/i18n/friend-search-copy';
 
 export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;save:Save;day:string}) {
   const {language}=useTranslation();
@@ -22,6 +23,11 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
   const [busy,setBusy]=useState(false);const [error,setError]=useState(false);const [notice,setNotice]=useState('');
   const [removedPreviewFriends,setRemovedPreviewFriends]=useState<string[]>([]);
   const [inviteOpen,setInviteOpen]=useState(false);
+  const [inviteTab,setInviteTab]=useState('search');
+  const [editingName,setEditingName]=useState(false);
+  const [sentCodes,setSentCodes]=useState<string[]>([]);
+  const [codeCopied,setCodeCopied]=useState(false);
+  const [searchTab,codeTab,copyLabel,editLabel,nameLabel]=friendInviteCopy(language);
   const [searchLabel,searchHint,searchEmpty,searchFailed]=friendSearchCopy(language);
   const [query,setQuery]=useState('');
   const [matches,setMatches]=useState<FriendSearchMatch[]>([]);
@@ -32,6 +38,7 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
   useEffect(()=>{
     searchGeneration.current+=1;setMatches([]);setSearchBusy(false);setSearched(false);setSearchError(false);
   },[query,inviteOpen]);
+  useEffect(()=>{if(inviteOpen){setInviteTab('search');setEditingName(false);setCodeCopied(false);}},[inviteOpen]);
   async function search(){
     if(searchBusy||!validFriendSearch(query))return;
     const generation=++searchGeneration.current;
@@ -68,12 +75,17 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
   },[open,busy,save,day]);
   async function act(action:FriendAction,target?:string,inviteCode?:string) {
     if(busy)return;setBusy(true);setError(false);setNotice('');
-    try {const value=await friendsAction(action,{name,code:inviteCode ?? code,target,save,day});setState(value);setName(value.name);if(action==='invite'){setCode('');setNotice(text.sent);setInviteOpen(false);}}
+    try {const value=await friendsAction(action,{name,code:inviteCode ?? code,target,save,day});setState(value);setName(value.name);if(action==='invite'){setCode('');setNotice(text.sent);if(inviteCode)setSentCodes(codes=>[...codes,inviteCode]);}if(action==='name')setEditingName(false);}
     catch{setError(true);}finally{setBusy(false);}
   }
   async function share() {
     if(!state||busy)return;setBusy(true);
     try {const outcome=await shareFriendCode(`${text.share} ${state.code}`);if(outcome==='copied')setNotice(text.copied);if(outcome==='failed')setError(true);}catch{setError(true);}finally{setBusy(false);}
+  }
+  async function copyCode() {
+    if(!state||busy)return;setBusy(true);setError(false);
+    try {const outcome=await copyFriendCode(state.code);if(outcome==='copied'){setCodeCopied(true);setNotice(text.copied);}else setError(true);}
+    finally {setBusy(false);}
   }
   const accepted=state?.people.filter(p=>p.status==='accepted') ?? [];
   const pending=state?.people.filter(p=>p.status==='pending') ?? [];
@@ -92,17 +104,34 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
         {!!blocked.length&&<h3>{text.block}</h3>}{blocked.map(person=><div className="friend-row" key={person.id}><strong className="friend-details">{person.name}</strong><Button variant="ghost" disabled={busy} aria-label={`${text.unblock} ${person.name}`} title={text.unblock} onClick={()=>void act('unblock',person.id)}><Undo2 /></Button></div>)}
       </div>
     </GameDialog>
-    <GameDialog open={open&&inviteOpen} onClose={()=>setInviteOpen(false)} title={text.invite} description={text.inviteFriend} className="friends-invite-modal" overlayClassName="friends-invite-overlay">
+    <GameDialog open={open&&inviteOpen} onClose={()=>setInviteOpen(false)} title={text.inviteFriend} description={text.inviteFriend} className="friends-invite-modal" overlayClassName="friends-invite-overlay">
       <section id="friends-invite" className="friends-invite-area">
-        <h2>{text.invite}</h2>
+        <header className="friend-invite-heading"><Users aria-hidden="true" /><h2>{text.inviteFriend}</h2></header>
         {error&&<p className="privacy-error" role="alert">{text.error}</p>}
         {notice&&<p role="status">{notice}</p>}
-        <form onSubmit={e=>{e.preventDefault();void act('name');}}><label htmlFor="friend-name">{text.nickname}</label><div className="friends-input-row"><Input id="friend-name" value={name} maxLength={24} onChange={e=>setName(e.target.value)} autoComplete="nickname" /><Button type="submit" variant="secondary" disabled={busy||!validFriendName(name)} aria-label={text.saveName} title={text.saveName}><Check /></Button></div></form>
-        <form onSubmit={e=>{e.preventDefault();void search();}}><label htmlFor="friend-search">{searchLabel}</label><div className="friends-input-row"><Input id="friend-search" value={query} onChange={e=>setQuery(e.target.value)} maxLength={24} placeholder={searchHint} autoCapitalize="none" autoCorrect="off" autoComplete="off" enterKeyHint="search" /><Button type="submit" variant="secondary" disabled={busy||searchBusy||!validFriendSearch(query)} aria-label={searchLabel} title={searchLabel} aria-busy={searchBusy}>{searchBusy ? <RefreshCw className="friends-loading" /> : <Search />}</Button></div>
-          <div className="friend-search-results" aria-live="polite">{searchError&&<p className="privacy-error" role="alert">{searchFailed}</p>}{searched&&!matches.length&&<p>{searchEmpty}</p>}{matches.map(person=><div className="friend-search-match" key={person.code}><strong>{person.name}</strong><Button type="button" disabled={busy} aria-label={`${text.send} ${person.name}`} title={text.send} onClick={()=>void act('invite',undefined,person.code)}><UserPlus /></Button></div>)}</div>
-        </form>
-        <section className="friend-code-section"><span>{text.code}</span><strong>{state?.code.match(/.{1,3}/g)?.join(' ') ?? '—'}</strong><Button className="friends-invite-friend-button" disabled={busy||!state} onClick={()=>void share()}><Share2 />{text.inviteFriend}</Button></section>
-        <form onSubmit={e=>{e.preventDefault();void act('invite');}}><label htmlFor="friend-code">{text.addCode}</label><div className="friends-input-row"><Input id="friend-code" value={code} onChange={e=>setCode(e.target.value)} maxLength={16} autoCapitalize="characters" autoCorrect="off" autoComplete="off" /><Button type="submit" disabled={!canSendFriendInvitation(code,busy)} aria-label={text.send} title={text.send}><UserPlus /></Button></div></form>
+        <Tabs value={inviteTab} onValueChange={setInviteTab} className="friend-invite-tabs">
+          <TabsList className="friend-invite-tab-list" aria-label={text.inviteFriend}>
+            <TabsTrigger value="search"><Search aria-hidden="true" /><span>{searchTab}</span></TabsTrigger>
+            <TabsTrigger value="code"><Users aria-hidden="true" /><span>{codeTab}</span></TabsTrigger>
+          </TabsList>
+          <TabsContent value="search" className="friend-invite-tab-content">
+            <form onSubmit={e=>{e.preventDefault();void search();}}>
+              <label className="sr-only" htmlFor="friend-search">{searchLabel}</label>
+              <div className="friends-input-row friend-search-input"><Input id="friend-search" value={query} onChange={e=>setQuery(e.target.value)} maxLength={24} placeholder={searchHint} autoCapitalize="none" autoCorrect="off" autoComplete="off" enterKeyHint="search" /><Button type="submit" variant="ghost" disabled={busy||searchBusy||!validFriendSearch(query)} aria-label={searchLabel} title={searchLabel} aria-busy={searchBusy}>{searchBusy ? <RefreshCw className="friends-loading" /> : <Search />}</Button></div>
+              <div className="friend-search-results" aria-live="polite">{searchError&&<p className="privacy-error" role="alert">{searchFailed}</p>}{searched&&!matches.length&&<p>{searchEmpty}</p>}{matches.map(person=>{
+                const sent=sentCodes.includes(person.code);
+                return <div className="friend-search-match" key={person.code}><span className="friend-search-avatar" aria-hidden="true">{Array.from(person.name)[0]}</span><strong>{person.name}</strong>{sent?<span className="friend-invite-sent"><Check aria-hidden="true" /><span>{text.sent}</span></span>:<Button type="button" variant="outline" disabled={busy} aria-label={`${text.send} ${person.name}`} title={text.send} onClick={()=>void act('invite',undefined,person.code)}><UserPlus /></Button>}</div>;
+              })}</div>
+            </form>
+          </TabsContent>
+          <TabsContent value="code" className="friend-invite-tab-content">
+            <form onSubmit={e=>{e.preventDefault();void act('invite');}}><label htmlFor="friend-code">{text.addCode}</label><div className="friends-input-row"><Input id="friend-code" value={code} onChange={e=>setCode(e.target.value)} placeholder="ABC 123" maxLength={16} autoCapitalize="characters" autoCorrect="off" autoComplete="off" enterKeyHint="send" /><Button type="submit" variant="outline" disabled={!canSendFriendInvitation(code,busy)} aria-label={text.send} title={text.send}><UserPlus /></Button></div></form>
+          </TabsContent>
+        </Tabs>
+        <section className="friend-code-section"><div><span>{text.code}</span><strong>{state?.code.match(/.{1,3}/g)?.join(' ') ?? '—'}</strong></div><div className="friend-code-actions"><Button variant="outline" disabled={busy||!state} onClick={()=>void copyCode()} aria-label={copyLabel} title={copyLabel}>{codeCopied?<Check />:<Copy />}</Button><Button variant="outline" disabled={busy||!state} onClick={()=>void share()} aria-label={text.inviteFriend} title={text.inviteFriend}><Share2 /></Button></div></section>
+        <section className="friend-name-section">
+          {editingName?<form onSubmit={e=>{e.preventDefault();void act('name');}}><label htmlFor="friend-name">{nameLabel}</label><div className="friends-input-row"><Input id="friend-name" value={name} maxLength={24} onChange={e=>setName(e.target.value)} autoComplete="nickname" autoFocus /><Button type="submit" variant="outline" disabled={busy||!validFriendName(name)} aria-label={text.saveName} title={text.saveName}><Check /></Button><Button type="button" variant="ghost" aria-label={t('close')} title={t('close')} onClick={()=>{setName(state?.name??'');setEditingName(false);}}><Undo2 /></Button></div></form>:<><div><span>{nameLabel}</span><strong>{state?.name||'—'}</strong></div><Button variant="ghost" disabled={busy||!state} aria-label={editLabel} title={editLabel} onClick={()=>setEditingName(true)}><Pencil /></Button></>}
+        </section>
       </section>
     </GameDialog>
   </>;

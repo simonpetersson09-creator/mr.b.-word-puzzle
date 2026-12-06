@@ -72,3 +72,13 @@ export async function shareFriendCode(text: string) {
   }
   return deliverResult(text,{share:typeof navigator.share==='function' ? async text => {await navigator.share({title:'Mr.B. Word Puzzle',text});} : undefined,copy:text=>navigator.clipboard.writeText(text)});
 }
+export async function copyFriendCode(code: string) {
+  try {
+    const text = normalizeFriendCode(code);
+    if (Capacitor.isNativePlatform()) {
+      const { Clipboard } = await import('@capacitor/clipboard');
+      return deliverResult(text, {copy: async value => {await Clipboard.write({string:value});}});
+    }
+    return deliverResult(text, {copy: value => navigator.clipboard.writeText(value)});
+  } catch { return 'failed' as const; }
+}
