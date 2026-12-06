@@ -1,4 +1,4 @@
-import { Check, CheckCheck, Clock3, ShieldBan, Trash2, Trophy, X, MoreHorizontal } from 'lucide-react';
+import { CheckCheck, Clock3, ShieldBan, Trash2, Trophy, MoreHorizontal } from 'lucide-react';
 import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 import {friendCopy} from '@/lib/i18n/friends-copy';
@@ -22,8 +22,8 @@ export function FriendResults({person,day,language,busy,onRemove,onBlock,test=fa
     </div>
     <div className="friend-results-grid">{today.results.map((result,slot)=><div key={slot} className={`friend-result ${result ? result.won?'won':'lost':'waiting'}`}>
       <span className="friend-result-label">{t('word')} {slot+1}</span>
-      <div className="friend-result-value">{result ? <>{result.won?<Check />:<X />}<strong>{result.won?`${result.attempts}/6`:'6/6'}</strong></> : <strong>—</strong>}</div>
-      <span className="friend-result-score">{result ? `${result.score>0?'+':''}${result.score} ${text.points}` : today.current&&slot<today.completed?text.completed:text.incomplete}</span>
+      <div className="friend-result-value">{result ? <strong>{`${result.score>0?'+':''}${result.score}`}</strong> : <strong>—</strong>}</div>
+      <span className="friend-result-dots" aria-label={result?(result.won?`${result.attempts}/6`:'6/6'):today.current&&slot<today.completed?text.completed:text.incomplete}>{Array.from({length:6},(_,i)=><i key={i} className={result&&i<result.attempts?'on':''} />)}</span>
     </div>)}</div>
     {today.complete && today.results.every(result=>result!==null)&&<div className="friend-day-total"><Trophy /><span>{text.total}</span><strong>{(()=>{const sum=today.results.reduce((total,result)=>total+(result?.score??0),0);return `${sum>0?'+':''}${sum}`;})()}</strong></div>}
     {!today.current&&person.day&&<p className="friend-last-update">{text.lastDay}: {person.day}</p>}

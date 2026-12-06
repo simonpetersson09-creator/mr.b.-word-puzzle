@@ -718,3 +718,20 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .place-notice-body h2 { margin: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
 .place-notice-actions { display: flex; width: 100%; gap: 12px; margin-top: 8px; }
 .place-notice-actions button { flex: 1; min-height: 44px; }
+
+/* Vännersidan: sammanfattning, inbjudningskort, resultatbrickor med försöksprickar */
+.friends-summary { display: flex; gap: 6px; flex-wrap: wrap; }
+.friends-summary span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--secondary); border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground); }
+.friends-summary span.done { color: var(--correct); }
+.friends-summary svg { width: 12px; height: 12px; }
+.friend-invite-card { display: flex; align-items: center; gap: 6px; margin: 10px 0; padding: 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); }
+.friend-invite-card.incoming { border-color: color-mix(in srgb,var(--primary) 70%,transparent); box-shadow: var(--shadow); }
+.friend-invite-card button { height: 38px; flex-shrink: 0; padding: 0 8px; }
+.friend-invite-card .friend-accept { background: var(--primary); color: var(--primary-foreground); font-weight: 700; font-size: 12px; }
+.friend-invite-card .friend-accept svg { width: 14px; height: 14px; }
+.friend-result-value strong { font-size: 21px; }
+.friend-result-dots { display: flex; justify-content: center; gap: 3px; margin-top: 2px; }
+.friend-result-dots i { width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb,var(--muted-foreground) 30%,transparent); }
+.friend-result.won .friend-result-dots i.on { background: var(--correct); }
+.friend-result.lost .friend-result-dots i.on { background: var(--key-wrong-ink); }
+.friends-page-code { margin-top: 16px; }
