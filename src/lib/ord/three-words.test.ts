@@ -1,7 +1,28 @@
 import {describe,it,expect,beforeEach} from 'vitest';
 import {activeSlot,DAILY_WORDS,completedDailyWords,emptySave,gameDate,newRound,roundKey,statistics,submitGuess,type Round} from './engine';
 import {loadSave,mergeRound,persistSave,SAVE_KEY} from './storage';
+import {handicap,statisticsHandicaps} from './handicap';
+import {monthlyRounds} from '../ranking/monthly';
 describe('Three daily words',()=>{
+ it('keeps monthly uploads and HCP consistent with three saved mixed results across restart',()=>{
+  const day='2026-12-06';
+  let save=emptySave();
+  const rounds:Round[]=[
+   {date:'2026-11-30',answer:'KANEL',guesses:['KANEL']},
+   {date:day,answer:'KANEL',guesses:['TIGER','BLIND','KANEL']},
+   {date:day,slot:1,answer:'KANEL',guesses:Array<string>(6).fill('TIGER')},
+   {date:day,slot:2,answer:'KANEL',guesses:['KANEL']},
+  ];
+  for(const round of rounds)save=mergeRound(save,round);
+  persistSave(save);save=loadSave();
+  expect(completedDailyWords(save.rounds,day)).toBe(3);
+  expect(statistics(save.rounds,day)).toMatchObject({played:4,wins:3,percentage:75,longest:1});
+  expect(statisticsHandicaps(save.rounds,day)).toEqual({allTime:-1,month:-1/3});
+  expect(handicap(save.rounds,day)).toEqual({count:4,value:-1});
+  const uploaded=monthlyRounds(save,day).filter(round=>round.day.startsWith('2026-12'));
+  expect(uploaded).toEqual([{day,slot:0,score:-1},{day,slot:1,score:3},{day,slot:2,score:-3}]);
+  expect(uploaded.reduce((sum,round)=>sum+round.score,0)/uploaded.length).toBe(-1/3);
+ });
  it.each([0,1,2,3])('counts %i completed daily slots, including losses but not unfinished words or other dates', count=>{
   const date='2026-12-06';
   const rounds:Record<string,Round>={

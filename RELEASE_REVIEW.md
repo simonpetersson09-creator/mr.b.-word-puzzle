@@ -1,4 +1,15 @@
-# Mr.B. Word Puzzle – releasegranskning 2026-11-12
+# Mr.B. Word Puzzle – releasegranskning
+
+## Genomgång 6 december 2026
+- Samtliga 293 befintliga tester godkända vid full omkörning. Ett iOS-integritetstest misslyckades i första fullkörningen men passerade separat och vid nästa fullkörning; inget reproducerbart appfel påvisat.
+- Databaskontroll av riktiga appresultat: inga dubbla dagsord, inga dagar över tre ord, inga ogiltiga poäng/ordplatser och inga dubbla aktiva normaliserade spelarnamn. Kontrollen ändrade inga data.
+- Aktiv SQL för världen och accepterade vänner räknar avslutade ord inom vald månad och dagens antal från begärt speldatum; endast iOS/Android ingår. Medelpoäng och delade placeringar kontrollerade mot riktiga decemberresultat.
+- Tre ord spelade genom gränssnittet på 393×706: tre, två och två försök ger −1, −2, −2 och snitt −1,67; statistik visar 3 spelade ord, 100 % vinster och 1 dag i svit. Ofärdigt ord återupptaget efter omladdning; alla tre resultat och båda HCP-värdena bevarade efter ytterligare omladdning. Ingen Nästa ord-knapp efter tredje ordet och inga webbläsarkörfel.
+- Kortet, filter/laddknapp och månadsraden har samma kanter och bredd, 353 px på 393 px-skärmen. Världen, vänner och november/december kontrollerade; dagens kolumn döljs i november och visas i december. Listans visuella kontroll använder uttryckligen förhandsvisningens exempeldata, inte verklig native-överföring.
+- Ett kompletterande regressionstest jämför sparade blandade vinst-/förlustresultat, dagsantal, all-time/glidande HCP och månadsöverföringens poäng efter omstart. Slutlig fullkörning: 294 tester i 53 testfiler godkända.
+- Ingen poängregel, databas eller spelarhistorik ändrad. Riktiga annonser, UMP/ATT, native-sparning och uppdatering av installerad app kräver fortfarande kontroll på fysisk iPhone/Android; språkgranskningens tidigare begränsningar kvarstår.
+
+## Ursprunglig genomgång 12 november 2026
 
 ## Genomfört och verifierat
 - Annonsförsök efter vart och ett av dagens tre ord med separata nycklar; nästa ord väntar på annonsens stängning. Återupptagna ofärdiga ord kan förladdas igen. Verifierat med testadapter, inte riktiga annonser.

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Genomgång 6 december: 294 tester godkända; verkliga månadsresultat utan dubletter/ogiltiga poäng, dagsantal 0–3 och aktiva namn unika. Tre ord och omstart verifierade med rätt statistik/HCP; kort, knapprad och månadsrad har samma bredd. Native-annonser, UMP/ATT, sparning och appuppdatering återstår på fysisk telefon; inga spelregler eller spelarresultat ändrade. Dokumenterat i RELEASE_REVIEW.md.
 - [x] Dagens avslutade ord per spelare som egen kolumn i månadens världstoppen och vänlista; antalet räknas ur sparade dagresultat i databasen och visas bara för pågående månad. 293 tester godkända; värld/vänner och månadsbyte verifierade på 390×844 utan att kolumnen syns för förra månaden. Ny appversion krävs.
 - [x] Visa dagens avslutade ord (0/3–3/3) i månadslistan och förtydliga månadsantalet på alla språk; 17 tester godkända och ett spelat ord verifierat i värld/vänner samt vid månadsbyte på 393×706. Ny appversion krävs.
 - [x] Visa dagens antal avslutade ord som 0/3–3/3 i dagens ordkort; månadens lista räknar ord under vald månad.
