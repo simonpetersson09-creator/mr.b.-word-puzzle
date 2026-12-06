@@ -263,9 +263,9 @@ function Index() {
     <div className={`app-screen ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
       <header className="app-header"><nav className="header-tools header-tools-left" aria-label={t('rules')}>
         <Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={t('rules')} title={t('rules')} onClick={() => setPanel('rules')}><CircleHelp /></Button>
-        <Button className="tool-button labeled-tool" variant="ghost" disabled={reveal.row!==null || !ready} aria-label={friendCopy(language).friends} title={friendCopy(language).friends} onClick={()=>setFriendsOpen(true)}><Users /><span>{friendCopy(language).friends}</span></Button>
+        <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || !ready} aria-label={friendCopy(language).friends} title={friendCopy(language).friends} onClick={()=>setFriendsOpen(true)}><Users /></Button><span className="tool-label">{friendCopy(language).friends}</span></span>
       </nav><div className="brand"><div className="brand-label"><h1>Mr.B. Word Puzzle</h1><small>{`${t('word')} ${slot+1}/${DAILY_WORDS} · ${formatted}`}</small></div></div><nav className="header-tools header-tools-right" aria-label={t('settings')}>
-        <Button className="tool-button labeled-tool" variant="ghost" disabled={reveal.row!==null} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => setPanel('stats')}><ChartNoAxesColumnIncreasing /><span>{gameStatsLabel[language]}</span></Button>
+        <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>
         <Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={t('settings')} title={t('settings')} onClick={() => setPanel('settings')}><Settings /></Button>
       </nav></header>
       <main className="game">

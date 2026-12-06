@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Spelknapparna åter till samma storlek som innan (36×36, 44×44 på stor skärm) med Vänner/Statistik som små etiketter under ikonerna; utan krock med titeln vid 320×568, 360×640, 393×706, 414×896 och 1280×1800 även med längst översättningar. Ny appversion krävs.
 - [x] Förklarande text under vänsökningen på alla 40 språk och synliga knappnamn Vänner/Statistik på spelsidan; verifierat vid 360×640, 393×706 och 1280×1800 utan textspill. Båda knapparna öppnar rätt sida; fem regressionstester godkända. Ny appversion krävs.
 - [x] Gemensamt sparat spelarnamn i Lägg till vän och Inställningar samt tydlig gul sökknapp till höger om namnfältet; 13 tester godkända, riktig sökträff och namnbyte åt båda håll samt omladdning verifierade. Ny appversion krävs.
 - [x] Vännersidans utseende enligt förslagsbilden vannersida-forslag.png: sammanfattningsrad, inbjudningskort med godkänn/avböj, vänner med tre resultbrickor och försöksprickar samt vänkod längst ner. Väntar på godkännande.
