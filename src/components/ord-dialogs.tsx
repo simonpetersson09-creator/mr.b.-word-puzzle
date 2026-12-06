@@ -21,7 +21,7 @@ import { wordPacks } from '@/lib/ord/words/localized';
 import { dailyAds, getAdConsentChoices, initializeAds, nativeAdsEnabled, needsAdPrivacyOptions, showAdPrivacyOptions } from '@/lib/native/interstitial';
 import { readAdConsentChoices } from '@/lib/native/ad-consent';
 import { feedback } from '@/lib/native/feedback';
-import { dailyHandicapChange, golfName, statisticsHandicaps, wordScore } from '@/lib/ord/handicap';
+import { golfName, statisticsHandicaps, wordScore } from '@/lib/ord/handicap';
 import { statisticsCopy } from '@/lib/i18n/statistics-copy';
 import { Capacitor } from '@capacitor/core';
 import { previewCompletedRounds, previewCountryRank } from '@/lib/preview-social';
@@ -124,7 +124,6 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
   const today = Array.from({length: DAILY_WORDS}, (_, i) => save.rounds[roundKey(round.date, i)]);
   const todayCount = completedDailyWords(statsRounds, round.date);
   const dailyResults = Array.from({length: DAILY_WORDS}, (_, i) => statsRounds[roundKey(round.date, i)]);
-  const hcpChange = dailyHandicapChange(statsRounds, round.date);
   const scoreNumber = (score: number) => score < 0 ? `−${Math.abs(score)}` : score > 0 ? `+${score}` : '0';
   const done = isFinished(round), started=Object.values(save.rounds).some(r=>r.date===round.date && r.guesses.length>0);
   const openingState = welcomeState(save,round);
@@ -184,7 +183,6 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
             </div>;
           })}
         </div>
-        <div className="today-hcp-change"><span>{allTimeHcpLabel}</span><strong>{hcpChange.before === null ? '—' : hcpNumber.format(hcpChange.before)} → {hcpChange.after === null ? '—' : hcpNumber.format(hcpChange.after)}{hcpChange.delta !== null && <em className={hcpChange.delta < 0 ? 'improved' : hcpChange.delta > 0 ? 'worsened' : ''}> ({hcpNumber.format(hcpChange.delta)})</em>}</strong></div>
       </div>
       {(previewStats || (done && dailyDone)) && <p className="next-puzzle">{t('next')}</p>}
       </>}
