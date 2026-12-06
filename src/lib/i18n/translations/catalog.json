@@ -116,7 +116,10 @@
     "typeWord": "Enter your word",
     "adPrivacyFailed": "Could not open your consent choices. Try again.",
     "adPrivacyUnknown": "Saved consent choices are not available.",
-    "privacyPolicy": "Privacy policy"
+    "privacyPolicy": "Privacy policy",
+    "betterThanMonth": "Better than {pct}% this month",
+    "countryMonth": "Monthly HCP · {country}",
+    "noComparison": "No comparison yet"
   },
   "no": {
     "settings": "Innstillinger",
@@ -214,7 +217,10 @@
     "typeWord": "Skriv inn ordet ditt",
     "adPrivacyFailed": "Kunne ikke åpne samtykkevalgene dine. Prøv igjen.",
     "adPrivacyUnknown": "Lagrede samtykkevalg er ikke tilgjengelige.",
-    "privacyPolicy": "Personvernerklæring"
+    "privacyPolicy": "Personvernerklæring",
+    "betterThanMonth": "Bedre enn {pct} % denne måneden",
+    "countryMonth": "Månedlig HCP · {country}",
+    "noComparison": "Ingen sammenligning ennå"
   },
   "da": {
     "settings": "Indstillinger",
@@ -312,7 +318,10 @@
     "typeWord": "Indtast dit ord",
     "adPrivacyFailed": "Kunne ikke åbne dine samtykkevalg. Prøv igen.",
     "adPrivacyUnknown": "Gemte samtykkevalg er ikke tilgængelige.",
-    "privacyPolicy": "Privatlivspolitik"
+    "privacyPolicy": "Privatlivspolitik",
+    "betterThanMonth": "Bedre end {pct}% denne måned",
+    "countryMonth": "Månedlig HCP · {country}",
+    "noComparison": "Ingen sammenligning endnu"
   },
   "fi": {
     "settings": "Asetukset",
@@ -410,7 +419,10 @@
     "typeWord": "Syötä sana",
     "adPrivacyFailed": "Suostumusvalintoja ei voitu avata. Yritä uudelleen.",
     "adPrivacyUnknown": "Tallennetut suostumusvalinnat eivät ole saatavilla.",
-    "privacyPolicy": "Tietosuojakäytäntö"
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "betterThanMonth": "Parempi kuin {pct} % tässä kuussa",
+    "countryMonth": "Kuukauden HCP · {country}",
+    "noComparison": "Ei vertailua vielä"
   },
   "es": {
     "settings": "Ajustes",
@@ -508,7 +520,10 @@
     "typeWord": "Introduce tu palabra",
     "adPrivacyFailed": "No se han podido abrir tus opciones de consentimiento. Inténtalo de nuevo.",
     "adPrivacyUnknown": "Las opciones de consentimiento guardadas no están disponibles.",
-    "privacyPolicy": "Política de privacidad"
+    "privacyPolicy": "Política de privacidad",
+    "betterThanMonth": "Mejor que el {pct}% este mes",
+    "countryMonth": "HCP mensual · {country}",
+    "noComparison": "Aún no hay comparación"
   },
   "fr": {
     "settings": "Paramètres",
@@ -606,7 +621,10 @@
     "typeWord": "Saisissez votre mot",
     "adPrivacyFailed": "Impossible d’ouvrir vos choix de consentement. Réessayez.",
     "adPrivacyUnknown": "Les choix de consentement enregistrés ne sont pas disponibles.",
-    "privacyPolicy": "Politique de confidentialité"
+    "privacyPolicy": "Politique de confidentialité",
+    "betterThanMonth": "Mieux que {pct} % ce mois-ci",
+    "countryMonth": "HCP mensuel · {country}",
+    "noComparison": "Pas encore de comparaison"
   },
   "it": {
     "settings": "Impostazioni",
@@ -704,7 +722,10 @@
     "typeWord": "Inserisci la tua parola",
     "adPrivacyFailed": "Impossibile aprire le preferenze di consenso. Riprova.",
     "adPrivacyUnknown": "Le preferenze di consenso salvate non sono disponibili.",
-    "privacyPolicy": "Informativa sulla privacy"
+    "privacyPolicy": "Informativa sulla privacy",
+    "betterThanMonth": "Meglio del {pct}% questo mese",
+    "countryMonth": "HCP mensile · {country}",
+    "noComparison": "Nessun confronto ancora"
   },
   "de": {
     "settings": "Einstellungen",
@@ -802,7 +823,10 @@
     "typeWord": "Gib dein Wort ein",
     "adPrivacyFailed": "Deine Einwilligungseinstellungen konnten nicht geöffnet werden. Versuche es erneut.",
     "adPrivacyUnknown": "Gespeicherte Einwilligungseinstellungen sind nicht verfügbar.",
-    "privacyPolicy": "Datenschutzerklärung"
+    "privacyPolicy": "Datenschutzerklärung",
+    "betterThanMonth": "Besser als {pct}% diesen Monat",
+    "countryMonth": "Monatliches HCP · {country}",
+    "noComparison": "Noch kein Vergleich"
   },
   "nl": {
     "settings": "Instellingen",
@@ -900,7 +924,10 @@
     "typeWord": "Voer je woord in",
     "adPrivacyFailed": "Je toestemmingskeuzes konden niet worden geopend. Probeer het opnieuw.",
     "adPrivacyUnknown": "Opgeslagen toestemmingskeuzes zijn niet beschikbaar.",
-    "privacyPolicy": "Privacybeleid"
+    "privacyPolicy": "Privacybeleid",
+    "betterThanMonth": "Beter dan {pct}% deze maand",
+    "countryMonth": "Maandelijks HCP · {country}",
+    "noComparison": "Nog geen vergelijking"
   },
   "ca": {
     "settings": "Configuració",
@@ -998,7 +1025,10 @@
     "typeWord": "Introdueix la teva paraula",
     "adPrivacyFailed": "No s’han pogut obrir les opcions de consentiment. Torna-ho a provar.",
     "adPrivacyUnknown": "Les opcions de consentiment desades no estan disponibles.",
-    "privacyPolicy": "Política de privadesa"
+    "privacyPolicy": "Política de privadesa",
+    "betterThanMonth": "Millor que el {pct}% aquest mes",
+    "countryMonth": "HCP mensual · {country}",
+    "noComparison": "Encara no hi ha comparació"
   },
   "ro": {
     "settings": "Setări",
@@ -1096,7 +1126,10 @@
     "typeWord": "Introdu cuvântul tău",
     "adPrivacyFailed": "Nu s-au putut deschide opțiunile de consimțământ. Încearcă din nou.",
     "adPrivacyUnknown": "Opțiunile de consimțământ salvate nu sunt disponibile.",
-    "privacyPolicy": "Politica de confidențialitate"
+    "privacyPolicy": "Politica de confidențialitate",
+    "betterThanMonth": "Mai bine decât {pct}% în această lună",
+    "countryMonth": "HCP lunar · {country}",
+    "noComparison": "Nicio comparare încă"
   },
   "tr": {
     "settings": "Ayarlar",
@@ -1194,7 +1227,10 @@
     "typeWord": "Kelimeni gir",
     "adPrivacyFailed": "İzin tercihlerin açılamadı. Tekrar dene.",
     "adPrivacyUnknown": "Kayıtlı izin tercihlerine ulaşılamıyor.",
-    "privacyPolicy": "Gizlilik politikası"
+    "privacyPolicy": "Gizlilik politikası",
+    "betterThanMonth": "Bu ay %{pct} oranından daha iyisin",
+    "countryMonth": "Aylık HCP · {country}",
+    "noComparison": "Henüz karşılaştırma yok"
   },
   "pl": {
     "settings": "Ustawienia",
@@ -1292,7 +1328,10 @@
     "typeWord": "Wpisz słowo",
     "adPrivacyFailed": "Nie udało się otworzyć ustawień zgód. Spróbuj ponownie.",
     "adPrivacyUnknown": "Zapisane ustawienia zgód są niedostępne.",
-    "privacyPolicy": "Polityka prywatności"
+    "privacyPolicy": "Polityka prywatności",
+    "betterThanMonth": "Lepiej niż {pct}% w tym miesiącu",
+    "countryMonth": "Miesięczne HCP · {country}",
+    "noComparison": "Brak porównania"
   },
   "cs": {
     "settings": "Nastavení",
@@ -1390,7 +1429,10 @@
     "typeWord": "Zadejte slovo",
     "adPrivacyFailed": "Nastavení souhlasu se nepodařilo otevřít. Zkuste to znovu.",
     "adPrivacyUnknown": "Uložené nastavení souhlasu není k dispozici.",
-    "privacyPolicy": "Zásady ochrany osobních údajů"
+    "privacyPolicy": "Zásady ochrany osobních údajů",
+    "betterThanMonth": "Lepší než {pct} % tento měsíc",
+    "countryMonth": "Měsíční HCP · {country}",
+    "noComparison": "Zatím žádné srovnání"
   },
   "sk": {
     "settings": "Nastavenia",
@@ -1488,7 +1530,10 @@
     "typeWord": "Zadaj slovo",
     "adPrivacyFailed": "Nastavenia súhlasu sa nepodarilo otvoriť. Skús to znova.",
     "adPrivacyUnknown": "Uložené nastavenia súhlasu nie sú dostupné.",
-    "privacyPolicy": "Zásady ochrany súkromia"
+    "privacyPolicy": "Zásady ochrany súkromia",
+    "betterThanMonth": "Lepšie než {pct} % tento mesiac",
+    "countryMonth": "Mesačné HCP · {country}",
+    "noComparison": "Zatiaľ žiadne porovnanie"
   },
   "sl": {
     "settings": "Nastavitve",
@@ -1586,7 +1631,10 @@
     "typeWord": "Vnesite besedo",
     "adPrivacyFailed": "Nastavitev soglasja ni bilo mogoče odpreti. Poskusite znova.",
     "adPrivacyUnknown": "Shranjene nastavitve soglasja niso na voljo.",
-    "privacyPolicy": "Pravilnik o zasebnosti"
+    "privacyPolicy": "Pravilnik o zasebnosti",
+    "betterThanMonth": "Bolje kot {pct} % ta mesec",
+    "countryMonth": "Mesečni HCP · {country}",
+    "noComparison": "Še ni primerjave"
   },
   "hr": {
     "settings": "Postavke",
@@ -1684,7 +1732,10 @@
     "typeWord": "Unesite riječ",
     "adPrivacyFailed": "Nije moguće otvoriti vaše postavke privole. Pokušajte ponovno.",
     "adPrivacyUnknown": "Spremljene postavke privole nisu dostupne.",
-    "privacyPolicy": "Pravila o privatnosti"
+    "privacyPolicy": "Pravila o privatnosti",
+    "betterThanMonth": "Bolji od {pct}% ovog mjeseca",
+    "countryMonth": "Mjesečni HCP · {country}",
+    "noComparison": "Još nema usporedbe"
   },
   "hu": {
     "settings": "Beállítások",
@@ -1782,7 +1833,10 @@
     "typeWord": "Írd be a tipped",
     "adPrivacyFailed": "Nem sikerült megnyitni a hozzájárulási beállításokat. Próbáld újra.",
     "adPrivacyUnknown": "A mentett hozzájárulási beállítások nem érhetők el.",
-    "privacyPolicy": "Adatvédelmi irányelvek"
+    "privacyPolicy": "Adatvédelmi irányelvek",
+    "betterThanMonth": "A játékosok {pct}%-ánál jobb ebben a hónapban",
+    "countryMonth": "Havi HCP · {country}",
+    "noComparison": "Még nincs összehasonlítás"
   },
   "pt": {
     "settings": "Definições",
@@ -1880,7 +1934,10 @@
     "typeWord": "Introduz a tua palavra",
     "adPrivacyFailed": "Não foi possível abrir as tuas opções de consentimento. Tenta novamente.",
     "adPrivacyUnknown": "As opções de consentimento guardadas não estão disponíveis.",
-    "privacyPolicy": "Política de privacidade"
+    "privacyPolicy": "Política de privacidade",
+    "betterThanMonth": "Melhor do que {pct}% este mês",
+    "countryMonth": "HCP mensal · {country}",
+    "noComparison": "Ainda sem comparação"
   },
   "pt-BR": {
     "settings": "Ajustes",
@@ -1978,7 +2035,10 @@
     "adPrivacyWeb": "Veja e altere suas escolhas de anúncios no app para iPhone ou Android. O formulário de consentimento do Google não está disponível nesta prévia na web.",
     "adPrivacyFailed": "Não foi possível abrir suas escolhas de consentimento. Tente novamente.",
     "adPrivacyUnknown": "As escolhas de consentimento salvas não estão disponíveis.",
-    "privacyPolicy": "Política de privacidade"
+    "privacyPolicy": "Política de privacidade",
+    "betterThanMonth": "Melhor que {pct}% este mês",
+    "countryMonth": "HCP mensal · {country}",
+    "noComparison": "Ainda sem comparação"
   },
   "id": {
     "settings": "Pengaturan",
@@ -2076,7 +2136,10 @@
     "typeWord": "Masukkan katamu",
     "adPrivacyFailed": "Tidak dapat membuka pilihan persetujuanmu. Coba lagi.",
     "adPrivacyUnknown": "Pilihan persetujuan yang tersimpan tidak tersedia.",
-    "privacyPolicy": "Kebijakan privasi"
+    "privacyPolicy": "Kebijakan privasi",
+    "betterThanMonth": "Lebih baik dari {pct}% bulan ini",
+    "countryMonth": "HCP bulanan · {country}",
+    "noComparison": "Belum ada perbandingan"
   },
   "ms": {
     "settings": "Tetapan",
@@ -2174,7 +2237,10 @@
     "typeWord": "Masukkan perkataan anda",
     "adPrivacyFailed": "Tidak dapat membuka pilihan persetujuan anda. Cuba lagi.",
     "adPrivacyUnknown": "Pilihan persetujuan yang disimpan tidak tersedia.",
-    "privacyPolicy": "Dasar privasi"
+    "privacyPolicy": "Dasar privasi",
+    "betterThanMonth": "Lebih baik daripada {pct}% bulan ini",
+    "countryMonth": "HCP bulanan · {country}",
+    "noComparison": "Tiada perbandingan lagi"
   },
   "vi": {
     "settings": "Cài đặt",
@@ -2272,7 +2338,10 @@
     "typeWord": "Nhập từ bạn đoán",
     "adPrivacyFailed": "Không thể mở các lựa chọn về sự đồng ý của bạn. Hãy thử lại.",
     "adPrivacyUnknown": "Không có sẵn các lựa chọn về sự đồng ý đã lưu.",
-    "privacyPolicy": "Chính sách quyền riêng tư"
+    "privacyPolicy": "Chính sách quyền riêng tư",
+    "betterThanMonth": "Giỏi hơn {pct}% tháng này",
+    "countryMonth": "HCP hàng tháng · {country}",
+    "noComparison": "Chưa có so sánh"
   },
   "el": {
     "settings": "Ρυθμίσεις",
@@ -2370,7 +2439,10 @@
     "typeWord": "Γράψε τη λέξη σου",
     "adPrivacyFailed": "Δεν ήταν δυνατό το άνοιγμα των επιλογών συγκατάθεσης. Δοκίμασε ξανά.",
     "adPrivacyUnknown": "Οι αποθηκευμένες επιλογές συγκατάθεσης δεν είναι διαθέσιμες.",
-    "privacyPolicy": "Πολιτική απορρήτου"
+    "privacyPolicy": "Πολιτική απορρήτου",
+    "betterThanMonth": "Καλύτερα από το {pct}% αυτόν τον μήνα",
+    "countryMonth": "Μηνιαίο HCP · {country}",
+    "noComparison": "Δεν υπάρχει σύγκριση ακόμα"
   },
   "ru": {
     "settings": "Настройки",
@@ -2468,7 +2540,10 @@
     "typeWord": "Введите слово",
     "adPrivacyFailed": "Не удалось открыть настройки согласия. Попробуйте ещё раз.",
     "adPrivacyUnknown": "Сохранённые настройки согласия недоступны.",
-    "privacyPolicy": "Политика конфиденциальности"
+    "privacyPolicy": "Политика конфиденциальности",
+    "betterThanMonth": "Лучше, чем {pct}% в этом месяце",
+    "countryMonth": "Ежемесячный HCP · {country}",
+    "noComparison": "Сравнения пока нет"
   },
   "uk": {
     "settings": "Налаштування",
@@ -2566,7 +2641,10 @@
     "typeWord": "Введіть слово",
     "adPrivacyFailed": "Не вдалося відкрити налаштування згоди. Спробуйте ще раз.",
     "adPrivacyUnknown": "Збережені налаштування згоди недоступні.",
-    "privacyPolicy": "Політика конфіденційності"
+    "privacyPolicy": "Політика конфіденційності",
+    "betterThanMonth": "Краще за {pct}% цього місяця",
+    "countryMonth": "Місячний HCP · {country}",
+    "noComparison": "Порівняння поки немає"
   },
   "ja": {
     "settings": "設定",
@@ -2664,7 +2742,10 @@
     "typeWord": "単語を入力",
     "adPrivacyFailed": "同意設定を開けませんでした。もう一度お試しください。",
     "adPrivacyUnknown": "保存された同意設定を利用できません。",
-    "privacyPolicy": "プライバシーポリシー"
+    "privacyPolicy": "プライバシーポリシー",
+    "betterThanMonth": "今月、{pct}%のプレイヤーを上回っています",
+    "countryMonth": "今月のHCP · {country}",
+    "noComparison": "まだ比較できません"
   },
   "ko": {
     "settings": "설정",
@@ -2762,7 +2843,10 @@
     "typeWord": "단어를 입력하세요",
     "adPrivacyFailed": "동의 설정을 열지 못했어요. 다시 시도하세요.",
     "adPrivacyUnknown": "저장된 동의 설정을 확인할 수 없어요.",
-    "privacyPolicy": "개인정보 처리방침"
+    "privacyPolicy": "개인정보 처리방침",
+    "betterThanMonth": "이번 달 상위 {pct}%보다 높은 성적",
+    "countryMonth": "이번 달 HCP · {country}",
+    "noComparison": "아직 비교할 데이터가 없습니다"
   },
   "th": {
     "settings": "ตั้งค่า",
@@ -2860,7 +2944,10 @@
     "typeWord": "กรอกคำที่ต้องการทาย",
     "adPrivacyFailed": "เปิดตัวเลือกความยินยอมไม่ได้ โปรดลองอีกครั้ง",
     "adPrivacyUnknown": "ไม่พบตัวเลือกความยินยอมที่บันทึกไว้",
-    "privacyPolicy": "นโยบายความเป็นส่วนตัว"
+    "privacyPolicy": "นโยบายความเป็นส่วนตัว",
+    "betterThanMonth": "ทำได้ดีกว่า {pct}% ในเดือนนี้",
+    "countryMonth": "HCP ประจำเดือน · {country}",
+    "noComparison": "ยังไม่มีข้อมูลเปรียบเทียบ"
   },
   "hi": {
     "settings": "सेटिंग्स",
@@ -2958,7 +3045,10 @@
     "typeWord": "अपना शब्द लिखें",
     "adPrivacyFailed": "सहमति के विकल्प खोले नहीं जा सके। फिर कोशिश करें।",
     "adPrivacyUnknown": "सहेजे गए सहमति के विकल्प उपलब्ध नहीं हैं।",
-    "privacyPolicy": "गोपनीयता नीति"
+    "privacyPolicy": "गोपनीयता नीति",
+    "betterThanMonth": "इस महीने {pct}% से बेहतर",
+    "countryMonth": "मासिक HCP · {country}",
+    "noComparison": "अभी कोई तुलना नहीं"
   },
   "bn": {
     "settings": "সেটিংস",
@@ -3056,7 +3146,10 @@
     "typeWord": "আপনার শব্দ লিখুন",
     "adPrivacyFailed": "আপনার সম্মতির বিকল্পগুলো খোলা যায়নি। আবার চেষ্টা করুন।",
     "adPrivacyUnknown": "সেভ করা সম্মতির পছন্দগুলো পাওয়া যাচ্ছে না।",
-    "privacyPolicy": "গোপনীয়তা নীতি"
+    "privacyPolicy": "গোপনীয়তা নীতি",
+    "betterThanMonth": "এই মাসে {pct}%-এর চেয়ে ভালো",
+    "countryMonth": "মাসিক HCP · {country}",
+    "noComparison": "এখনো কোনো তুলনা নেই"
   },
   "gu": {
     "settings": "સેટિંગ્સ",
@@ -3154,7 +3247,10 @@
     "typeWord": "તમારો શબ્દ દાખલ કરો",
     "adPrivacyFailed": "સંમતિ માટેની તમારી પસંદગીઓ ખોલી શકાઈ નહીં. ફરી પ્રયાસ કરો.",
     "adPrivacyUnknown": "સંમતિ માટેની સાચવેલી પસંદગીઓ ઉપલબ્ધ નથી.",
-    "privacyPolicy": "ગોપનીયતા નીતિ"
+    "privacyPolicy": "ગોપનીયતા નીતિ",
+    "betterThanMonth": "આ મહિને {pct}% કરતાં વધુ સારું",
+    "countryMonth": "માસિક HCP · {country}",
+    "noComparison": "હજી કોઈ સરખામણી નથી"
   },
   "kn": {
     "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -3252,7 +3348,10 @@
     "typeWord": "ನಿಮ್ಮ ಪದವನ್ನು ನಮೂದಿಸಿ",
     "adPrivacyFailed": "ನಿಮ್ಮ ಸಮ್ಮತಿಯ ಆಯ್ಕೆಗಳನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "adPrivacyUnknown": "ಉಳಿಸಿದ ಸಮ್ಮತಿಯ ಆಯ್ಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ.",
-    "privacyPolicy": "ಗೌಪ್ಯತಾ ನೀತಿ"
+    "privacyPolicy": "ಗೌಪ್ಯತಾ ನೀತಿ",
+    "betterThanMonth": "ಈ ತಿಂಗಳಲ್ಲಿ {pct}% ಗಿಂತ ಉತ್ತಮ",
+    "countryMonth": "ಮಾಸಿಕ HCP · {country}",
+    "noComparison": "ಇನ್ನೂ ಯಾವುದೇ ಹೋಲಿಕೆ ಇಲ್ಲ"
   },
   "ml": {
     "settings": "ക്രമീകരണങ്ങൾ",
@@ -3350,7 +3449,10 @@
     "typeWord": "നിങ്ങളുടെ വാക്ക് നൽകൂ",
     "adPrivacyFailed": "നിങ്ങളുടെ സമ്മത ക്രമീകരണങ്ങൾ തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ.",
     "adPrivacyUnknown": "സംരക്ഷിച്ച സമ്മത ക്രമീകരണങ്ങൾ ലഭ്യമല്ല.",
-    "privacyPolicy": "സ്വകാര്യതാ നയം"
+    "privacyPolicy": "സ്വകാര്യതാ നയം",
+    "betterThanMonth": "ഈ മാസം {pct}%-ത്തേക്കാൾ മികച്ച പ്രകടനം",
+    "countryMonth": "മാസിക HCP · {country}",
+    "noComparison": "ഇനിയും താരതമ്യമില്ല"
   },
   "mr": {
     "settings": "सेटिंग्ज",
@@ -3448,7 +3550,10 @@
     "typeWord": "तुमचा शब्द भरा",
     "adPrivacyFailed": "संमतीचे पर्याय उघडता आले नाहीत. पुन्हा प्रयत्न करा.",
     "adPrivacyUnknown": "जतन केलेले संमतीचे पर्याय उपलब्ध नाहीत.",
-    "privacyPolicy": "गोपनीयता धोरण"
+    "privacyPolicy": "गोपनीयता धोरण",
+    "betterThanMonth": "या महिन्यात {pct}% खेळाडंपेक्षा सरस",
+    "countryMonth": "मासिक HCP · {country}",
+    "noComparison": "अजून कोणतीही तुलना नाही"
   },
   "or": {
     "settings": "ସେଟିଂସ୍",
@@ -3546,7 +3651,10 @@
     "typeWord": "ଆପଣଙ୍କ ଶବ୍ଦ ଲେଖନ୍ତୁ",
     "adPrivacyFailed": "ଆପଣଙ୍କ ସମ୍ମତି ବିକଳ୍ପ ଖୋଲିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "adPrivacyUnknown": "ସଞ୍ଚିତ ସମ୍ମତି ବିକଳ୍ପ ଉପଲବ୍ଧ ନାହିଁ।",
-    "privacyPolicy": "ଗୋପନୀୟତା ନୀତି"
+    "privacyPolicy": "ଗୋପନୀୟତା ନୀତି",
+    "betterThanMonth": "ଏହି ମାସରେ {pct}% ଖେଳାଳିଙ୍କଠାରୁ ଭଲ",
+    "countryMonth": "ମାସିକ HCP · {country}",
+    "noComparison": "ଏଠେ କେନା ତୁଳନା ନାହିଁ"
   },
   "pa": {
     "settings": "ਸੈਟਿੰਗਾਂ",
@@ -3644,7 +3752,10 @@
     "typeWord": "ਆਪਣਾ ਸ਼ਬਦ ਲਿਖੋ",
     "adPrivacyFailed": "ਤੁਹਾਡੀਆਂ ਸਹਿਮਤੀ ਚੋਣਾਂ ਖੋਲ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "adPrivacyUnknown": "ਸਾਂਭੀਆਂ ਹੋਈਆਂ ਸਹਿਮਤੀ ਚੋਣਾਂ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।",
-    "privacyPolicy": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ"
+    "privacyPolicy": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ",
+    "betterThanMonth": "ਇਸ ਮਹੀਨੇ {pct}% ਤੋਂ ਬਿਹਤਰ",
+    "countryMonth": "ਮਾਸਿਕ HCP · {country}",
+    "noComparison": "ਹਾਲੇ ਕੋਈ ਤੁਲਨਾ ਨਹੀਂ"
   },
   "ta": {
     "settings": "அமைப்புகள்",
@@ -3742,7 +3853,10 @@
     "typeWord": "உங்கள் சொல்லை உள்ளிடுங்கள்",
     "adPrivacyFailed": "உங்கள் ஒப்புதல் விருப்பங்களைத் திறக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
     "adPrivacyUnknown": "சேமித்த ஒப்புதல் விருப்பங்கள் கிடைக்கவில்லை.",
-    "privacyPolicy": "தனியுரிமைக் கொள்கை"
+    "privacyPolicy": "தனியுரிமைக் கொள்கை",
+    "betterThanMonth": "இந்த மாதம் {pct}% பேரைவிட சிறப்பு",
+    "countryMonth": "மாசிக HCP · {country}",
+    "noComparison": "இன்னும் ஒப்பீடு இல்லை"
   },
   "te": {
     "settings": "సెట్టింగ్‌లు",
@@ -3840,6 +3954,9 @@
     "typeWord": "మీ పదాన్ని నమోదు చేయండి",
     "adPrivacyFailed": "మీ సమ్మతి ఎంపికలను తెరవలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
     "adPrivacyUnknown": "భద్రపరిచిన సమ్మతి ఎంపికలు అందుబాటులో లేవు.",
-    "privacyPolicy": "గోప్యతా విధానం"
+    "privacyPolicy": "గోప్యతా విధానం",
+    "betterThanMonth": "ఈ నెలలో {pct}% కంటే మెరుగ్గా",
+    "countryMonth": "మాసिक HCP · {country}",
+    "noComparison": "ఇంకా పోలిక లేదు"
   }
 }

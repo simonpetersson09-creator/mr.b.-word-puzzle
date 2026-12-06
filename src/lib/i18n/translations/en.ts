@@ -1,6 +1,6 @@
 import type { TranslationKey } from './sv';
 export const en: Record<TranslationKey,string> = {
-  noComparison: 'No comparison yet', countryMonth: 'Monthly HCP · {country}',
+  noComparison: 'No comparison yet', countryMonth: 'Monthly HCP · {country}', betterThanMonth: 'Better than {pct}% this month',
   shareFailed: 'Could not share or copy your result. Please try again.',
   welcomeReady: 'Ready for today’s words?', welcomeFresh: 'Three secret words are waiting for you. How many will you find today?', welcomeWarmResume: 'Good to see you again! Your word is right where you left it.', welcomeWarmNext: 'One word down. Your next mystery is waiting!', welcomeWarmDone: 'Great work today! Your results are saved. See you tomorrow for three new words.', welcomeSaved: 'Your progress is saved', welcomeBegin: 'Let’s play!',
 
