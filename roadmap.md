@@ -58,3 +58,5 @@
 - [x] Efter avslutat ord: firande + resultat syns, knapp "Nästa ord" (annons vid tryck), ingen auto-vidare
 
 - [x] Google Ads-bild 1200x628 på svenska och engelska (spelsida, ikon, "3 nya ord varje dag" / "3 new words every day")
+
+- [x] Appikonen: brickan speglar nu spelets gröna rätt-bricka med ljust fetat W (siffran borta); hatt, monokel, kedja, text och bakgrund oförändrade; iOS-, Android- och webbilder uppdaterade
