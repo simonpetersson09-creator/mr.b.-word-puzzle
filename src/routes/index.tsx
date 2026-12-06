@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { randomPlayerNumber } from '@/lib/i18n/player-copy';
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChartNoAxesColumnIncreasing, CircleHelp, Settings, Delete, ArrowRight, Users } from 'lucide-react';
 import { FriendsPanel } from '@/components/friends-panel';
 import { FriendNotifications } from '@/components/friend-notifications';
@@ -82,7 +82,6 @@ function Index() {
     setRejectedRow(row);
     rejectTimer.current = setTimeout(() => { rejectTimer.current = null; setRejectedRow(null); }, 520);
   }
-  const finishCelebration = useCallback(() => {setCelebrating(false);setPanel('stats');},[]);
   function flashKey(letter: string) {
     const prior=pressTimers.current.get(letter); if (prior) clearTimeout(prior);
     setPressedKeys(keys=>({...keys,[letter]:(keys[letter] ?? 0)+1}));
@@ -202,7 +201,7 @@ function Index() {
     if(result.error) { setMessage(t(result.error)); flashReject(active.guesses.length); return; }
     reveal.start(result.round.guesses.length-1, () => {
       void feedback(saveRef.current.settings,hasWon(result.round));
-      if (isFinished(result.round)) { if (hasWon(result.round)) setCelebrating(true); else setPanel('stats'); }
+      if (isFinished(result.round)) { if (hasWon(result.round)) setCelebrating(true); else openResult(); }
     });
     setMessage(''); setInput(''); commit(mergeRound({...latest,rounds:{...saveRef.current.rounds,...latest.rounds},settings:saveRef.current.settings},result.round));
     void initializeAds().then(() => dailyAds.preload(key,result.round.guesses.length));
@@ -225,6 +224,16 @@ function Index() {
     resultExit.current=exit;
     return exit;
   }
+  // After the day's last word, the ad comes before the result: there is no Nästa ord exit to carry it.
+  function openResult() {
+    if (slot !== DAILY_WORDS-1) { setCelebrating(false); setPanel('stats'); return; }
+    if (resultExit.current) return;
+    setExitingResult(true);
+    const exit = flushNativeSave().catch(() => {saveNeedsRetry.current=true;setMessage(t('storage'));}).then(() => dailyAds.afterResult(key,true))
+      .finally(() => { setCelebrating(false); setPanel('stats'); setExitingResult(false); resultExit.current=null; });
+    resultExit.current=exit;
+  }
+  function finishCelebration() { openResult(); }
   const backActions=useRef<Omit<BackActions,'minimize'>>({busy:()=>false,dismissOverlay:()=>false,save:()=>Promise.resolve()});
   backActions.current={
     busy:()=>isAdFlowBusy() || Boolean(resultExit.current) || reveal.busy.current,
