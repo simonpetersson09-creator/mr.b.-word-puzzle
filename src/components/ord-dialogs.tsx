@@ -10,7 +10,7 @@ import mrB from '@/assets/mr-b.png';
 import { Button } from './ui/button';
 import { GameDialog } from './ui/game-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { evaluate, hasWon, isFinished, statistics, welcomeState, roundKey, DAILY_WORDS, type Round, type Save, type Settings } from '@/lib/ord/engine';
+import { evaluate, hasWon, isFinished, statistics, welcomeState, roundKey, DAILY_WORDS, completedDailyWords, type Round, type Save, type Settings } from '@/lib/ord/engine';
 import { WordLicenses } from './word-licenses';
 import { fetchCountryRank, type CountryRank } from '@/lib/ranking/ranking';
 import { cacheRank, readCachedRank, restoreCachedRank } from '@/lib/ranking/rank-cache';
@@ -120,6 +120,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
   }, [panel, save, round.date]);
   const visibleRank = rank?.month === currentMonth(round.date) && overviewHcp.month !== null ? rank : null;
   const today = Array.from({length: DAILY_WORDS}, (_, i) => save.rounds[roundKey(round.date, i)]);
+  const todayCount = completedDailyWords(save.rounds, round.date);
   const done = isFinished(round), started=Object.values(save.rounds).some(r=>r.date===round.date && r.guesses.length>0);
   const openingState = welcomeState(save,round);
   const welcomeCopy = openingState === 'complete' ? 'welcomeWarmDone' : openingState === 'next' || (openingState === 'new' && started) ? 'welcomeWarmNext' : openingState === 'resume' ? 'welcomeWarmResume' : 'welcomeFresh';
@@ -159,13 +160,13 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
       {monthlyOpen ? <MonthlyLeaderboard save={save} day={round.date} open /> : <>
       <div className="stats-hcp-hero stats-hcp-split" aria-live="polite"><div className="stats-hcp-lifetime"><span>{allTimeHcpLabel}</span><strong>{overviewHcp.allTime === null ? '—' : hcpNumber.format(overviewHcp.allTime)}</strong></div><div className="stats-hcp-month"><span>{monthHcpLabel}</span><strong>{overviewHcp.month === null ? '—' : hcpNumber.format(overviewHcp.month)}</strong></div></div>
       <div className="stat-metrics stats-summary">{([['played',stats.played],['wins',stats.percentage+'%'],['longest',stats.longest]] as const).map(([key,value])=><div key={key}><strong>{value}</strong><span>{key === 'played' ? monthlyCopy[language][5] : t(key)}{key === 'wins' ? ' %' : ''}</span></div>)}</div>
-      {done && <div className="result-banner"><img src={mrB} alt="Mr. B" /><div><h2>{hasWon(round) ? t('won') : t('lost')}</h2><p>{hasWon(round) ? t('found',{word:round.answer,count:round.guesses.length}) : t('answer',{word:round.answer})}</p></div></div>}
-      {stats.played > 0 && <div className="country-rank-slot">{visibleRank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(visibleRank.country)}</span><div><strong>{visibleRank.betterThan === null ? t('noComparison') : t('betterThanMonth',{pct: visibleRank.betterThan})}</strong><span>{t('countryMonth',{country: new Intl.DisplayNames([language === 'no' ? 'nb' : language],{type:'region'}).of(visibleRank.country) ?? visibleRank.country})}</span></div></div>}</div>}
       <div className="distribution"><h3>{t('distribution')}</h3>{distribution.map((count, i) => {
         const score = i - 3;
         const scoreLabel = score > 0 ? `+${score}` : score < 0 ? `−${Math.abs(score)}` : '0';
         return <div className="distribution-row" style={{ '--bar-color': `var(--distribution-${['one', 'two', 'three', 'four', 'five', 'six'][i]})` } as CSSProperties} key={i} title={`${golfName(score)} · ${scoreLabel}`}><span className="distribution-attempt"><strong>{i + 1}</strong><small>{golfName(score)}</small><em>{scoreLabel}</em></span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{ width: `${count ? Math.max(8, count / Math.max(1, ...distribution) * 100) : 0}%` }}>{count}</div></div></div>;
       })}</div>
+      {stats.played > 0 && <div className="country-rank-slot">{visibleRank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(visibleRank.country)}</span><div><strong>{visibleRank.betterThan === null ? t('noComparison') : t('betterThanMonth',{pct: visibleRank.betterThan})}</strong><span>{t('countryMonth',{country: new Intl.DisplayNames([language === 'no' ? 'nb' : language],{type:'region'}).of(visibleRank.country) ?? visibleRank.country})}</span></div></div>}</div>}
+      <div className="today-box"><img src={mrB} alt="" /><div><strong>{t('todayWords')} · {todayCount}/{DAILY_WORDS}</strong><span>{done ? (hasWon(round) ? t('won') : t('lost')) : t('statsIntro')}</span></div></div>
       {done && dailyDone && <p className="next-puzzle">{t('next')}</p>}
       </>}
     </GameDialog>
