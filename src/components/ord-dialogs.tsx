@@ -24,7 +24,7 @@ import { feedback } from '@/lib/native/feedback';
 import { golfName, statisticsHandicaps } from '@/lib/ord/handicap';
 import { statisticsCopy } from '@/lib/i18n/statistics-copy';
 import { Capacitor } from '@capacitor/core';
-import { previewWinDistribution } from '@/lib/preview-social';
+import { previewCompletedRounds, previewCountryRank } from '@/lib/preview-social';
 import { MonthlyLeaderboard } from './monthly-leaderboard';
 import {monthlyCopy} from '@/lib/i18n/monthly-copy';
 import {monthlyBoard,currentMonth,isPlayerNameTakenError} from '@/lib/ranking/monthly';
@@ -97,11 +97,13 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
       if (success && !isFinished(round)) dailyAds.preload(round.slot ? `${round.date}:${round.slot+1}` : round.date, round.guesses.length);
     } catch { setPrivacyError(true); } finally { setPrivacyBusy(false); }
   }
-  const stats = statistics(save.rounds, round.date);
-  const overviewHcp = statisticsHandicaps(save.rounds, round.date);
+  const previewStats = import.meta.env.DEV && !Capacitor.isNativePlatform();
+  const statsRounds = previewStats ? previewCompletedRounds(round.date) : save.rounds;
+  const stats = statistics(statsRounds, round.date);
+  const overviewHcp = statisticsHandicaps(statsRounds, round.date);
   const [allTimeHcpLabel, monthHcpLabel] = statisticsCopy[language];
   const hcpNumber = new Intl.NumberFormat(language === 'no' ? 'nb' : language, {minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero'});
-  const distribution = import.meta.env.DEV && !Capacitor.isNativePlatform() ? previewWinDistribution : stats.distribution;
+  const distribution = stats.distribution;
   // Use the last valid rank in the first render so the reserved card never
   // appears a frame later and shifts the result page under the player's finger.
   const [rank, setRank] = useState<CountryRank | null>(() => readCachedRank());
@@ -118,9 +120,9 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
     });
     return () => { live = false; };
   }, [panel, save, round.date]);
-  const visibleRank = rank?.month === currentMonth(round.date) && overviewHcp.month !== null ? rank : null;
+  const visibleRank = previewStats ? previewCountryRank(currentMonth(round.date)) : rank?.month === currentMonth(round.date) && overviewHcp.month !== null ? rank : null;
   const today = Array.from({length: DAILY_WORDS}, (_, i) => save.rounds[roundKey(round.date, i)]);
-  const todayCount = completedDailyWords(save.rounds, round.date);
+  const todayCount = completedDailyWords(statsRounds, round.date);
   const done = isFinished(round), started=Object.values(save.rounds).some(r=>r.date===round.date && r.guesses.length>0);
   const openingState = welcomeState(save,round);
   const welcomeCopy = openingState === 'complete' ? 'welcomeWarmDone' : openingState === 'next' || (openingState === 'new' && started) ? 'welcomeWarmNext' : openingState === 'resume' ? 'welcomeWarmResume' : 'welcomeFresh';
@@ -156,7 +158,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
          <Button className="guess-button rules-continue" onClick={close}><ArrowRight />{t('resume')}</Button>
        </div>
     </GameDialog>
-    <GameDialog open={panel === 'stats'} onClose={monthlyOpen?()=>setMonthlyOpen(false):close} title={monthlyOpen?monthlyTitle:t('stats')} description={monthlyOpen?monthlyTitle:t('stats')} className={`stats-modal ${monthlyOpen ? '' : 'stats-overview'}`} fullscreen headerAction={!monthlyOpen&&<Button variant="secondary" className="monthly-header-button" title={monthlyTitle} disabled={monthlyPreparing} aria-busy={monthlyPreparing} onClick={()=>void openMonthly()}>{worldTitle}</Button>} footer={!monthlyOpen && done && !dailyDone ? <><Button className="welcome-play result-next-button" onClick={()=>{void Promise.resolve(close()).then(nextWord);}}><ArrowRight />{t('nextWord')}</Button><p className="next-puzzle">{t('next')}</p></> : null}>
+    <GameDialog open={panel === 'stats'} onClose={monthlyOpen?()=>setMonthlyOpen(false):close} title={monthlyOpen?monthlyTitle:t('stats')} description={monthlyOpen?monthlyTitle:t('stats')} className={`stats-modal ${monthlyOpen ? '' : 'stats-overview'}`} fullscreen headerAction={!monthlyOpen&&<Button variant="secondary" className="monthly-header-button" title={monthlyTitle} disabled={monthlyPreparing} aria-busy={monthlyPreparing} onClick={()=>void openMonthly()}>{worldTitle}</Button>} footer={!previewStats && !monthlyOpen && done && !dailyDone ? <><Button className="welcome-play result-next-button" onClick={()=>{void Promise.resolve(close()).then(nextWord);}}><ArrowRight />{t('nextWord')}</Button><p className="next-puzzle">{t('next')}</p></> : null}>
       {monthlyOpen ? <MonthlyLeaderboard save={save} day={round.date} open /> : <>
       <div className="stats-hcp-hero stats-hcp-split" aria-live="polite"><div className="stats-hcp-lifetime"><span>{allTimeHcpLabel}</span><strong>{overviewHcp.allTime === null ? '—' : hcpNumber.format(overviewHcp.allTime)}</strong></div><div className="stats-hcp-month"><span>{monthHcpLabel}</span><strong>{overviewHcp.month === null ? '—' : hcpNumber.format(overviewHcp.month)}</strong></div></div>
       <div className="stat-metrics stats-summary">{([['played',stats.played],['wins',stats.percentage+'%'],['longest',stats.longest]] as const).map(([key,value])=><div key={key}><strong>{value}</strong><span>{key === 'played' ? monthlyCopy[language][5] : t(key)}{key === 'wins' ? ' %' : ''}</span></div>)}</div>
@@ -166,8 +168,8 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
         return <div className="distribution-row" style={{ '--bar-color': `var(--distribution-${['one', 'two', 'three', 'four', 'five', 'six'][i]})` } as CSSProperties} key={i} title={`${golfName(score)} · ${scoreLabel}`}><span className="distribution-attempt"><strong>{i + 1}</strong><small>{golfName(score)}</small><em>{scoreLabel}</em></span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{ width: `${count ? Math.max(8, count / Math.max(1, ...distribution) * 100) : 0}%` }}>{count}</div></div></div>;
       })}</div>
       {stats.played > 0 && <div className="country-rank-slot">{visibleRank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(visibleRank.country)}</span><div><strong>{visibleRank.betterThan === null ? t('noComparison') : t('betterThanMonth',{pct: visibleRank.betterThan})}</strong><span>{t('countryMonth',{country: new Intl.DisplayNames([language === 'no' ? 'nb' : language],{type:'region'}).of(visibleRank.country) ?? visibleRank.country})}</span></div></div>}</div>}
-      <div className="today-box"><img src={mrB} alt="" /><div><strong>{t('todayWords')} · {todayCount}/{DAILY_WORDS}</strong><span>{done ? (hasWon(round) ? t('won') : t('lost')) : t('statsIntro')}</span></div></div>
-      {done && dailyDone && <p className="next-puzzle">{t('next')}</p>}
+      <div className="today-box"><img src={mrB} alt="" /><div><strong>{t('todayWords')} · {todayCount}/{DAILY_WORDS}</strong><span>{previewStats ? t('won') : done ? (hasWon(round) ? t('won') : t('lost')) : t('statsIntro')}</span></div></div>
+      {(previewStats || (done && dailyDone)) && <p className="next-puzzle">{t('next')}</p>}
       </>}
     </GameDialog>
     <GameDialog open={panel === 'settings' && !licensesOpen} onClose={close} title={t('settings')} description={t('settingsIntro')}>

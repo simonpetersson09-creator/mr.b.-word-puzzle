@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { previewFriends, previewFriendMonthlyBoard, previewMonthlyBoard, previewWinDistribution } from './preview-social';
+import { previewFriends, previewFriendMonthlyBoard, previewMonthlyBoard, previewWinDistribution, previewCompletedRounds } from './preview-social';
+import { completedDailyWords, statistics } from './ord/engine';
+import { statisticsHandicaps } from './ord/handicap';
 
 describe('preview social fixtures', () => {
+  it('derives a consistent completed three-word day without saved player data', () => {
+    const rounds = previewCompletedRounds('2026-12-06');
+    expect(completedDailyWords(rounds, '2026-12-06')).toBe(3);
+    expect(statistics(rounds, '2026-12-06')).toMatchObject({ played: 3, percentage: 100, longest: 1, distribution: [0, 1, 1, 1, 0, 0] });
+    expect(statisticsHandicaps(rounds, '2026-12-06')).toMatchObject({ allTime: -1, month: -1 });
+  });
   it('shows distinct win counts for all six attempts', () => {
     expect(previewWinDistribution).toEqual([4, 7, 10, 12, 6, 2]);
   });

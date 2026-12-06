@@ -408,8 +408,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .stats-overview .today-box img { height: 34px; width: 26px; }
 .stats-overview .today-box strong { font-size: 13px; }
 .stats-overview .today-box span { font-size: 10px; }
-.stats-overview .country-rank-slot { height: 60px; margin-bottom: 10px; }
-.stats-overview .country-rank-slot .country-rank { height: 50px; margin-top: 6px; padding: 6px 10px; border-radius: 10px; }
+.stats-overview .country-rank-slot { height: 50px; margin: 10px 0; }
+.stats-overview .country-rank-slot .country-rank { height: 50px; margin-top: 0; padding: 6px 10px; border-radius: 10px; }
+.stats-overview .distribution + .today-box { margin-top: 10px; }
 .stats-overview .country-flag { font-size: 26px; }
 .stats-overview .country-rank-slot .country-rank strong { font-size: 13px; }
 .stats-overview .country-rank-slot .country-rank span:not(.country-flag) { font-size: 10px; }
@@ -437,7 +438,8 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .stats-overview .stat-metrics.stats-summary { padding: 0; margin-bottom: 6px; }
   .stats-overview .stats-summary > div { padding: 6px 3px; }
   .stats-overview .stats-summary strong { font-size: 19px; }
-  .stats-overview .country-rank-slot { height: 52px; margin-bottom: 6px; }
+  .stats-overview .country-rank-slot { height: 46px; margin: 6px 0; }
+  .stats-overview .distribution + .today-box { margin-top: 6px; }
   .stats-overview .country-rank-slot .country-rank { height: 46px; }
   .stats-overview .distribution { padding: 7px 10px 5px; }
   .stats-overview .distribution-row { margin: 3px 0; font-size: 11px; }
@@ -447,7 +449,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .stats-overview .fullscreen-panel-scroll { padding-top: 4px; }
   .stats-overview .stats-hcp-hero .hcp-current > strong { font-size: 34px; }
   .stats-overview .hcp-trend { height: 18px; }
-  .stats-overview .country-rank-slot { height: 46px; }
+  .stats-overview .country-rank-slot { height: 40px; }
   .stats-overview .welcome-play { margin-top: 6px; }
   .stats-overview .distribution-row { line-height: 16px; }
   .stats-overview .country-rank-slot .country-rank { height: 40px; }
@@ -458,7 +460,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .stats-overview .stats-hcp-hero .hcp-result { flex-direction: row; }
   .stats-overview .stats-hcp-hero .hcp-current { width: 50%; }
   .stats-overview .stats-hcp-hero .hcp-word { width: 50%; flex-direction: column; align-items: center; gap: 0; }
-  .stats-overview .country-rank-slot { height: auto; min-height: 46px; }
+  .stats-overview .country-rank-slot { height: auto; min-height: 40px; }
   .stats-overview .country-rank-slot .country-rank { height: auto; min-height: 40px; }
   .stats-overview .country-rank span:not(.country-flag) { display: block; line-height: 1.3; }
   .stats-overview .fullscreen-panel-header h2 { font-size: 16px; line-height: 1.15; }

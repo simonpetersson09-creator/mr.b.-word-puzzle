@@ -1,5 +1,7 @@
 import type { Friend } from './friends';
 import type { MonthlyBoard, MonthlyEntry } from './ranking/monthly';
+import type { Round } from './ord/engine';
+import type { CountryRank } from './ranking/ranking';
 
 const names = [
   'Alice', 'Emma', 'Noah', 'Olivia', 'William', 'Ella', 'Liam', 'Maja', 'Oscar', 'Nora',
@@ -13,6 +15,19 @@ const countries = ['SE', 'NO', 'DK', 'FI', 'GB', 'US', 'DE', 'FR', 'ES', 'IT', '
 
 /** Visual fixture only; callers gate this behind DEV and non-native platform. */
 export const previewWinDistribution = [4, 7, 10, 12, 6, 2];
+
+/** Presentation-only completed day; never persist or upload these rounds. */
+export function previewCompletedRounds(date: string): Record<string, Round> {
+  return {
+    [date]: { date, slot: 0, language: 'sv', answer: 'KANEL', guesses: ['KALAS', 'KANEL'] },
+    [`${date}:2`]: { date, slot: 1, language: 'sv', answer: 'HUSET', guesses: ['KALAS', 'SOLEN', 'HUSET'] },
+    [`${date}:3`]: { date, slot: 2, language: 'sv', answer: 'SOLEN', guesses: ['KALAS', 'HUSET', 'KANEL', 'SOLEN'] },
+  };
+}
+
+export function previewCountryRank(month: string): CountryRank {
+  return { month, country: 'SE', players: 12, betterThan: 67 };
+}
 
 export function previewMonthlyBoard(month: string): MonthlyBoard {
   const leaders: MonthlyEntry[] = names.map((name, index) => ({
