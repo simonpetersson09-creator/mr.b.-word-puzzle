@@ -49,10 +49,12 @@ export async function friendsAction(action: FriendAction, data: { name?: string;
   const summary = data.save && data.day ? friendSummary(data.save, data.day) : null;
   // Register/update the same settings name before invitations or result sync.
   if (data.save && action !== 'name') {
-    const {error:nameError}=await supabase.rpc('friends_daily_action',{p_device:identity.id,p_token:identity.token,p_action:'name',p_name:playerDisplayName(data.save.settings,appLanguage())});
+    const {error:nameError}=await supabase.rpc('friends_set_search_name',{p_device:identity.id,p_token:identity.token,p_name:playerDisplayName(data.save.settings,appLanguage()),p_custom:!!data.save.settings.playerName?.trim()});
     if(nameError)throw nameError;
   }
-  const {data:result,error} = await supabase.rpc('friends_daily_action', {p_device:identity.id,p_token:identity.token,p_action:action,p_name:data.name ?? '',p_code:normalizeFriendCode(data.code ?? ''),...(data.target ? {p_target:data.target} : {}),...(summary ? {p_day:summary.day,p_completed:summary.completed,p_results:summary.results,...(summary.hcp !== null ? {p_hcp:summary.hcp} : {})} : {})});
+  const {data:result,error} = action === 'name'
+    ? await supabase.rpc('friends_set_search_name',{p_device:identity.id,p_token:identity.token,p_name:data.name ?? '',p_custom:true})
+    : await supabase.rpc('friends_daily_action', {p_device:identity.id,p_token:identity.token,p_action:action,p_name:data.name ?? '',p_code:normalizeFriendCode(data.code ?? ''),...(data.target ? {p_target:data.target} : {}),...(summary ? {p_day:summary.day,p_completed:summary.completed,p_results:summary.results,...(summary.hcp !== null ? {p_hcp:summary.hcp} : {})} : {})});
   if (error) throw error;
   const state = decode(JSON.stringify(result));
   if (!state) throw new Error('Invalid friends response');

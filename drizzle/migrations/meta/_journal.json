@@ -162,6 +162,13 @@
       "when": 1796559295430,
       "tag": "0022_verify_country_monthly_hcp_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796563272019,
+      "tag": "0023_friend_username_search",
+      "breakpoints": true
     }
   ]
 }

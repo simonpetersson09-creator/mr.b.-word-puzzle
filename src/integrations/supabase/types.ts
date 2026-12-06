@@ -23,6 +23,7 @@ export type Database = {
           hcp: number | null
           id: string
           name: string
+          name_is_custom: boolean
           request_at: string | null
           short_code: string | null
           token_hash: string
@@ -37,6 +38,7 @@ export type Database = {
           hcp?: number | null
           id: string
           name?: string
+          name_is_custom?: boolean
           request_at?: string | null
           short_code?: string | null
           token_hash: string
@@ -50,6 +52,7 @@ export type Database = {
           hcp?: number | null
           id?: string
           name?: string
+          name_is_custom?: boolean
           request_at?: string | null
           short_code?: string | null
           token_hash?: string
@@ -312,6 +315,19 @@ export type Database = {
           p_device: string
           p_month: string
           p_today?: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      friends_search: {
+        Args: { p_device: string; p_query: string; p_token: string }
+        Returns: Json
+      }
+      friends_set_search_name: {
+        Args: {
+          p_custom: boolean
+          p_device: string
+          p_name: string
           p_token: string
         }
         Returns: Json

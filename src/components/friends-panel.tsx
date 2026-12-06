@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Check, Share2, RefreshCw, UserPlus, Users, ShieldBan, Trash2, Undo2 } from 'lucide-react';
+import { Check, Search, Share2, RefreshCw, UserPlus, Users, ShieldBan, Trash2, Undo2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { GameDialog } from './ui/game-dialog';
@@ -11,6 +11,8 @@ import {friendCopy} from '@/lib/i18n/friends-copy';
 import {t} from '@/lib/i18n';
 import type { Save } from '@/lib/ord/engine';
 import { previewFriends as createPreviewFriends } from '@/lib/preview-social';
+import { searchFriends, validFriendSearch, type FriendSearchMatch } from '@/lib/friend-search';
+import { friendSearchCopy } from '@/lib/i18n/friend-search-copy';
 
 export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;save:Save;day:string}) {
   const {language}=useTranslation();
@@ -20,6 +22,24 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
   const [busy,setBusy]=useState(false);const [error,setError]=useState(false);const [notice,setNotice]=useState('');
   const [removedPreviewFriends,setRemovedPreviewFriends]=useState<string[]>([]);
   const [inviteOpen,setInviteOpen]=useState(false);
+  const [searchLabel,searchHint,searchEmpty,searchFailed]=friendSearchCopy(language);
+  const [query,setQuery]=useState('');
+  const [matches,setMatches]=useState<FriendSearchMatch[]>([]);
+  const [searchBusy,setSearchBusy]=useState(false);
+  const [searched,setSearched]=useState(false);
+  const [searchError,setSearchError]=useState(false);
+  const searchGeneration=useRef(0);
+  useEffect(()=>{
+    searchGeneration.current+=1;setMatches([]);setSearchBusy(false);setSearched(false);setSearchError(false);
+  },[query,inviteOpen]);
+  async function search(){
+    if(searchBusy||!validFriendSearch(query))return;
+    const generation=++searchGeneration.current;
+    setSearchBusy(true);setSearchError(false);setSearched(false);
+    try {const result=await searchFriends(query);if(generation===searchGeneration.current){setMatches(result);setSearched(true);}}
+    catch {if(generation===searchGeneration.current)setSearchError(true);}
+    finally {if(generation===searchGeneration.current)setSearchBusy(false);}
+  }
   const previewFriends=import.meta.env.DEV && !Capacitor.isNativePlatform()
     ? createPreviewFriends(day).filter(person=>!removedPreviewFriends.includes(person.id))
     : [];
@@ -46,9 +66,9 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
     window.addEventListener('online',refresh);document.addEventListener('visibilitychange',refresh);
     return()=>{live=false;clearInterval(timer);window.removeEventListener('online',refresh);document.removeEventListener('visibilitychange',refresh);};
   },[open,busy,save,day]);
-  async function act(action:FriendAction,target?:string) {
+  async function act(action:FriendAction,target?:string,inviteCode?:string) {
     if(busy)return;setBusy(true);setError(false);setNotice('');
-    try {const value=await friendsAction(action,{name,code,target,save,day});setState(value);setName(value.name);if(action==='invite'){setCode('');setNotice(text.sent);setInviteOpen(false);}}
+    try {const value=await friendsAction(action,{name,code:inviteCode ?? code,target,save,day});setState(value);setName(value.name);if(action==='invite'){setCode('');setNotice(text.sent);setInviteOpen(false);}}
     catch{setError(true);}finally{setBusy(false);}
   }
   async function share() {
@@ -78,6 +98,9 @@ export function FriendsPanel({open,close,save,day}:{open:boolean;close:()=>void;
         {error&&<p className="privacy-error" role="alert">{text.error}</p>}
         {notice&&<p role="status">{notice}</p>}
         <form onSubmit={e=>{e.preventDefault();void act('name');}}><label htmlFor="friend-name">{text.nickname}</label><div className="friends-input-row"><Input id="friend-name" value={name} maxLength={24} onChange={e=>setName(e.target.value)} autoComplete="nickname" /><Button type="submit" variant="secondary" disabled={busy||!validFriendName(name)} aria-label={text.saveName} title={text.saveName}><Check /></Button></div></form>
+        <form onSubmit={e=>{e.preventDefault();void search();}}><label htmlFor="friend-search">{searchLabel}</label><div className="friends-input-row"><Input id="friend-search" value={query} onChange={e=>setQuery(e.target.value)} maxLength={24} placeholder={searchHint} autoCapitalize="none" autoCorrect="off" autoComplete="off" enterKeyHint="search" /><Button type="submit" variant="secondary" disabled={busy||searchBusy||!validFriendSearch(query)} aria-label={searchLabel} title={searchLabel} aria-busy={searchBusy}>{searchBusy ? <RefreshCw className="friends-loading" /> : <Search />}</Button></div>
+          <div className="friend-search-results" aria-live="polite">{searchError&&<p className="privacy-error" role="alert">{searchFailed}</p>}{searched&&!matches.length&&<p>{searchEmpty}</p>}{matches.map(person=><div className="friend-search-match" key={person.code}><strong>{person.name}</strong><Button type="button" disabled={busy} aria-label={`${text.send} ${person.name}`} title={text.send} onClick={()=>void act('invite',undefined,person.code)}><UserPlus /></Button></div>)}</div>
+        </form>
         <section className="friend-code-section"><span>{text.code}</span><strong>{state?.code.match(/.{1,3}/g)?.join(' ') ?? '—'}</strong><Button className="friends-invite-friend-button" disabled={busy||!state} onClick={()=>void share()}><Share2 />{text.inviteFriend}</Button></section>
         <form onSubmit={e=>{e.preventDefault();void act('invite');}}><label htmlFor="friend-code">{text.addCode}</label><div className="friends-input-row"><Input id="friend-code" value={code} onChange={e=>setCode(e.target.value)} maxLength={16} autoCapitalize="characters" autoCorrect="off" autoComplete="off" /><Button type="submit" disabled={!canSendFriendInvitation(code,busy)} aria-label={text.send} title={text.send}><UserPlus /></Button></div></form>
       </section>
