@@ -102,7 +102,6 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
   const [allTimeHcpLabel, monthHcpLabel] = statisticsCopy[language];
   const hcpNumber = new Intl.NumberFormat(language === 'no' ? 'nb' : language, {minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero'});
   const distribution = import.meta.env.DEV && !Capacitor.isNativePlatform() ? previewWinDistribution : stats.distribution;
-  const winsTotal = stats.distribution.reduce((a, b) => a + b, 0);
   // Use the last valid rank in the first render so the reserved card never
   // appears a frame later and shifts the result page under the player's finger.
   const [rank, setRank] = useState<CountryRank | null>(() => readCachedRank());
@@ -114,11 +113,12 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
   useEffect(() => {
     if (panel !== 'stats') return;
     let live = true;
-    void fetchCountryRank(winsTotal, stats.played).then(r => {
+    void fetchCountryRank(save, round.date).then(r => {
       if (live && r) { setRank(r); void cacheRank(r); }
     });
     return () => { live = false; };
-  }, [panel, winsTotal, stats.played]);
+  }, [panel, save, round.date]);
+  const visibleRank = rank?.month === currentMonth(round.date) && overviewHcp.month !== null ? rank : null;
   const today = Array.from({length: DAILY_WORDS}, (_, i) => save.rounds[roundKey(round.date, i)]);
   const done = isFinished(round), started=Object.values(save.rounds).some(r=>r.date===round.date && r.guesses.length>0);
   const openingState = welcomeState(save,round);
@@ -160,7 +160,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
       <div className="stats-hcp-hero stats-hcp-split" aria-live="polite"><div className="stats-hcp-lifetime"><span>{allTimeHcpLabel}</span><strong>{overviewHcp.allTime === null ? '—' : hcpNumber.format(overviewHcp.allTime)}</strong></div><div className="stats-hcp-month"><span>{monthHcpLabel}</span><strong>{overviewHcp.month === null ? '—' : hcpNumber.format(overviewHcp.month)}</strong></div></div>
       <div className="stat-metrics stats-summary">{([['played',stats.played],['wins',stats.percentage+'%'],['longest',stats.longest]] as const).map(([key,value])=><div key={key}><strong>{value}</strong><span>{key === 'played' ? monthlyCopy[language][5] : t(key)}{key === 'wins' ? ' %' : ''}</span></div>)}</div>
       {done && <div className="result-banner"><img src={mrB} alt="Mr. B" /><div><h2>{hasWon(round) ? t('won') : t('lost')}</h2><p>{hasWon(round) ? t('found',{word:round.answer,count:round.guesses.length}) : t('answer',{word:round.answer})}</p></div></div>}
-      {stats.played > 0 && <div className="country-rank-slot">{rank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(rank.country)}</span><div><strong>{t('betterThan',{pct: rank.betterThan})}</strong><span>{t('inCountry',{country: new Intl.DisplayNames([document.documentElement.lang || 'en'],{type:'region'}).of(rank.country) ?? rank.country})}</span></div></div>}</div>}
+      {stats.played > 0 && <div className="country-rank-slot">{visibleRank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(visibleRank.country)}</span><div><strong>{visibleRank.betterThan === null ? t('noComparison') : t('betterThan',{pct: visibleRank.betterThan})}</strong><span>{t('countryMonth',{country: new Intl.DisplayNames([language === 'no' ? 'nb' : language],{type:'region'}).of(visibleRank.country) ?? visibleRank.country})}</span></div></div>}</div>}
       <div className="distribution"><h3>{t('distribution')}</h3>{distribution.map((count, i) => {
         const score = i - 3;
         const scoreLabel = score > 0 ? `+${score}` : score < 0 ? `−${Math.abs(score)}` : '0';

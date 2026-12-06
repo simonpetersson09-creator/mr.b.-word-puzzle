@@ -1,13 +1,13 @@
 import { Capacitor } from '@capacitor/core';
 import type { CountryRank } from './ranking';
 
-const KEY = 'mrb-word-puzzle:country-rank-v1';
+const KEY = 'mrb-word-puzzle:country-monthly-rank-v2';
 function decode(raw: string | null): CountryRank | null {
   if (!raw) return null;
   try {
     const value = JSON.parse(raw);
-    if (!/^[A-Z]{2}$/.test(value.country) || !Number.isFinite(value.betterThan) || value.betterThan < 0 || value.betterThan > 100 || !Number.isInteger(value.players) || value.players < 0) return null;
-    return { country: value.country, betterThan: value.betterThan, players: value.players };
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(value.month) || !/^[A-Z]{2}$/.test(value.country) || !Number.isInteger(value.players) || value.players < 0 || (value.betterThan !== null && (!Number.isInteger(value.betterThan) || value.betterThan < 0 || value.betterThan > 100 || value.players === 0))) return null;
+    return { month: value.month, country: value.country, betterThan: value.betterThan, players: value.players };
   } catch { return null; }
 }
 export function readCachedRank(): CountryRank | null {

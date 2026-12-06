@@ -267,6 +267,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      country_monthly_rank: {
+        Args: {
+          p_country: string
+          p_device: string
+          p_month: string
+          p_platform: string
+          p_rounds?: Json
+          p_token: string
+        }
+        Returns: Json
+      }
       friends_action: {
         Args: {
           p_action: string
@@ -331,6 +342,10 @@ export type Database = {
           p_token: string
         }
         Returns: Json
+      }
+      monthly_hcp_percentile: {
+        Args: { p_average: number; p_others: number[] }
+        Returns: number
       }
       new_friend_code: { Args: Record<PropertyKey, never>; Returns: string }
       submit_score:

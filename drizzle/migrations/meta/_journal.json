@@ -148,6 +148,20 @@
       "when": 1796549721887,
       "tag": "0020_add_today_words_to_monthly_board",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796559176774,
+      "tag": "0021_country_monthly_hcp_comparison",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796559295430,
+      "tag": "0022_verify_country_monthly_hcp_rules",
+      "breakpoints": true
     }
   ]
 }
