@@ -1,6 +1,6 @@
 import type { Language } from './languages';
 
-// Lifetime HCP, monthly HCP, player-column heading. Word counts reuse monthlyCopy.
+// Lifetime HCP, monthly HCP, player-column heading.
 export const statisticsCopy: Record<Language, readonly [string, string, string]> = {
   sv: ['All time HCP', 'Månadens HCP', 'Spelare'],
   en: ['All-time HCP', 'Monthly HCP', 'Player'],
@@ -42,4 +42,48 @@ export const statisticsCopy: Record<Language, readonly [string, string, string]>
   pa: ['ਕੁੱਲ HCP', 'ਮਾਸਿਕ HCP', 'ਖਿਡਾਰੀ'],
   ta: ['மொத்த HCP', 'மாத HCP', 'வீரர்'],
   te: ['మొత్తం HCP', 'నెల HCP', 'ఆటగాడు'],
+};
+
+// Leaderboard totals belong to the selected month, not lifetime statistics.
+export const monthlyPlayedCopy: Record<Language, string> = {
+  sv: 'Månadens spelade ord',
+  en: 'Words played this month',
+  no: 'Månedens spilte ord',
+  da: 'Månedens spillede ord',
+  fi: 'Kuukauden pelatut sanat',
+  es: 'Palabras jugadas del mes',
+  fr: 'Mots joués ce mois',
+  it: 'Parole giocate nel mese',
+  de: 'Gespielte Wörter im Monat',
+  nl: 'Gespeelde woorden deze maand',
+  ca: 'Paraules jugades del mes',
+  ro: 'Cuvinte jucate în lună',
+  tr: 'Bu ay oynanan kelimeler',
+  pl: 'Słowa rozegrane w miesiącu',
+  cs: 'Slova odehraná za měsíc',
+  sk: 'Slová odohrané za mesiac',
+  sl: 'Besede odigrane ta mesec',
+  hr: 'Riječi odigrane u mjesecu',
+  hu: 'A hónap lejátszott szavai',
+  pt: 'Palavras jogadas no mês',
+  'pt-BR': 'Palavras jogadas no mês',
+  id: 'Kata dimainkan bulan ini',
+  ms: 'Perkataan dimainkan bulan ini',
+  vi: 'Từ đã chơi trong tháng',
+  el: 'Λέξεις που παίχτηκαν τον μήνα',
+  ru: 'Слов сыграно за месяц',
+  uk: 'Слів зіграно за місяць',
+  ja: '今月プレイした単語',
+  ko: '이달에 플레이한 단어',
+  th: 'คำที่เล่นเดือนนี้',
+  hi: 'इस महीने खेले गए शब्द',
+  bn: 'এই মাসে খেলা শব্দ',
+  gu: 'આ મહિને રમેલા શબ્દો',
+  kn: 'ಈ ತಿಂಗಳು ಆಡಿದ ಪದಗಳು',
+  ml: 'ഈ മാസം കളിച്ച വാക്കുകൾ',
+  mr: 'या महिन्यात खेळलेले शब्द',
+  or: 'ଏହି ମାସରେ ଖେଳାଯାଇଥିବା ଶବ୍ଦ',
+  pa: 'ਇਸ ਮਹੀਨੇ ਖੇਡੇ ਗਏ ਸ਼ਬਦ',
+  ta: 'இந்த மாதம் விளையாடிய சொற்கள்',
+  te: 'ఈ నెలలో ఆడిన పదాలు',
 };

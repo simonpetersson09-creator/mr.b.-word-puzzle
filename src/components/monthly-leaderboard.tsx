@@ -6,7 +6,7 @@ import { playerDisplayName } from '@/lib/i18n/player-copy';
 import { useTranslation } from '@/lib/i18n';
 import { monthlyBoard, currentMonth, previousMonth, canViewPreviousMonth, isPlayerNameTakenError, isOwnMonthlyEntry, type MonthlyBoard, type MonthlyScope } from '@/lib/ranking/monthly';
 import { playerNameTakenCopy } from '@/lib/i18n/player-name-error-copy';
-import type { Save } from '@/lib/ord/engine';
+import { completedDailyWords, DAILY_WORDS, type Save } from '@/lib/ord/engine';
 import { monthlyCopy, monthlyLeaderCopy } from '@/lib/i18n/monthly-copy';
 import { monthlyFeatureCopy, monthlyYouCopy } from '@/lib/i18n/monthly-feature-copy';
 import { friendCopy } from '@/lib/i18n/friends-copy';
@@ -14,15 +14,16 @@ import { MONTHLY_BOARD_EVENT, readMonthlyCache } from '@/lib/ranking/monthly-cac
 import { readMonthlyPlaceChange, recordMonthlyPlace } from '@/lib/ranking/monthly-trend';
 import { previewFriendMonthlyBoard, previewMonthlyBoard } from '@/lib/preview-social';
 import { flagFor } from '@/lib/ranking/country';
-import { statisticsCopy } from '@/lib/i18n/statistics-copy';
+import { statisticsCopy, monthlyPlayedCopy } from '@/lib/i18n/statistics-copy';
 
 function countryFlag(country?: string) { return country && /^[A-Z]{2}$/.test(country) && country !== 'ZZ' ? flagFor(country) : '🌐'; }
 type BoardState = {key: string; board: MonthlyBoard} | null;
 type BoardEvent = CustomEvent<{board: MonthlyBoard; scope: MonthlyScope}>;
 
 export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; open: boolean}) {
-  const {language} = useTranslation();
-  const [world, title, refresh, failed, loading, played, position] = monthlyCopy[language];
+  const {language, t} = useTranslation();
+  const [world, title, refresh, failed, loading, , position] = monthlyCopy[language];
+  const played = monthlyPlayedCopy[language];
   const [previous, next, noFriends] = monthlyFeatureCopy[language];
   const [, monthHcpLabel, playerLabel] = statisticsCopy[language];
   const current = currentMonth(day);
@@ -97,6 +98,7 @@ export function MonthlyLeaderboard({save, day, open}: {save: Save; day: string; 
       <div className="monthly-summary-name"><span className="monthly-player-flag" aria-hidden="true">{countryFlag(visible.self?.country ?? visible.country)}</span><div><span>{position}</span><strong>{visible.self?.name || visible.name}</strong></div>{trend !== null && trend !== 0 && <span className={`monthly-trend ${trend > 0 ? 'up' : 'down'}`} aria-label={`${position}: ${trend > 0 ? '+' : ''}${trend}`} title={`${position}: ${trend > 0 ? '+' : ''}${trend}`}>{trend > 0 ? <ArrowUp /> : <ArrowDown />}{Math.abs(trend)}</span>}</div>
       <div className="monthly-summary-metrics"><div><strong>{visible.self?.place ? `#${visible.self.place}` : '—'}</strong><span>{position}</span></div><div><strong>{visible.self ? number.format(visible.self.average) : '—'}</strong><span>Ø</span></div><div><strong>{visible.self?.played ?? 0}</strong><span>{played}</span></div></div>
     </section>}
+    <div className="monthly-today"><span>{t('todayWords')}</span><strong>{completedDailyWords(save.rounds, day)}/{DAILY_WORDS}</strong></div>
     <div className="monthly-heading">
       <div className="monthly-scope" aria-label={title}>
         <Button variant="ghost" aria-pressed={scope === 'world'} className={scope === 'world' ? 'active' : ''} onClick={() => setScope('world')}><Globe2 />{world}</Button>

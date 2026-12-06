@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Visa dagens avslutade ord (0/3–3/3) i månadslistan och förtydliga månadsantalet på alla språk; 17 tester godkända och ett spelat ord verifierat i värld/vänner samt vid månadsbyte på 393×706. Ny appversion krävs.
 - [x] Visa dagens antal avslutade ord som 0/3–3/3 i dagens ordkort; månadens lista räknar ord under vald månad.
 - [x] Statistik: spelade ord, två HCP-halvor (alla avslutade ord/månaden), gul/grön färg; topplista med ordantal till vänster om månads-HCP och kolumnrubriker på alla 40 språk. 27 relevanta tester godkända; ett ord spelat och rätt snitt verifierade på 360×640, 390×844 och 1280×1800 utan körfel. Ny appversion krävs.
 - [x] Granskat övriga 31 spelspråk: alla 176 864 befintliga gissningar godkänns med gemener/dekomponerade accenter och alla frysta svar godkänns. Jämförelse mot 24 stavningskällor visar luckor; 7 språk saknar motsvarande lexikografisk jämförelse. Saknade accentknappar och tysk ß-hantering dokumenterade i WORDLIST_REVIEW.md. Inga listor/svar ändrade; 279 tester godkända vid slutlig omkörning.
