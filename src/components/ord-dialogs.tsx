@@ -21,8 +21,8 @@ import { wordPacks } from '@/lib/ord/words/localized';
 import { dailyAds, getAdConsentChoices, initializeAds, nativeAdsEnabled, needsAdPrivacyOptions, showAdPrivacyOptions } from '@/lib/native/interstitial';
 import { readAdConsentChoices } from '@/lib/native/ad-consent';
 import { feedback } from '@/lib/native/feedback';
-import { HandicapResult } from './handicap-result';
-import { golfName } from '@/lib/ord/handicap';
+import { golfName, statisticsHandicaps } from '@/lib/ord/handicap';
+import { statisticsCopy } from '@/lib/i18n/statistics-copy';
 import { Capacitor } from '@capacitor/core';
 import { previewWinDistribution } from '@/lib/preview-social';
 import { MonthlyLeaderboard } from './monthly-leaderboard';
@@ -98,6 +98,9 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
     } catch { setPrivacyError(true); } finally { setPrivacyBusy(false); }
   }
   const stats = statistics(save.rounds, round.date);
+  const overviewHcp = statisticsHandicaps(save.rounds, round.date);
+  const [allTimeHcpLabel, monthHcpLabel] = statisticsCopy[language];
+  const hcpNumber = new Intl.NumberFormat(language === 'no' ? 'nb' : language, {minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero'});
   const distribution = import.meta.env.DEV && !Capacitor.isNativePlatform() ? previewWinDistribution : stats.distribution;
   const winsTotal = stats.distribution.reduce((a, b) => a + b, 0);
   // Use the last valid rank in the first render so the reserved card never
@@ -154,8 +157,8 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
     </GameDialog>
     <GameDialog open={panel === 'stats'} onClose={monthlyOpen?()=>setMonthlyOpen(false):close} title={monthlyOpen?monthlyTitle:t('stats')} description={monthlyOpen?monthlyTitle:t('stats')} className={`stats-modal ${monthlyOpen ? '' : 'stats-overview'}`} fullscreen headerAction={!monthlyOpen&&<Button variant="secondary" className="monthly-header-button" title={monthlyTitle} disabled={monthlyPreparing} aria-busy={monthlyPreparing} onClick={()=>void openMonthly()}>{worldTitle}</Button>} footer={!monthlyOpen && done && !dailyDone ? <><Button className="welcome-play result-next-button" onClick={()=>{void Promise.resolve(close()).then(nextWord);}}><ArrowRight />{t('nextWord')}</Button><p className="next-puzzle">{t('next')}</p></> : null}>
       {monthlyOpen ? <MonthlyLeaderboard save={save} day={round.date} open /> : <>
-      <div className="stats-hcp-hero"><HandicapResult round={round} rounds={save.rounds} showWindow={false} showTrend showWordScore={false} /></div>
-      <div className="stat-metrics stats-summary">{([['played',stats.played],['wins',stats.percentage+'%'],['longest',stats.longest]] as const).map(([key,value])=><div key={key}><strong>{value}</strong><span>{t(key)}{key === 'wins' ? ' %' : ''}</span></div>)}</div>
+      <div className="stats-hcp-hero stats-hcp-split" aria-live="polite"><div className="stats-hcp-lifetime"><span>{allTimeHcpLabel}</span><strong>{overviewHcp.allTime === null ? '—' : hcpNumber.format(overviewHcp.allTime)}</strong></div><div className="stats-hcp-month"><span>{monthHcpLabel}</span><strong>{overviewHcp.month === null ? '—' : hcpNumber.format(overviewHcp.month)}</strong></div></div>
+      <div className="stat-metrics stats-summary">{([['played',stats.played],['wins',stats.percentage+'%'],['longest',stats.longest]] as const).map(([key,value])=><div key={key}><strong>{value}</strong><span>{key === 'played' ? monthlyCopy[language][5] : t(key)}{key === 'wins' ? ' %' : ''}</span></div>)}</div>
       {done && <div className="result-banner"><img src={mrB} alt="Mr. B" /><div><h2>{hasWon(round) ? t('won') : t('lost')}</h2><p>{hasWon(round) ? t('found',{word:round.answer,count:round.guesses.length}) : t('answer',{word:round.answer})}</p></div></div>}
       <div className="today-words"><span>{t('todayWords')}</span><div>{today.map((r,i)=><i key={i} className={!r || !isFinished(r) ? '' : hasWon(r) ? 'won' : 'lost'}>{r && isFinished(r) ? (hasWon(r) ? r.guesses.length : '×') : ''}</i>)}</div></div>
       {stats.played > 0 && <div className="country-rank-slot">{rank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(rank.country)}</span><div><strong>{t('betterThan',{pct: rank.betterThan})}</strong><span>{t('inCountry',{country: new Intl.DisplayNames([document.documentElement.lang || 'en'],{type:'region'}).of(rank.country) ?? rank.country})}</span></div></div>}</div>}

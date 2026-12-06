@@ -1,10 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { handicap, handicapHistory, wordScore } from './handicap';
+import { handicap, handicapHistory, statisticsHandicaps, wordScore } from './handicap';
 import type { Round } from './engine';
 
 const win = (attempts: number): Round => ({ date: '2026-11-16', answer: 'KANEL', guesses: [...Array<string>(attempts - 1).fill('TIGER'), 'KANEL'] });
 
 describe('golf handicap', () => {
+  it('lifetime overview includes every finished word, even beyond the rolling 30', () => {
+    const rounds: Record<string, Round> = {};
+    for (let i = 0; i < 33; i++) rounds[String(i)] = {...win(i < 3 ? 1 : 5), date: `2026-11-${String(1 + Math.floor(i / 3)).padStart(2, '0')}`, slot: i % 3};
+    expect(statisticsHandicaps(rounds, '2026-11-16').allTime).toBe(21 / 33);
+    expect(handicap(rounds, '2026-11-16').value).toBe(1);
+  });
+  it('monthly overview averages only finished words in the current game month like the leaderboard', () => {
+    const rounds = {
+      previous: win(1),
+      a: {...win(5), date: '2026-12-01'},
+      b: {...win(3), date: '2026-12-02'},
+      c: {...win(3), date: '2026-12-03'},
+      failed: {...win(6), date: '2026-12-03', slot: 1, guesses: Array<string>(6).fill('TIGER')},
+      unfinished: {...win(4), date: '2026-12-03', slot: 2, guesses: ['TIGER']},
+      future: {...win(1), date: '2026-12-04'},
+    };
+    expect(statisticsHandicaps(rounds, '2026-12-03')).toEqual({allTime: -1 / 5, month: 2 / 4});
+  });
+  it('shows no monthly value before the first completed word of a new month', () => {
+    expect(statisticsHandicaps({previous: win(3)}, '2026-12-01')).toEqual({allTime: -1, month: null});
+    expect(statisticsHandicaps({}, '2026-12-01')).toEqual({allTime: null, month: null});
+  });
   it('plots rolling handicap rather than individual word scores', () => {
     expect(handicapHistory({a:win(3), b:win(4), c:win(5)}, '2026-11-16')).toEqual([-1, -0.5, 0]);
   });

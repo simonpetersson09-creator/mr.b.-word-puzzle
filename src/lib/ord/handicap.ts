@@ -23,6 +23,18 @@ export function golfName(score: number): string {
   return ['Albatross', 'Eagle', 'Birdie', 'Par', 'Bogey', 'Double bogey', 'Triple bogey'][score + 3] ?? '';
 }
 
+/** Statistics overview: lifetime and game-calendar month means, not rolling HCP. */
+export function statisticsHandicaps(rounds: Record<string, Round>, today: string) {
+  const completed = Object.values(rounds).filter(round => round.date <= today && isFinished(round));
+  const mean = (entries: Round[]) => entries.length
+    ? entries.reduce((sum, round) => sum + (wordScore(round) ?? 0), 0) / entries.length
+    : null;
+  return {
+    allTime: mean(completed),
+    month: mean(completed.filter(round => round.date.slice(0, 7) === today.slice(0, 7))),
+  };
+}
+
 /** Rolling HCP after each completed word, displaying the latest 30 values. */
 export function handicapHistory(rounds: Record<string, Round>, today: string): number[] {
   const completed = Object.values(rounds)
