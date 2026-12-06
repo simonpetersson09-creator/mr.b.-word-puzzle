@@ -556,8 +556,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-day-total strong { margin-left: auto; color: var(--primary); font: 700 17px var(--font-display); }
 .friend-last-update { margin: 12px 0 0; font-size: 10px; color: var(--muted-foreground); }
 .monthly-leaderboard { padding: 0 0 12px; margin: 0; }
-.monthly-heading { display: grid; grid-template-columns: 36px minmax(0,1fr) 36px; align-items: center; gap: 6px; margin-top: 16px; }
-.monthly-heading::before { content: ''; }
+.monthly-heading { display: grid; grid-template-columns: minmax(0,1fr) 44px; align-items: stretch; gap: 6px; margin-top: 16px; }
 .monthly-heading > svg { width: 18px; color: var(--primary); }
 .monthly-heading h3 { flex: 1; margin: 0; font: 700 16px var(--font-display); }
 .monthly-heading h3 { min-width: 0; overflow-wrap: anywhere; }
@@ -585,8 +584,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .monthly-header-button { flex: 0 0 112px; width: 112px; min-height: 44px; height: 44px; padding: 6px 8px; overflow: hidden; font-family: var(--font-display); font-size: 12px; font-weight: 700; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; color: var(--primary); }
 .celebration-continue, .privacy-toggle, .friends-invite-button, .friends-invite-friend-button, .monthly-scope button, .yatzy-admin button { font-family: var(--font-display); font-weight: 700; }
 .monthly-heading button,.monthly-navigation button { width: 40px; height: 40px; padding: 0; flex-shrink: 0; }
-.monthly-heading > button { width: 36px; height: 44px; color: var(--muted-foreground); }
-.monthly-navigation { display: grid; grid-template-columns: 40px minmax(0,1fr) 40px; align-items: center; width: min(100%, 280px); margin: 10px auto 14px; }
+.monthly-heading > button { width: 44px; min-height: 52px; padding: 0; border-radius: 8px; background: var(--secondary); color: var(--muted-foreground); }
+.monthly-navigation { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 6px; width: 100%; margin: 10px 0 14px; padding: 4px; border: 1px solid var(--border); border-radius: 8px; }
+.monthly-navigation button { width: 44px; height: 44px; border-radius: 6px; color: var(--muted-foreground); }
 .monthly-navigation strong { min-width: 0; font: 700 14px/1.4 var(--font-display); text-transform: capitalize; text-align: center; overflow-wrap: anywhere; }
 .monthly-country { margin: 6px 0 12px; font-size: 13px; color: var(--muted-foreground); }
 .monthly-list { list-style: none; margin: 0; padding: 0; }
