@@ -141,6 +141,13 @@
       "when": 1796333203146,
       "tag": "0019_unique_monthly_player_names",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796549721887,
+      "tag": "0020_add_today_words_to_monthly_board",
+      "breakpoints": true
     }
   ]
 }

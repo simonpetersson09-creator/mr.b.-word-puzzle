@@ -297,7 +297,12 @@ export type Database = {
         Returns: Json
       }
       friends_monthly_board: {
-        Args: { p_device: string; p_month: string; p_token: string }
+        Args: {
+          p_device: string
+          p_month: string
+          p_today?: string
+          p_token: string
+        }
         Returns: Json
       }
       global_monthly_board: {
@@ -309,6 +314,7 @@ export type Database = {
           p_name?: string
           p_platform?: string
           p_rounds?: Json
+          p_today?: string
           p_token: string
         }
         Returns: Json

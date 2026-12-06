@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Dagens avslutade ord per spelare som egen kolumn i månadens världstoppen och vänlista; antalet räknas ur sparade dagresultat i databasen och visas bara för pågående månad. 293 tester godkända; värld/vänner och månadsbyte verifierade på 390×844 utan att kolumnen syns för förra månaden. Ny appversion krävs.
 - [x] Visa dagens avslutade ord (0/3–3/3) i månadslistan och förtydliga månadsantalet på alla språk; 17 tester godkända och ett spelat ord verifierat i värld/vänner samt vid månadsbyte på 393×706. Ny appversion krävs.
 - [x] Visa dagens antal avslutade ord som 0/3–3/3 i dagens ordkort; månadens lista räknar ord under vald månad.
 - [x] Statistik: spelade ord, två HCP-halvor (alla avslutade ord/månaden), gul/grön färg; topplista med ordantal till vänster om månads-HCP och kolumnrubriker på alla 40 språk. 27 relevanta tester godkända; ett ord spelat och rätt snitt verifierade på 360×640, 390×844 och 1280×1800 utan körfel. Ny appversion krävs.

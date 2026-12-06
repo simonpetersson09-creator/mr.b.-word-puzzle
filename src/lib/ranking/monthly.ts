@@ -8,7 +8,7 @@ import { cacheMonthlyBoard, restoreMonthlyCache } from './monthly-cache';
 // One completed word qualifies; there is no longer a 30-word threshold.
 export const MONTHLY_MINIMUM = 1;
 export type MonthlyScope = 'world' | 'friends';
-export interface MonthlyEntry { name:string;country?:string;played:number;average:number;place:number|null;self?:boolean }
+export interface MonthlyEntry { name:string;country?:string;played:number;today?:number;average:number;place:number|null;self?:boolean }
 export interface MonthlyBoard { month:string;country:string;joined:boolean;name:string;leaders:MonthlyEntry[];self:MonthlyEntry|null }
 // The caller-specific flag is authoritative; names and shared positions are not identities.
 export function isOwnMonthlyEntry(entry: MonthlyEntry) { return entry.self === true; }
@@ -38,7 +38,7 @@ export async function monthlyBoard(month:string,save:Save,day:string,action:'lis
     // Sync the caller through the existing world path before reading the private friend aggregate.
     if(action!=='list') await monthlyBoard(month,save,day,action,name,'world');
     const identity=await rankingIdentity();const {supabase}=await import('@/integrations/supabase/client');
-    const {data,error}=await supabase.rpc('friends_monthly_board',{p_device:identity.id,p_token:identity.token,p_month:month});
+    const {data,error}=await supabase.rpc('friends_monthly_board',{p_device:identity.id,p_token:identity.token,p_month:month,p_today:day});
     if(error)throw error;
     const board=data as unknown as MonthlyBoard;
     if(!board||!Array.isArray(board.leaders)||board.month!==month)throw new Error('Invalid friend board');
@@ -53,7 +53,7 @@ export async function monthlyBoard(month:string,save:Save,day:string,action:'lis
   if(!country) for(const tag of navigator.languages??[navigator.language]) {country=countryFromLocale(tag);if(country)break;}
   if(!country) country='ZZ';
   const identity=await rankingIdentity();const {supabase}=await import('@/integrations/supabase/client');
-  const {data,error}=await supabase.rpc('global_monthly_board',{p_device:identity.id,p_token:identity.token,p_month:month,p_country:country,p_action:action,p_name:name,p_platform:Capacitor.getPlatform(),p_rounds:monthlyRounds(save,day)});
+  const {data,error}=await supabase.rpc('global_monthly_board',{p_device:identity.id,p_token:identity.token,p_month:month,p_country:country,p_action:action,p_name:name,p_platform:Capacitor.getPlatform(),p_rounds:monthlyRounds(save,day),p_today:day});
   if(error){if(isPlayerNameTakenError(error))throw new PlayerNameTakenError();throw error;}
   const board=data as unknown as MonthlyBoard;
   if(!board||!Array.isArray(board.leaders)||board.month!==month)throw new Error('Invalid board');
