@@ -4,7 +4,7 @@ const entries: Record<Language,string[]> = {
   "sv": [
     "Vänner",
     "Mina vänner",
-    "Bjud in",
+    "Lägg till vän",
     "Uppdatera",
     "Ditt smeknamn",
     "Spara smeknamn",
@@ -37,7 +37,7 @@ const entries: Record<Language,string[]> = {
   "en": [
     "Friends",
     "My friends",
-    "Invite",
+    "Add friend",
     "Refresh",
     "Your nickname",
     "Save nickname",
@@ -70,7 +70,7 @@ const entries: Record<Language,string[]> = {
   "no": [
     "Venner",
     "Mine venner",
-    "Inviter",
+    "Legg til venn",
     "Oppdater",
     "Ditt kallenavn",
     "Lagre kallenavn",
@@ -103,7 +103,7 @@ const entries: Record<Language,string[]> = {
   "da": [
     "Venner",
     "Mine venner",
-    "Inviter",
+    "Tilføj ven",
     "Opdater",
     "Dit kaldenavn",
     "Gem kaldenavn",
@@ -136,7 +136,7 @@ const entries: Record<Language,string[]> = {
   "fi": [
     "Ystävät",
     "Ystäväni",
-    "Kutsu",
+    "Lisää ystävä",
     "Päivitä",
     "Nimimerkkisi",
     "Tallenna nimimerkki",
@@ -169,7 +169,7 @@ const entries: Record<Language,string[]> = {
   "es": [
     "Amigos",
     "Mis amigos",
-    "Invitar",
+    "Añadir amigo",
     "Actualizar",
     "Tu apodo",
     "Guardar apodo",
@@ -202,7 +202,7 @@ const entries: Record<Language,string[]> = {
   "fr": [
     "Amis",
     "Mes amis",
-    "Inviter",
+    "Ajouter un ami",
     "Actualiser",
     "Votre pseudo",
     "Enregistrer le pseudo",
@@ -235,7 +235,7 @@ const entries: Record<Language,string[]> = {
   "it": [
     "Amici",
     "I miei amici",
-    "Invita",
+    "Aggiungi amico",
     "Aggiorna",
     "Il tuo soprannome",
     "Salva soprannome",
@@ -268,7 +268,7 @@ const entries: Record<Language,string[]> = {
   "de": [
     "Freunde",
     "Meine Freunde",
-    "Einladen",
+    "Freund hinzufügen",
     "Aktualisieren",
     "Dein Spitzname",
     "Spitzname speichern",
@@ -301,7 +301,7 @@ const entries: Record<Language,string[]> = {
   "nl": [
     "Vrienden",
     "Mijn vrienden",
-    "Uitnodigen",
+    "Vriend toevoegen",
     "Vernieuwen",
     "Je bijnaam",
     "Bijnaam opslaan",
@@ -334,7 +334,7 @@ const entries: Record<Language,string[]> = {
   "ca": [
     "Amics",
     "Els meus amics",
-    "Convida",
+    "Afegeix un amic",
     "Actualitza",
     "El teu sobrenom",
     "Desa el sobrenom",
@@ -367,7 +367,7 @@ const entries: Record<Language,string[]> = {
   "ro": [
     "Prieteni",
     "Prietenii mei",
-    "Invită",
+    "Adaugă un prieten",
     "Actualizează",
     "Porecla ta",
     "Salvează porecla",
@@ -400,7 +400,7 @@ const entries: Record<Language,string[]> = {
   "tr": [
     "Arkadaşlar",
     "Arkadaşlarım",
-    "Davet et",
+    "Arkadaş ekle",
     "Yenile",
     "Takma adın",
     "Takma adı kaydet",
@@ -433,7 +433,7 @@ const entries: Record<Language,string[]> = {
   "pl": [
     "Znajomi",
     "Moi znajomi",
-    "Zaproś",
+    "Dodaj znajomego",
     "Odśwież",
     "Twój pseudonim",
     "Zapisz pseudonim",
@@ -466,7 +466,7 @@ const entries: Record<Language,string[]> = {
   "cs": [
     "Přátelé",
     "Moji přátelé",
-    "Pozvat",
+    "Přidat přítele",
     "Obnovit",
     "Tvoje přezdívka",
     "Uložit přezdívku",
@@ -499,7 +499,7 @@ const entries: Record<Language,string[]> = {
   "sk": [
     "Priatelia",
     "Moji priatelia",
-    "Pozvať",
+    "Pridať priateľa",
     "Obnoviť",
     "Tvoja prezývka",
     "Uložiť prezývku",
@@ -532,7 +532,7 @@ const entries: Record<Language,string[]> = {
   "sl": [
     "Prijatelji",
     "Moji prijatelji",
-    "Povabi",
+    "Dodaj prijatelja",
     "Osveži",
     "Tvoj vzdevek",
     "Shrani vzdevek",
@@ -565,7 +565,7 @@ const entries: Record<Language,string[]> = {
   "hr": [
     "Prijatelji",
     "Moji prijatelji",
-    "Pozovi",
+    "Dodaj prijatelja",
     "Osvježi",
     "Tvoj nadimak",
     "Spremi nadimak",
@@ -598,7 +598,7 @@ const entries: Record<Language,string[]> = {
   "hu": [
     "Barátok",
     "Barátaim",
-    "Meghívás",
+    "Barát hozzáadása",
     "Frissítés",
     "Beceneved",
     "Becenév mentése",
@@ -631,7 +631,7 @@ const entries: Record<Language,string[]> = {
   "pt": [
     "Amigos",
     "Os meus amigos",
-    "Convidar",
+    "Adicionar amigo",
     "Atualizar",
     "A tua alcunha",
     "Guardar alcunha",
@@ -664,7 +664,7 @@ const entries: Record<Language,string[]> = {
   "pt-BR": [
     "Amigos",
     "Meus amigos",
-    "Convidar",
+    "Adicionar amigo",
     "Atualizar",
     "Seu apelido",
     "Salvar apelido",
@@ -697,7 +697,7 @@ const entries: Record<Language,string[]> = {
   "id": [
     "Teman",
     "Teman saya",
-    "Undang",
+    "Tambah teman",
     "Perbarui",
     "Nama panggilanmu",
     "Simpan nama",
@@ -730,7 +730,7 @@ const entries: Record<Language,string[]> = {
   "ms": [
     "Rakan",
     "Rakan saya",
-    "Jemput",
+    "Tambah kawan",
     "Muat semula",
     "Nama panggilan anda",
     "Simpan nama",
@@ -763,7 +763,7 @@ const entries: Record<Language,string[]> = {
   "vi": [
     "Bạn bè",
     "Bạn bè của tôi",
-    "Mời",
+    "Thêm bạn",
     "Làm mới",
     "Biệt danh của bạn",
     "Lưu biệt danh",
@@ -796,7 +796,7 @@ const entries: Record<Language,string[]> = {
   "el": [
     "Φίλοι",
     "Οι φίλοι μου",
-    "Πρόσκληση",
+    "Προσθήκη φίλου",
     "Ανανέωση",
     "Το ψευδώνυμό σου",
     "Αποθήκευση ονόματος",
@@ -829,7 +829,7 @@ const entries: Record<Language,string[]> = {
   "ru": [
     "Друзья",
     "Мои друзья",
-    "Пригласить",
+    "Добавить друга",
     "Обновить",
     "Ваш никнейм",
     "Сохранить никнейм",
@@ -862,7 +862,7 @@ const entries: Record<Language,string[]> = {
   "uk": [
     "Друзі",
     "Мої друзі",
-    "Запросити",
+    "Додати друга",
     "Оновити",
     "Ваш псевдонім",
     "Зберегти псевдонім",
@@ -895,7 +895,7 @@ const entries: Record<Language,string[]> = {
   "ja": [
     "友達",
     "自分の友達",
-    "招待",
+    "友だちを追加",
     "更新",
     "ニックネーム",
     "名前を保存",
@@ -928,7 +928,7 @@ const entries: Record<Language,string[]> = {
   "ko": [
     "친구",
     "내 친구",
-    "초대",
+    "친구 추가",
     "새로고침",
     "내 닉네임",
     "닉네임 저장",
@@ -961,7 +961,7 @@ const entries: Record<Language,string[]> = {
   "th": [
     "เพื่อน",
     "เพื่อนของฉัน",
-    "เชิญ",
+    "เพิ่มเพื่อน",
     "รีเฟรช",
     "ชื่อเล่นของคุณ",
     "บันทึกชื่อเล่น",
@@ -994,7 +994,7 @@ const entries: Record<Language,string[]> = {
   "hi": [
     "दोस्त",
     "मेरे दोस्त",
-    "निमंत्रण दें",
+    "मित्र जोड़ें",
     "रीफ़्रेश",
     "आपका उपनाम",
     "उपनाम सहेजें",
@@ -1027,7 +1027,7 @@ const entries: Record<Language,string[]> = {
   "bn": [
     "বন্ধুরা",
     "আমার বন্ধুরা",
-    "আমন্ত্রণ",
+    "বন্ধু যোগ করুন",
     "রিফ্রেশ",
     "আপনার ডাকনাম",
     "ডাকনাম সংরক্ষণ",
@@ -1060,7 +1060,7 @@ const entries: Record<Language,string[]> = {
   "gu": [
     "મિત્રો",
     "મારા મિત્રો",
-    "આમંત્રણ",
+    "મિત્ર ઉમેરો",
     "તાજું કરો",
     "તમારું ઉપનામ",
     "ઉપનામ સાચવો",
@@ -1093,7 +1093,7 @@ const entries: Record<Language,string[]> = {
   "kn": [
     "ಸ್ನೇಹಿತರು",
     "ನನ್ನ ಸ್ನೇಹಿತರು",
-    "ಆಮಂತ್ರಿಸಿ",
+    "ಸ್ನೇಹಿತನನ್ನು ಸೇರಿಸಿ",
     "ನವೀಕರಿಸಿ",
     "ನಿಮ್ಮ ಅಡ್ಡಹೆಸರು",
     "ಹೆಸರು ಉಳಿಸಿ",
@@ -1126,7 +1126,7 @@ const entries: Record<Language,string[]> = {
   "ml": [
     "സുഹൃത്തുക്കൾ",
     "എന്റെ സുഹൃത്തുക്കൾ",
-    "ക്ഷണിക്കുക",
+    "സുഹൃത്തിനെ ചേർക്കുക",
     "പുതുക്കുക",
     "നിങ്ങളുടെ വിളിപ്പേര്",
     "പേര് സംരക്ഷിക്കുക",
@@ -1159,7 +1159,7 @@ const entries: Record<Language,string[]> = {
   "mr": [
     "मित्र",
     "माझे मित्र",
-    "आमंत्रण द्या",
+    "मित्र जोडा",
     "ताजे करा",
     "तुमचे टोपणनाव",
     "नाव जतन करा",
@@ -1192,7 +1192,7 @@ const entries: Record<Language,string[]> = {
   "or": [
     "ବନ୍ଧୁମାନେ",
     "ମୋର ବନ୍ଧୁମାନେ",
-    "ଆମନ୍ତ୍ରଣ",
+    "ବନ୍ଧୁ ଯୋଡ଼ନ୍ତୁ",
     "ଅଦ୍ୟତନ",
     "ଆପଣଙ୍କ ଡାକନାମ",
     "ନାମ ସଞ୍ଚୟ",
@@ -1225,7 +1225,7 @@ const entries: Record<Language,string[]> = {
   "pa": [
     "ਦੋਸਤ",
     "ਮੇਰੇ ਦੋਸਤ",
-    "ਸੱਦਾ ਦਿਓ",
+    "ਦੋਸਤ ਸ਼ਾਮਲ ਕਰੋ",
     "ਤਾਜ਼ਾ ਕਰੋ",
     "ਤੁਹਾਡਾ ਉਪਨਾਮ",
     "ਨਾਮ ਸੰਭਾਲੋ",
@@ -1258,7 +1258,7 @@ const entries: Record<Language,string[]> = {
   "ta": [
     "நண்பர்கள்",
     "என் நண்பர்கள்",
-    "அழை",
+    "நண்பரைச் சேர்க்கவும்",
     "புதுப்பி",
     "உங்கள் புனைப்பெயர்",
     "பெயரைச் சேமி",
@@ -1291,7 +1291,7 @@ const entries: Record<Language,string[]> = {
   "te": [
     "స్నేహితులు",
     "నా స్నేహితులు",
-    "ఆహ్వానించు",
+    "స్నేహితుడిని జోడించండి",
     "నవీకరించు",
     "మీ మారుపేరు",
     "పేరును సేవ్ చేయి",
