@@ -408,6 +408,20 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .stats-overview .today-box img { height: 34px; width: 26px; }
 .stats-overview .today-box strong { font-size: 13px; }
 .stats-overview .today-box span { font-size: 10px; }
+.stats-overview .today-results { display: block; padding: 9px 10px; }
+.today-results-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.stats-overview .today-results-heading img { width: 19px; height: 25px; }
+.today-result-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--border); }
+.stats-overview .today-answer { font-size: 12px; overflow-wrap: anywhere; }
+.today-attempts { white-space: nowrap; }
+.today-score { text-align: right; overflow-wrap: anywhere; }
+.today-score b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stats-overview .today-score.under-par, .today-hcp-change .improved { color: var(--distribution-one); }
+.stats-overview .today-score.at-par { color: var(--primary); }
+.stats-overview .today-score.over-par, .today-hcp-change .worsened { color: var(--destructive); }
+.today-hcp-change { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 2px; }
+.stats-overview .today-hcp-change strong { font-size: 12px; font-variant-numeric: tabular-nums; }
+.today-hcp-change em { font-style: normal; }
 .stats-overview .country-rank-slot { height: 50px; margin: 10px 0; }
 .stats-overview .country-rank-slot .country-rank { height: 50px; margin-top: 0; padding: 6px 10px; border-radius: 10px; }
 .stats-overview .distribution + .today-box { margin-top: 10px; }
@@ -445,7 +459,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .stats-overview .distribution-row { margin: 3px 0; font-size: 11px; }
   .stats-overview .bar { height: 15px; font-size: 10px; }
 }
-@media (max-height: 600px) {
+@media (max-height: 680px) {
   .stats-overview .fullscreen-panel-scroll { padding-top: 4px; }
   .stats-overview .stats-hcp-hero .hcp-current > strong { font-size: 34px; }
   .stats-overview .hcp-trend { height: 18px; }

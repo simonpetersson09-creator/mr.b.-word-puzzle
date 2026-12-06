@@ -21,7 +21,7 @@ import { wordPacks } from '@/lib/ord/words/localized';
 import { dailyAds, getAdConsentChoices, initializeAds, nativeAdsEnabled, needsAdPrivacyOptions, showAdPrivacyOptions } from '@/lib/native/interstitial';
 import { readAdConsentChoices } from '@/lib/native/ad-consent';
 import { feedback } from '@/lib/native/feedback';
-import { golfName, statisticsHandicaps } from '@/lib/ord/handicap';
+import { dailyHandicapChange, golfName, statisticsHandicaps, wordScore } from '@/lib/ord/handicap';
 import { statisticsCopy } from '@/lib/i18n/statistics-copy';
 import { Capacitor } from '@capacitor/core';
 import { previewCompletedRounds, previewCountryRank } from '@/lib/preview-social';
@@ -123,6 +123,9 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
   const visibleRank = previewStats ? previewCountryRank(currentMonth(round.date)) : rank?.month === currentMonth(round.date) && overviewHcp.month !== null ? rank : null;
   const today = Array.from({length: DAILY_WORDS}, (_, i) => save.rounds[roundKey(round.date, i)]);
   const todayCount = completedDailyWords(statsRounds, round.date);
+  const dailyResults = Array.from({length: DAILY_WORDS}, (_, i) => statsRounds[roundKey(round.date, i)]);
+  const hcpChange = dailyHandicapChange(statsRounds, round.date);
+  const scoreNumber = (score: number) => score < 0 ? `−${Math.abs(score)}` : score > 0 ? `+${score}` : '0';
   const done = isFinished(round), started=Object.values(save.rounds).some(r=>r.date===round.date && r.guesses.length>0);
   const openingState = welcomeState(save,round);
   const welcomeCopy = openingState === 'complete' ? 'welcomeWarmDone' : openingState === 'next' || (openingState === 'new' && started) ? 'welcomeWarmNext' : openingState === 'resume' ? 'welcomeWarmResume' : 'welcomeFresh';
@@ -168,7 +171,21 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
         return <div className="distribution-row" style={{ '--bar-color': `var(--distribution-${['one', 'two', 'three', 'four', 'five', 'six'][i]})` } as CSSProperties} key={i} title={`${golfName(score)} · ${scoreLabel}`}><span className="distribution-attempt"><strong>{i + 1}</strong><small>{golfName(score)}</small><em>{scoreLabel}</em></span><div className="bar-track"><div className={`bar ${count ? 'nonzero' : ''}`} style={{ width: `${count ? Math.max(8, count / Math.max(1, ...distribution) * 100) : 0}%` }}>{count}</div></div></div>;
       })}</div>
       {stats.played > 0 && <div className="country-rank-slot">{visibleRank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(visibleRank.country)}</span><div><strong>{visibleRank.betterThan === null ? t('noComparison') : t('betterThanMonth',{pct: visibleRank.betterThan})}</strong><span>{t('countryMonth',{country: new Intl.DisplayNames([language === 'no' ? 'nb' : language],{type:'region'}).of(visibleRank.country) ?? visibleRank.country})}</span></div></div>}</div>}
-      <div className="today-box"><img src={mrB} alt="" /><div><strong>{t('todayWords')} · {todayCount}/{DAILY_WORDS}</strong><span>{previewStats ? t('won') : done ? (hasWon(round) ? t('won') : t('lost')) : t('statsIntro')}</span></div></div>
+      <div className="today-box today-results">
+        <div className="today-results-heading"><img src={mrB} alt="" /><strong>{t('todayWords')} · {todayCount}/{DAILY_WORDS}</strong></div>
+        <div className="today-results-list">
+          {dailyResults.map((entry, index) => {
+            const score = entry ? wordScore(entry) : null;
+            const finished = score !== null;
+            return <div className="today-result-row" key={index}>
+              <strong className="today-answer">{finished && entry ? entry.answer : `${t('word')} ${index + 1}`}</strong>
+              <span className="today-attempts">{entry && entry.guesses.length ? t('attemptsCount', {count: finished && hasWon(entry) ? entry.guesses.indexOf(entry.answer) + 1 : entry.guesses.length}) : '—'}</span>
+              <span className={`today-score ${score === null ? '' : score < 0 ? 'under-par' : score > 0 ? 'over-par' : 'at-par'}`}>{score === null ? t(entry?.guesses.length ? 'ongoingWord' : 'unplayedWord') : <>{entry && hasWon(entry) ? golfName(score) : t('missedWord')} <b>{scoreNumber(score)}</b></>}</span>
+            </div>;
+          })}
+        </div>
+        <div className="today-hcp-change"><span>{allTimeHcpLabel}</span><strong>{hcpChange.before === null ? '—' : hcpNumber.format(hcpChange.before)} → {hcpChange.after === null ? '—' : hcpNumber.format(hcpChange.after)}{hcpChange.delta !== null && <em className={hcpChange.delta < 0 ? 'improved' : hcpChange.delta > 0 ? 'worsened' : ''}> ({hcpNumber.format(hcpChange.delta)})</em>}</strong></div>
+      </div>
       {(previewStats || (done && dailyDone)) && <p className="next-puzzle">{t('next')}</p>}
       </>}
     </GameDialog>

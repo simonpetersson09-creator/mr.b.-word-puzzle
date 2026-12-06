@@ -35,6 +35,14 @@ export function statisticsHandicaps(rounds: Record<string, Round>, today: string
   };
 }
 
+/** Compare the same lifetime mean shown above, before and after today's results. */
+export function dailyHandicapChange(rounds: Record<string, Round>, today: string) {
+  const previous = Object.fromEntries(Object.entries(rounds).filter(([, round]) => round.date < today));
+  const before = statisticsHandicaps(previous, today).allTime;
+  const after = statisticsHandicaps(rounds, today).allTime;
+  return { before, after, delta: before === null || after === null ? null : after - before };
+}
+
 /** Rolling HCP after each completed word, displaying the latest 30 values. */
 export function handicapHistory(rounds: Record<string, Round>, today: string): number[] {
   const completed = Object.values(rounds)

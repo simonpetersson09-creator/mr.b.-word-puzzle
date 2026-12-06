@@ -1,4 +1,5 @@
 export const sv = {
+  attemptsCount: '{count} försök', unplayedWord: 'Inte spelat', ongoingWord: 'Pågår', missedWord: 'Missat',
   noComparison: 'Ingen jämförelse ännu', countryMonth: 'Månadens HCP · {country}', betterThanMonth: 'Bättre än {pct} % denna månad',
   shareFailed: 'Det gick inte att dela eller kopiera resultatet. Försök igen.',
   welcomeReady: 'Redo för dagens ord?', welcomeFresh: 'Tre hemliga ord väntar på dig. Hur många hittar du idag?', welcomeWarmResume: 'Kul att se dig igen! Ditt ord väntar precis där du lämnade det.', welcomeWarmNext: 'Ett ord avklarat. Nästa hemlighet väntar på dig!', welcomeWarmDone: 'Snyggt jobbat idag! Dina resultat är sparade. Vi ses med tre nya ord imorgon.', welcomeSaved: 'Dina framsteg är sparade', welcomeBegin: 'Nu kör vi!',

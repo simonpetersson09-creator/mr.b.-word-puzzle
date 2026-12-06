@@ -1,6 +1,6 @@
 import type { Friend } from './friends';
 import type { MonthlyBoard, MonthlyEntry } from './ranking/monthly';
-import type { Round } from './ord/engine';
+import { dayNumber, type Round } from './ord/engine';
 import type { CountryRank } from './ranking/ranking';
 
 const names = [
@@ -18,7 +18,11 @@ export const previewWinDistribution = [4, 7, 10, 12, 6, 2];
 
 /** Presentation-only completed day; never persist or upload these rounds. */
 export function previewCompletedRounds(date: string): Record<string, Round> {
+  const previous = new Date((dayNumber(date) - 1) * 86400000).toISOString().slice(0, 10);
   return {
+    [previous]: { date: previous, slot: 0, language: 'sv', answer: 'KANEL', guesses: ['KALAS', 'HUSET', 'SOLEN', 'KANEL'] },
+    [`${previous}:2`]: { date: previous, slot: 1, language: 'sv', answer: 'HUSET', guesses: ['KALAS', 'SOLEN', 'KANEL', 'TIGER', 'HUSET'] },
+    [`${previous}:3`]: { date: previous, slot: 2, language: 'sv', answer: 'SOLEN', guesses: ['KALAS', 'HUSET', 'KANEL', 'TIGER', 'FÅGEL', 'SOLEN'] },
     [date]: { date, slot: 0, language: 'sv', answer: 'KANEL', guesses: ['KALAS', 'KANEL'] },
     [`${date}:2`]: { date, slot: 1, language: 'sv', answer: 'HUSET', guesses: ['KALAS', 'SOLEN', 'HUSET'] },
     [`${date}:3`]: { date, slot: 2, language: 'sv', answer: 'SOLEN', guesses: ['KALAS', 'HUSET', 'KANEL', 'SOLEN'] },

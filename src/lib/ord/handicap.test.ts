@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { handicap, handicapHistory, statisticsHandicaps, wordScore } from './handicap';
+import { dailyHandicapChange, handicap, handicapHistory, statisticsHandicaps, wordScore } from './handicap';
 import type { Round } from './engine';
 
 const win = (attempts: number): Round => ({ date: '2026-11-16', answer: 'KANEL', guesses: [...Array<string>(attempts - 1).fill('TIGER'), 'KANEL'] });
 
 describe('golf handicap', () => {
+  it('compares lifetime HCP before today with the mean after today’s three words', () => {
+    const rounds = { previous: win(5), a: {...win(2), date: '2026-12-06'}, b: {...win(3), date: '2026-12-06', slot: 1}, c: {...win(4), date: '2026-12-06', slot: 2} };
+    expect(dailyHandicapChange(rounds, '2026-12-06')).toEqual({before: 1, after: -0.5, delta: -1.5});
+  });
+  it('does not invent an HCP change for a first day without earlier results', () => {
+    expect(dailyHandicapChange({a: win(2)}, '2026-11-16')).toEqual({before: null, after: -2, delta: null});
+  });
+  it('excludes unfinished and future words from the daily HCP change', () => {
+    const rounds = {previous: win(5), unfinished: {...win(2), date:'2026-12-06', guesses:['TIGER']}, future: {...win(1), date:'2026-12-07'}};
+    expect(dailyHandicapChange(rounds, '2026-12-06')).toEqual({before: 1, after: 1, delta: 0});
+  });
   it('lifetime overview includes every finished word, even beyond the rolling 30', () => {
     const rounds: Record<string, Round> = {};
     for (let i = 0; i < 33; i++) rounds[String(i)] = {...win(i < 3 ? 1 : 5), date: `2026-11-${String(1 + Math.floor(i / 3)).padStart(2, '0')}`, slot: i % 3};
