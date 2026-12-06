@@ -10,7 +10,7 @@ import mrB from '@/assets/mr-b.png';
 import { Button } from './ui/button';
 import { GameDialog } from './ui/game-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { evaluate, hasWon, isFinished, statistics, welcomeState, roundKey, DAILY_WORDS, type Round, type Save, type Settings } from '@/lib/ord/engine';
+import { evaluate, hasWon, isFinished, statistics, welcomeState, roundKey, DAILY_WORDS, completedDailyWords, type Round, type Save, type Settings } from '@/lib/ord/engine';
 import { WordLicenses } from './word-licenses';
 import { fetchCountryRank, type CountryRank } from '@/lib/ranking/ranking';
 import { cacheRank, readCachedRank, restoreCachedRank } from '@/lib/ranking/rank-cache';
@@ -160,7 +160,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
       <div className="stats-hcp-hero stats-hcp-split" aria-live="polite"><div className="stats-hcp-lifetime"><span>{allTimeHcpLabel}</span><strong>{overviewHcp.allTime === null ? '—' : hcpNumber.format(overviewHcp.allTime)}</strong></div><div className="stats-hcp-month"><span>{monthHcpLabel}</span><strong>{overviewHcp.month === null ? '—' : hcpNumber.format(overviewHcp.month)}</strong></div></div>
       <div className="stat-metrics stats-summary">{([['played',stats.played],['wins',stats.percentage+'%'],['longest',stats.longest]] as const).map(([key,value])=><div key={key}><strong>{value}</strong><span>{key === 'played' ? monthlyCopy[language][5] : t(key)}{key === 'wins' ? ' %' : ''}</span></div>)}</div>
       {done && <div className="result-banner"><img src={mrB} alt="Mr. B" /><div><h2>{hasWon(round) ? t('won') : t('lost')}</h2><p>{hasWon(round) ? t('found',{word:round.answer,count:round.guesses.length}) : t('answer',{word:round.answer})}</p></div></div>}
-      <div className="today-words"><span>{t('todayWords')}</span><div>{today.map((r,i)=><i key={i} className={!r || !isFinished(r) ? '' : hasWon(r) ? 'won' : 'lost'}>{r && isFinished(r) ? (hasWon(r) ? r.guesses.length : '×') : ''}</i>)}</div></div>
+      <div className="today-words"><span>{t('todayWords')} · <strong>{completedDailyWords(save.rounds, round.date)}/{DAILY_WORDS}</strong></span><div>{today.map((r,i)=><i key={i} className={!r || !isFinished(r) ? '' : hasWon(r) ? 'won' : 'lost'}>{r && isFinished(r) ? (hasWon(r) ? r.guesses.length : '×') : ''}</i>)}</div></div>
       {stats.played > 0 && <div className="country-rank-slot">{rank && <div className="country-rank"><span className="country-flag" aria-hidden="true">{flagFor(rank.country)}</span><div><strong>{t('betterThan',{pct: rank.betterThan})}</strong><span>{t('inCountry',{country: new Intl.DisplayNames([document.documentElement.lang || 'en'],{type:'region'}).of(rank.country) ?? rank.country})}</span></div></div>}</div>}
       <div className="distribution"><h3>{t('distribution')}</h3>{distribution.map((count, i) => {
         const score = i - 3;

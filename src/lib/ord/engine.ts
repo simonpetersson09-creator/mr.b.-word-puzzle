@@ -43,6 +43,11 @@ export function dailyAnswer(date: string): string {
 }
 export const roundKey = (date: string, slot = 0) => slot === 0 ? date : `${date}:${slot + 1}`;
 export const DAILY_WORDS = 3;
+/** Count completed slots for the local game day, including losses. */
+export function completedDailyWords(rounds: Record<string, Round>, date: string): number {
+  return Array.from({ length: DAILY_WORDS }, (_, slot) => rounds[roundKey(date, slot)])
+    .filter(round => round !== undefined && round.date === date && isFinished(round)).length;
+}
 export const ROTATION_EPOCH = '2026-11-14';
 function shuffledCycle(pool: readonly string[], language: string, cycle: number, attempt = 0): string[] {
   let seed = 2166136261 ^ attempt;

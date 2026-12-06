@@ -1,7 +1,17 @@
 import {describe,it,expect,beforeEach} from 'vitest';
-import {activeSlot,DAILY_WORDS,emptySave,gameDate,newRound,roundKey,statistics,submitGuess,type Round} from './engine';
+import {activeSlot,DAILY_WORDS,completedDailyWords,emptySave,gameDate,newRound,roundKey,statistics,submitGuess,type Round} from './engine';
 import {loadSave,mergeRound,persistSave,SAVE_KEY} from './storage';
 describe('Three daily words',()=>{
+ it.each([0,1,2,3])('counts %i completed daily slots, including losses but not unfinished words or other dates', count=>{
+  const date='2026-12-06';
+  const rounds:Record<string,Round>={
+   previous:{date:'2026-12-05',answer:'KANEL',guesses:['KANEL']},
+   future:{date:'2026-12-07',answer:'KANEL',guesses:['KANEL']},
+  };
+  for(let slot=0;slot<3;slot++) rounds[roundKey(date,slot)]={date,slot,answer:'KANEL',guesses:slot<count?(slot===1?Array<string>(6).fill('TIGER'):['KANEL']):['TIGER']};
+  expect(completedDailyWords(rounds,date)).toBe(count);
+  expect(completedDailyWords(JSON.parse(JSON.stringify(rounds)),date)).toBe(count);
+ });
  it('preserves mixed results, percentage and attempt distribution through repeated restart',()=>{
   let save=emptySave();
   const first={date:'2026-11-12',answer:'KANEL',guesses:['TIGER','KANEL']};
