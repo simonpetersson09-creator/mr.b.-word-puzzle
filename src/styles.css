@@ -550,9 +550,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-invite-tab-content { margin-top: 16px; min-height: 192px; }
 .friends-invite-area .friends-input-row input { height: 48px; border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); background: transparent; }
 .friends-invite-area .friends-input-row button { height: 48px; color: var(--primary); }
-.friend-search-input { position: relative; }
-.friend-search-input input { padding-left: 48px; }
-.friend-search-input button { position: absolute; inset: 0 auto 0 0; border: 0; background: transparent; }
+.friend-search-input input { flex: 1; }
+.friend-search-input button { border-color: var(--primary); background: var(--gold-fill); }
+.friends-invite-area .friend-search-input button { color: var(--primary-foreground); }
 .friend-search-results { max-height: 204px; overflow-y: auto; overscroll-behavior: contain; margin-top: 8px; }
 .friend-search-results > p { font-size: 12px; margin: 10px 0 0; color: var(--muted-foreground); }
 .friend-search-match { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--border); }

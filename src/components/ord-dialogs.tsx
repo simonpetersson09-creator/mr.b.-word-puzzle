@@ -1,6 +1,6 @@
 import { Input } from './ui/input';
 import { UserRound } from 'lucide-react';
-import { playerCopy, PLAYER_NAME_MAX, cleanPlayerName, defaultPlayerName, playerDisplayName } from '@/lib/i18n/player-copy';
+import { playerCopy, PLAYER_NAME_MAX, cleanPlayerName, defaultPlayerName } from '@/lib/i18n/player-copy';
 import { playerNameTakenCopy } from '@/lib/i18n/player-name-error-copy';
 import { friendCopy } from '@/lib/i18n/friends-copy';
 import * as Switch from '@radix-ui/react-switch';
@@ -29,6 +29,7 @@ import { MonthlyLeaderboard } from './monthly-leaderboard';
 import {monthlyCopy} from '@/lib/i18n/monthly-copy';
 import {monthlyBoard,currentMonth,isPlayerNameTakenError} from '@/lib/ranking/monthly';
 import {restoreMonthlyCache} from '@/lib/ranking/monthly-cache';
+import { updatedPlayerSettings } from '@/lib/player-name';
 
 const PRIVACY_POLICY_URL = 'https://mr-b-word-puzzle-legal-guide.lovable.app';
 
@@ -60,13 +61,9 @@ export function OrdDialogs({ panel, close, save, round, setSettings, welcome, di
     const name=cleanPlayerName(nameDraft);
     setNameDraft(name);
     if(name===(save.settings.playerName ?? '')||nameSaving)return;
-    const {playerName:_,...rest}=save.settings;
-    const settings:Settings=name?{...rest,playerName:name}:rest;
-    if(!Capacitor.isNativePlatform()){setSettings(settings);return;}
     setNameSaving(true);setNameError(null);
     try {
-      const nextSave={...save,settings};
-      await monthlyBoard(currentMonth(round.date),nextSave,round.date,'join',playerDisplayName(settings,language));
+      const settings=await updatedPlayerSettings(save,name,round.date,language);
       setSettings(settings);
     }catch(reason){setNameError(isPlayerNameTakenError(reason)?'taken':'generic');}
     finally{setNameSaving(false);}

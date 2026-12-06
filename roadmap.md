@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Gemensamt sparat spelarnamn i Lägg till vän och Inställningar samt tydlig gul sökknapp till höger om namnfältet; 13 tester godkända, riktig sökträff och namnbyte åt båda håll samt omladdning verifierade. Ny appversion krävs.
 - [x] Vännersidans utseende enligt förslagsbilden vannersida-forslag.png: sammanfattningsrad, inbjudningskort med godkänn/avböj, vänner med tre resultbrickor och försöksprickar samt vänkod längst ner. Väntar på godkännande.
 - [x] Inbjudningsknappen heter nu "Lägg till vän" på alla 40 språk; knappen 110 px utan överlapp vid 393×706 och 360×640. 20 vänlistetester godkända. Ny appversion krävs.
 - [x] Bjud in en vän enligt godkänt bildförslag: sök-/kodflikar, spelarrader med skickad förfrågan, kopiera/dela egen kod och kompakt namnredigering. 23 tester godkända; verklig sökning → förfrågan → godkännande → avläsning samt kopiering och namnlagring verifierade med två borttagna testspelare. 393×706, 360×640 och 1280×1800 utan överlapp, scroll eller körfel. Ny appversion krävs; telefonens delningsruta återstår på fysisk enhet.
