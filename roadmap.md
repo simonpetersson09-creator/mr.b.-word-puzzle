@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Förklarande text under vänsökningen på alla 40 språk och synliga knappnamn Vänner/Statistik på spelsidan; verifierat vid 360×640, 393×706 och 1280×1800 utan textspill. Båda knapparna öppnar rätt sida; fem regressionstester godkända. Ny appversion krävs.
 - [x] Gemensamt sparat spelarnamn i Lägg till vän och Inställningar samt tydlig gul sökknapp till höger om namnfältet; 13 tester godkända, riktig sökträff och namnbyte åt båda håll samt omladdning verifierade. Ny appversion krävs.
 - [x] Vännersidans utseende enligt förslagsbilden vannersida-forslag.png: sammanfattningsrad, inbjudningskort med godkänn/avböj, vänner med tre resultbrickor och försöksprickar samt vänkod längst ner. Väntar på godkännande.
 - [x] Inbjudningsknappen heter nu "Lägg till vän" på alla 40 språk; knappen 110 px utan överlapp vid 393×706 och 360×640. 20 vänlistetester godkända. Ny appversion krävs.

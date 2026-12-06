@@ -17,7 +17,7 @@ import { isPlayerNameTakenError } from '@/lib/ranking/monthly';
 import { playerNameTakenCopy } from '@/lib/i18n/player-name-error-copy';
 import { previewFriends as createPreviewFriends } from '@/lib/preview-social';
 import { searchFriends, validFriendSearch, type FriendSearchMatch } from '@/lib/friend-search';
-import { friendInviteCopy, friendSearchCopy } from '@/lib/i18n/friend-search-copy';
+import { friendInviteCopy, friendSearchCopy, friendSearchEligibility } from '@/lib/i18n/friend-search-copy';
 
 export function FriendsPanel({open,close,save,day,setSettings}:{open:boolean;close:()=>void;save:Save;day:string;setSettings:(settings:Settings)=>void}) {
   const {language}=useTranslation();
@@ -134,6 +134,7 @@ export function FriendsPanel({open,close,save,day,setSettings}:{open:boolean;clo
             <form onSubmit={e=>{e.preventDefault();void search();}}>
               <label className="sr-only" htmlFor="friend-search">{searchLabel}</label>
               <div className="friends-input-row friend-search-input"><Input id="friend-search" value={query} onChange={e=>setQuery(e.target.value)} maxLength={24} placeholder={searchHint} autoCapitalize="none" autoCorrect="off" autoComplete="off" enterKeyHint="search" /><Button type="submit" variant="outline" disabled={busy||searchBusy||!validFriendSearch(query)} aria-label={searchLabel} title={searchLabel} aria-busy={searchBusy}>{searchBusy ? <RefreshCw className="friends-loading" /> : <Search />}</Button></div>
+              <p className="friend-search-hint" id="friend-search-eligibility">{friendSearchEligibility[language]}</p>
               <div className="friend-search-results" aria-live="polite">{searchError&&<p className="privacy-error" role="alert">{searchFailed}</p>}{searched&&!matches.length&&<p>{searchEmpty}</p>}{matches.map(person=>{
                 const sent=sentCodes.includes(person.code);
                 return <div className="friend-search-match" key={person.code}><span className="friend-search-avatar" aria-hidden="true">{Array.from(person.name)[0]}</span><strong>{person.name}</strong>{sent?<span className="friend-invite-sent"><Check aria-hidden="true" /><span>{text.sent}</span></span>:<Button type="button" variant="outline" disabled={busy} aria-label={`${text.send} ${person.name}`} title={text.send} onClick={()=>void act('invite',undefined,person.code)}><UserPlus /></Button>}</div>;
