@@ -169,6 +169,13 @@
       "when": 1796563272019,
       "tag": "0023_friend_username_search",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796649519050,
+      "tag": "0024_friend_search_world_names",
+      "breakpoints": true
     }
   ]
 }
