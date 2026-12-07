@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Android/Google Play-header material uppdaterat med version 3-layouten: funktionsbild 1024×500 och översiktsbild 1080×640, båda med texten under och utzoomat motiv. Exakta mått, RGB och beskärning kontrollerade; ikon och appkod orörda.
 - [x] Nya App Store-headers i 3840×1646 och 3840×2560 samt 1024×1024-ikon för App Store/appsökning, med godkända gröna W-brickan. Version 3 återställer gamla upplägget med texten centrerad under brickan och mer utzoomat motiv; projektets breda/höga headerbilder och 1920×1280-varianten följer samma layout. Exakta mått kontrollerade och ikonfilerna orörda. Uppladdning i App Store Connect återstår manuellt.
 - [x] Helt ny ikon: grön W-bricka med hatt, glasmonokel och guldkedja, gul O- och mörk R-bricka bakom samt Mr.B. Word Puzzle-text. iOS, Android och favicon samt startskärmar uppdaterade; ny appversion krävs.
 - [x] Förfinad sexradersikon med fasade spelbrickor, riktig glasmonokel och tunn guldkedja; misslyckade tecknade detaljer och svarta rester borttagna. iOS, Android och favicon uppdaterade; ny appversion krävs.
