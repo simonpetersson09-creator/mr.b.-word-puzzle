@@ -15,6 +15,7 @@ BEGIN
    IF SQLERRM<>'empty save cannot replace completed rounds' THEN RAISE; END IF;
   END;
   IF NOT EXISTS(SELECT 1 FROM public.game_backups b WHERE b.device_id=old_id AND b.snapshot=fixture_snapshot) THEN RAISE EXCEPTION 'empty installation erased cloud snapshot'; END IF;
+  IF public.game_backup_read(old_id,token,'ios')->'save'<>fixture_snapshot THEN RAISE EXCEPTION 'same-device backup could not be read'; END IF;
   PERFORM public.friends_action(friend_id,token,'name','Backup friend');
   UPDATE public.friend_devices SET name=prefix,name_is_custom=true WHERE id=old_id;
   INSERT INTO public.monthly_players(device_id,name,country,enabled,platform) VALUES(old_id,prefix,'SE',true,'ios'),(new_id,'Spelare 9999','SE',true,'ios');
@@ -33,6 +34,8 @@ BEGIN
   BEGIN PERFORM public.game_backup(old_id,token,code,fixture_snapshot,'ios'); RAISE EXCEPTION 'old credential still works'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
   BEGIN PERFORM public.game_backup(new_id,repeat('d',64),code,fixture_snapshot,'ios'); RAISE EXCEPTION 'wrong new credential accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
   BEGIN PERFORM public.game_backup(new_id,token,code,fixture_snapshot,'web'); RAISE EXCEPTION 'web backup accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+  BEGIN PERFORM public.game_backup_read(new_id,repeat('d',64),'ios'); RAISE EXCEPTION 'wrong read credential accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+  BEGIN PERFORM public.game_backup_read(new_id,token,'web'); RAISE EXCEPTION 'web backup read accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
   RAISE EXCEPTION USING ERRCODE='ZX001',MESSAGE='rollback successful test fixtures';
  EXCEPTION WHEN SQLSTATE 'ZX001' THEN NULL;
  END;

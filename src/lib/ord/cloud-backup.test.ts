@@ -9,7 +9,7 @@ vi.mock('@/lib/ranking/identity', () => ({ rankingIdentity: async () => ({ id: '
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: native.rpc } }));
 import { emptySave } from './engine';
 import { mergeRound } from './storage';
-import { formatRecoveryCode, getRecoveryCode, normalizeRecoveryCode, restoreCloudSave, setRecoveryCode, syncCloudBackup, validRecoveryCode } from './cloud-backup';
+import { formatRecoveryCode, getRecoveryCode, mergeCloudSave, normalizeRecoveryCode, readCloudBackup, restoreCloudSave, setRecoveryCode, syncCloudBackup, validRecoveryCode } from './cloud-backup';
 const CODE = '00112233445566778899AABB';
 const save = () => mergeRound(emptySave(), { date: '2026-12-09', answer: 'KANEL', guesses: ['KANEL'] });
 
@@ -52,9 +52,26 @@ describe('private cloud save backup', () => {
     native.rpc.mockResolvedValue({ data: { save: { version: 2, rounds: {} } }, error: null });
     await expect(restoreCloudSave(CODE)).rejects.toThrow('Invalid cloud save');
   });
+  it('reads only the same device backup without requiring the recovery code', async () => {
+    const restored = save();
+    native.rpc.mockResolvedValue({ data: { save: restored }, error: null });
+    await expect(readCloudBackup()).resolves.toEqual(restored);
+    expect(native.rpc).toHaveBeenCalledWith('game_backup_read', {
+      p_device: '11111111-1111-4111-8111-111111111111', p_token: 'a'.repeat(64), p_platform: 'ios',
+    });
+  });
+  it('keeps completed cloud rounds while retaining new local rounds', () => {
+    const remote = save();
+    const local = mergeRound(emptySave(), { date: '2026-12-10', answer: 'BILEN', guesses: ['BILEN'] });
+    local.rounds['2026-12-09'] = { date: '2026-12-09', answer: 'KANEL', guesses: ['TIGER'] };
+    const merged = mergeCloudSave(local, remote);
+    expect(merged.rounds['2026-12-09']?.guesses).toEqual(['KANEL']);
+    expect(merged.rounds['2026-12-10']?.guesses).toEqual(['BILEN']);
+  });
   it('never sends browser sessions to the app-only backup', async () => {
     native.enabled = false;
     await syncCloudBackup(save());
+    await expect(readCloudBackup()).resolves.toBeNull();
     expect(native.rpc).not.toHaveBeenCalled();
   });
 });

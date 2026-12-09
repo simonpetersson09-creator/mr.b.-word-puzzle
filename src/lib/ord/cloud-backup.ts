@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { rankingIdentity } from '@/lib/ranking/identity';
 import { decodeSave } from './storage';
-import type { Save } from './engine';
+import { isFinished, type Save } from './engine';
 import type { Json } from '@/integrations/supabase/types';
 
 const RECOVERY_CODE_KEY = 'mrb-word-puzzle:recovery-code-v1';
@@ -65,6 +65,30 @@ export function syncCloudBackup(save: Save): Promise<void> {
   const result = backupWrites.then(() => uploadCloudBackup(snapshot));
   backupWrites = result.catch(() => {});
   return result;
+}
+export async function readCloudBackup(): Promise<Save | null> {
+  if (!Capacitor.isNativePlatform()) return null;
+  const identity = await rankingIdentity();
+  const { supabase } = await import('@/integrations/supabase/client');
+  const { data, error } = await supabase.rpc('game_backup_read', {
+    p_device: identity.id,
+    p_token: identity.token,
+    p_platform: Capacitor.getPlatform(),
+  });
+  if (error) throw error;
+  const payload = data && typeof data === 'object' && 'save' in data ? data['save'] : null;
+  if (payload === null) return null;
+  const restored = decodeSave(JSON.stringify(payload));
+  if (!restored) throw new Error('Invalid cloud save');
+  return restored;
+}
+export function mergeCloudSave(local: Save, remote: Save): Save {
+  const rounds = { ...remote.rounds };
+  for (const [key, localRound] of Object.entries(local.rounds)) {
+    const remoteRound = rounds[key];
+    if (!remoteRound || isFinished(localRound) || (!isFinished(remoteRound) && localRound.guesses.length >= remoteRound.guesses.length)) rounds[key] = localRound;
+  }
+  return { ...remote, ...local, settings: { ...remote.settings, ...local.settings }, rounds };
 }
 export async function restoreCloudSave(value: string): Promise<Save> {
   if (!Capacitor.isNativePlatform()) throw new Error('Cloud restore requires the app');

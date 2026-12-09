@@ -211,6 +211,13 @@
       "when": 1796807122894,
       "tag": "0029_protect_nonempty_cloud_backups",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796807342026,
+      "tag": "0030_read_same_device_cloud_backup",
+      "breakpoints": true
     }
   ]
 }

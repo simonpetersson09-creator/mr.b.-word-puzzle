@@ -372,6 +372,10 @@ export type Database = {
         }
         Returns: Json
       }
+      game_backup_read: {
+        Args: { p_device: string; p_platform: string; p_token: string }
+        Returns: Json
+      }
       game_restore: {
         Args: {
           p_device: string

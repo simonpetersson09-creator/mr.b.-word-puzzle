@@ -23,6 +23,7 @@ import { registerAppOpen } from '@/lib/ranking/open-registration';
 import { dailyAds, initializeAds, isAdFlowBusy } from '@/lib/native/interstitial';
 import { consentMilestoneReached } from '@/lib/native/consent-milestone';
 import {syncSocialResults} from '@/lib/social-sync';
+import { mergeCloudSave, readCloudBackup } from '@/lib/ord/cloud-backup';
 import { PlaceNotice } from '@/components/place-notice';
 import { monthlyBoard, currentMonth } from '@/lib/ranking/monthly';
 import {friendCopy} from '@/lib/i18n/friends-copy';
@@ -61,6 +62,7 @@ function Index() {
   useEffect(() => { dateRef.current = date; }, [date]);
   const [slot,setSlot]=useState(0);
   const [ready,setReady] = useState(false);
+  const [cloudReady,setCloudReady] = useState(false);
   const [consentVisit,setConsentVisit]=useState(0);
   const [input,setInput] = useState('');
   const composing = useRef(false);
@@ -135,7 +137,7 @@ function Index() {
     if (!persistSave(next)) { saveNeedsRetry.current=true; setMessage(t('storage')); }
   }
   useEffect(()=>{
-    if(!ready)return;
+    if(!ready||!cloudReady)return;
     let stopped=false;
     let running=false;
     let pending=true;
@@ -154,13 +156,21 @@ function Index() {
     const retry=setInterval(()=>{if(pending)void sync();},30000);
     window.addEventListener('online',sync);
     return()=>{stopped=true;clearInterval(retry);window.removeEventListener('online',sync);};
-  },[ready,save.rounds,save.settings.playerName,save.settings.playerNumber,save.settings.language,date]);
+  },[ready,cloudReady,save.rounds,save.settings.playerName,save.settings.playerNumber,save.settings.language,date]);
   useEffect(() => {
     let mounted = true;
     const unsubscribeErrors = onSaveError(() => { saveNeedsRetry.current=true; if (mounted) setMessage(t('storage')); });
     void Promise.all([initializeSave(),deviceLanguage()]).then(([loaded,lang]) => {
       if (!mounted) return;
       saveRef.current = loaded; setSave(loaded); setPhoneLanguage(lang); setAppLanguage(loaded.settings.language && loaded.settings.language!=='auto' ? loaded.settings.language : lang); setDate(gameDate()); setSlot(activeSlot(loaded,gameDate())); setReady(true);
+      if (Capacitor.isNativePlatform() && Object.keys(loaded.rounds).length===0) {
+        void readCloudBackup().then(remote => {
+          if (!mounted || !remote) return;
+          const merged=mergeCloudSave(saveRef.current,remote);
+          saveRef.current=merged; setSave(merged); setSlot(activeSlot(merged,gameDate())); setInput('');
+          if (!persistSave(merged)) { saveNeedsRetry.current=true; setMessage(t('storage')); }
+        }).catch(()=>{}).finally(()=>{if(mounted)setCloudReady(true);});
+      } else setCloudReady(true);
       void registerAppOpen();
       void initializeAds().then(() => {
         const active = loaded.rounds[roundKey(gameDate(),activeSlot(loaded,gameDate()))];
