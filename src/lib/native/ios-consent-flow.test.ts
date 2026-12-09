@@ -30,7 +30,7 @@ it('keeps privacy access on first launch when both UMP reads fail, without reque
   expect(app.needsAdPrivacyOptions()).toBe(true);
   expect(await app.showAdPrivacyOptions()).toBe(true);
   expect(native.showPrivacyOptionsForm).toHaveBeenCalledTimes(1);
-  expect(native.initialize).not.toHaveBeenCalled();expect(native.requestTrackingAuthorization).not.toHaveBeenCalled();
+  expect(native.initialize).not.toHaveBeenCalled();expect(native.requestTrackingAuthorization).toHaveBeenCalledOnce();
 });
 it('does not replay an obtained UMP form or an already decided ATT prompt',async()=>{
   const {app,native}=await harness();

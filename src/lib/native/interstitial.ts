@@ -82,14 +82,13 @@ const adapter:AdAdapter={
       const info=await withDeadline(safety()?.getConsentEligibility() ?? Promise.reject(new Error('reader_missing')),AD_REQUEST_TIMEOUT).catch(()=>({canRequestAds:false,privacyOptionsRequirementStatus:'UNKNOWN'}));
       privacyRequired=privacyOptionsRequired(info.privacyOptionsRequirementStatus,privacyRequired);canRequest=info.canRequestAds;
     }
-    if(!canRequest)return false;
+    // Apple review requires the ATT prompt to be reachable on first launch, independent of the UMP outcome.
     if(Capacitor.getPlatform()==='ios') {
-      const tracking=await withDeadline(mod.AdMob.trackingAuthorizationStatus(),AD_REQUEST_TIMEOUT);
-      if(tracking.status==='notDetermined') {
-        if(!allowAutomaticPrompts)return false;
-        await nativeDialog(()=>mod.AdMob.requestTrackingAuthorization());
-      }
+      const tracking=await withDeadline(mod.AdMob.trackingAuthorizationStatus(),AD_REQUEST_TIMEOUT).catch(()=>({status:'unknown'}));
+      if(tracking.status==='notDetermined' && !allowAutomaticPrompts)return false;
+      if(tracking.status==='notDetermined') await nativeDialog(()=>mod.AdMob.requestTrackingAuthorization()).catch(()=>undefined);
     }
+    if(!canRequest)return false;
     await withDeadline(mod.AdMob.initialize({initializeForTesting:useTestAds()}),AD_REQUEST_TIMEOUT);
     return true;
   },

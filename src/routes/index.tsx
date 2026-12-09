@@ -98,7 +98,8 @@ function Index() {
   const dailyLanguage=todayRounds[0]?.language ?? (todayRounds.length ? 'sv' : desiredLanguage);
   const round = useMemo(()=>save.rounds[key] ?? newRound(date,dailyLanguage,slot,todayRounds.map(r=>r.answer)),[save.rounds,key,date,dailyLanguage,slot,todayRounds]);
   const dailyDone=todayRounds.filter(isFinished).length===DAILY_WORDS;
-  const consentMature=useMemo(()=>consentMilestoneReached(save),[save.rounds]);
+  // iOS asks for consent/ATT on first launch so App Review can find the prompt.
+  const consentMature=useMemo(()=>Capacitor.getPlatform()==='ios' || consentMilestoneReached(save),[save.rounds]);
   const consentAttempt=useRef('');
   useEffect(()=>{
     if(!ready || !consentMature || welcome || celebrating || reveal.row!==null || friendNoticeOpen || friendsOpen || panel==='settings' || panel==='rules' || document.hidden || isAdFlowBusy())return;
