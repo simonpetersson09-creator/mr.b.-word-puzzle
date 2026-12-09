@@ -204,6 +204,13 @@
       "when": 1796806850312,
       "tag": "0028_preserve_custom_name_during_sync",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796807122894,
+      "tag": "0029_protect_nonempty_cloud_backups",
+      "breakpoints": true
     }
   ]
 }

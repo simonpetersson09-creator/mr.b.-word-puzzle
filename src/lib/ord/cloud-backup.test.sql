@@ -8,6 +8,13 @@ BEGIN
   fixture_snapshot:=jsonb_build_object('version',1,'settings',jsonb_build_object('sound',true,'haptics',true,'playerName',prefix),'rounds',jsonb_build_object('2026-12-09',jsonb_build_object('date','2026-12-09','answer','KANEL','guesses',jsonb_build_array('KANEL'))));
   PERFORM public.game_backup(old_id,token,code,fixture_snapshot,'ios');
   PERFORM public.game_backup(new_id,token,other_code,jsonb_build_object('version',1,'settings',jsonb_build_object('sound',true,'haptics',true),'rounds','{}'::jsonb),'ios');
+  BEGIN
+   PERFORM public.game_backup(old_id,token,code,jsonb_build_object('version',1,'settings',jsonb_build_object(),'rounds',jsonb_build_object()),'ios');
+   RAISE EXCEPTION 'empty installation replaced completed cloud rounds';
+  EXCEPTION WHEN raise_exception THEN
+   IF SQLERRM<>'empty save cannot replace completed rounds' THEN RAISE; END IF;
+  END;
+  IF NOT EXISTS(SELECT 1 FROM public.game_backups b WHERE b.device_id=old_id AND b.snapshot=fixture_snapshot) THEN RAISE EXCEPTION 'empty installation erased cloud snapshot'; END IF;
   PERFORM public.friends_action(friend_id,token,'name','Backup friend');
   UPDATE public.friend_devices SET name=prefix,name_is_custom=true WHERE id=old_id;
   INSERT INTO public.monthly_players(device_id,name,country,enabled,platform) VALUES(old_id,prefix,'SE',true,'ios'),(new_id,'Spelare 9999','SE',true,'ios');

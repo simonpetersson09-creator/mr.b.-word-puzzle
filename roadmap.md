@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Rekonstruera Simon P:s 34 avslutade svenska ord i Din statistik från serverns datum, slot och poäng; skydda serverkopian mot att en tom lokal installation skriver över den och verifiera statistik/HCP.
 - [x] Återställt Simon P:s 34 serverbaserade avslutade ord, snitt 0,50, namn och dagssammanfattning till den nya iOS-enheten; den gamla enheten deltar inte längre i listan.
 - [x] Privat serverbaserad säkerhetskopiering och återställning med 96-bitars återställningskod i Inställningar. Native resultat synkas automatiskt utan webb; återställning flyttar statistik, namn, listresultat och vänner till en tom enhet och återkallar gamla enhetens skrivåtkomst. Databasflöde, namnbevaring, 30 apptester och mobilvy godkända; fysisk ominstallation kräver nästa appversion.
 - [x] Android/Google Play-header material uppdaterat med version 3-layouten: funktionsbild 1024×500 och översiktsbild 1080×640, båda med texten under och utzoomat motiv. Exakta mått, RGB och beskärning kontrollerade; ikon och appkod orörda.
