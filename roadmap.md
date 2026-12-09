@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Flyttat Simon P:s tre godkända vänrelationer (Idun2009, Storplogen och Spelare 3680) till den nya iOS-enheten; gamla enheten har inga kvarvarande relationer.
 - [x] Automatisk återställning av befintlig serverkopia när samma iOS-/Android-enhet saknar lokal statistik; ingen kod behövs, nya lokala ord slås samman och tom lokal data får inte skriva över serverkopior. Riktiga RPC-behörigheter och samtliga 330 tester godkända; fysisk telefonåterställning kräver nästa appversion.
 - [x] Rekonstruera Simon P:s 34 avslutade svenska ord i Din statistik från serverns datum, slot och poäng; skydda serverkopian mot att en tom lokal installation skriver över den och verifiera statistik/HCP.
 - [x] Återställt Simon P:s 34 serverbaserade avslutade ord, snitt 0,50, namn och dagssammanfattning till den nya iOS-enheten; den gamla enheten deltar inte längre i listan.
