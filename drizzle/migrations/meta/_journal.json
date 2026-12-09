@@ -176,6 +176,34 @@
       "when": 1796649519050,
       "tag": "0024_friend_search_world_names",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796806512219,
+      "tag": "0025_device_save_backups",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796806651413,
+      "tag": "0026_disambiguate_game_restore_device",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796806691422,
+      "tag": "0027_preserve_restored_player_participation",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796806850312,
+      "tag": "0028_preserve_custom_name_during_sync",
+      "breakpoints": true
     }
   ]
 }

@@ -94,6 +94,36 @@ export type Database = {
           },
         ]
       }
+      game_backups: {
+        Row: {
+          device_id: string
+          recovery_hash: string
+          snapshot: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_id: string
+          recovery_hash: string
+          snapshot: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          device_id?: string
+          recovery_hash?: string
+          snapshot?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "game_backups_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: true
+            referencedRelation: "friend_devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       monthly_players: {
         Row: {
           country: string
@@ -328,6 +358,25 @@ export type Database = {
           p_custom: boolean
           p_device: string
           p_name: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      game_backup: {
+        Args: {
+          p_device: string
+          p_platform: string
+          p_recovery: string
+          p_save: Json
+          p_token: string
+        }
+        Returns: Json
+      }
+      game_restore: {
+        Args: {
+          p_device: string
+          p_platform: string
+          p_recovery: string
           p_token: string
         }
         Returns: Json

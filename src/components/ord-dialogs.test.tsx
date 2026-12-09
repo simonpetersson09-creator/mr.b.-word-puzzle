@@ -13,6 +13,7 @@ vi.mock('@/lib/native/interstitial',()=>({dailyAds:{preload:vi.fn()},getAdConsen
 vi.mock('@/lib/native/ad-consent',()=>({readAdConsentChoices:()=>({storage:'unknown',adProfile:'unknown',useAdProfile:'unknown'})}));
 vi.mock('@/lib/native/feedback',()=>({feedback:async()=>{}}));
 vi.mock('@/components/monthly-leaderboard',()=>({MonthlyLeaderboard:()=>null}));
+vi.mock('@/components/cloud-backup-settings',()=>({CloudBackupSettings:()=>null}));
 
 import { OrdDialogs } from './ord-dialogs';
 import { PlayerNameTakenError } from '@/lib/ranking/monthly';
@@ -20,7 +21,7 @@ import { PlayerNameTakenError } from '@/lib/ranking/monthly';
 const round:Round={date:'2026-12-03',slot:0,language:'sv',answer:'KANEL',guesses:[]};
 function renderSettings(setSettings:(settings:Settings)=>void) {
   const save=emptySave();save.settings.language='sv';save.settings.gameLanguage='sv';save.settings.playerName='Simon';
-  render(<OrdDialogs panel="settings" close={()=>{}} save={save} round={round} setSettings={setSettings} welcome={false} dismissWelcome={()=>{}} phoneLanguage="sv" nextWord={()=>{}} dailyDone={false} />);
+  render(<OrdDialogs panel="settings" close={()=>{}} save={save} round={round} setSettings={setSettings} restoreSave={async()=>{}} welcome={false} dismissWelcome={()=>{}} phoneLanguage="sv" nextWord={()=>{}} dailyDone={false} />);
   fireEvent.change(screen.getByLabelText('Spelarnamn'),{target:{value:'Alex'}});
   fireEvent.click(screen.getByRole('button',{name:'Spara smeknamn'}));
   return save;

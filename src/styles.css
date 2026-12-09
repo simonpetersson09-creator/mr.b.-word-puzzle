@@ -307,6 +307,24 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .switch-thumb { display: block; width: 18px; height: 18px; background: var(--foreground); border-radius: 50%; transition: transform .15s; }
 .switch[data-state=checked] .switch-thumb { transform: translateX(18px); background: var(--primary-foreground); }
 .setting-detail { display: flex; justify-content: space-between; padding: 18px 0; font-size: 12px; color: var(--muted-foreground); }
+.cloud-backup { margin: 4px 0 18px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.cloud-backup-heading { display: flex; align-items: center; gap: 9px; }
+.cloud-backup-heading svg { width: 18px; color: var(--primary); }
+.cloud-backup h3 { margin: 0; font-family: var(--font-display); font-size: 15px; }
+.cloud-backup p { margin: 8px 0 12px; color: var(--muted-foreground); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.cloud-backup-label { display: block; margin-top: 14px; color: var(--muted-foreground); font-size: 11px; }
+.cloud-backup-code-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cloud-backup-code-row code { flex: 1; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--secondary); color: var(--primary); font-size: 12px; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
+.cloud-backup-code-row button { width: 42px; height: 42px; flex-shrink: 0; padding: 0; }
+.cloud-backup-status { margin-bottom: 16px !important; }
+.cloud-backup-restore { padding-top: 14px; border-top: 1px solid var(--border); }
+.cloud-backup-restore label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 600; }
+.cloud-backup-restore label svg { width: 16px; color: var(--primary); }
+.cloud-backup-restore-row { display: flex; align-items: stretch; gap: 8px; }
+.cloud-backup-restore-row input { min-width: 0; text-transform: uppercase; }
+.cloud-backup-restore-row button { width: auto; max-width: 46%; height: auto; min-height: 40px; flex-shrink: 0; padding: 8px 10px; white-space: normal; font-size: 11px; }
+.cloud-backup-notice { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--primary) !important; }
+.cloud-backup-notice svg { width: 14px; flex-shrink: 0; }
 .license-note { color: var(--muted-foreground); font-size: 10px; line-height: 1.7; margin-top: 24px; }
 .license-link { display: flex; width: fit-content; max-width: 100%; min-height: 32px; height: auto; margin: 8px auto 0; padding: 6px 4px; font-size: 11px; font-weight: 400; line-height: 1.5; color: var(--muted-foreground); white-space: normal; text-align: center; }
 .license-link:hover, .license-link:focus-visible { color: var(--foreground); }

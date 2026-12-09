@@ -39,6 +39,7 @@ function decode(text: string | null): Save | null {
     return { version: 1, rounds, settings: { sound: value.settings?.sound !== false, haptics: value.settings?.haptics !== false, ...(language ? {language} : {}), ...(gameLanguage ? {gameLanguage} : {}), ...(typeof playerName === 'string' && playerName.trim() ? {playerName: playerName.slice(0,24)} : {}), ...(typeof playerNumber === 'number' && Number.isInteger(playerNumber) && playerNumber >= 1000 && playerNumber <= 9999 ? {playerNumber} : {}) } };
   } catch { return null; }
 }
+export function decodeSave(text: string | null): Save | null { return decode(text); }
 const samePuzzle = (a: Round, b: Round) => a.answer === b.answer && (a.language ?? 'sv') === (b.language ?? 'sv');
 const extendsHistory = (earlier: Round, later: Round) => samePuzzle(earlier,later) && earlier.guesses.every((guess,index)=>later.guesses[index] === guess);
 function recoverRound(primary: Round, backup: Round): Round {

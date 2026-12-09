@@ -215,6 +215,14 @@ function Index() {
   // Holding Erase removes letters repeatedly after a short pause; a tap still erases exactly one.
   function startEraseHold() { stopEraseHold(); erase(); eraseHold.current.delay=setTimeout(()=>{eraseHold.current.repeat=setInterval(()=>{setInput(prior=>letters(prior).slice(0,-1).join(''));},90);},380); }
   useEffect(()=>stopEraseHold,[]);
+  async function restoreRecoveredSave(recovered: Save) {
+    if (!persistSave(recovered)) throw new Error('Could not save restored statistics');
+    await flushNativeSave();
+    saveRef.current=recovered;setSave(recovered);setInput('');setMessage('');
+    const current=gameDate();dateRef.current=current;setDate(current);setSlot(activeSlot(recovered,current));
+    setAppLanguage(recovered.settings.language && recovered.settings.language!=='auto' ? recovered.settings.language : phoneLanguage);
+    void syncSocialResults(recovered,current);
+  }
   function closePanel(fromBoard = false) {
     if (resultExit.current) return resultExit.current;
     const showAd = (fromBoard || panel === 'stats' || celebrating) && done;
@@ -283,7 +291,7 @@ function Index() {
       <FriendsPanel open={friendsOpen} close={()=>setFriendsOpen(false)} save={save} day={date} setSettings={settings=>commit({...saveRef.current,settings})} />
       <FriendNotifications enabled={ready} blocked={welcome || !!panel || friendsOpen || celebrating || reveal.row!==null} openFriends={()=>setFriendsOpen(true)} onActiveChange={setFriendNoticeOpen} />
       <PlaceNotice enabled={ready && Capacitor.isNativePlatform()} blocked={welcome || !!panel || friendsOpen || friendNoticeOpen || celebrating || reveal.row!==null} refresh={()=>monthlyBoard(currentMonth(gameDate()),saveRef.current,gameDate(),'list')} show={()=>{setPanel('stats');setMonthlyRequest(n=>n+1);}} />
-      <OrdDialogs welcome={ready && welcome && !panel} dismissWelcome={()=>{setWelcome(false); if(done) setPanel('stats');}} nextWord={nextWord} dailyDone={dailyDone} monthlyRequest={monthlyRequest} phoneLanguage={phoneLanguage} panel={panel} close={closePanel} save={save} round={round} setSettings={settings => {commit({...saveRef.current,settings});setAppLanguage(settings.language && settings.language!=='auto' ? settings.language : phoneLanguage);setInput('');}} />
+      <OrdDialogs welcome={ready && welcome && !panel} dismissWelcome={()=>{setWelcome(false); if(done) setPanel('stats');}} nextWord={nextWord} dailyDone={dailyDone} monthlyRequest={monthlyRequest} phoneLanguage={phoneLanguage} panel={panel} close={closePanel} save={save} round={round} restoreSave={restoreRecoveredSave} setSettings={settings => {commit({...saveRef.current,settings});setAppLanguage(settings.language && settings.language!=='auto' ? settings.language : phoneLanguage);setInput('');}} />
     </div>
   );
 }
