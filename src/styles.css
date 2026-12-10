@@ -793,3 +793,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-result .friend-result-golf { font-size: 12px; margin-top: 3px; }
 .friend-day-total { margin-top: 5px; }
 .friend-day-total strong { font-size: 15px; }
+
+/* Chosen cell for free-position typing */
+.board .tile.active[aria-selected] { cursor: pointer; }
+.board .tile.tile-selected { border-color: hsl(45 95% 60%); box-shadow: 0 0 0 2px hsl(45 95% 60% / .55), 0 0 14px hsl(45 95% 60% / .35); }
