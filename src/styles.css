@@ -772,3 +772,12 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-result-golf.under-par { color: var(--correct); }
 .friend-result-golf.at-par { color: var(--foreground); }
 .friend-result-golf.over-par { color: var(--key-wrong-ink); }
+.friend-result { padding: 9px 4px; }
+.friend-result .friend-result-label { display: block; font: 700 15px var(--font-display); letter-spacing: .06em; color: var(--foreground); margin-bottom: 6px; }
+.friend-result .friend-result-dots i { width: 6px; height: 6px; }
+.friend-result .friend-result-dots i.on { background: var(--present); }
+.friend-result .friend-result-golf { font-size: 13px; margin-top: 6px; }
+.friend-result-golf.waiting { color: var(--muted-foreground); }
+.friend-result.won, .friend-result.lost { background: var(--secondary); border-color: var(--border); }
+.friend-result.won .friend-result-dots i.on, .friend-result.lost .friend-result-dots i.on { background: var(--present); }
+.friend-result-golf.over-par { color: hsl(7 80% 70%); }
