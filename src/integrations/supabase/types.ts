@@ -441,6 +441,17 @@ export type Database = {
         }
         Returns: Json
       }
+      hunt_language_monthly_board: {
+        Args: {
+          p_device: string
+          p_language: string
+          p_month: string
+          p_scope: string
+          p_today: string
+          p_token: string
+        }
+        Returns: Json
+      }
       hunt_monthly_board: {
         Args: {
           p_device: string

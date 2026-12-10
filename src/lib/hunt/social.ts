@@ -1,9 +1,11 @@
 import { Capacitor } from '@capacitor/core';
 import { rankingIdentity } from '@/lib/ranking/identity';
-import { huntScore, loadHunt, loadHuntWords, dailyBoard, type HuntSave } from './engine';
+import { loadHunt, loadHuntWords, dailyBoard, type HuntSave } from './engine';
+import { savedHuntScore } from './statistics';
+import type { Language } from '@/lib/i18n/languages';
 
 export interface HuntFriendResult { day: string; score: number; words: number; total: number }
-export interface HuntEntry { name: string; country?: string | null; played: number; average: number; best: number; today: number | null; place: number; self: boolean }
+export interface HuntEntry { name: string; country?: string | null; played: number; words: number; average: number; best: number; today: number | null; place: number; self: boolean }
 export interface HuntBoardData { month: string; leaders: HuntEntry[]; self: HuntEntry | null }
 
 const KEY = 'mrb-word-puzzle:hunt-v1';
@@ -28,7 +30,7 @@ export async function syncHuntResults() {
   for (const g of games) {
     const words = await loadHuntWords(g.language); if (!words) continue;
     const daily = dailyBoard(g.date, g.language, words);
-    results.push({ day: g.date, language: g.language, score: huntScore(g.found, daily.bonus), words: g.found.length, total: daily.solutions.length });
+    results.push({ day: g.date, language: g.language, score: await savedHuntScore(g), words: g.found.length, total: daily.solutions.length });
   }
   const identity = await rankingIdentity();
   const { supabase } = await import('@/integrations/supabase/client');
@@ -36,10 +38,10 @@ export async function syncHuntResults() {
   if (error) throw error;
 }
 
-export async function huntBoard(month: string, today: string, scope: 'world' | 'friends'): Promise<HuntBoardData> {
+export async function huntBoard(month: string, today: string, scope: 'world' | 'friends', language: Language): Promise<HuntBoardData> {
   const identity = await rankingIdentity();
   const { supabase } = await import('@/integrations/supabase/client');
-  const { data, error } = await supabase.rpc('hunt_monthly_board', { p_device: identity.id, p_token: identity.token, p_month: month, p_today: today, p_scope: scope });
+  const { data, error } = await supabase.rpc('hunt_language_monthly_board', { p_device: identity.id, p_token: identity.token, p_month: month, p_today: today, p_scope: scope, p_language: language });
   if (error) throw error;
   const board = data as unknown as HuntBoardData;
   if (!board || !Array.isArray(board.leaders)) throw new Error('Invalid hunt board');

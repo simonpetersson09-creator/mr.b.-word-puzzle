@@ -850,4 +850,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .stats-overview.hunt-stats .distribution-row { --bar-color: var(--correct); }
 .stats-overview.hunt-stats .distribution-row > span.distribution-attempt { display: block; width: 36px; }
 .stats-overview.hunt-stats .bar-track { min-width: 0; }
+.hunt-ranking-language { margin: 0 0 12px; min-height: 44px; background: var(--secondary); color: var(--foreground); }
+.hunt-monthly .monthly-list-heading { grid-template-columns: 22px minmax(0,1fr) 30px 34px 48px; gap: 4px; }
+.hunt-monthly .monthly-list-heading-today { grid-template-columns: 22px minmax(0,1fr) 34px 30px 34px 48px; }
+.hunt-monthly .monthly-list li { grid-template-columns: 22px 22px minmax(0,1fr) 30px 34px 48px; gap: 4px; }
+.hunt-monthly .monthly-list-today li { grid-template-columns: 22px 22px minmax(0,1fr) 34px 30px 34px 48px; }
 @media (prefers-reduced-motion: reduce) { .hunt-words-toggle > svg { transition: none; } }

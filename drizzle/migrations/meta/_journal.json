@@ -239,6 +239,13 @@
       "when": 1796936810413,
       "tag": "0033_word_hunt_social",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796939519642,
+      "tag": "0034_hunt_language_monthly_board",
+      "breakpoints": true
     }
   ]
 }

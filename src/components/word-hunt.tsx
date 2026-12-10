@@ -11,6 +11,7 @@ import { monthlyCopy } from '@/lib/i18n/monthly-copy';
 import { Capacitor } from '@capacitor/core';
 import { resetPreviewHunt } from '@/lib/hunt/preview';
 import { extendHuntPath, huntTileAt } from '@/lib/hunt/selection';
+import { savedHuntScore, huntStatistics } from '@/lib/hunt/statistics';
 
 const sv = { title: 'Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den gula bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', rotate: 'Vrid', done: 'Dagens ordjakt', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt klockan 03.00 · lokal tid', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla gula bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng', of: 'av', words: 'ord', bonus: 'Dagens långa ord', bonusFound: 'Dagens långa ord!', letters: 'bokstäver', intro2: 'Dagens långa ord ger 10 extrapoäng.', stats: 'Statistik', played: 'spelade', best: 'bästa', streak: 'svit', average: 'Snittpoäng', bestScore: 'Bästa poäng', notPlayed: 'Inte spelat idag', ready: 'Redo för dagens ordjakt?', oneADay: '1 spel per dag · 2 minuter', history: 'Senaste 7 dagarna', wordsFound: 'ord' };
 const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Word Hunt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the gold letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', rotate: 'Rotate', done: "Today's word hunt", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt at 03:00 · local time', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the gold letter', short: 'At least 3 letters', close: 'Close', of: 'of', words: 'words', bonus: "Today's long word", bonusFound: "Today's long word!", letters: 'letters', intro2: "Today's long word gives 10 bonus points.", stats: 'Statistics', played: 'played', best: 'best', streak: 'streak', average: 'Average score', bestScore: 'Best score', notPlayed: 'Not played today', ready: "Ready for today's word hunt?", oneADay: '1 game a day · 2 minutes', history: 'Last 7 days', wordsFound: 'words' } };
@@ -68,7 +69,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
       const r = remaining(current); setLeft(r); if (r <= 0) finish(current);
     }; tick(); const id = setInterval(tick, 250); return () => clearInterval(id); }, [playing, save?.startedAt]);
 
-  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false }; saveHunt(s); setSave(s); };
+  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false, bonus: daily.bonus }; saveHunt(s); setSave(s); };
   const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1100); };
   const submit = (p: number[]) => {
     setPath([]); if (!daily || !save || !words || !playing || p.length === 0) return;
@@ -93,7 +94,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
     return huntTileAt(x, y, tiles, moving);
   };
 
-  const score = save ? huntScore(save.found, daily?.bonus ?? null) : 0;
+  const score = save ? huntScore(save.found, save.bonus === undefined ? daily?.bonus ?? null : save.bonus) : 0;
   const shown = playing || !!save?.finished;
   const mm = `${Math.floor((playing ? left : save?.finished ? 0 : HUNT_SECONDS) / 60)}:${String((playing ? left : save?.finished ? 0 : HUNT_SECONDS) % 60).padStart(2, '0')}`;
   if (words === null) return <main className="game"><p className="game-message">{c.unsupported}</p></main>;
@@ -131,19 +132,27 @@ export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: bo
   const [missedOpen, setMissedOpen] = useState(false);
   const [worldTitle, monthlyTitle] = monthlyCopy[appLanguage];
   useEffect(() => { if (!open) { setMonthlyOpen(false); setWordsOpen(false); setMissedOpen(false); } }, [open]);
-  const games = Object.values(all).filter(s => s.finished).sort((a, b) => a.date.localeCompare(b.date));
-  const scores = games.map(g => huntScore(g.found)); const best = scores.length ? Math.max(...scores) : null;
-  const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+  const games = useMemo(() => Object.values(all).filter(s => s.finished).sort((a, b) => a.date.localeCompare(b.date)), [all]);
+  const [scoreMap, setScoreMap] = useState<Record<string, number>>({});
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void Promise.all(games.map(async game => [game.date, await savedHuntScore(game)] as const)).then(entries => {
+      if (live) setScoreMap(Object.fromEntries(entries));
+    }).catch(() => { if (live) setScoreMap({}); });
+    return () => { live = false; };
+  }, [open, games]);
+  const { best, average: avg } = huntStatistics(games, scoreMap);
   let streak = 0; { const d = new Date(date + 'T12:00:00Z'); while (all[d.toISOString().slice(0, 10)]?.finished) { streak++; d.setUTCDate(d.getUTCDate() - 1); } }
-  const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 6 + i); const k = d.toISOString().slice(0, 10); const g = all[k]; return { k, v: g?.finished ? huntScore(g.found) : 0 }; });
-  const max = Math.max(1, ...week.map(w => w.v)); const today = hunt.save?.finished ? hunt.save : null; const daily = hunt.daily;
+  const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 6 + i); const k = d.toISOString().slice(0, 10); const g = all[k]; return { k, v: g?.finished ? scoreMap[k] ?? null : 0 }; });
+  const max = Math.max(1, ...week.map(w => w.v ?? 0)); const today = hunt.save?.finished ? hunt.save : null; const daily = hunt.daily;
   const fmt = new Intl.NumberFormat(appLanguage === 'no' ? 'nb' : appLanguage, { maximumFractionDigits: 1 });
   return <GameDialog open={open} onClose={monthlyOpen ? () => setMonthlyOpen(false) : onClose} title={monthlyOpen ? monthlyTitle : c.stats} description={monthlyOpen ? monthlyTitle : c.stats} className={`stats-modal ${monthlyOpen ? '' : 'stats-overview hunt-stats'}`} fullscreen headerAction={!monthlyOpen && <Button variant="secondary" className="monthly-header-button" title={monthlyTitle} onClick={() => setMonthlyOpen(true)}>{worldTitle}</Button>}>
-    {monthlyOpen ? <HuntLeaderboard appLanguage={appLanguage} date={date} open /> : <>
+    {monthlyOpen ? <HuntLeaderboard appLanguage={appLanguage} gameLanguage={hunt.lang} date={date} open /> : <>
     {hunt.canReplay && hunt.save?.finished && <Button onClick={() => { if (hunt.replay()) onClose(); }}><RotateCw />Spela igen</Button>}
     <div className="stats-hcp-hero stats-hcp-split"><div className="stats-hcp-lifetime"><span>{c.bestScore}</span><strong>{best ?? '—'}</strong></div><div className="stats-hcp-month"><span>{c.average}</span><strong>{avg === null ? '—' : fmt.format(avg)}</strong></div></div>
-    <div className="stat-metrics stats-summary"><div><strong>{games.length}</strong><span>{c.played}</span></div><div><strong>{today ? huntScore(today.found, daily?.bonus ?? null) : '—'}</strong><span>{c.points}</span></div><div><strong>{streak}</strong><span>{c.streak}</span></div></div>
-    <div className="distribution"><h3>{c.history}</h3>{week.map(w => <div className="distribution-row" key={w.k}><span className="distribution-attempt"><strong>{new Date(w.k + 'T12:00:00Z').toLocaleDateString(appLanguage, { weekday: 'short', timeZone: 'UTC' })}</strong></span><div className="bar-track"><div className={`bar ${w.v ? 'nonzero' : ''}`} style={{ width: `${w.v ? Math.max(8, w.v / max * 100) : 0}%` }}>{w.v}</div></div></div>)}</div>
+    <div className="stat-metrics stats-summary"><div><strong>{games.length}</strong><span>{c.played}</span></div><div><strong>{today ? scoreMap[today.date] ?? '—' : '—'}</strong><span>{c.points}</span></div><div><strong>{streak}</strong><span>{c.streak}</span></div></div>
+    <div className="distribution"><h3>{c.history}</h3>{week.map(w => <div className="distribution-row" key={w.k}><span className="distribution-attempt"><strong>{new Date(w.k + 'T12:00:00Z').toLocaleDateString(appLanguage, { weekday: 'short', timeZone: 'UTC' })}</strong></span><div className="bar-track"><div className={`bar ${w.v ? 'nonzero' : ''}`} style={{ width: `${w.v ? Math.max(8, w.v / max * 100) : 0}%` }}>{w.v ?? '—'}</div></div></div>)}</div>
     <div className="today-box today-results">
       <div className="today-results-heading"><img src={mrB} alt="" /><strong>{c.done}{today && daily ? ` · ${today.found.length}/${daily.solutions.length} ${c.wordsFound}` : ''}</strong></div>
       {!today || !daily ? <p className="hunt-note">{c.notPlayed}</p> : <>
