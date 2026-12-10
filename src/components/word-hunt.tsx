@@ -8,6 +8,7 @@ import { dailyAds, initializeAds } from '@/lib/native/interstitial';
 import mrB from '@/assets/mr-b.png';
 import { huntBoard, type HuntBoardData } from '@/lib/hunt/social';
 import { Capacitor } from '@capacitor/core';
+import { resetPreviewHunt } from '@/lib/hunt/preview';
 
 const boardSv = { title: 'Topplista', world: 'Världen', friends: 'Vänner', player: 'Spelare', games: 'Spel', avg: 'Snitt', empty: 'Inga resultat ännu den här månaden.', error: 'Kunde inte hämta topplistan.', you: 'du', appOnly: 'Topplistan visas i appen.' };
 const boardCopy: Partial<Record<Language, typeof boardSv>> = { sv: boardSv, en: { title: 'Leaderboard', world: 'World', friends: 'Friends', player: 'Player', games: 'Games', avg: 'Avg', empty: 'No results yet this month.', error: 'Could not load the leaderboard.', you: 'you', appOnly: 'The leaderboard is shown in the app.' } };
@@ -38,7 +39,13 @@ export function useHuntBoard(date: string, language: Language) {
   const [words, setWords] = useState<Set<string> | null | undefined>(undefined);
   useEffect(() => { let live = true; setWords(undefined); loadHuntWords(lang).then(w => live && setWords(w)); return () => { live = false; }; }, [lang]);
   const daily = useMemo(() => words ? dailyBoard(date, lang, words) : null, [words, date, lang]);
-  return { save, setSave, words, daily, lang };
+  const canReplay = import.meta.env.DEV && !Capacitor.isNativePlatform();
+  const replay = () => {
+    if (!resetPreviewHunt(date, import.meta.env.DEV, Capacitor.isNativePlatform())) return false;
+    setSave(null);
+    return true;
+  };
+  return { save, setSave, words, daily, lang, canReplay, replay };
 }
 export type HuntBoard = ReturnType<typeof useHuntBoard>;
 
@@ -51,6 +58,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
   const [flash, setFlash] = useState<{ text: string; ok: boolean } | null>(null);
   const dragging = useRef(false); const ending = useRef(false);
   const playing = !!save && !save.finished;
+  useEffect(() => {
+    if (save) return;
+    setLeft(HUNT_SECONDS); setPath([]); setRot(0); setFlash(null);
+    dragging.current = false; ending.current = false;
+  }, [save]);
 
   const finish = (s: HuntSave) => {
     if (ending.current) return; ending.current = true;
@@ -99,7 +111,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
       {save?.finished && daily && <div className="hunt-start" role="dialog" aria-label={c.done}>
         <img src={mrB} alt="" /><h2>{c.done}</h2><p><b>{score}</b> {c.points} · {save.found.length} {c.of} {daily.solutions.length} {c.words}</p>
         <Button className="welcome-play" onClick={onFinished}>{c.stats}</Button><small>{c.again}</small>
-        {import.meta.env.DEV && !Capacitor.isNativePlatform() && <Button variant="secondary" onClick={() => { const all = loadHunt(); delete all[date]; localStorage.setItem('mrb-word-puzzle:hunt-v1', JSON.stringify(all)); setSave(null); }}>Testa igen (bara förhandsvisning)</Button>}
+        {hunt.canReplay && <Button variant="secondary" onClick={hunt.replay}><RotateCw />Spela igen</Button>}
       </div>}
     </div>
     <Button variant="secondary" className="hunt-rotate" disabled={!playing} onClick={() => setRot(r => (r + 1) % 4)}><RotateCw /> {c.rotate}</Button>
@@ -117,6 +129,7 @@ export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: bo
   const max = Math.max(1, ...week.map(w => w.v)); const today = hunt.save?.finished ? hunt.save : null; const daily = hunt.daily;
   const fmt = new Intl.NumberFormat(appLanguage === 'no' ? 'nb' : appLanguage, { maximumFractionDigits: 1 });
   return <GameDialog open={open} onClose={onClose} title={c.stats} description={c.stats} className="stats-modal stats-overview" fullscreen>
+    {hunt.canReplay && hunt.save?.finished && <Button onClick={() => { if (hunt.replay()) onClose(); }}><RotateCw />Spela igen</Button>}
     <div className="stats-hcp-hero stats-hcp-split"><div className="stats-hcp-lifetime"><span>{c.bestScore}</span><strong>{best ?? '—'}</strong></div><div className="stats-hcp-month"><span>{c.average}</span><strong>{avg === null ? '—' : fmt.format(avg)}</strong></div></div>
     <div className="stat-metrics stats-summary"><div><strong>{games.length}</strong><span>{c.played}</span></div><div><strong>{today ? huntScore(today.found, daily?.bonus ?? null) : '—'}</strong><span>{c.points}</span></div><div><strong>{streak}</strong><span>{c.streak}</span></div></div>
     <div className="distribution"><h3>{c.history}</h3>{week.map(w => <div className="distribution-row" key={w.k}><span className="distribution-attempt"><strong>{new Date(w.k + 'T12:00:00Z').toLocaleDateString(appLanguage, { weekday: 'short', timeZone: 'UTC' })}</strong></span><div className="bar-track"><div className={`bar ${w.v ? 'nonzero' : ''}`} style={{ width: `${w.v ? Math.max(8, w.v / max * 100) : 0}%` }}>{w.v}</div></div></div>)}</div>
