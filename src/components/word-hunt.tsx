@@ -53,6 +53,8 @@ export type HuntBoard = ReturnType<typeof useHuntBoard>;
 /** Game page for Ordjakt; same tile size as Word Puzzle, start popup over a hidden board, ad before the result. */
 export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void }) {
   const c = huntCopy(appLanguage); const { save, setSave, words, daily } = hunt;
+  const latestSave = useRef(save);
+  latestSave.current = save;
   const [left, setLeft] = useState(HUNT_SECONDS);
   const [path, setPath] = useState<number[]>([]);
   const [rot, setRot] = useState(0);
@@ -76,7 +78,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
     void dailyAds.afterResult(adKey(f.date), true).finally(() => { ending.current = false; onFinished(); });
   };
   useEffect(() => { if (!playing || !save) return; void initializeAds().then(() => dailyAds.preload(adKey(save.date), 1));
-    const tick = () => { const r = remaining(save); setLeft(r); if (r <= 0) finish(save); }; tick(); const id = setInterval(tick, 250); return () => clearInterval(id); }, [playing, save?.startedAt]);
+    const tick = () => {
+      const current = latestSave.current;
+      if (!current || current.finished) return;
+      const r = remaining(current); setLeft(r); if (r <= 0) finish(current);
+    }; tick(); const id = setInterval(tick, 250); return () => clearInterval(id); }, [playing, save?.startedAt]);
 
   const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false }; saveHunt(s); setSave(s); };
   const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1100); };
