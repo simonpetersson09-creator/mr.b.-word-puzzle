@@ -3,12 +3,13 @@ import { RotateCw, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GameDialog } from '@/components/ui/game-dialog';
 import type { Language } from '@/lib/i18n/languages';
-import { dailyBoard, huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, adjacent, BONUS_POINTS, type HuntSave } from '@/lib/hunt/engine';
+import { dailyBoard, huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, BONUS_POINTS, type HuntSave } from '@/lib/hunt/engine';
 import { dailyAds, initializeAds } from '@/lib/native/interstitial';
 import mrB from '@/assets/mr-b.png';
 import { huntBoard, type HuntBoardData } from '@/lib/hunt/social';
 import { Capacitor } from '@capacitor/core';
 import { resetPreviewHunt } from '@/lib/hunt/preview';
+import { extendHuntPath, huntTileAt } from '@/lib/hunt/selection';
 
 const boardSv = { title: 'Topplista', world: 'Världen', friends: 'Vänner', player: 'Spelare', games: 'Spel', avg: 'Snitt', empty: 'Inga resultat ännu den här månaden.', error: 'Kunde inte hämta topplistan.', you: 'du', appOnly: 'Topplistan visas i appen.' };
 const boardCopy: Partial<Record<Language, typeof boardSv>> = { sv: boardSv, en: { title: 'Leaderboard', world: 'World', friends: 'Friends', player: 'Player', games: 'Games', avg: 'Avg', empty: 'No results yet this month.', error: 'Could not load the leaderboard.', you: 'you', appOnly: 'The leaderboard is shown in the app.' } };
@@ -57,16 +58,21 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
   const [rot, setRot] = useState(0);
   const [flash, setFlash] = useState<{ text: string; ok: boolean } | null>(null);
   const dragging = useRef(false); const ending = useRef(false);
+  const grid = useRef<HTMLDivElement>(null);
+  const dragPath = useRef<number[]>([]);
+  const pointer = useRef<number | null>(null);
   const playing = !!save && !save.finished;
   useEffect(() => {
     if (save) return;
     setLeft(HUNT_SECONDS); setPath([]); setRot(0); setFlash(null);
     dragging.current = false; ending.current = false;
+    dragPath.current = []; pointer.current = null;
   }, [save]);
 
   const finish = (s: HuntSave) => {
     if (ending.current) return; ending.current = true;
     const f = { ...s, finished: true }; saveHunt(f); setSave(f); setPath([]);
+    dragging.current = false; dragPath.current = []; pointer.current = null;
     void dailyAds.afterResult(adKey(f.date), true).finally(() => { ending.current = false; onFinished(); });
   };
   useEffect(() => { if (!playing || !save) return; void initializeAds().then(() => dailyAds.preload(adKey(save.date), 1));
@@ -75,19 +81,27 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
   const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false }; saveHunt(s); setSave(s); };
   const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1100); };
   const submit = (p: number[]) => {
-    setPath([]); if (!daily || !save || !playing || p.length === 0) return;
+    setPath([]); if (!daily || !save || !words || !playing || p.length === 0) return;
     if (p.length < 3) { if (p.length > 1) show(c.short, false); return; }
     if (!validPath(p, daily.gold)) { show(c.needGold, false); return; }
     const w = pathWord(daily.board, p);
     if (save.found.includes(w)) { show(c.already, false); return; }
-    if (!words!.has(w)) { show(c.bad, false); return; }
+    if (!words.has(w)) { show(c.bad, false); return; }
     const s = { ...save, found: [...save.found, w] }; saveHunt(s); setSave(s);
     show(w === daily.bonus ? `${c.bonusFound} +${wordPoints(w) + BONUS_POINTS}` : `${w} +${wordPoints(w)}`, true);
     navigator.vibrate?.(15);
   };
   const layout = useMemo(() => { const m = Array(16).fill(0); for (let o = 0; o < 16; o++) { let d = o; for (let k = 0; k < rot; k++) d = rotateIndex(d); m[d] = o; } return m as number[]; }, [rot]);
-  const extend = (o: number) => setPath(p => { if (p.includes(o)) return p.length > 1 && p[p.length - 2] === o ? p.slice(0, -1) : p; if (p.length && !adjacent(p[p.length - 1]!, o)) return p; return [...p, o]; });
-  const tileAt = (x: number, y: number) => { const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-hunt]'); return el ? Number(el.dataset['hunt']) : null; };
+  const extend = (o: number) => {
+    dragPath.current = extendHuntPath(dragPath.current, o); setPath(dragPath.current);
+  };
+  const tileAt = (x: number, y: number, moving: boolean) => {
+    const tiles = Array.from(grid.current?.querySelectorAll<HTMLElement>('[data-hunt]') ?? []).map(el => {
+      const rect = el.getBoundingClientRect();
+      return { index: Number(el.dataset['hunt']), left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    });
+    return huntTileAt(x, y, tiles, moving);
+  };
 
   const score = save ? huntScore(save.found, daily?.bonus ?? null) : 0;
   const shown = playing || !!save?.finished;
@@ -98,10 +112,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
     <p className="hunt-progress">{daily ? <>{save?.found.length ?? 0} {c.of} {daily.solutions.length} {c.words}{daily.bonus && <> · {c.bonus}: {save?.found.includes(daily.bonus) ? '✓' : `${Array.from(daily.bonus).length} ${c.letters}`}</>}</> : c.loading}</p>
     <div className="hunt-current" aria-live="polite">{flash ? <span className={flash.ok ? 'ok' : 'bad'}>{flash.text}</span> : (daily && pathWord(daily.board, path)) || '\u00a0'}</div>
     <div className="board-zone hunt-zone">
-      <div className="board hunt-grid" role="grid" aria-label={c.title} style={{ touchAction: 'none' }}
-        onPointerDown={e => { if (!playing) return; const o = tileAt(e.clientX, e.clientY); if (o === null) return; dragging.current = true; (e.target as HTMLElement).releasePointerCapture?.(e.pointerId); setPath([o]); }}
-        onPointerMove={e => { if (!dragging.current) return; const o = tileAt(e.clientX, e.clientY); if (o !== null) extend(o); }}
-        onPointerUp={() => { dragging.current = false; setPath(p => { if (p.length >= 3) { queueMicrotask(() => submit(p)); return p; } return p.length > 1 ? (show(c.short, false), []) : []; }); }}>
+      <div ref={grid} className="board hunt-grid" role="grid" aria-label={c.title} style={{ touchAction: 'none' }}
+        onPointerDown={e => { if (!playing || pointer.current !== null) return; const o = tileAt(e.clientX, e.clientY, false); if (o === null) return; e.preventDefault(); dragging.current = true; pointer.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); dragPath.current = [o]; setPath([o]); }}
+        onPointerMove={e => { if (!playing || !dragging.current || pointer.current !== e.pointerId) return; const o = tileAt(e.clientX, e.clientY, true); if (o !== null) extend(o); }}
+        onPointerUp={e => { if (pointer.current !== e.pointerId) return; const o = tileAt(e.clientX, e.clientY, true); if (o !== null) extend(o); const selected = dragPath.current; dragging.current = false; pointer.current = null; dragPath.current = []; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); submit(selected); }}
+        onPointerCancel={() => { dragging.current = false; pointer.current = null; dragPath.current = []; setPath([]); }}>
         {layout.map((o, d) => <div key={d} data-hunt={o} className={`tile hunt-tile ${shown ? 'filled' : ''} ${shown && daily && o === daily.gold ? 'present' : ''} ${path.includes(o) ? 'correct' : ''}`}>{shown && daily ? daily.board[o] : ''}</div>)}
       </div>
       {!save && daily && <div className="hunt-start" role="dialog" aria-label={c.ready}>

@@ -833,7 +833,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hunt-subhead { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin: 8px 0 4px; text-align: left; }
 .hunt-words { display: flex; flex-wrap: wrap; gap: 5px; }
 .hunt-words span { padding: 2px 7px; border-radius: 6px; background: rgb(255 255 255 / .07); font-size: 12px; font-weight: 600; }
-.hunt-words span.ok { background: var(--correct); }
+.hunt-words span.ok { background: var(--correct); color: var(--primary-foreground); font-weight: 700; }
 .hunt-note { opacity: .75; font-size: 13px; text-align: center; }
 .hunt-progress { font-size: 13px; opacity: .8; text-align: center; margin-bottom: -8px; }
 
