@@ -2,7 +2,8 @@ import { Capacitor } from '@capacitor/core';
 import { randomPlayerNumber } from '@/lib/i18n/player-copy';
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChartNoAxesColumnIncreasing, CircleHelp, Settings, Delete, ArrowRight, Users } from 'lucide-react';
+import { GameMenu } from '@/components/game-menu';
+import { ChartNoAxesColumnIncreasing, Settings, Delete, ArrowRight, Users } from 'lucide-react';
 import { FriendsPanel } from '@/components/friends-panel';
 import { FriendNotifications } from '@/components/friend-notifications';
 import { Button } from '@/components/ui/button';
@@ -287,7 +288,7 @@ function Index() {
   return (
     <div className={`app-screen ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
       <header className="app-header"><nav className="header-tools header-tools-left" aria-label={t('rules')}>
-        <Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={t('rules')} title={t('rules')} onClick={() => setPanel('rules')}><CircleHelp /></Button>
+        <GameMenu language={language} disabled={reveal.row!==null} onRules={() => setPanel('rules')} />
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || !ready} aria-label={friendCopy(language).friends} title={friendCopy(language).friends} onClick={()=>setFriendsOpen(true)}><Users /></Button><span className="tool-label">{friendCopy(language).friends}</span></span>
       </nav><div className="brand"><div className="brand-label"><h1>Mr.B. Word Puzzle</h1><small>{`${t('word')} ${slot+1}/${DAILY_WORDS} · ${formatted}`}</small></div></div><nav className="header-tools header-tools-right" aria-label={t('settings')}>
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>

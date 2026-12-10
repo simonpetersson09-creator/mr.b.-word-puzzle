@@ -803,3 +803,10 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .board .tile.tile-shine::after { content: ''; position: absolute; inset: -20%; pointer-events: none; background: linear-gradient(105deg, transparent 35%, hsl(45 100% 85% / .45) 50%, transparent 65%); transform: translateX(-120%); animation: tile-shine 3.2s ease-in-out infinite; }
 @keyframes tile-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .board .tile.tile-shine::after { animation: none; opacity: 0; } }
+
+.game-menu { width: min(78vw, 300px); padding-top: calc(env(safe-area-inset-top, 0px) + 24px); background: #0f1a24; color: #f5f0e1; border-right: 1px solid rgb(212 175 55 / 0.35); display: flex; flex-direction: column; gap: 8px; }
+.game-menu-item { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 12px; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); font-weight: 600; text-align: left; }
+.game-menu-item svg { width: 20px; height: 20px; color: #e8c15a; }
+.game-menu-item small { grid-column: 2; display: flex; align-items: center; gap: 4px; font-size: 11px; opacity: 0.7; font-weight: 500; }
+.game-menu-current { border-color: rgb(212 175 55 / 0.45); }
+.game-menu-heading { margin: 16px 4px 2px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
