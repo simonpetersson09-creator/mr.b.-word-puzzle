@@ -781,3 +781,15 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-result.won, .friend-result.lost { background: var(--secondary); border-color: var(--border); }
 .friend-result.won .friend-result-dots i.on, .friend-result.lost .friend-result-dots i.on { background: var(--present); }
 .friend-result-golf.over-par { color: hsl(7 80% 70%); }
+.friend-player { padding: 8px 10px; margin-top: 6px; }
+.friend-avatar { width: 30px; height: 30px; font-size: 15px; }
+.friend-player-name strong { font-size: 15px; }
+.friend-player-name span, .friend-hcp small { margin-top: 1px; font-size: 10px; }
+.friend-hcp strong { font-size: 16px; }
+.friend-player-tools button { height: 36px; }
+.friend-day-status { margin: 4px 0 5px; }
+.friend-result { padding: 5px 3px; }
+.friend-result .friend-result-label { font-size: 13px; margin-bottom: 3px; }
+.friend-result .friend-result-golf { font-size: 12px; margin-top: 3px; }
+.friend-day-total { margin-top: 5px; }
+.friend-day-total strong { font-size: 15px; }
