@@ -30,7 +30,6 @@ import {monthlyCopy} from '@/lib/i18n/monthly-copy';
 import {monthlyBoard,currentMonth,isPlayerNameTakenError} from '@/lib/ranking/monthly';
 import {restoreMonthlyCache} from '@/lib/ranking/monthly-cache';
 import { updatedPlayerSettings } from '@/lib/player-name';
-import { CloudBackupSettings } from './cloud-backup-settings';
 
 const PRIVACY_POLICY_URL = 'https://mr-b-word-puzzle-legal-guide.lovable.app';
 
@@ -192,7 +191,6 @@ export function OrdDialogs({ panel, close, save, round, setSettings, restoreSave
       {nameError&&<p className="privacy-error player-name-error" role="alert">{nameError==='taken'?playerNameTakenCopy[language]:friendCopy(language).error}</p>}
       <div className="setting-row language-row"><span className="setting-label"><Globe2 />{t('language')}</span>{languagePicker('language')}</div><div className="setting-row language-row"><span>{t('gameLanguage')}</span>{languagePicker('gameLanguage')}</div>{started && <p className="license-note">{t('lockedLanguage')}</p>}
       <div className="setting-detail"><span>{t('changes')}</span><span>{t('localTime')}</span></div>
-      <CloudBackupSettings save={save} onRestore={restoreSave} />
       <Button variant="secondary" className="privacy-toggle" aria-expanded={privacyOpen} aria-controls="saved-ad-choices" onClick={() => setPrivacyOpen(open => !open)}><ShieldCheck /><span className="flex-1">{t('adPrivacy')}</span><ChevronRight className={privacyOpen ? 'rotate-90' : ''} /></Button>
       {privacyOpen && <div className="privacy-content" id="saved-ad-choices">
         {!nativeAdsEnabled() ? <p>{t(Capacitor.isNativePlatform() ? 'adsOff' : 'adPrivacyWeb')}</p> : <>
