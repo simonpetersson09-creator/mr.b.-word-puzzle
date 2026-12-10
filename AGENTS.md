@@ -73,4 +73,4 @@ use the editor.
 - Generate ATT variant resources from the 40-language registry; iOS asks ATT on first launch regardless of UMP (App Review); preserve UMP REQUIRED on unknown refresh status.
 - Register iOS/Android devices as hidden monthly_players on any leaderboard RPC contact (enabled=false until join) and log board calls in word_board_calls; admin "new devices" must not depend on the client sending join.
 - Place-drop notices compare world boards to a persisted per-month baseline; never notify on first sight.
-- Ordjakt: second game mode in the game route (native-safe) sharing header, panels and ad exit; lazy word lists, date+language seeded board.
+- Ordjakt: game mode in the game route, shared header/panels/ad exit, seeded board.
