@@ -96,6 +96,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
         <img src={mrB} alt="" /><h2>{c.ready}</h2><p>{c.intro}</p>{daily.bonus && <p className="hunt-note">{c.intro2}</p>}
         <Button className="welcome-play" onClick={start}><Play />{c.start}</Button><small>{c.oneADay}</small>
       </div>}
+      {save?.finished && daily && <div className="hunt-start" role="dialog" aria-label={c.done}>
+        <img src={mrB} alt="" /><h2>{c.done}</h2><p><b>{score}</b> {c.points} · {save.found.length} {c.of} {daily.solutions.length} {c.words}</p>
+        <Button className="welcome-play" onClick={onFinished}>{c.stats}</Button><small>{c.again}</small>
+        {import.meta.env.DEV && !Capacitor.isNativePlatform() && <Button variant="secondary" onClick={() => { const all = loadHunt(); delete all[date]; localStorage.setItem('mrb-word-puzzle:hunt-v1', JSON.stringify(all)); setSave(null); }}>Testa igen (bara förhandsvisning)</Button>}
+      </div>}
     </div>
     <Button variant="secondary" className="hunt-rotate" disabled={!playing} onClick={() => setRot(r => (r + 1) % 4)}><RotateCw /> {c.rotate}</Button>
   </main>;
