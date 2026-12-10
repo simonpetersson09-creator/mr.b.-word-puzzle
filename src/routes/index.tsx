@@ -3,7 +3,7 @@ import { randomPlayerNumber } from '@/lib/i18n/player-copy';
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GameMenu } from '@/components/game-menu';
-import { WordHunt } from '@/components/word-hunt';
+import { WordHunt, HuntStats, HuntRules, useHuntBoard, huntCopy } from '@/components/word-hunt';
 import { ChartNoAxesColumnIncreasing, Settings, Delete, ArrowRight, Users } from 'lucide-react';
 import { FriendsPanel } from '@/components/friends-panel';
 import { FriendNotifications } from '@/components/friend-notifications';
@@ -61,7 +61,7 @@ function Index() {
   const [welcome,setWelcome]=useState(true);
   const [save,setSave] = useState<Save>(emptySave);
   const [date,setDate] = useState('2026-11-12');
-  const [huntOpen,setHuntOpen]=useState(false);
+  const [game,setGame]=useState<'word'|'hunt'>('word'); const [huntPanel,setHuntPanel]=useState<null|'stats'|'rules'>(null);
   const dateRef = useRef(date);
   useEffect(() => { dateRef.current = date; }, [date]);
   const [slot,setSlot]=useState(0);
@@ -286,17 +286,18 @@ function Index() {
     }
     window.addEventListener('keydown',keydown); return () => window.removeEventListener('keydown',keydown);
   });
+  const hunt = useHuntBoard(date, wordLanguage);
   const formatted = new Intl.DateTimeFormat(language === 'no' ? 'nb' : language,{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
   return (
     <div className={`app-screen ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
-      {huntOpen && <WordHunt language={wordLanguage} appLanguage={language} onClose={() => setHuntOpen(false)} />}<header className="app-header"><nav className="header-tools header-tools-left" aria-label={t('rules')}>
-        <GameMenu language={language} disabled={reveal.row!==null} onRules={() => setPanel('rules')} onHunt={() => setHuntOpen(true)} />
+      <header className="app-header"><nav className="header-tools header-tools-left" aria-label={t('rules')}>
+        <GameMenu language={language} disabled={reveal.row!==null} game={game} onGame={g=>{setGame(g);setPanel(null);setHuntPanel(null);}} onRules={() => game==='hunt' ? setHuntPanel('rules') : setPanel('rules')} />
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || !ready} aria-label={friendCopy(language).friends} title={friendCopy(language).friends} onClick={()=>setFriendsOpen(true)}><Users /></Button><span className="tool-label">{friendCopy(language).friends}</span></span>
-      </nav><div className="brand"><div className="brand-label"><h1>Mr.B. Word Puzzle</h1><small>{`${t('word')} ${slot+1}/${DAILY_WORDS} · ${formatted}`}</small></div></div><nav className="header-tools header-tools-right" aria-label={t('settings')}>
-        <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>
+      </nav><div className="brand"><div className="brand-label"><h1>{game==='hunt' ? huntCopy(language).title : 'Mr.B. Word Puzzle'}</h1><small>{game==='hunt' ? `${huntCopy(language).oneADay.split(' · ')[0]} · ${formatted}` : `${t('word')} ${slot+1}/${DAILY_WORDS} · ${formatted}`}</small></div></div><nav className="header-tools header-tools-right" aria-label={t('settings')}>
+        <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => game==='hunt' ? setHuntPanel('stats') : setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>
         <Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={t('settings')} title={t('settings')} onClick={() => setPanel('settings')}><Settings /></Button>
       </nav></header>
-      <main className="game">
+      {game==="hunt" ? <WordHunt appLanguage={language} hunt={hunt} date={date} onFinished={()=>setHuntPanel('stats')} /> : <main className="game">
         <div className="board-zone"><div className="board" role="grid" aria-label={t('board')}>{Array.from({length:6},(_,row) => {
           const guess=round.guesses[row], active=reveal.row === null && !done && row===round.guesses.length;
           const chars=guess ? letters(guess) : active ? cellLetters(input) : []; const colors=guess ? evaluate(guess,round.answer) : [];
@@ -305,7 +306,9 @@ function Index() {
         <div className={`game-message ${message ? 'error' : ''}`} aria-live="polite">{message || (done && reveal.row===null ? (hasWon(round) ? t('found',{word:round.answer,count:round.guesses.length}) : t('answer',{word:round.answer})) : '')}<span className="sr-only">{!done && !message && reveal.row===null ? t('attempt',{count:round.guesses.length+1}) : ''}</span></div>
         {!available ? <p className="game-message">{t('unavailable')}</p> : rows ? <div className={`keyboard ${eraseColumns < 2 ? 'narrow-actions' : ''}`} aria-label={t('keyboard')} style={{'--key-columns':keyColumns,'--erase-columns':eraseColumns} as React.CSSProperties}>{rows.map((row,i) => <div className="key-row" key={i} style={{'--row-columns':row.length} as React.CSSProperties}>{row.map(c => <Button key={c} variant="secondary" className={`key ${marks[c] ?? ''} ${pressedKeys[c] ? 'key-pressed' : ''}`} disabled={!ready || done || welcome || reveal.row!==null || marks[c]==='absent'} onPointerDown={event=>pressOnPointer(event,()=>type(c))} onTouchStart={event=>pressOnTouch(event,()=>type(c))} onClick={event => {if(event.detail===0) type(c);}} aria-label={t('letter',{letter:c})}><span className="key-letter">{c}</span>{pressedKeys[c] && <span className="key-pulse" key={pressedKeys[c]} aria-hidden="true" />}</Button>)}{i===rows.length-1 && <Button variant="secondary" className={`key erase-key ${pressedKeys['erase'] ? 'key-pressed' : ''}`} disabled={done || !ready || welcome || reveal.row!==null} onPointerDown={event=>pressOnPointer(event,startEraseHold)} onTouchStart={event=>pressOnTouch(event,startEraseHold)} onPointerUp={stopEraseHold} onPointerLeave={stopEraseHold} onPointerCancel={stopEraseHold} onTouchEnd={stopEraseHold} onTouchCancel={stopEraseHold} onClick={event=>{if(event.detail===0) erase();}} aria-label={t('erase')} title={t('erase')}><Delete />{pressedKeys['erase'] && <span className="key-pulse" key={pressedKeys['erase']} aria-hidden="true" />}</Button>}</div>)}<Button className={`guess-button ${!done && letters(input).length===5 && !input.includes(HOLE) ? 'guess-ready' : ''}`} disabled={!ready || !available || welcome || reveal.row!==null} onClick={done ? () => setPanel('stats') : enter}>{done ? <ChartNoAxesColumnIncreasing /> : <ArrowRight />}{done ? t('result') : t('guess')}</Button></div> : <input className="word-input" value={input} disabled={!ready || done || welcome || reveal.row!==null} aria-label={t('typeWord')} autoCapitalize="characters" autoCorrect="off" autoComplete="off" spellCheck={false} onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={event=>{composing.current=false;setInput(letters(uppercase(event.currentTarget.value,wordLanguage)).slice(0,5).join(''));}} onChange={event=>{const value=event.target.value;setInput(composing.current ? value : letters(uppercase(value,wordLanguage)).slice(0,5).join(''));}} onKeyDown={event=>{if (event.key==='Enter' && !event.nativeEvent.isComposing) enter();}} />}
         {!rows && <Button className={`guess-button ${!done && letters(input).length===5 && !input.includes(HOLE) ? 'guess-ready' : ''}`} disabled={!ready || !available || welcome || reveal.row!==null} onClick={done ? () => setPanel('stats') : enter}>{done ? <ChartNoAxesColumnIncreasing /> : <ArrowRight />}{done ? t('result') : t('guess')}</Button>}
-      </main>
+      </main>}
+      <HuntStats open={huntPanel==='stats'} onClose={()=>setHuntPanel(null)} appLanguage={language} hunt={hunt} date={date} />
+      <HuntRules open={huntPanel==='rules'} onClose={()=>setHuntPanel(null)} appLanguage={language} />
       {celebrating && <WordCelebration round={round} rounds={save.rounds} dailyDone={dailyDone} onNext={()=>{void Promise.resolve(closePanel()).then(nextWord);}} onResult={finishCelebration} />}
       <FriendsPanel open={friendsOpen} close={()=>setFriendsOpen(false)} save={save} day={date} setSettings={settings=>commit({...saveRef.current,settings})} />
       <FriendNotifications enabled={ready} blocked={welcome || !!panel || friendsOpen || celebrating || reveal.row!==null} openFriends={()=>setFriendsOpen(true)} onActiveChange={setFriendNoticeOpen} />

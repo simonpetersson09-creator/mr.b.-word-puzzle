@@ -17,7 +17,7 @@ const copy: Partial<Record<Language,{menu:string;how:string;games:string;current
 };
 export const menuCopy = (l: Language) => ({...copy.en!, ...copy[l]});
 
-export function GameMenu({ language, disabled, onRules, onHunt }: { language: Language; disabled?: boolean; onRules: () => void; onHunt: () => void }) {
+export function GameMenu({ language, disabled, onRules, game, onGame }: { language: Language; disabled?: boolean; onRules: () => void; game: 'word' | 'hunt'; onGame: (g: 'word' | 'hunt') => void }) {
   const [open, setOpen] = useState(false); const c = menuCopy(language);
   return <>
     <Button className="tool-button" variant="ghost" disabled={disabled} aria-label={c.menu} title={c.menu} onClick={() => setOpen(true)}><Menu /></Button>
@@ -26,8 +26,8 @@ export function GameMenu({ language, disabled, onRules, onHunt }: { language: La
         <SheetHeader><SheetTitle>Mr.B. Word Puzzle</SheetTitle><SheetDescription className="sr-only">{c.menu}</SheetDescription></SheetHeader>
         <button type="button" className="game-menu-item" onClick={() => { setOpen(false); onRules(); }}><CircleHelp /><span>{c.how}</span></button>
         <h3 className="game-menu-heading">{c.games}</h3>
-        <div className="game-menu-item game-menu-current" aria-current="page"><Gamepad2 /><span>Mr.B. Word Puzzle</span><small><Check size={14} /> {c.current}</small></div>
-        <button type="button" className="game-menu-item" onClick={() => { setOpen(false); onHunt(); }}><Grid2x2 /><span>{huntCopy(language).title}</span><small>{c.daily}</small></button>
+        {([['word', 'Mr.B. Word Puzzle', Gamepad2, null], ['hunt', huntCopy(language).title, Grid2x2, c.daily]] as const).map(([id, name, Icon, sub]) =>
+          <button key={id} type="button" className={`game-menu-item ${game === id ? 'game-menu-current' : ''}`} aria-current={game === id ? 'page' : undefined} onClick={() => { setOpen(false); onGame(id); }}><Icon /><span>{name}</span>{game === id ? <small><Check size={14} /> {c.current}</small> : sub && <small>{sub}</small>}</button>)}
       </SheetContent>
     </Sheet>
   </>;
