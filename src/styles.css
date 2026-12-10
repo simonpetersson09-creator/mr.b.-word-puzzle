@@ -797,3 +797,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 /* Chosen cell for free-position typing */
 .board .tile.active[aria-selected] { cursor: pointer; }
 .board .tile.tile-selected { border-color: hsl(45 95% 60%); box-shadow: 0 0 0 2px hsl(45 95% 60% / .55), 0 0 14px hsl(45 95% 60% / .35); }
+
+/* Shine sweep on the first cell of the row being played */
+.board .tile.tile-shine { position: relative; overflow: hidden; }
+.board .tile.tile-shine::after { content: ''; position: absolute; inset: -20%; pointer-events: none; background: linear-gradient(105deg, transparent 35%, hsl(45 100% 85% / .45) 50%, transparent 65%); transform: translateX(-120%); animation: tile-shine 3.2s ease-in-out infinite; }
+@keyframes tile-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .board .tile.tile-shine::after { animation: none; opacity: 0; } }
