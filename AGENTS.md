@@ -34,7 +34,7 @@ use the editor.
 - Keep admin credentials only in transient page memory and verify the configured secret server-side before privileged reads; aggregate app-only daily results in SQL without exposing device identifiers.
 - Hub admin uses exp.hex HMAC-SHA256 via Web Crypto verification on every admin request; keep tokens in page memory and remove them from the URL, never cookies/storage, so cross-domain iframes work without changing password access or statistics.
 - Keep daily-game logic and licensed dictionaries separate from presentation; pure tests protect scoring and calendar rules.
-- Store daily rounds in a versioned local snapshot with native mirrors and a serialized, capability-checked server backup; a private recovery code restores them on reinstall without accounts or blocking play.
+- Store daily rounds in a versioned local snapshot with native mirrors and a serialized, capability-checked server backup that both start-up and the server merge by union; a private recovery code restores them on reinstall without accounts or blocking play.
 - Retain immutable dated answer schedules and saved answers; app updates must not change already assigned puzzles.
 - Freeze schedules apart from dictionaries; changes need a new epoch to preserve assignments.
 - Use a language-scoped frozen expansion snapshot with dictionary provenance for later additions; its own epoch preserves every other language and historical rotation while the same entries extend guess validation and offline license export.

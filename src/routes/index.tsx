@@ -163,10 +163,11 @@ function Index() {
     void Promise.all([initializeSave(),deviceLanguage()]).then(([loaded,lang]) => {
       if (!mounted) return;
       saveRef.current = loaded; setSave(loaded); setPhoneLanguage(lang); setAppLanguage(loaded.settings.language && loaded.settings.language!=='auto' ? loaded.settings.language : lang); setDate(gameDate()); setSlot(activeSlot(loaded,gameDate())); setReady(true);
-      if (Capacitor.isNativePlatform() && Object.keys(loaded.rounds).length===0) {
+      if (Capacitor.isNativePlatform()) {
         void readCloudBackup().then(remote => {
           if (!mounted || !remote) return;
           const merged=mergeCloudSave(saveRef.current,remote);
+          if (Object.keys(merged.rounds).length===Object.keys(saveRef.current.rounds).length && JSON.stringify(merged.rounds)===JSON.stringify(saveRef.current.rounds)) return;
           saveRef.current=merged; setSave(merged); setSlot(activeSlot(merged,gameDate())); setInput('');
           if (!persistSave(merged)) { saveNeedsRetry.current=true; setMessage(t('storage')); }
         }).catch(()=>{}).finally(()=>{if(mounted)setCloudReady(true);});
