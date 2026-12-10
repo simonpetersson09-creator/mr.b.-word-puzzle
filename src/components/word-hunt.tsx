@@ -1,32 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { RotateCw, Play } from 'lucide-react';
+import { RotateCw, Play, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GameDialog } from '@/components/ui/game-dialog';
 import type { Language } from '@/lib/i18n/languages';
 import { dailyBoard, huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, BONUS_POINTS, type HuntSave } from '@/lib/hunt/engine';
 import { dailyAds, initializeAds } from '@/lib/native/interstitial';
 import mrB from '@/assets/mr-b.png';
-import { huntBoard, type HuntBoardData } from '@/lib/hunt/social';
+import { HuntLeaderboard } from './hunt-leaderboard';
+import { monthlyCopy } from '@/lib/i18n/monthly-copy';
 import { Capacitor } from '@capacitor/core';
 import { resetPreviewHunt } from '@/lib/hunt/preview';
 import { extendHuntPath, huntTileAt } from '@/lib/hunt/selection';
-
-const boardSv = { title: 'Topplista', world: 'Världen', friends: 'Vänner', player: 'Spelare', games: 'Spel', avg: 'Snitt', empty: 'Inga resultat ännu den här månaden.', error: 'Kunde inte hämta topplistan.', you: 'du', appOnly: 'Topplistan visas i appen.' };
-const boardCopy: Partial<Record<Language, typeof boardSv>> = { sv: boardSv, en: { title: 'Leaderboard', world: 'World', friends: 'Friends', player: 'Player', games: 'Games', avg: 'Avg', empty: 'No results yet this month.', error: 'Could not load the leaderboard.', you: 'you', appOnly: 'The leaderboard is shown in the app.' } };
-
-function HuntLeaderboard({ appLanguage, date, open }: { appLanguage: Language; date: string; open: boolean }) {
-  const c = boardCopy[appLanguage] ?? boardCopy.en!; const [scope, setScope] = useState<'world' | 'friends'>('world');
-  const [board, setBoard] = useState<HuntBoardData | null>(null); const [failed, setFailed] = useState(false);
-  const native = Capacitor.isNativePlatform();
-  useEffect(() => { if (!open || !native) return; let live = true; setFailed(false); huntBoard(date.slice(0, 7), date, scope).then(b => live && setBoard(b)).catch(() => live && setFailed(true)); return () => { live = false; }; }, [open, scope, date]);
-  const fmt = new Intl.NumberFormat(appLanguage === 'no' ? 'nb' : appLanguage, { maximumFractionDigits: 1 });
-  const rows = board ? [...board.leaders, ...(board.self && !board.leaders.some(r => r.self) ? [board.self] : [])] : [];
-  return <section className="hunt-board"><h3>{c.title}</h3>
-    <div className="hunt-board-tabs"><Button variant={scope === 'world' ? 'default' : 'secondary'} onClick={() => setScope('world')}>{c.world}</Button><Button variant={scope === 'friends' ? 'default' : 'secondary'} onClick={() => setScope('friends')}>{c.friends}</Button></div>
-    {!native ? <p className="hunt-note">{c.appOnly}</p> : failed ? <p className="hunt-note">{c.error}</p> : !board ? <p className="hunt-note">…</p> : !rows.length ? <p className="hunt-note">{c.empty}</p> :
-    <table className="hunt-board-table"><thead><tr><th>#</th><th>{c.player}</th><th>{c.games}</th><th>{c.avg}</th></tr></thead><tbody>{rows.map((r, i) => <tr key={i} className={r.self ? 'self' : ''}><td>{r.place}</td><td>{r.name}{r.self ? ` (${c.you})` : ''}</td><td>{r.played}</td><td>{fmt.format(r.average)}</td></tr>)}</tbody></table>}
-  </section>;
-}
 
 const sv = { title: 'Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den gula bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', rotate: 'Vrid', done: 'Dagens ordjakt', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt klockan 03.00 · lokal tid', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla gula bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng', of: 'av', words: 'ord', bonus: 'Dagens långa ord', bonusFound: 'Dagens långa ord!', letters: 'bokstäver', intro2: 'Dagens långa ord ger 10 extrapoäng.', stats: 'Statistik', played: 'spelade', best: 'bästa', streak: 'svit', average: 'Snittpoäng', bestScore: 'Bästa poäng', notPlayed: 'Inte spelat idag', ready: 'Redo för dagens ordjakt?', oneADay: '1 spel per dag · 2 minuter', history: 'Senaste 7 dagarna', wordsFound: 'ord' };
 const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Word Hunt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the gold letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', rotate: 'Rotate', done: "Today's word hunt", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt at 03:00 · local time', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the gold letter', short: 'At least 3 letters', close: 'Close', of: 'of', words: 'words', bonus: "Today's long word", bonusFound: "Today's long word!", letters: 'letters', intro2: "Today's long word gives 10 bonus points.", stats: 'Statistics', played: 'played', best: 'best', streak: 'streak', average: 'Average score', bestScore: 'Best score', notPlayed: 'Not played today', ready: "Ready for today's word hunt?", oneADay: '1 game a day · 2 minutes', history: 'Last 7 days', wordsFound: 'words' } };
@@ -142,6 +126,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
 /** Statistik for Ordjakt, same fullscreen panel and cards as Word Puzzle; today's result on top. */
 export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: boolean; onClose: () => void; appLanguage: Language; hunt: HuntBoard; date: string }) {
   const c = huntCopy(appLanguage); const all = useMemo(() => loadHunt(), [open, hunt.save]);
+  const [monthlyOpen, setMonthlyOpen] = useState(false);
+  const [wordsOpen, setWordsOpen] = useState(false);
+  const [missedOpen, setMissedOpen] = useState(false);
+  const [worldTitle, monthlyTitle] = monthlyCopy[appLanguage];
+  useEffect(() => { if (!open) { setMonthlyOpen(false); setWordsOpen(false); setMissedOpen(false); } }, [open]);
   const games = Object.values(all).filter(s => s.finished).sort((a, b) => a.date.localeCompare(b.date));
   const scores = games.map(g => huntScore(g.found)); const best = scores.length ? Math.max(...scores) : null;
   const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
@@ -149,21 +138,23 @@ export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: bo
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 6 + i); const k = d.toISOString().slice(0, 10); const g = all[k]; return { k, v: g?.finished ? huntScore(g.found) : 0 }; });
   const max = Math.max(1, ...week.map(w => w.v)); const today = hunt.save?.finished ? hunt.save : null; const daily = hunt.daily;
   const fmt = new Intl.NumberFormat(appLanguage === 'no' ? 'nb' : appLanguage, { maximumFractionDigits: 1 });
-  return <GameDialog open={open} onClose={onClose} title={c.stats} description={c.stats} className="stats-modal stats-overview" fullscreen>
+  return <GameDialog open={open} onClose={monthlyOpen ? () => setMonthlyOpen(false) : onClose} title={monthlyOpen ? monthlyTitle : c.stats} description={monthlyOpen ? monthlyTitle : c.stats} className={`stats-modal ${monthlyOpen ? '' : 'stats-overview hunt-stats'}`} fullscreen headerAction={!monthlyOpen && <Button variant="secondary" className="monthly-header-button" title={monthlyTitle} onClick={() => setMonthlyOpen(true)}>{worldTitle}</Button>}>
+    {monthlyOpen ? <HuntLeaderboard appLanguage={appLanguage} date={date} open /> : <>
     {hunt.canReplay && hunt.save?.finished && <Button onClick={() => { if (hunt.replay()) onClose(); }}><RotateCw />Spela igen</Button>}
     <div className="stats-hcp-hero stats-hcp-split"><div className="stats-hcp-lifetime"><span>{c.bestScore}</span><strong>{best ?? '—'}</strong></div><div className="stats-hcp-month"><span>{c.average}</span><strong>{avg === null ? '—' : fmt.format(avg)}</strong></div></div>
     <div className="stat-metrics stats-summary"><div><strong>{games.length}</strong><span>{c.played}</span></div><div><strong>{today ? huntScore(today.found, daily?.bonus ?? null) : '—'}</strong><span>{c.points}</span></div><div><strong>{streak}</strong><span>{c.streak}</span></div></div>
     <div className="distribution"><h3>{c.history}</h3>{week.map(w => <div className="distribution-row" key={w.k}><span className="distribution-attempt"><strong>{new Date(w.k + 'T12:00:00Z').toLocaleDateString(appLanguage, { weekday: 'short', timeZone: 'UTC' })}</strong></span><div className="bar-track"><div className={`bar ${w.v ? 'nonzero' : ''}`} style={{ width: `${w.v ? Math.max(8, w.v / max * 100) : 0}%` }}>{w.v}</div></div></div>)}</div>
-    <HuntLeaderboard appLanguage={appLanguage} date={date} open={open} />
     <div className="today-box today-results">
       <div className="today-results-heading"><img src={mrB} alt="" /><strong>{c.done}{today && daily ? ` · ${today.found.length}/${daily.solutions.length} ${c.wordsFound}` : ''}</strong></div>
       {!today || !daily ? <p className="hunt-note">{c.notPlayed}</p> : <>
-        {daily.bonus && <p className="hunt-note">{c.bonus}: <b>{daily.bonus}</b> {today.found.includes(daily.bonus) ? '✓' : ''}</p>}
-        <h4 className="hunt-subhead">{c.found}</h4><p className="hunt-words">{today.found.map(w => <span key={w} className="ok">{w}</span>)}</p>
-        <h4 className="hunt-subhead">{c.missed}</h4><p className="hunt-words">{daily.solutions.filter(w => !today.found.includes(w)).slice(0, 40).map(w => <span key={w}>{w}</span>)}</p>
+        <Button variant="ghost" className="hunt-words-toggle" aria-expanded={wordsOpen} aria-controls="hunt-found-words" onClick={() => setWordsOpen(value => !value)}><span>{c.found} · {today.found.length}</span><ChevronDown className={wordsOpen ? 'hunt-chevron-open' : ''} /></Button>
+        {wordsOpen && <div id="hunt-found-words">{daily.bonus && today.found.includes(daily.bonus) && <p className="hunt-note">{c.bonus}: <b>{daily.bonus}</b> ✓</p>}<p className="hunt-words">{today.found.map(w => <span key={w} className="ok">{w}</span>)}</p></div>}
+        <Button variant="ghost" className="hunt-words-toggle" aria-expanded={missedOpen} aria-controls="hunt-missed-words" onClick={() => setMissedOpen(value => !value)}><span>{c.missed} · {daily.solutions.filter(w => !today.found.includes(w)).length}</span><ChevronDown className={missedOpen ? 'hunt-chevron-open' : ''} /></Button>
+        {missedOpen && <div id="hunt-missed-words">{daily.bonus && !today.found.includes(daily.bonus) && <p className="hunt-note">{c.bonus}: <b>{daily.bonus}</b></p>}<p className="hunt-words">{daily.solutions.filter(w => !today.found.includes(w)).map(w => <span key={w}>{w}</span>)}</p></div>}
       </>}
       <p className="next-puzzle">{c.again}</p>
     </div>
+    </>}
   </GameDialog>;
 }
 

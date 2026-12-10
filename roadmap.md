@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Ordjakt: hopfällda ordlistor som kan öppnas, separat Världstoppen-knapp i statistikens övre högra hörn och samma månads-/världs-/vänlayout som Word Puzzle. Spelat TAL och verifierat listor, filter, månader, tillbaka och små/stora skärmar; 15 tester godkända. Veckostaplarnas överlapp och saknade färg rättade. Riktiga appresultat i listan och fysisk telefon återstår att prova.
 - [x] Ordjakt: mörk text på hittade ord och säkrare diagonaldragning utan oavsiktliga sidobokstäver; 14 tester och diagonalord i mobilförhandsvisningen godkända.
 - [x] Flyttat Simon P:s tre godkända vänrelationer (Idun2009, Storplogen och Spelare 3680) till den nya iOS-enheten; gamla enheten har inga kvarvarande relationer.
 - [x] Automatisk återställning av befintlig serverkopia när samma iOS-/Android-enhet saknar lokal statistik; ingen kod behövs, nya lokala ord slås samman och tom lokal data får inte skriva över serverkopior. Riktiga RPC-behörigheter och samtliga 330 tester godkända; fysisk telefonåterställning kräver nästa appversion.

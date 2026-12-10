@@ -841,11 +841,13 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-hunt { display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:5px 8px; border-radius:8px; background:rgb(255 255 255 / .04); font-size:12px; opacity:.7; }
 .friend-hunt.played { opacity:1; border:1px solid rgb(212 175 55 / .35); }
 .friend-hunt strong { font-size:12px; }
-.hunt-board { width:min(100%,353px); margin:10px auto; padding:10px; border-radius:12px; border:1px solid rgb(212 175 55 / .3); background:rgb(255 255 255 / .03); }
-.hunt-board h3 { margin:0 0 8px; text-align:center; }
-.hunt-board-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px; }
-.hunt-board-table { width:100%; border-collapse:collapse; font-size:13px; }
-.hunt-board-table th { font-size:11px; opacity:.7; text-align:left; padding:3px 4px; }
-.hunt-board-table td { padding:5px 4px; border-top:1px solid rgb(255 255 255 / .08); }
-.hunt-board-table th:nth-child(n+3), .hunt-board-table td:nth-child(n+3) { text-align:right; }
-.hunt-board-table tr.self td { color:#f5c84c; font-weight:700; }
+.hunt-words-toggle { display: flex; justify-content: space-between; width: 100%; min-height: 40px; height: auto; margin-top: 6px; padding: 8px 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--foreground); font: 700 12px var(--font-display); text-align: left; white-space: normal; }
+.hunt-words-toggle > span { min-width: 0; overflow-wrap: anywhere; }
+.hunt-words-toggle > svg { flex-shrink: 0; color: var(--primary); transition: transform 160ms ease; }
+.hunt-chevron-open { transform: rotate(180deg); }
+.hunt-words-toggle + div { padding: 4px 0 8px; }
+.stats-overview.hunt-stats .distribution { display: block; }
+.stats-overview.hunt-stats .distribution-row { --bar-color: var(--correct); }
+.stats-overview.hunt-stats .distribution-row > span.distribution-attempt { display: block; width: 36px; }
+.stats-overview.hunt-stats .bar-track { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .hunt-words-toggle > svg { transition: none; } }
