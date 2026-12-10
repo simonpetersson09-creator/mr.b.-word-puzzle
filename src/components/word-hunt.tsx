@@ -6,6 +6,25 @@ import type { Language } from '@/lib/i18n/languages';
 import { dailyBoard, huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, adjacent, BONUS_POINTS, type HuntSave } from '@/lib/hunt/engine';
 import { dailyAds, initializeAds } from '@/lib/native/interstitial';
 import mrB from '@/assets/mr-b.png';
+import { huntBoard, type HuntBoardData } from '@/lib/hunt/social';
+import { Capacitor } from '@capacitor/core';
+
+const boardSv = { title: 'Topplista', world: 'Världen', friends: 'Vänner', player: 'Spelare', games: 'Spel', avg: 'Snitt', empty: 'Inga resultat ännu den här månaden.', error: 'Kunde inte hämta topplistan.', you: 'du', appOnly: 'Topplistan visas i appen.' };
+const boardCopy: Partial<Record<Language, typeof boardSv>> = { sv: boardSv, en: { title: 'Leaderboard', world: 'World', friends: 'Friends', player: 'Player', games: 'Games', avg: 'Avg', empty: 'No results yet this month.', error: 'Could not load the leaderboard.', you: 'you', appOnly: 'The leaderboard is shown in the app.' } };
+
+function HuntLeaderboard({ appLanguage, date, open }: { appLanguage: Language; date: string; open: boolean }) {
+  const c = boardCopy[appLanguage] ?? boardCopy.en!; const [scope, setScope] = useState<'world' | 'friends'>('world');
+  const [board, setBoard] = useState<HuntBoardData | null>(null); const [failed, setFailed] = useState(false);
+  const native = Capacitor.isNativePlatform();
+  useEffect(() => { if (!open || !native) return; let live = true; setFailed(false); huntBoard(date.slice(0, 7), date, scope).then(b => live && setBoard(b)).catch(() => live && setFailed(true)); return () => { live = false; }; }, [open, scope, date]);
+  const fmt = new Intl.NumberFormat(appLanguage === 'no' ? 'nb' : appLanguage, { maximumFractionDigits: 1 });
+  const rows = board ? [...board.leaders, ...(board.self && !board.leaders.some(r => r.self) ? [board.self] : [])] : [];
+  return <section className="hunt-board"><h3>{c.title}</h3>
+    <div className="hunt-board-tabs"><Button variant={scope === 'world' ? 'default' : 'secondary'} onClick={() => setScope('world')}>{c.world}</Button><Button variant={scope === 'friends' ? 'default' : 'secondary'} onClick={() => setScope('friends')}>{c.friends}</Button></div>
+    {!native ? <p className="hunt-note">{c.appOnly}</p> : failed ? <p className="hunt-note">{c.error}</p> : !board ? <p className="hunt-note">…</p> : !rows.length ? <p className="hunt-note">{c.empty}</p> :
+    <table className="hunt-board-table"><thead><tr><th>#</th><th>{c.player}</th><th>{c.games}</th><th>{c.avg}</th></tr></thead><tbody>{rows.map((r, i) => <tr key={i} className={r.self ? 'self' : ''}><td>{r.place}</td><td>{r.name}{r.self ? ` (${c.you})` : ''}</td><td>{r.played}</td><td>{fmt.format(r.average)}</td></tr>)}</tbody></table>}
+  </section>;
+}
 
 const sv = { title: 'Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den gula bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', rotate: 'Vrid', done: 'Dagens ordjakt', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt klockan 03.00 · lokal tid', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla gula bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng', of: 'av', words: 'ord', bonus: 'Dagens långa ord', bonusFound: 'Dagens långa ord!', letters: 'bokstäver', intro2: 'Dagens långa ord ger 10 extrapoäng.', stats: 'Statistik', played: 'spelade', best: 'bästa', streak: 'svit', average: 'Snittpoäng', bestScore: 'Bästa poäng', notPlayed: 'Inte spelat idag', ready: 'Redo för dagens ordjakt?', oneADay: '1 spel per dag · 2 minuter', history: 'Senaste 7 dagarna', wordsFound: 'ord' };
 const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Word Hunt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the gold letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', rotate: 'Rotate', done: "Today's word hunt", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt at 03:00 · local time', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the gold letter', short: 'At least 3 letters', close: 'Close', of: 'of', words: 'words', bonus: "Today's long word", bonusFound: "Today's long word!", letters: 'letters', intro2: "Today's long word gives 10 bonus points.", stats: 'Statistics', played: 'played', best: 'best', streak: 'streak', average: 'Average score', bestScore: 'Best score', notPlayed: 'Not played today', ready: "Ready for today's word hunt?", oneADay: '1 game a day · 2 minutes', history: 'Last 7 days', wordsFound: 'words' } };
@@ -96,6 +115,7 @@ export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: bo
     <div className="stats-hcp-hero stats-hcp-split"><div className="stats-hcp-lifetime"><span>{c.bestScore}</span><strong>{best ?? '—'}</strong></div><div className="stats-hcp-month"><span>{c.average}</span><strong>{avg === null ? '—' : fmt.format(avg)}</strong></div></div>
     <div className="stat-metrics stats-summary"><div><strong>{games.length}</strong><span>{c.played}</span></div><div><strong>{today ? huntScore(today.found, daily?.bonus ?? null) : '—'}</strong><span>{c.points}</span></div><div><strong>{streak}</strong><span>{c.streak}</span></div></div>
     <div className="distribution"><h3>{c.history}</h3>{week.map(w => <div className="distribution-row" key={w.k}><span className="distribution-attempt"><strong>{new Date(w.k + 'T12:00:00Z').toLocaleDateString(appLanguage, { weekday: 'short', timeZone: 'UTC' })}</strong></span><div className="bar-track"><div className={`bar ${w.v ? 'nonzero' : ''}`} style={{ width: `${w.v ? Math.max(8, w.v / max * 100) : 0}%` }}>{w.v}</div></div></div>)}</div>
+    <HuntLeaderboard appLanguage={appLanguage} date={date} open={open} />
     <div className="today-box today-results">
       <div className="today-results-heading"><img src={mrB} alt="" /><strong>{c.done}{today && daily ? ` · ${today.found.length}/${daily.solutions.length} ${c.wordsFound}` : ''}</strong></div>
       {!today || !daily ? <p className="hunt-note">{c.notPlayed}</p> : <>

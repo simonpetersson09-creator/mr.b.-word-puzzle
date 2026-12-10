@@ -8,7 +8,7 @@ import {playerDisplayName} from './i18n/player-copy';
 import { publishFriends } from './friend-notifications';
 
 export interface FriendResult { won: boolean; attempts: number; score: number; word?: string }
-export interface Friend { id: string; name: string; status: 'pending' | 'accepted' | 'blocked'; incoming: boolean; hcp: number | null; day: string | null; completed: number | null; results?: (FriendResult | null)[] | null }
+export interface Friend { id: string; name: string; status: 'pending' | 'accepted' | 'blocked'; incoming: boolean; hcp: number | null; day: string | null; completed: number | null; results?: (FriendResult | null)[] | null; hunt?: { day: string; score: number; words: number; total: number } | null }
 export interface FriendsState { name: string; code: string; people: Friend[] }
 export type FriendAction = 'list' | 'name' | 'invite' | 'accept' | 'remove' | 'block' | 'unblock' | 'sync';
 const CACHE = 'mrb-word-puzzle:friends-v1';

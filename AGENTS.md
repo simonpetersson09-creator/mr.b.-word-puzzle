@@ -71,6 +71,7 @@ use the editor.
 - Patch the installed iOS interstitial executor reproducibly with native inventory generations and presentation deadlines; never treat a timeout as dismissal of a visible ad, and suppress foreground welcome during fullscreen ad/consent transitions.
 - Screen unsaved legacy answers through frozen approvals; preserve saved answers and schedules. New approvals require editorial/native-speaker review.
 - Generate ATT variant resources from the 40-language registry; iOS asks ATT on first launch regardless of UMP (App Review); preserve UMP REQUIRED on unknown refresh status.
-- Register iOS/Android devices as hidden monthly_players on any leaderboard RPC contact (enabled=false until join) and log board calls in word_board_calls; admin "new devices" must not depend on the client sending join.
+- Leaderboard RPC contact registers app devices as hidden monthly_players and logs word_board_calls; admin new-device counts never depend on join.
 - Place-drop notices compare world boards to a persisted per-month baseline; never notify on first sight.
-- Ordjakt: game mode in the game route, shared header/panels/ad exit, seeded board.
+- Ordjakt: game mode in game route, shared panels/ad exit, seeded board.
+- Ordjakt: hunt_submit keeps first result/day; backup merges `hunt` map.

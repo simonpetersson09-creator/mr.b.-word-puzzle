@@ -21,6 +21,7 @@ export type Database = {
           daily_results: Json | null
           day: string | null
           hcp: number | null
+          hunt_result: Json | null
           id: string
           name: string
           name_is_custom: boolean
@@ -36,6 +37,7 @@ export type Database = {
           daily_results?: Json | null
           day?: string | null
           hcp?: number | null
+          hunt_result?: Json | null
           id: string
           name?: string
           name_is_custom?: boolean
@@ -50,6 +52,7 @@ export type Database = {
           daily_results?: Json | null
           day?: string | null
           hcp?: number | null
+          hunt_result?: Json | null
           id?: string
           name?: string
           name_is_custom?: boolean
@@ -119,6 +122,45 @@ export type Database = {
             foreignKeyName: "game_backups_device_id_fkey"
             columns: ["device_id"]
             isOneToOne: true
+            referencedRelation: "friend_devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hunt_results: {
+        Row: {
+          created_at: string
+          day: string
+          device_id: string
+          language: string
+          score: number
+          total: number
+          words: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          device_id: string
+          language: string
+          score: number
+          total: number
+          words: number
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          device_id?: string
+          language?: string
+          score?: number
+          total?: number
+          words?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hunt_results_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
             referencedRelation: "friend_devices"
             referencedColumns: ["id"]
           },
@@ -395,6 +437,29 @@ export type Database = {
           p_platform?: string
           p_rounds?: Json
           p_today?: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      hunt_monthly_board: {
+        Args: {
+          p_device: string
+          p_month: string
+          p_scope: string
+          p_today: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      hunt_restore_move: {
+        Args: { p_source: string; p_target: string }
+        Returns: undefined
+      }
+      hunt_submit: {
+        Args: {
+          p_device: string
+          p_platform: string
+          p_results: Json
           p_token: string
         }
         Returns: Json

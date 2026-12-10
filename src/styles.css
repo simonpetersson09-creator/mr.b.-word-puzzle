@@ -836,3 +836,16 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hunt-words span.ok { background: var(--correct); }
 .hunt-note { opacity: .75; font-size: 13px; text-align: center; }
 .hunt-progress { font-size: 13px; opacity: .8; text-align: center; margin-bottom: -8px; }
+
+/* Ordjakt on friend cards and its leaderboard */
+.friend-hunt { display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:5px 8px; border-radius:8px; background:rgb(255 255 255 / .04); font-size:12px; opacity:.7; }
+.friend-hunt.played { opacity:1; border:1px solid rgb(212 175 55 / .35); }
+.friend-hunt strong { font-size:12px; }
+.hunt-board { width:min(100%,353px); margin:10px auto; padding:10px; border-radius:12px; border:1px solid rgb(212 175 55 / .3); background:rgb(255 255 255 / .03); }
+.hunt-board h3 { margin:0 0 8px; text-align:center; }
+.hunt-board-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px; }
+.hunt-board-table { width:100%; border-collapse:collapse; font-size:13px; }
+.hunt-board-table th { font-size:11px; opacity:.7; text-align:left; padding:3px 4px; }
+.hunt-board-table td { padding:5px 4px; border-top:1px solid rgb(255 255 255 / .08); }
+.hunt-board-table th:nth-child(n+3), .hunt-board-table td:nth-child(n+3) { text-align:right; }
+.hunt-board-table tr.self td { color:#f5c84c; font-weight:700; }

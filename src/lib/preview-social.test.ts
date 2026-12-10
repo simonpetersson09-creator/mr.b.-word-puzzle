@@ -36,8 +36,8 @@ describe('preview social fixtures', () => {
 
   it('shows several test friends with complete, partial and unplayed states', () => {
     const friends = previewFriends('2026-12-02');
-    expect(friends).toHaveLength(4);
-    expect(friends.map(friend => friend.completed)).toEqual([3, 3, 2, null]);
+    expect(friends).toHaveLength(6);
+    expect(friends.map(friend => friend.completed)).toEqual([3, 3, 2, 3, 1, null]);
     expect(friends.every(friend => friend.id.startsWith('preview-') && friend.status === 'accepted')).toBe(true);
   });
 });

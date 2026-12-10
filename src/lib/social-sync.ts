@@ -5,6 +5,7 @@ import {Capacitor} from '@capacitor/core';
 import {appLanguage} from './i18n';
 import {playerDisplayName} from './i18n/player-copy';
 import {syncCloudBackup} from './ord/cloud-backup';
+import {syncHuntResults} from './hunt/social';
 
 // Failures leave the local ledger authoritative and are retried on reconnect.
 export async function syncSocialResults(save:Save,day:string) {
@@ -12,6 +13,7 @@ export async function syncSocialResults(save:Save,day:string) {
     cachedFriends().then(cached=>cached ? friendsAction('sync',{save,day}) : undefined),
     Capacitor.isNativePlatform() ? monthlyBoard(currentMonth(day),save,day,'join',playerDisplayName(save.settings,appLanguage())) : Promise.resolve(),
     Capacitor.isNativePlatform() ? syncCloudBackup(save) : Promise.resolve(),
+    syncHuntResults(),
   ]);
   return results.every(result=>result.status==='fulfilled');
 }

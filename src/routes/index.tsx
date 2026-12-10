@@ -297,7 +297,7 @@ function Index() {
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => game==='hunt' ? setHuntPanel('stats') : setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>
         <Button className="tool-button" variant="ghost" disabled={reveal.row!==null} aria-label={t('settings')} title={t('settings')} onClick={() => setPanel('settings')}><Settings /></Button>
       </nav></header>
-      {game==="hunt" ? <WordHunt appLanguage={language} hunt={hunt} date={date} onFinished={()=>setHuntPanel('stats')} /> : <main className="game">
+      {game==="hunt" ? <WordHunt appLanguage={language} hunt={hunt} date={date} onFinished={()=>{setHuntPanel('stats');void syncSocialResults(saveRef.current,dateRef.current);}} /> : <main className="game">
         <div className="board-zone"><div className="board" role="grid" aria-label={t('board')}>{Array.from({length:6},(_,row) => {
           const guess=round.guesses[row], active=reveal.row === null && !done && row===round.guesses.length;
           const chars=guess ? letters(guess) : active ? cellLetters(input) : []; const colors=guess ? evaluate(guess,round.answer) : [];

@@ -3,6 +3,8 @@ import { rankingIdentity } from '@/lib/ranking/identity';
 import { decodeSave } from './storage';
 import { isFinished, type Save } from './engine';
 import type { Json } from '@/integrations/supabase/types';
+import { loadHunt } from '@/lib/hunt/engine';
+import { mergeHuntSaves } from '@/lib/hunt/social';
 
 const RECOVERY_CODE_KEY = 'mrb-word-puzzle:recovery-code-v1';
 let cachedCode: Promise<string> | undefined;
@@ -54,7 +56,7 @@ async function uploadCloudBackup(save: Save) {
     p_device: identity.id,
     p_token: identity.token,
     p_recovery: code,
-    p_save: save as unknown as Json,
+    p_save: { ...save, hunt: loadHunt() } as unknown as Json,
     p_platform: Capacitor.getPlatform(),
   });
   if (error) throw error;
@@ -77,6 +79,7 @@ export async function readCloudBackup(): Promise<Save | null> {
   });
   if (error) throw error;
   const payload = data && typeof data === 'object' && 'save' in data ? data['save'] : null;
+  if (payload && typeof payload === 'object' && 'hunt' in payload) mergeHuntSaves(payload['hunt']);
   if (payload === null) return null;
   const restored = decodeSave(JSON.stringify(payload));
   if (!restored) throw new Error('Invalid cloud save');
@@ -104,6 +107,7 @@ export async function restoreCloudSave(value: string): Promise<Save> {
   });
   if (error) throw error;
   const payload = data && typeof data === 'object' && 'save' in data ? data['save'] : null;
+  if (payload && typeof payload === 'object' && 'hunt' in payload) mergeHuntSaves(payload['hunt']);
   const restored = decodeSave(JSON.stringify(payload));
   if (!restored) throw new Error('Invalid cloud save');
   await setRecoveryCode(code);

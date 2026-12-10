@@ -29,7 +29,7 @@ describe('private cloud save backup', () => {
   it('uploads the complete save with the device capability and compact code', async () => {
     const current = save();
     await syncCloudBackup(current);
-    expect(native.rpc).toHaveBeenCalledWith('game_backup', expect.objectContaining({ p_recovery: CODE, p_save: current, p_platform: 'ios' }));
+    expect(native.rpc).toHaveBeenCalledWith('game_backup', expect.objectContaining({ p_recovery: CODE, p_save: expect.objectContaining({ rounds: current.rounds, hunt: {} }), p_platform: 'ios' }));
   });
   it('serializes uploads so an older snapshot cannot finish after a newer one', async () => {
     let finishFirst!: (value: { data: { ok: boolean }; error: null }) => void;

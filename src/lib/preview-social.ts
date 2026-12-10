@@ -61,12 +61,12 @@ export function previewFriends(day: string): Friend[] {
   return [
     {
       id: 'preview-alex', name: 'Alex', status: 'accepted', incoming: false,
-      hcp: -0.8, day, completed: 3,
+      hcp: -0.8, day, completed: 3, hunt: { day, score: 64, words: 21, total: 88 },
       results: [{ won: true, attempts: 3, score: -1, word: 'TIGER' }, { won: true, attempts: 4, score: 0, word: 'KANEL' }, { won: false, attempts: 6, score: 3, word: 'STRÅK' }],
     },
     {
       id: 'preview-emma', name: 'Emma', status: 'accepted', incoming: false,
-      hcp: 0.35, day, completed: 3,
+      hcp: 0.35, day, completed: 3, hunt: { day, score: 41, words: 15, total: 88 },
       results: [{ won: true, attempts: 4, score: 0, word: 'TIGER' }, { won: true, attempts: 5, score: 1, word: 'KANEL' }, { won: true, attempts: 2, score: -2, word: 'STRÅK' }],
     },
     {
