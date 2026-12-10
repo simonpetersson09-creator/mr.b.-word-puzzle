@@ -5,9 +5,10 @@ import {friendCopy} from '@/lib/i18n/friends-copy';
 import {t} from '@/lib/i18n';
 import { golfName } from '@/lib/ord/handicap';
 import type {Language} from '@/lib/i18n/languages';
-import { friendToday, type Friend } from '@/lib/friends';
+import { friendToday, visibleFriendWord, type Friend } from '@/lib/friends';
+import type { Save } from '@/lib/ord/engine';
 
-export function FriendResults({person,day,language,busy,onRemove,onBlock,test=false}:{person:Friend;day:string;language:Language;busy:boolean;onRemove:()=>void;onBlock?:()=>void;test?:boolean}) {
+export function FriendResults({person,day,language,busy,onRemove,onBlock,test=false,save}:{save:Save;person:Friend;day:string;language:Language;busy:boolean;onRemove:()=>void;onBlock?:()=>void;test?:boolean}) {
   const text=friendCopy(language);
   const today=friendToday(person,day);
   const number=new Intl.NumberFormat(language==='no'?'nb':language,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -22,7 +23,7 @@ export function FriendResults({person,day,language,busy,onRemove,onBlock,test=fa
       {today.complete?<CheckCheck />:<Clock3 />}<span>{today.complete?text.done:`${today.completed}/3 ${text.completeToday}`}</span>
     </div>
     <div className="friend-results-grid">{today.results.map((result,slot)=><div key={slot} className={`friend-result ${result ? result.won?'won':'lost':'waiting'}`}>
-      <span className="friend-result-label">{t('word')} {slot+1}</span>
+      <span className="friend-result-label">{visibleFriendWord(result,save,day,slot) ?? `${t('word')} ${slot+1}`}</span>
       <span className="friend-result-dots" aria-label={result?(result.won?`${result.attempts}/6`:'6/6'):today.current&&slot<today.completed?text.completed:text.incomplete}>{Array.from({length:6},(_,i)=><i key={i} className={result&&i<result.attempts?'on':''} />)}</span>
       {result&&<span className={`friend-result-golf ${result.score<0?'under-par':result.score>0?'over-par':'at-par'}`}>{result.won?golfName(result.score):t('missedWord')} {result.score>0?'+':result.score<0?'−':''}{Math.abs(result.score)}</span>}{!result&&<span className="friend-result-golf waiting">—</span>}
     </div>)}</div>

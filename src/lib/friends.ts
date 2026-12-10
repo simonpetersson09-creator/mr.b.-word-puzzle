@@ -7,7 +7,7 @@ import {appLanguage} from './i18n';
 import {playerDisplayName} from './i18n/player-copy';
 import { publishFriends } from './friend-notifications';
 
-export interface FriendResult { won: boolean; attempts: number; score: number }
+export interface FriendResult { won: boolean; attempts: number; score: number; word?: string }
 export interface Friend { id: string; name: string; status: 'pending' | 'accepted' | 'blocked'; incoming: boolean; hcp: number | null; day: string | null; completed: number | null; results?: (FriendResult | null)[] | null }
 export interface FriendsState { name: string; code: string; people: Friend[] }
 export type FriendAction = 'list' | 'name' | 'invite' | 'accept' | 'remove' | 'block' | 'unblock' | 'sync';
@@ -21,7 +21,7 @@ export function friendSummary(save: Save, day: string) {
     const round = save.rounds[roundKey(day, slot)];
     if (!round || round.date !== day || !isFinished(round)) return null;
     const won = hasWon(round);
-    return {won, attempts: won ? round.guesses.indexOf(round.answer) + 1 : 6, score: wordScore(round) ?? 3};
+    return {won, attempts: won ? round.guesses.indexOf(round.answer) + 1 : 6, score: wordScore(round) ?? 3, word: round.answer.toLocaleUpperCase().slice(0, 24)};
   });
   return { hcp: handicap(save.rounds, day).value, day, completed: results.filter(Boolean).length, results };
 }
@@ -81,4 +81,9 @@ export async function copyFriendCode(code: string) {
     }
     return deliverResult(text, {copy: value => navigator.clipboard.writeText(value)});
   } catch { return 'failed' as const; }
+}
+/** A friend's finished word is shown only after the viewer has finished the same daily slot, so it never spoils an unplayed word. */
+export function visibleFriendWord(result: FriendResult | null, save: Save, day: string, slot: number) {
+  const own = save.rounds[roundKey(day, slot)];
+  return result?.word && own && own.date === day && isFinished(own) ? result.word : null;
 }

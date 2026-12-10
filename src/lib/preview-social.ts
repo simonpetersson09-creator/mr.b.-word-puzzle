@@ -62,27 +62,27 @@ export function previewFriends(day: string): Friend[] {
     {
       id: 'preview-alex', name: 'Alex', status: 'accepted', incoming: false,
       hcp: -0.8, day, completed: 3,
-      results: [{ won: true, attempts: 3, score: -1 }, { won: true, attempts: 4, score: 0 }, { won: false, attempts: 6, score: 3 }],
+      results: [{ won: true, attempts: 3, score: -1, word: 'TIGER' }, { won: true, attempts: 4, score: 0, word: 'KANEL' }, { won: false, attempts: 6, score: 3, word: 'STRÅK' }],
     },
     {
       id: 'preview-emma', name: 'Emma', status: 'accepted', incoming: false,
       hcp: 0.35, day, completed: 3,
-      results: [{ won: true, attempts: 4, score: 0 }, { won: true, attempts: 5, score: 1 }, { won: true, attempts: 2, score: -2 }],
+      results: [{ won: true, attempts: 4, score: 0, word: 'TIGER' }, { won: true, attempts: 5, score: 1, word: 'KANEL' }, { won: true, attempts: 2, score: -2, word: 'STRÅK' }],
     },
     {
       id: 'preview-noah', name: 'Noah', status: 'accepted', incoming: false,
       hcp: 1.1, day, completed: 2,
-      results: [{ won: true, attempts: 5, score: 1 }, { won: false, attempts: 6, score: 3 }, null],
+      results: [{ won: true, attempts: 5, score: 1, word: 'TIGER' }, { won: false, attempts: 6, score: 3, word: 'KANEL' }, null],
     },
     {
       id: 'preview-liam', name: 'Liam', status: 'accepted', incoming: false,
       hcp: -1.4, day, completed: 3,
-      results: [{ won: true, attempts: 1, score: -3 }, { won: true, attempts: 3, score: -1 }, { won: true, attempts: 6, score: 2 }],
+      results: [{ won: true, attempts: 1, score: -3, word: 'STRÅK' }, { won: true, attempts: 3, score: -1, word: 'TIGER' }, { won: true, attempts: 6, score: 2, word: 'KANEL' }],
     },
     {
       id: 'preview-maja', name: 'Maja', status: 'accepted', incoming: false,
       hcp: 0.6, day, completed: 1,
-      results: [{ won: true, attempts: 2, score: -2 }, null, null],
+      results: [{ won: true, attempts: 2, score: -2, word: 'STRÅK' }, null, null],
     },
     {
       id: 'preview-sara', name: 'Sara', status: 'accepted', incoming: false,

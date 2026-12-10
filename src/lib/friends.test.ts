@@ -1,12 +1,20 @@
 import {describe,it,expect} from 'vitest';
-import {canSendFriendInvitation,friendSummary,friendToday,normalizeFriendCode,validFriendCode,validFriendName, type Friend} from './friends';
+import {visibleFriendWord,canSendFriendInvitation,friendSummary,friendToday,normalizeFriendCode,validFriendCode,validFriendName, type Friend} from './friends';
 import {emptySave} from './ord/engine';
 describe('friends',()=>{
+  it('shows a friend word only after the viewer finished the same slot',()=>{
+    const save=emptySave();const r={won:true,attempts:3,score:-1,word:'TIGER'};
+    expect(visibleFriendWord(r,save,'2026-11-16',0)).toBeNull();
+    save.rounds['2026-11-16']={date:'2026-11-16',answer:'KANEL',guesses:['TIGER']};
+    expect(visibleFriendWord(r,save,'2026-11-16',0)).toBeNull();
+    save.rounds['2026-11-16']={date:'2026-11-16',answer:'KANEL',guesses:['KANEL']};
+    expect(visibleFriendWord(r,save,'2026-11-16',0)).toBe('TIGER');
+  });
   it('accepts six-character codes and retains old invitations',()=>{expect(validFriendCode('ABC 123')).toBe(true);expect(validFriendCode('ABCDEF123456')).toBe(true);expect(validFriendCode('ABCDE')).toBe(false);expect(validFriendCode('ZZZ123')).toBe(false);});
-  it('shares only scores and attempts, never answers or guesses',()=>{
+  it('shares finished words, never guesses',()=>{
     const save=emptySave();save.rounds['2026-11-16']={date:'2026-11-16',answer:'KANEL',guesses:['KANEL']};save.rounds['2026-11-16:2']={date:'2026-11-16',slot:1,answer:'TIGER',guesses:[]};
-    expect(friendSummary(save,'2026-11-16')).toEqual({hcp:-3,day:'2026-11-16',completed:1,results:[{won:true,attempts:1,score:-3},null,null]});
-    expect(JSON.stringify(friendSummary(save,'2026-11-16'))).not.toMatch(/KANEL|TIGER|answer|guesses/);
+    expect(friendSummary(save,'2026-11-16')).toEqual({hcp:-3,day:'2026-11-16',completed:1,results:[{won:true,attempts:1,score:-3,word:'KANEL'},null,null]});
+    expect(JSON.stringify(friendSummary(save,'2026-11-16'))).not.toMatch(/answer|guesses/);
   });
   it('reports all three completed games with par, birdie and failed +3',()=>{
     const save=emptySave();
@@ -15,7 +23,7 @@ describe('friends',()=>{
     save.rounds['2026-11-16:3']={date:'2026-11-16',slot:2,answer:'SKOPA',guesses:Array(6).fill('KANEL')};
     const summary=friendSummary(save,'2026-11-16');
     expect(summary.completed).toBe(3);
-    expect(summary.results).toEqual([{won:true,attempts:4,score:0},{won:true,attempts:3,score:-1},{won:false,attempts:6,score:3}]);
+    expect(summary.results).toEqual([{won:true,attempts:4,score:0,word:'KANEL'},{won:true,attempts:3,score:-1,word:'TIGER'},{won:false,attempts:6,score:3,word:'SKOPA'}]);
   });
   it('never shows previous-day results as today or invents missing old results',()=>{
     const friend:Friend={id:'friend',name:'Alex',status:'accepted',incoming:false,hcp:0,day:'2026-11-15',completed:3,results:[{won:true,attempts:4,score:0},null,null]};
