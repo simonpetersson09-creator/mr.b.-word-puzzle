@@ -4,6 +4,10 @@ import type { Language } from '@/lib/i18n/languages';
 export const HUNT_SECONDS = 120;
 export const HUNT_SIZE = 4;
 export const MIN_LEN = 3;
+/** Each daily board aims for at least this many words and one bonus word of BONUS_MIN_LEN+ letters. */
+export const MIN_WORDS = 30;
+export const BONUS_MIN_LEN = 7;
+export const BONUS_POINTS = 10;
 export const huntLanguages = ['sv','en','no','da','fi','de','fr','es','nl','it','pt'] as const satisfies readonly Language[];
 export const huntSupported = (l: Language) => (huntLanguages as readonly string[]).includes(l);
 
@@ -43,11 +47,15 @@ export function dailyBoard(date: string, l: Language, words: Set<string>) {
   const bag = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 26); const total = bag.reduce((s, [, n]) => s + n, 0);
   const rand = rng(hash(`${date}:${l}:hunt-v1`));
   const pick = () => { let x = rand() * total; for (const [c, n] of bag) { x -= n; if (x <= 0) return c; } return bag[0]![0]; };
-  let best: { board: string[]; gold: number; solutions: string[] } | null = null;
-  for (let t = 0; t < 12; t++) {
+  let best: { board: string[]; gold: number; solutions: string[]; bonus: string | null } | null = null;
+  for (let t = 0; t < 80; t++) {
     const board = Array.from({ length: 16 }, pick), gold = Math.floor(rand() * 16);
     const solutions = solve(board, gold, words);
-    if (!best || solutions.length > best.solutions.length) best = { board, gold, solutions };
+    const hasBonus = solutions.some(w => Array.from(w).length >= BONUS_MIN_LEN);
+    const rank = (b: typeof best) => b ? (b.solutions.length >= MIN_WORDS ? 1000 : 0) + (b.solutions.some(w => Array.from(w).length >= BONUS_MIN_LEN) ? 500 : 0) + b.solutions.length : -1;
+    const cand = { board, gold, solutions, bonus: hasBonus ? solutions[0]! : null };
+    if (rank(cand) > rank(best)) best = cand;
+    if (t >= 11 && best && best.solutions.length >= MIN_WORDS && best.bonus) break;
   }
   return best!;
 }
@@ -62,5 +70,5 @@ export type HuntSave = { date: string; language: Language; startedAt: number; fo
 const KEY = 'mrb-word-puzzle:hunt-v1';
 export function loadHunt(): Record<string, HuntSave> { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } }
 export function saveHunt(s: HuntSave) { const all = loadHunt(); all[s.date] = s; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* storage full: play continues */ } }
-export const huntScore = (found: string[]) => found.reduce((s, w) => s + wordPoints(w), 0);
+export const huntScore = (found: string[], bonus: string | null = null) => found.reduce((s, w) => s + wordPoints(w) + (w === bonus ? BONUS_POINTS : 0), 0);
 export const remaining = (s: HuntSave, now = Date.now()) => s.finished ? 0 : Math.max(0, HUNT_SECONDS - Math.floor((now - s.startedAt) / 1000));

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { solve, validPath, dailyBoard, wordPoints, rotateIndex } from './engine';
+import { solve, validPath, dailyBoard, wordPoints, rotateIndex, huntScore } from './engine';
 const board = 'KATTOSXXXXXXXXXX'.split('');
 describe('ordjakt', () => {
   it('only accepts adjacent paths through the gold tile', () => {
@@ -16,6 +16,7 @@ describe('ordjakt', () => {
     const w = new Set(['KATT', 'HUND', 'ROS', 'SOL', 'TAL']);
     expect(dailyBoard('2026-12-11', 'sv', w).board).toEqual(dailyBoard('2026-12-11', 'sv', w).board);
   });
+  it('adds bonus points for the daily bonus word', () => { expect(huntScore(['VERBALT','SOL'], 'VERBALT')).toBe(10 + 10 + 1); });
   it('scores longer words higher', () => { expect(wordPoints('SOL')).toBe(1); expect(wordPoints('KATTER')).toBe(6); });
   it('rotates corners clockwise', () => { expect(rotateIndex(0)).toBe(3); expect(rotateIndex(3)).toBe(15); });
 });

@@ -3,10 +3,10 @@ import { RotateCw, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Language } from '@/lib/i18n/languages';
 import { gameDate } from '@/lib/ord/engine';
-import { dailyBoard, huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, adjacent, type HuntSave } from '@/lib/hunt/engine';
+import { dailyBoard, huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, adjacent, BONUS_POINTS, type HuntSave } from '@/lib/hunt/engine';
 
-const sv =  { title: 'Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den gula bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', rotate: 'Vrid', done: 'Dagens ordjakt är klar', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt i morgon klockan 03.00', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla gula bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng' };
-const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Word Hunt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the gold letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', rotate: 'Rotate', done: "Today's word hunt is done", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt tomorrow at 03:00', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the gold letter', short: 'At least 3 letters', close: 'Close' },
+const sv =  { title: 'Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den gula bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', rotate: 'Vrid', done: 'Dagens ordjakt är klar', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt i morgon klockan 03.00', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla gula bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng', of: 'av', words: 'ord', bonus: 'Dagens långa ord', bonusFound: 'Dagens långa ord!', letters: 'bokstäver', intro2: 'Dagens långa ord ger 10 extrapoäng.' };
+const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Word Hunt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the gold letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', rotate: 'Rotate', done: "Today's word hunt is done", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt tomorrow at 03:00', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the gold letter', short: 'At least 3 letters', close: 'Close', of: 'of', words: 'words', bonus: "Today's long word", bonusFound: "Today's long word!", letters: 'letters', intro2: "Today's long word gives 10 bonus points." },
 };
 export const huntCopy = (l: Language) => copy[l] ?? copy.en!;
 
@@ -37,7 +37,7 @@ export function WordHunt({ language, appLanguage, onClose }: { language: Languag
     const w = pathWord(daily.board, p);
     if (save.found.includes(w)) { show(c.already, false); return; }
     if (!words!.has(w)) { show(c.bad, false); return; }
-    const s = { ...save, found: [...save.found, w] }; saveHunt(s); setSave(s); show(`${w} +${wordPoints(w)}`, true);
+    const s = { ...save, found: [...save.found, w] }; saveHunt(s); setSave(s); show(w === daily.bonus ? `${c.bonusFound} +${wordPoints(w) + BONUS_POINTS}` : `${w} +${wordPoints(w)}`, true);
     navigator.vibrate?.(15);
   };
   // display position -> original index
@@ -45,21 +45,22 @@ export function WordHunt({ language, appLanguage, onClose }: { language: Languag
   const extend = (o: number) => setPath(p => { if (p.includes(o)) return p.length > 1 && p[p.length - 2] === o ? p.slice(0, -1) : p; if (p.length && !adjacent(p[p.length - 1]!, o)) return p; return [...p, o]; });
   const tileAt = (x: number, y: number) => { const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-hunt]'); return el ? Number(el.dataset['hunt']) : null; };
 
-  const score = save ? huntScore(save.found) : 0;
+  const score = save ? huntScore(save.found, daily?.bonus ?? null) : 0;
   const mm = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   return <div className="hunt-screen" role="dialog" aria-label={c.title}>
     <header className="hunt-head"><Button variant="ghost" className="tool-button" aria-label={c.close} onClick={onClose}><X /></Button><h2>{c.title}</h2><span aria-hidden="true" /></header>
     {words === null ? <p className="hunt-note">{c.unsupported}</p> : !daily ? <p className="hunt-note">{c.loading}</p> : !save ? (
-      <div className="hunt-intro"><p>{c.intro}</p><Button className="hunt-primary" onClick={start}>{c.start}</Button></div>
+      <div className="hunt-intro"><p>{c.intro}</p>{daily.bonus && <p className="hunt-note">{c.intro2}</p>}<Button className="hunt-primary" onClick={start}>{c.start}</Button></div>
     ) : save.finished ? (
       <div className="hunt-result">
-        <h3>{c.done}</h3><p className="hunt-big">{score} <small>{c.points}</small></p>
+        <h3>{c.done}</h3>{daily.bonus && <p className="hunt-note">{c.bonus}: <b>{daily.bonus}</b> {save.found.includes(daily.bonus) ? '✓' : ''}</p>}<p className="hunt-big">{score} <small>{c.points}</small></p>
         <section><h4>{c.found} · {save.found.length}</h4><p className="hunt-words">{save.found.map(w => <span key={w} className="ok">{w}</span>)}</p></section>
         <section><h4>{c.missed} · {daily.solutions.filter(w => !save.found.includes(w)).length}</h4><p className="hunt-words">{daily.solutions.filter(w => !save.found.includes(w)).slice(0, 60).map(w => <span key={w}>{w}</span>)}</p></section>
         <p className="hunt-note">{c.again}</p>
       </div>
     ) : <>
       <div className="hunt-bar"><span className="hunt-time">{mm}</span><span className="hunt-score">{score}</span><Button variant="secondary" onClick={() => finish(save)}>{c.giveUp}</Button></div>
+      <p className="hunt-progress">{save.found.length} {c.of} {daily.solutions.length} {c.words}{daily.bonus && <> · {c.bonus}: {save.found.includes(daily.bonus) ? '✓' : `${Array.from(daily.bonus).length} ${c.letters}`}</>}</p>
       <div className="hunt-current" aria-live="polite">{flash ? <span className={flash.ok ? 'ok' : 'bad'}>{flash.text}</span> : pathWord(daily.board, path) || '\u00a0'}</div>
       <div className="hunt-grid" style={{ touchAction: 'none' }}
         onPointerDown={e => { const o = tileAt(e.clientX, e.clientY); if (o === null) return; dragging.current = true; (e.target as HTMLElement).releasePointerCapture?.(e.pointerId); setPath([o]); }}

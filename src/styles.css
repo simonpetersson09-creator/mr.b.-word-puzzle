@@ -834,3 +834,4 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hunt-words span { padding: 3px 8px; border-radius: 6px; background: var(--card); font-size: 13px; font-weight: 600; }
 .hunt-words span.ok { background: var(--correct); }
 .hunt-note { opacity: .75; font-size: 14px; text-align: center; }
+.hunt-progress { font-size: 13px; opacity: .8; text-align: center; margin-bottom: -8px; }
