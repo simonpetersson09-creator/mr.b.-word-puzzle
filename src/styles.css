@@ -767,3 +767,8 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .friend-result.won .friend-result-dots i.on { background: var(--correct); }
 .friend-result.lost .friend-result-dots i.on { background: var(--key-wrong-ink); }
 .friends-page-code { margin-top: 16px; }
+
+.friend-result-golf { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.friend-result-golf.under-par { color: var(--correct); }
+.friend-result-golf.at-par { color: var(--foreground); }
+.friend-result-golf.over-par { color: var(--key-wrong-ink); }
