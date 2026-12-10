@@ -64,7 +64,7 @@ use the editor.
 - Keep per-key press pulses independent and submit pointer input on press-down; concurrent touch events must not overwrite each other's visible feedback or duplicate click input.
 - Show a reduced-motion-aware word-win celebration before result exit; it must never run on restored results or move advertisement presentation into gameplay.
 - Keep guess flips transient and cancelable, persist before animation, and lock input until the left-to-right reveal finishes; this avoids duplicate guesses, replayed flips and premature result/ad exits. Memoize dictionary-derived keyboard layouts to keep key presses responsive.
-- Prepare iOS via the patched local-bundle → Capacitor sync → verified shared Release scheme → archive/export pipeline; Debug uses automatic development signing and Release uses the explicitly supplied distribution profile, with source checks guarding identity/team/profile to prevent accidental cross-app signing. Never change save keys when configuring a new store identity.
+- Prepare iOS via the patched local-bundle → Capacitor sync → verified shared Release scheme → archive/export pipeline; Debug signs automatically, Release uses the supplied distribution profile; source checks guard identity/team/profile against cross-app signing. Never change save keys when configuring a new store identity.
 - Country percentile uses a device capability and locale region via a private-table RPC; cache its last valid result locally and in native Preferences, retaining it until a successful refresh.
 - Keep the legacy sound field in saved snapshots for compatibility, but never initialize audio; route vibration through the guarded native haptics adapter so unavailable device feedback cannot block play.
 - Reconcile save mirrors by compatible guess prefixes, preserving witnessed wins on conflict and using deterministic ties with an error notification; normal commits must retain the saved answer, language and guess prefix.
@@ -72,5 +72,5 @@ use the editor.
 - Screen unsaved legacy answers through frozen approvals; preserve saved answers and schedules. New approvals require editorial/native-speaker review.
 - Generate ATT variant resources from the 40-language registry; iOS asks ATT on first launch regardless of UMP (App Review); preserve UMP REQUIRED on unknown refresh status.
 - Register iOS/Android devices as hidden monthly_players on any leaderboard RPC contact (enabled=false until join) and log board calls in word_board_calls; admin "new devices" must not depend on the client sending join.
-- Friend notices: cached transitions plus foreground polling.
 - Place-drop notices compare world boards to a persisted per-month baseline; never notify on first sight.
+- Ordjakt: overlay in the game route (native-safe), lazy word lists, date+language seeded board.
