@@ -35,7 +35,8 @@ export function WordCelebration({ round, rounds, dailyDone, onNext, onResult }: 
     const stop = setTimeout(() => {cancelAnimationFrame(raf); g.clearRect(0,0,W,H);}, 4000);
     return () => {clearTimeout(stop);cancelAnimationFrame(raf);};
   }, []);
+  function trigger(action: () => void) { if (busy.current) return; busy.current = true; action(); }
   return <div className="word-celebration"><canvas ref={canvas} aria-hidden="true" /><div className="word-celebration-copy" role="status"><h2>{t('won')}</h2><strong>{round.answer}</strong></div><HandicapResult round={round} rounds={rounds} /><div className="celebration-actions">{dailyDone
-    ? <Button className="welcome-play" onClick={onResult}>{t('result')}</Button>
-    : <><Button className="welcome-play" onClick={()=>{if(busy.current)return;busy.current=true;onNext();}}><ArrowRight />{t('nextWord')}</Button><Button variant="ghost" className="celebration-continue" onClick={onResult}>{t('result')}</Button></>}</div></div>;
+    ? <Button className="welcome-play" onClick={()=>trigger(onResult)}>{t('result')}</Button>
+    : <><Button className="welcome-play" onClick={()=>trigger(onNext)}><ArrowRight />{t('nextWord')}</Button><Button variant="ghost" className="celebration-continue" onClick={()=>trigger(onResult)}>{t('result')}</Button></>}</div></div>;
 }
