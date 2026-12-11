@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.ad_diagnostic": {
+      "event_schema_version": 1,
+      "description": "A native ad load, presentation or skipped result exit emits a classified diagnostic without player identifiers.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "game": {
+            "enum": [
+              "hunt",
+              "word_puzzle"
+            ],
+            "type": "string"
+          },
+          "is_test": {
+            "type": "boolean"
+          },
+          "phase": {
+            "enum": [
+              "load_started",
+              "loaded",
+              "load_failed",
+              "show_requested",
+              "shown",
+              "show_failed",
+              "skipped",
+              "dismissed"
+            ],
+            "type": "string"
+          },
+          "platform": {
+            "enum": [
+              "ios",
+              "android"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "none",
+              "not_eligible",
+              "consent_error",
+              "no_fill",
+              "network",
+              "timeout",
+              "internal",
+              "unknown",
+              "loading",
+              "not_ready",
+              "expired",
+              "wrong_round",
+              "consent_changed",
+              "unavailable"
+            ],
+            "type": "string"
+          },
+          "slot": {
+            "maximum": 3,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "game",
+          "slot",
+          "phase",
+          "reason",
+          "platform",
+          "is_test"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

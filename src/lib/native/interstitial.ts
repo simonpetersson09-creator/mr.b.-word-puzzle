@@ -4,37 +4,46 @@ import { AD_LOAD_TIMEOUT, AD_REQUEST_TIMEOUT, presentPreparedAd, withDeadline } 
 import { privacyOptionsRequired } from './privacy-status';
 import { androidAdUnit } from './android-config';
 import { recordAdDisplay, startAdDisplayLog } from './ad-display-log';
+import { recordAdDiagnostic, startAdDiagnostics } from './ad-diagnostics';
+import { adFailureReason, type AdDiagnosticReason, type AdDiagnosticSink } from './ad-diagnostic-policy';
 
 export const AD_TTL = 45 * 60 * 1000;
 export interface AdAdapter { consent(): Promise<boolean>; prepare(): Promise<void>; show(roundId?: string): Promise<void>; discard?(): Promise<void> }
-export function createDailyAds(adapter: AdAdapter, clock = Date.now) {
+export function createDailyAds(adapter: AdAdapter, clock = Date.now, diagnostic: AdDiagnosticSink = () => {}) {
   let eligible=false, prepared: {roundId:string;at:number} | null=null;
+  let eligibilityReason: AdDiagnosticReason = 'not_eligible';
+  const failures = new Map<string, AdDiagnosticReason>();
+  const report: AdDiagnosticSink = (round,event,reason='none') => { try { diagnostic(round,event,reason); } catch { /* Never block play. */ } };
   let pending: Promise<void> | null=null, pendingRound: string | null=null, generation=0;
   const consumed=new Set<string>();
   return {
-    async initialize() { const owner=generation; try { const allowed=await adapter.consent();if(owner===generation) eligible=allowed;return allowed && owner===generation; } catch { if(owner===generation)eligible=false;return false; } },
+    async initialize() { const owner=generation; try { const allowed=await adapter.consent();if(owner===generation) { eligible=allowed; eligibilityReason='not_eligible'; }return allowed && owner===generation; } catch { if(owner===generation){eligible=false;eligibilityReason='consent_error';}return false; } },
     preload(roundId:string,guesses:number) {
       if(!eligible || guesses<1 || consumed.has(roundId) || pendingRound===roundId) return;
       if(prepared?.roundId===roundId && clock()-prepared.at<AD_TTL)return;
       const owner=generation;
+      failures.delete(roundId); report(roundId,'load_started');
       pendingRound=roundId;prepared=null;
       const work=(async()=>{
         if(adapter.discard) await withDeadline(adapter.discard(),AD_REQUEST_TIMEOUT);
         if(owner!==generation || consumed.has(roundId))return;
         await withDeadline(adapter.prepare(),AD_LOAD_TIMEOUT);
-        if(owner===generation && pendingRound===roundId && !consumed.has(roundId))prepared={roundId,at:clock()};
-      })().catch(async()=>{if(owner===generation && pendingRound===roundId){prepared=null;if(adapter.discard)await withDeadline(adapter.discard(),AD_REQUEST_TIMEOUT).catch(()=>{});}}).finally(()=>{if(owner===generation && pendingRound===roundId)pendingRound=null;});
+        if(owner===generation && pendingRound===roundId && !consumed.has(roundId)){prepared={roundId,at:clock()};report(roundId,'loaded');}
+      })().catch(async(error:unknown)=>{if(owner===generation && pendingRound===roundId){const reason=adFailureReason(error,Capacitor.getPlatform());failures.set(roundId,reason);report(roundId,'load_failed',reason);prepared=null;if(adapter.discard)await withDeadline(adapter.discard(),AD_REQUEST_TIMEOUT).catch(()=>{});}}).finally(()=>{if(owner===generation && pendingRound===roundId)pendingRound=null;});
       pending=work;
     },
     async afterResult(roundId:string,finished:boolean) {
       if(!finished || consumed.has(roundId))return;
       consumed.add(roundId);
       const inventory=prepared;prepared=null;
-      if(!eligible || inventory?.roundId!==roundId || clock()-inventory.at>=AD_TTL)return;
-      try { await adapter.show(roundId); } catch { /* Ads never control saved game results. */ }
+      if(!eligible){report(roundId,'skipped',eligibilityReason);return;}
+      if(inventory?.roundId!==roundId){report(roundId,'skipped',failures.get(roundId) ?? (pendingRound===roundId ? 'loading' : inventory ? 'wrong_round' : 'not_ready'));return;}
+      if(clock()-inventory.at>=AD_TTL){report(roundId,'skipped','expired');return;}
+      report(roundId,'show_requested');
+      try { await adapter.show(roundId); } catch(error:unknown) { report(roundId,'show_failed',adFailureReason(error)); }
     },
     settled:()=>pending ?? Promise.resolve(),
-    invalidate() { generation++;eligible=false;prepared=null;pendingRound=null; },
+    invalidate() { generation++;eligible=false;eligibilityReason='consent_changed';prepared=null;pendingRound=null; },
   };
 }
 
@@ -95,7 +104,7 @@ const adapter:AdAdapter={
   async prepare(){const unit=adUnit();if(!module || !unit)throw new Error('unavailable');await module.AdMob.prepareInterstitial({adId:unit,isTesting:useTestAds()});},
   discard:discardInventory,
   async show(roundId){
-    const mod=module,native=safety();if(!mod || !native || privacyChanging)return;
+    const mod=module,native=safety();if(!mod || !native || privacyChanging){if(roundId)recordAdDiagnostic(roundId,'skipped',privacyChanging?'consent_changed':'unavailable',useTestAds());return;}
     await nativeDialog(()=>presentPreparedAd({
       listen:(event,cb)=>{
         if(event==='shown')return mod.AdMob.addListener(mod.InterstitialAdPluginEvents.Showed,cb);
@@ -105,14 +114,16 @@ const adapter:AdAdapter={
       show:deadline=>native.showInterstitial({deadline}),
       isShowing:async()=>(await native.getWordPuzzleInterstitialState()).showing,
       discard:discardInventory,
-    }, () => { if (roundId) recordAdDisplay(roundId, useTestAds()); }));
+    }, () => { if (roundId) { recordAdDisplay(roundId, useTestAds()); recordAdDiagnostic(roundId,'shown','none',useTestAds()); } },
+    (event,error) => { if(roundId)recordAdDiagnostic(roundId,event,event==='dismissed'?'none':adFailureReason(error),useTestAds()); }));
   },
 };
-export const dailyAds=createDailyAds(adapter);
+export const dailyAds=createDailyAds(adapter,Date.now,(round,event,reason='none')=>recordAdDiagnostic(round,event,reason,useTestAds()));
 let initialization:Promise<void>|null=null;
 let initialized=false;
 export function initializeAds(options: {allowPrompts?: boolean} = {}): Promise<void> {
   startAdDisplayLog();
+  startAdDiagnostics();
   if(initialized)return Promise.resolve();
   // A quiet startup/settings refresh must never swallow the later milestone request.
   if(initialization) {

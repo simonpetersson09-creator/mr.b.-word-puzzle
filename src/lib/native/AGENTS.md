@@ -1,0 +1,3 @@
+# Native diagnostics
+- Keep ad failure diagnostics in a separate bounded Preferences/local recovery queue and capability-checked RPC for both games; classify load codes by platform and leave unobserved causes unknown so diagnostics never imply a confirmed view or block gameplay.
+- Emit only classified low-cardinality ad properties to visitor analytics; never send device capabilities, round dates, SDK messages, answers or player names because diagnostic correlation belongs in the private device log.

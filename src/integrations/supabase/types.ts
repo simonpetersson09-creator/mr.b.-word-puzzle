@@ -276,6 +276,48 @@ export type Database = {
         }
         Relationships: []
       }
+      word_ad_diagnostics: {
+        Row: {
+          device_id: string
+          event: string
+          is_test: boolean
+          occurred_at: string
+          platform: string
+          reason: string
+          received_at: string
+          round_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_id: string
+          event: string
+          is_test: boolean
+          occurred_at: string
+          platform: string
+          reason: string
+          received_at?: string
+          round_id: string
+        }
+        Update: {
+          device_id?: string
+          event?: string
+          is_test?: boolean
+          occurred_at?: string
+          platform?: string
+          reason?: string
+          received_at?: string
+          round_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "word_ad_diagnostics_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "word_ad_devices"
+            referencedColumns: ["device_id"]
+          },
+        ]
+      }
       word_ad_displays: {
         Row: {
           device_id: string
@@ -520,6 +562,19 @@ export type Database = {
       word_admin_daily_stats: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      word_record_ad_diagnostic: {
+        Args: {
+          p_device: string
+          p_event: string
+          p_occurred_at: string
+          p_platform: string
+          p_reason: string
+          p_round: string
+          p_test: boolean
+          p_token: string
+        }
+        Returns: boolean
       }
       word_record_ad_display: {
         Args: {
