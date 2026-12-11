@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Bytt spelets namn till Mr.B. Ordjakt i rubrik, meny och regler; granska spelsidan och föreslå förbättringar utan att ändra layouten.
 - [x] Ordjakt: språkseparerad månadsranking med hittade ord och bonus i snitt, bästa poäng och veckostaplar. STARTEN gav 20 på samtliga statistikytor; riktiga testresultat gav snitt 11, två spel, tre ord och idag 21. Världen/vänner, språkbyte, delade placeringar och fel behörighet verifierade; testspelare borttagna. Appuppdatering och fysisk telefon återstår.
 - [x] Ordjakt: hopfällda ordlistor som kan öppnas, separat Världstoppen-knapp i statistikens övre högra hörn och samma månads-/världs-/vänlayout som Word Puzzle. Spelat TAL och verifierat listor, filter, månader, tillbaka och små/stora skärmar; 15 tester godkända. Veckostaplarnas överlapp och saknade färg rättade. Riktiga appresultat i listan och fysisk telefon återstår att prova.
 - [x] Ordjakt: mörk text på hittade ord och säkrare diagonaldragning utan oavsiktliga sidobokstäver; 14 tester och diagonalord i mobilförhandsvisningen godkända.
