@@ -66,7 +66,9 @@ export function validPath(path: number[], gold: number) { return path.length >= 
 /** Rotate the grid 90° clockwise: returns new index for each old index. */
 export const rotateIndex = (i: number) => { const r = Math.floor(i / HUNT_SIZE), c = i % HUNT_SIZE; return c * HUNT_SIZE + (HUNT_SIZE - 1 - r); };
 
-export type HuntSave = { date: string; language: Language; startedAt: number; found: string[]; finished: boolean; bonus?: string | null };
+export type HuntSave = { date: string; language: Language; startedAt: number; found: string[]; finished: boolean; bonus?: string | null; gaveUp?: boolean };
+/** Given-up rounds use up the day but never count in statistics or rankings. */
+export const countsInStats = (s: HuntSave | undefined | null) => !!s?.finished && !s.gaveUp;
 const KEY = 'mrb-word-puzzle:hunt-v1';
 export function loadHunt(): Record<string, HuntSave> { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } }
 export function saveHunt(s: HuntSave) { const all = loadHunt(); all[s.date] = s; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* storage full: play continues */ } }

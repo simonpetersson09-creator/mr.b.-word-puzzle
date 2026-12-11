@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { rankingIdentity } from '@/lib/ranking/identity';
-import { loadHunt, loadHuntWords, dailyBoard, type HuntSave } from './engine';
+import { countsInStats, loadHunt, loadHuntWords, dailyBoard, type HuntSave } from './engine';
 import { savedHuntScore } from './statistics';
 import type { Language } from '@/lib/i18n/languages';
 
@@ -24,7 +24,7 @@ export function mergeHuntSaves(remote: unknown) {
 /** Uploads every finished hunt of the last two months; the server keeps the first result per day. */
 export async function syncHuntResults() {
   if (!Capacitor.isNativePlatform()) return;
-  const games = Object.values(loadHunt()).filter(g => g.finished).slice(-62);
+  const games = Object.values(loadHunt()).filter(countsInStats).slice(-62);
   if (!games.length) return;
   const results = [];
   for (const g of games) {

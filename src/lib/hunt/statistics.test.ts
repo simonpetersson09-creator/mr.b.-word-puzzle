@@ -20,3 +20,8 @@ describe('saved Ordjakt statistics', () => {
     expect(huntStatistics([game, second, { ...game, date: '2026-12-08', finished: false }], { '2026-12-10': 21, '2026-12-09': 1 })).toEqual({ best: 21, average: 11 });
   });
 });
+describe('given-up hunts', () => {
+  it('are excluded from best and average', () => {
+    expect(huntStatistics([game, { ...game, date: '2026-12-09', gaveUp: true }], { '2026-12-10': 21, '2026-12-09': 50 })).toEqual({ best: 21, average: 21 });
+  });
+});
