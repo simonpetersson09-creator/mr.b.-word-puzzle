@@ -811,6 +811,13 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .game-menu-current { border-color: rgb(212 175 55 / 0.45); }
 .game-menu-heading { margin: 10px 4px 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
 
+.hunt-theme {
+  --primary: hsl(24 94% 59%);
+  --primary-light: hsl(27 96% 72%);
+  --present: var(--primary);
+  --hcp-lifetime: var(--primary);
+  --gold-fill: linear-gradient(135deg, var(--primary-light), var(--primary));
+}
 .hunt-game { gap: 0; padding-top: 14px; width: min(100%, 470px); }
 .hunt-bar { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hunt-metric { text-align: center; padding: 0 4px 10px; min-width: 0; }

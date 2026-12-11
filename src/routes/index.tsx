@@ -289,7 +289,7 @@ function Index() {
   const hunt = useHuntBoard(date, wordLanguage);
   const formatted = new Intl.DateTimeFormat(language === 'no' ? 'nb' : language,{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
   return (
-    <div className={`app-screen ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
+    <div className={`app-screen ${game === 'hunt' ? 'hunt-theme' : ''} ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
       <header className="app-header"><nav className="header-tools header-tools-left" aria-label={t('rules')}>
         <GameMenu language={language} disabled={reveal.row!==null} game={game} onGame={g=>{setGame(g);setPanel(null);setHuntPanel(null);}} onRules={() => game==='hunt' ? setHuntPanel('rules') : setPanel('rules')} />
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || !ready} aria-label={friendCopy(language).friends} title={friendCopy(language).friends} onClick={()=>setFriendsOpen(true)}><Users /></Button><span className="tool-label">{friendCopy(language).friends}</span></span>
