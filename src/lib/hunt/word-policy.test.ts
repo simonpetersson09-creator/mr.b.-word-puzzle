@@ -4,8 +4,17 @@ import { allowedHuntWord, playableHuntWords } from './word-policy';
 import { dailyBoard, huntScore, solve } from './engine';
 import { playableDailyBoard } from './playable-board';
 import type { Language } from '@/lib/i18n/languages';
+import reviewedExclusions from './reviewed-exclusions.json';
 
 describe('Ordjakt word cleaning', () => {
+  for (const [language, entries] of Object.entries(reviewedExclusions)) {
+    const dictionary = new Set(readFileSync(`src/lib/hunt/words/${language}.txt`, 'utf8').trim().split('\n'));
+    it.each(entries)('excludes reviewed ' + language + ' entry %s without changing the snapshot', word => {
+      expect(dictionary.has(word)).toBe(true);
+      expect(allowedHuntWord(word, language as Language)).toBe(false);
+      expect(allowedHuntWord(word.toLowerCase().normalize('NFD'), language as Language)).toBe(false);
+    });
+  }
   it('excludes Swedish profanity and explicit entries from playable words', () => {
     const words = new Set(['KUK', 'FAN', 'FITTA', 'JÄVEL', 'KNULLA', 'KATT', 'HUND', 'SOL', 'SEX', 'SKIFT', 'KLOCKA']);
     expect([...playableHuntWords(words, 'sv')]).toEqual(['KATT', 'HUND', 'SOL', 'SEX', 'SKIFT', 'KLOCKA']);

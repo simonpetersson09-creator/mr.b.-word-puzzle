@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Crown, Globe2, RefreshCw, Users } from 'luci
 import { Button } from './ui/button';
 import type { Language } from '@/lib/i18n/languages';
 import { huntSupported } from '@/lib/hunt/engine';
+import { huntCopy } from '@/lib/i18n/hunt-copy';
 import { monthlyCopy } from '@/lib/i18n/monthly-copy';
 import { monthlyFeatureCopy, monthlyYouCopy } from '@/lib/i18n/monthly-feature-copy';
 import { friendCopy } from '@/lib/i18n/friends-copy';
@@ -24,12 +25,9 @@ function previewBoard(month: string, scope: 'world' | 'friends'): HuntBoardData 
 }
 
 export function HuntLeaderboard({ appLanguage, gameLanguage, date, open }: { appLanguage: Language; gameLanguage: Language; date: string; open: boolean }) {
-  const [world, title, refresh, failed, loading, , position] = monthlyCopy[appLanguage];
-  const worldFilter = appLanguage === 'sv' ? 'Världen' : appLanguage === 'en' ? 'World' : world;
+  const [, title, refresh, failed, loading, , position] = monthlyCopy[appLanguage];
+  const c = huntCopy(appLanguage);
   const [previous, next, noFriends] = monthlyFeatureCopy[appLanguage];
-  const c = appLanguage === 'sv'
-    ? { player: 'Spelare', games: 'Spel', avg: 'Snittpoäng', today: 'Idag', empty: 'Inga resultat ännu den här månaden.', appOnly: 'Topplistan visas i appen.' }
-    : { player: 'Player', games: 'Games', avg: 'Average score', today: 'Today', empty: 'No results yet this month.', appOnly: 'The leaderboard is shown in the app.' };
   const current = date.slice(0, 7);
   const [month, setMonth] = useState(current);
   const [scope, setScope] = useState<'world' | 'friends'>('world');
@@ -70,7 +68,7 @@ export function HuntLeaderboard({ appLanguage, gameLanguage, date, open }: { app
     </section>
     <div className="monthly-heading">
       <div className="monthly-scope" aria-label={title}>
-        <Button variant="ghost" aria-pressed={scope === 'world'} className={scope === 'world' ? 'active' : ''} onClick={() => setScope('world')}><Globe2 />{worldFilter}</Button>
+        <Button variant="ghost" aria-pressed={scope === 'world'} className={scope === 'world' ? 'active' : ''} onClick={() => setScope('world')}><Globe2 />{c.world}</Button>
         <Button variant="ghost" aria-pressed={scope === 'friends'} className={scope === 'friends' ? 'active' : ''} onClick={() => setScope('friends')}><Users />{friendCopy(appLanguage).friends}</Button>
       </div>
       <Button variant="ghost" disabled={busy} aria-label={refresh} title={refresh} onClick={() => setRevision(value => value + 1)}><RefreshCw className={busy ? 'friends-loading' : ''} /></Button>
@@ -83,7 +81,7 @@ export function HuntLeaderboard({ appLanguage, gameLanguage, date, open }: { app
     {!native && !preview && <p className="monthly-note">{c.appOnly}</p>}
     {!visible && busy && <p className="monthly-note" role="status">{loading}</p>}
     {visible && !rows.length && <p className="monthly-note monthly-empty">{scope === 'friends' ? noFriends : c.empty}</p>}
-    {!!rows.length && <><div className={`monthly-list-heading${showToday ? ' monthly-list-heading-today' : ''}`}><span>#</span><span>{c.player}</span>{showToday && <span>{c.today}</span>}<span>{c.games}</span><span>{appLanguage === 'sv' ? 'Ord' : 'Words'}</span><span>{c.avg}</span></div>
+    {!!rows.length && <><div className={`monthly-list-heading${showToday ? ' monthly-list-heading-today' : ''}`}><span>#</span><span>{c.player}</span>{showToday && <span>{c.today}</span>}<span>{c.games}</span><span>{c.words}</span><span>{c.avg}</span></div>
       <ol className={`monthly-list${showToday ? ' monthly-list-today' : ''}`} aria-label={title}>{rows.map((row, index) => <li key={`${row.name}-${row.place}-${index}`} className={row.self ? 'monthly-self' : ''}>
         <span className="monthly-place">{row.place >= 1 && row.place <= 3 ? ['🥇', '🥈', '🥉'][row.place - 1] : row.place}</span><span className="monthly-player-flag" aria-hidden="true">{countryFlag(row.country)}</span>
         <div><span className="monthly-player-name"><strong>{row.name}{row.self ? ` (${monthlyYouCopy[appLanguage]})` : ''}</strong>{row.place === 1 && <Crown className="monthly-friend-leader" aria-hidden="true" />}</span></div>

@@ -892,5 +892,6 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .hunt-words-toggle > svg { transition: none; } }
 
 .hunt-confirm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.hunt-confirm > button { min-width: 0; min-height: 44px; height: auto; white-space: normal; overflow-wrap: anywhere; }
 .hunt-confirm-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; text-align: center; }
 .hunt-confirm-text { margin: 0 0 14px; font-size: 14px; text-align: center; opacity: 0.8; }

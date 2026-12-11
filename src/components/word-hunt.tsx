@@ -16,9 +16,9 @@ import { resetPreviewHunt } from '@/lib/hunt/preview';
 import { extendHuntPath, huntTileAt } from '@/lib/hunt/selection';
 import { savedHuntScore, huntStatistics } from '@/lib/hunt/statistics';
 
-const sv = { title: 'Mr.B. Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den orange bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', confirmTitle: 'Vill du ge upp?', confirmText: 'Dagens ordjakt avslutas och räknas inte i statistiken. Du kan inte spela igen förrän 03.00.', confirmYes: 'Ja, ge upp', confirmNo: 'Fortsätt spela', rotate: 'Vrid', done: 'Dagens ordjakt', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt klockan 03.00 · lokal tid', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla orange bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng', of: 'av', words: 'ord', bonus: 'Dagens långa ord', bonusFound: 'Dagens långa ord!', letters: 'bokstäver', intro2: 'Dagens långa ord ger 10 extrapoäng.', stats: 'Statistik', played: 'spelade', best: 'bästa', streak: 'svit', average: 'Snittpoäng', bestScore: 'Bästa poäng', notPlayed: 'Inte spelat idag', ready: 'Redo för dagens ordjakt?', oneADay: '1 spel per dag · 2 minuter', history: 'Senaste 7 dagarna', wordsFound: 'ord', timeLeft: 'Tid kvar', foundCount: 'Hittade ord' };
-const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Mr.B. Ordjakt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the orange letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', confirmTitle: 'Give up?', confirmText: "Today's word hunt ends and won't count in your statistics. You can't play again until 03:00.", confirmYes: 'Yes, give up', confirmNo: 'Keep playing', rotate: 'Rotate', done: "Today's word hunt", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt at 03:00 · local time', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the orange letter', short: 'At least 3 letters', close: 'Close', of: 'of', words: 'words', bonus: "Today's long word", bonusFound: "Today's long word!", letters: 'letters', intro2: "Today's long word gives 10 bonus points.", stats: 'Statistics', played: 'played', best: 'best', streak: 'streak', average: 'Average score', bestScore: 'Best score', notPlayed: 'Not played today', ready: "Ready for today's word hunt?", oneADay: '1 game a day · 2 minutes', history: 'Last 7 days', wordsFound: 'words', timeLeft: 'Time left', foundCount: 'Words found' } };
-export const huntCopy = (l: Language) => copy[l] ?? copy.en ?? sv;
+import { huntCopy } from '@/lib/i18n/hunt-copy';
+export { huntCopy } from '@/lib/i18n/hunt-copy';
+
 const adKey = (date: string) => `hunt:${date}`;
 
 export function useHuntBoard(date: string, language: Language) {
@@ -128,7 +128,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
       {save?.finished && daily && <div className="hunt-start" role="dialog" aria-label={c.done}>
         <img src={mrB} alt="" /><h2>{c.done}</h2><p><b>{score}</b> {c.points} · {save.found.length} {c.of} {daily.solutions.length} {c.words}</p>
         <Button className="welcome-play" onClick={onFinished}>{c.stats}</Button><small>{c.again}</small>
-        {hunt.canReplay && <Button variant="secondary" onClick={hunt.replay}><RotateCw />Spela igen</Button>}
+        {hunt.canReplay && <Button variant="secondary" onClick={hunt.replay}><RotateCw />{c.replay}</Button>}
       </div>}
     </div>
     <div className="hunt-actions">
@@ -164,7 +164,7 @@ export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: bo
   const fmt = new Intl.NumberFormat(appLanguage === 'no' ? 'nb' : appLanguage, { maximumFractionDigits: 1 });
   return <GameDialog open={open} onClose={monthlyOpen ? () => setMonthlyOpen(false) : onClose} title={monthlyOpen ? monthlyTitle : c.stats} description={monthlyOpen ? monthlyTitle : c.stats} className={`hunt-theme stats-modal ${monthlyOpen ? '' : 'stats-overview hunt-stats'}`} fullscreen headerAction={!monthlyOpen && <Button variant="secondary" className="monthly-header-button" title={monthlyTitle} onClick={() => setMonthlyOpen(true)}>{worldTitle}</Button>}>
     {monthlyOpen ? <HuntLeaderboard appLanguage={appLanguage} gameLanguage={hunt.lang} date={date} open /> : <>
-    {hunt.canReplay && hunt.save?.finished && <Button onClick={() => { if (hunt.replay()) onClose(); }}><RotateCw />Spela igen</Button>}
+    {hunt.canReplay && hunt.save?.finished && <Button onClick={() => { if (hunt.replay()) onClose(); }}><RotateCw />{c.replay}</Button>}
     <div className="stats-hcp-hero stats-hcp-split"><div className="stats-hcp-lifetime"><span>{c.bestScore}</span><strong>{best ?? '—'}</strong></div><div className="stats-hcp-month"><span>{c.average}</span><strong>{avg === null ? '—' : fmt.format(avg)}</strong></div></div>
     <div className="stat-metrics stats-summary"><div><strong>{games.length}</strong><span>{c.played}</span></div><div><strong>{today ? scoreMap[today.date] ?? '—' : '—'}</strong><span>{c.points}</span></div><div><strong>{streak}</strong><span>{c.streak}</span></div></div>
     <div className="distribution"><h3>{c.history}</h3>{week.map(w => <div className="distribution-row" key={w.k}><span className="distribution-attempt"><strong>{new Date(w.k + 'T12:00:00Z').toLocaleDateString(appLanguage, { weekday: 'short', timeZone: 'UTC' })}</strong></span><div className="bar-track"><div className={`bar ${w.v ? 'nonzero' : ''}`} style={{ width: `${w.v ? Math.max(8, w.v / max * 100) : 0}%` }}>{w.v ?? '—'}</div></div></div>)}</div>
@@ -185,6 +185,6 @@ export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: bo
 export function HuntRules({ open, onClose, appLanguage }: { open: boolean; onClose: () => void; appLanguage: Language }) {
   const c = huntCopy(appLanguage);
   return <GameDialog open={open} onClose={onClose} title={c.title} description={c.intro} className="hunt-theme">
-    <div className="hunt-rules"><img src={mrB} alt="" /><h2>{c.title}</h2><p>{c.intro}</p><p>{c.intro2}</p><p className="hunt-note">3 = 1 · 4 = 2 · 5 = 4 · 6 = 6 · 7 = 10 · 8+ = 15 {c.points}</p><p className="next-puzzle">{c.oneADay}</p></div>
+    <div className="hunt-rules"><img src={mrB} alt="" /><h2>{c.title}</h2><p>{c.intro}</p><p>{c.pathRule}</p><p>{c.intro2}</p><p className="hunt-note">3 = 1 · 4 = 2 · 5 = 4 · 6 = 6 · 7 = 10 · 8+ = 15 {c.points}</p><p className="next-puzzle">{c.oneADay}</p></div>
   </GameDialog>;
 }

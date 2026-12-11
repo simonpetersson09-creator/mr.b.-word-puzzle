@@ -1,0 +1,227 @@
+[
+  {
+    "language": "sv",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 35781,
+    "exactBaseMatches": 17115,
+    "notConfirmed": 18666,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "en",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/en/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 36639,
+    "exactBaseMatches": 20696,
+    "notConfirmed": 15943,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "no",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nb/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 34575,
+    "exactBaseMatches": 17288,
+    "notConfirmed": 17287,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "da",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/da/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 22243,
+    "exactBaseMatches": 12602,
+    "notConfirmed": 9641,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "es",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/es/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 36432,
+    "exactBaseMatches": 11873,
+    "notConfirmed": 24559,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "fr",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/fr/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 36975,
+    "exactBaseMatches": 16364,
+    "notConfirmed": 20611,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "it",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/it/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 34665,
+    "exactBaseMatches": 13027,
+    "notConfirmed": 21638,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "de",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/de/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 30277,
+    "exactBaseMatches": 12730,
+    "notConfirmed": 17547,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "nl",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 33384,
+    "exactBaseMatches": 20596,
+    "notConfirmed": 12788,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "ca",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ca/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 74993,
+    "exactBaseMatches": 30366,
+    "notConfirmed": 44627,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "ro",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ro/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 33679,
+    "exactBaseMatches": 15731,
+    "notConfirmed": 17948,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "tr",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/tr/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 44493,
+    "exactBaseMatches": 11739,
+    "notConfirmed": 32754,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "pl",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pl/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 70297,
+    "exactBaseMatches": 21779,
+    "notConfirmed": 48518,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "cs",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/cs/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 79838,
+    "exactBaseMatches": 24442,
+    "notConfirmed": 55396,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "sk",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sk/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 47131,
+    "exactBaseMatches": 13771,
+    "notConfirmed": 33360,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "sl",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sl/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 42655,
+    "exactBaseMatches": 15565,
+    "notConfirmed": 27090,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "hr",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/hr/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 44061,
+    "exactBaseMatches": 8636,
+    "notConfirmed": 35425,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "hu",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/hu/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 33715,
+    "exactBaseMatches": 11330,
+    "notConfirmed": 22385,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "pt",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt-PT/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 36989,
+    "exactBaseMatches": 12040,
+    "notConfirmed": 24949,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "pt-BR",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 74820,
+    "exactBaseMatches": 17065,
+    "notConfirmed": 57755,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "vi",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/vi/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 9254,
+    "exactBaseMatches": 3827,
+    "notConfirmed": 5427,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "el",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/el/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 30667,
+    "exactBaseMatches": 26275,
+    "notConfirmed": 4392,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "ru",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 66728,
+    "exactBaseMatches": 15865,
+    "notConfirmed": 50863,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "uk",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/uk/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 66235,
+    "exactBaseMatches": 20178,
+    "notConfirmed": 46057,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  },
+  {
+    "language": "ko",
+    "source": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ko/index.dic",
+    "status": "compared-base-entries-only",
+    "entries": 9116,
+    "exactBaseMatches": 4713,
+    "notConfirmed": 4403,
+    "note": "No affix expansion: unmatched words are unverified, not misspellings. Matched names/profanity are not automatically suitable."
+  }
+]

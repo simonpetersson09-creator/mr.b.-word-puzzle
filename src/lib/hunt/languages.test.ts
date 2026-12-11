@@ -18,8 +18,12 @@ describe('Ordjakt language parity', () => {
     expect(huntSupported('th')).toBe(false);
   });
   it.each(huntLanguages)('has an offline playable dictionary and board for %s', language => {
-    const words = new Set(readFileSync(`src/lib/hunt/words/${language}.txt`, 'utf8').trim().split('\n'));
+    const entries = readFileSync(`src/lib/hunt/words/${language}.txt`, 'utf8').trim().split('\n');
+    const words = new Set(entries);
     expect(words.size).toBeGreaterThan(1000);
+    expect(words.size).toBe(entries.length);
+    expect(entries.every(word => word === word.normalize('NFC'))).toBe(true);
+    expect(entries.every(word => huntLetters(word).length >= 3 && huntLetters(word).length <= 9)).toBe(true);
     expect([...words].every(word => /^\p{L}[\p{L}\p{M}]*$/u.test(word))).toBe(true);
     const board = playableDailyBoard('2026-12-11', language, words);
     console.log(language, words.size, board.solutions.length, board.bonus);

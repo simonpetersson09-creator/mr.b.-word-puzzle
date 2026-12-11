@@ -1,4 +1,7 @@
 import type { Language } from '@/lib/i18n/languages';
+import reviewedExclusions from './reviewed-exclusions.json';
+
+const reviewed: Partial<Record<Language, readonly string[]>> = reviewedExclusions;
 
 /** Exact exclusions: innocent words containing a substring must remain playable. */
 const excluded: Partial<Record<Language, string>> = {
@@ -41,10 +44,11 @@ const denied = new Map<Language, Set<string>>();
 export function allowedHuntWord(word: string, language: Language): boolean {
   let words = denied.get(language);
   if (!words) {
-    words = new Set((excluded[language] ?? international[language === 'pt-BR' ? 'pt' : language] ?? '').split(' ').filter(Boolean));
+    const original = (excluded[language] ?? international[language === 'pt-BR' ? 'pt' : language] ?? '').split(' ').filter(Boolean);
+    words = new Set([...original, ...(reviewed[language] ?? [])].map(word => word.normalize('NFC').toUpperCase().normalize('NFC')));
     denied.set(language, words);
   }
-  return !words.has(word.normalize('NFC').toUpperCase());
+  return !words.has(word.normalize('NFC').toUpperCase().normalize('NFC'));
 }
 
 export function playableHuntWords(words: Set<string>, language: Language): Set<string> {
