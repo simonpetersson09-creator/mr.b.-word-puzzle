@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Ordjakt: riktad rensning av tydliga svordomar och explicita ord på 11 språk; samma filter för gissningar och möjliga ord, oförändrade brädbokstäver och sparade poäng. Full språk-/stavningsgranskning återstår.
 - [x] Ordjaktens godkända spelsida: tid, poäng, ordantal, tidsmätare, större bräde, Vrid/Ge upp och hittade ord under brädet.
 - [x] Bytt spelets namn till Mr.B. Ordjakt i rubrik, meny och regler; granska spelsidan och föreslå förbättringar utan att ändra layouten.
 - [x] Ordjakt: språkseparerad månadsranking med hittade ord och bonus i snitt, bästa poäng och veckostaplar. STARTEN gav 20 på samtliga statistikytor; riktiga testresultat gav snitt 11, två spel, tre ord och idag 21. Världen/vänner, språkbyte, delade placeringar och fel behörighet verifierade; testspelare borttagna. Appuppdatering och fysisk telefon återstår.

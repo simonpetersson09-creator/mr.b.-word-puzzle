@@ -73,4 +73,4 @@ use the editor.
 - Generate ATT variant resources from the 40-language registry; iOS asks ATT on first launch regardless of UMP (App Review); preserve UMP REQUIRED on unknown refresh status.
 - Leaderboard RPC contact registers app devices as hidden monthly_players and logs word_board_calls; admin new-device counts never depend on join.
 - Place-drop notices compare world boards to a persisted per-month baseline; never notify on first sight.
-- Ordjakt: shared panels/ad exit; saved bonus feeds all scores; language ranking uses monthly styles; first result/day; backup unions hunt.
+- Ordjakt follows src/lib/hunt/AGENTS.md; keep shared panels/ad exit and monthly styles.

@@ -3,7 +3,9 @@ import { RotateCw, Play, ChevronDown, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GameDialog } from '@/components/ui/game-dialog';
 import type { Language } from '@/lib/i18n/languages';
-import { dailyBoard, huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, BONUS_POINTS, type HuntSave, countsInStats } from '@/lib/hunt/engine';
+import { huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, BONUS_POINTS, type HuntSave, countsInStats } from '@/lib/hunt/engine';
+import { playableDailyBoard } from '@/lib/hunt/playable-board';
+import { playableHuntWords } from '@/lib/hunt/word-policy';
 import { dailyAds, initializeAds } from '@/lib/native/interstitial';
 import mrB from '@/assets/mr-b.png';
 import { HuntLeaderboard } from './hunt-leaderboard';
@@ -22,9 +24,10 @@ export function useHuntBoard(date: string, language: Language) {
   const [save, setSave] = useState<HuntSave | null>(() => loadHunt()[date] ?? null);
   useEffect(() => { setSave(loadHunt()[date] ?? null); }, [date]);
   const lang = save?.language ?? language;
-  const [words, setWords] = useState<Set<string> | null | undefined>(undefined);
-  useEffect(() => { let live = true; setWords(undefined); loadHuntWords(lang).then(w => live && setWords(w)); return () => { live = false; }; }, [lang]);
-  const daily = useMemo(() => words ? dailyBoard(date, lang, words) : null, [words, date, lang]);
+  const [scheduleWords, setScheduleWords] = useState<Set<string> | null | undefined>(undefined);
+  useEffect(() => { let live = true; setScheduleWords(undefined); loadHuntWords(lang).then(w => live && setScheduleWords(w)); return () => { live = false; }; }, [lang]);
+  const words = useMemo(() => scheduleWords ? playableHuntWords(scheduleWords, lang) : scheduleWords, [scheduleWords, lang]);
+  const daily = useMemo(() => scheduleWords ? playableDailyBoard(date, lang, scheduleWords) : null, [scheduleWords, date, lang]);
   const canReplay = import.meta.env.DEV && !Capacitor.isNativePlatform();
   const replay = () => {
     if (!resetPreviewHunt(date, import.meta.env.DEV, Capacitor.isNativePlatform())) return false;

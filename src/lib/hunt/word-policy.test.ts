@@ -1,0 +1,37 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { allowedHuntWord, playableHuntWords } from './word-policy';
+import { dailyBoard, huntScore, solve } from './engine';
+import { playableDailyBoard } from './playable-board';
+import type { Language } from '@/lib/i18n/languages';
+
+describe('Ordjakt word cleaning', () => {
+  it('excludes Swedish profanity and explicit entries from playable words', () => {
+    const words = new Set(['KUK', 'FAN', 'FITTA', 'JÄVEL', 'KNULLA', 'KATT', 'HUND', 'SOL', 'SEX', 'SKIFT', 'KLOCKA']);
+    expect([...playableHuntWords(words, 'sv')]).toEqual(['KATT', 'HUND', 'SOL', 'SEX', 'SKIFT', 'KLOCKA']);
+    expect(allowedHuntWord('ja\u0308vel', 'sv')).toBe(false);
+  });
+  it.each<[Language, string]>([
+    ['en', 'FUCK'], ['no', 'FAEN'], ['da', 'KUSSE'], ['fi', 'VITTU'], ['de', 'SCHEIßE'],
+    ['fr', 'PUTAIN'], ['es', 'JODER'], ['it', 'CAZZO'], ['nl', 'KLOOTZAK'], ['pt', 'CARALHO'],
+  ])('rejects an explicit entry for %s', (language, word) => {
+    expect(playableHuntWords(new Set([word]), language).size).toBe(0);
+  });
+  it('excludes blocked words from the solution count even when their path is valid', () => {
+    const board = 'KUKXXXXXXXXXXXXX'.split('');
+    expect(solve(board, 1, new Set(['KUK']))).toEqual(['KUK']);
+    expect(solve(board, 1, playableHuntWords(new Set(['KUK']), 'sv'))).toEqual([]);
+  });
+  const words = new Set(readFileSync('src/lib/hunt/words/sv.txt', 'utf8').split('\n'));
+  it.each(['2026-12-10', '2026-12-11', '2027-01-01'])('preserves the assigned board on %s', date => {
+    const original = dailyBoard(date, 'sv', words);
+    const cleaned = playableDailyBoard(date, 'sv', words);
+    expect(cleaned.board).toEqual(original.board);
+    expect(cleaned.gold).toBe(original.gold);
+    expect(cleaned.solutions).toEqual(original.solutions.filter(word => allowedHuntWord(word, 'sv')));
+    if (cleaned.bonus) expect(allowedHuntWord(cleaned.bonus, 'sv')).toBe(true);
+  });
+  it('does not remove words or points from previously saved results', () => {
+    expect(huntScore(['KNULLA'], 'KNULLA')).toBe(16);
+  });
+});
