@@ -1,7 +1,8 @@
-import { act, cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WordHunt, type HuntBoard } from './word-hunt';
 import { loadHunt, type HuntSave } from '@/lib/hunt/engine';
+import { dailyAds, initializeAds } from '@/lib/native/interstitial';
 
 vi.mock('@/lib/native/interstitial', () => ({
   initializeAds: vi.fn().mockResolvedValue(undefined),
@@ -9,9 +10,44 @@ vi.mock('@/lib/native/interstitial', () => ({
 }));
 vi.mock('@/lib/hunt/social', () => ({ huntBoard: vi.fn() }));
 
-afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); vi.clearAllMocks(); });
 
 describe('Ordjakt automatic finish', () => {
+  it('opens the saved result even if the ad is unavailable', async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-11T08:00:00Z'));
+    vi.mocked(dailyAds.afterResult).mockRejectedValueOnce(new Error('no fill'));
+    const initial: HuntSave = { date: '2026-12-11', language: 'sv', startedAt: Date.now(), found: ['SOL'], finished: false };
+    const hunt: HuntBoard = { save: initial, setSave: vi.fn(), words: new Set(['SOL']), lang: 'sv', canReplay: false, replay: () => false, daily: { board: 'SOLXXXXXXXXXXXXX'.split(''), gold: 0, solutions: ['SOL'], bonus: null } };
+    const onFinished = vi.fn();
+    render(<WordHunt appLanguage="sv" hunt={hunt} date={initial.date} onFinished={onFinished} />);
+    await act(async () => { vi.advanceTimersByTime(120000); });
+    expect(loadHunt()[initial.date]?.found).toEqual(['SOL']); expect(onFinished).toHaveBeenCalledTimes(1);
+  });
+  it('preloads the dated hunt ad immediately on start before any found word', async () => {
+    const hunt: HuntBoard = { save: null, setSave: vi.fn(), words: new Set(['SOL']), lang: 'sv', canReplay: false, replay: () => false, daily: { board: 'SOLXXXXXXXXXXXXX'.split(''), gold: 0, solutions: ['SOL'], bonus: null } };
+    const view = render(<WordHunt appLanguage="sv" hunt={hunt} date="2026-12-11" onFinished={vi.fn()} />);
+    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Starta' })); });
+    expect(initializeAds).toHaveBeenCalled();
+    expect(dailyAds.preload).toHaveBeenCalledWith('hunt:2026-12-11',1);
+    expect(loadHunt()['2026-12-11']?.found).toEqual([]);
+  });
+  it('saves first and withholds the result until the ad is dismissed', async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-11T08:00:00Z'));
+    let dismiss = () => {};
+    vi.mocked(dailyAds.afterResult).mockImplementationOnce(() => new Promise<void>(resolve => { dismiss = resolve; }));
+    const initial: HuntSave = { date: '2026-12-11', language: 'sv', startedAt: Date.now(), found: ['SOL'], finished: false };
+    const hunt: HuntBoard = { save: initial, setSave: vi.fn(), words: new Set(['SOL']), lang: 'sv', canReplay: false, replay: () => false, daily: { board: 'SOLXXXXXXXXXXXXX'.split(''), gold: 0, solutions: ['SOL'], bonus: null } };
+    const onFinished = vi.fn(), busy = vi.fn();
+    const view = render(<WordHunt appLanguage="sv" hunt={hunt} date={initial.date} onFinished={onFinished} onExitChange={busy} />);
+    await act(async () => { vi.advanceTimersByTime(120000); });
+    expect(loadHunt()[initial.date]?.finished).toBe(true);
+    expect(dailyAds.afterResult).toHaveBeenCalledWith('hunt:2026-12-11',true);
+    expect(onFinished).not.toHaveBeenCalled(); expect(busy).toHaveBeenCalledWith(true);
+    view.rerender(<WordHunt appLanguage="sv" hunt={{ ...hunt, save: { ...initial, finished: true } }} date={initial.date} onFinished={onFinished} onExitChange={busy} />);
+    expect(view.queryByRole('dialog')).toBeNull();
+    await act(async () => { vi.advanceTimersByTime(120000); }); expect(onFinished).not.toHaveBeenCalled();
+    await act(async () => { dismiss(); }); expect(onFinished).toHaveBeenCalledTimes(1); expect(busy).toHaveBeenLastCalledWith(false);
+  });
   it('keeps words found after the timer started when two minutes expire', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-10T21:00:00Z'));

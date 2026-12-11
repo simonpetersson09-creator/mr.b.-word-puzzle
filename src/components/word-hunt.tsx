@@ -40,7 +40,7 @@ export function useHuntBoard(date: string, language: Language) {
 export type HuntBoard = ReturnType<typeof useHuntBoard>;
 
 /** Game page for Ordjakt; responsive four-by-four board, start popup over a hidden board, ad before the result. */
-export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void }) {
+export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void; onExitChange?: (busy: boolean) => void }) {
   const c = huntCopy(appLanguage); const { save, setSave, words, daily } = hunt;
   const latestSave = useRef(save);
   latestSave.current = save;
@@ -49,10 +49,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
   const [rot, setRot] = useState(0);
   const [flash, setFlash] = useState<{ text: string; ok: boolean } | null>(null);
   const dragging = useRef(false); const ending = useRef(false);
+  const [exiting, setExiting] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
   const dragPath = useRef<number[]>([]);
   const pointer = useRef<number | null>(null);
-  const playing = !!save && !save.finished;
+  const playing = !!save && !save.finished && !exiting;
   useEffect(() => {
     if (save) return;
     setLeft(HUNT_SECONDS); setPath([]); setRot(0); setFlash(null);
@@ -62,10 +63,10 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
 
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const finish = (s: HuntSave, gaveUp = false) => {
-    if (ending.current) return; ending.current = true; setConfirmGiveUp(false);
+    if (ending.current) return; ending.current = true; setExiting(true); onExitChange?.(true); setConfirmGiveUp(false);
     const f = { ...s, finished: true, ...(gaveUp ? { gaveUp: true } : {}) }; saveHunt(f); setSave(f); setPath([]);
     dragging.current = false; dragPath.current = []; pointer.current = null;
-    void dailyAds.afterResult(adKey(f.date), true).finally(() => { ending.current = false; onFinished(); });
+    void dailyAds.afterResult(adKey(f.date), true).catch(() => { /* Unavailable ads never prevent the saved result. */ }).finally(() => { ending.current = false; setExiting(false); onExitChange?.(false); onFinished(); });
   };
   useEffect(() => { if (!playing || !save) return; void initializeAds().then(() => dailyAds.preload(adKey(save.date), 1));
     const tick = () => {
@@ -74,10 +75,10 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
       const r = remaining(current); setLeft(r); if (r <= 0) finish(current);
     }; tick(); const id = setInterval(tick, 250); return () => clearInterval(id); }, [playing, save?.startedAt]);
 
-  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false, bonus: daily.bonus }; saveHunt(s); setSave(s); };
+  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false, bonus: daily.bonus }; saveHunt(s); setSave(s); void initializeAds().then(() => dailyAds.preload(adKey(s.date), 1)); };
   const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1800); };
   const submit = (p: number[]) => {
-    setPath([]); if (!daily || !save || !words || !playing || p.length === 0) return;
+    setPath([]); if (!daily || !save || !words || !playing || ending.current || p.length === 0) return;
     if (p.length < 3) { if (p.length > 1) show(c.short, false); return; }
     if (!validPath(p, daily.gold)) { show(c.needGold, false); return; }
     const w = pathWord(daily.board, p);
@@ -103,7 +104,13 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
   const shown = playing || !!save?.finished;
   const mm = `${Math.floor((playing ? left : save?.finished ? 0 : HUNT_SECONDS) / 60)}:${String((playing ? left : save?.finished ? 0 : HUNT_SECONDS) % 60).padStart(2, '0')}`;
   if (words === null) return <main className="game"><p className="game-message">{c.unsupported}</p></main>;
-  return <main className="game hunt-game" data-hunt-language={hunt.lang}>
+  if (save?.finished && daily && !exiting) return <main className="game hunt-complete" data-hunt-language={hunt.lang}>
+    <div className="hunt-start-content"><img src={mrB} alt="" /><h2>{c.done}</h2><p><b>{score}</b> {c.points} · {save.found.length} {c.of} {daily.solutions.length} {c.words}</p>
+      <Button className="welcome-play" onClick={onFinished}>{c.stats}</Button><small>{c.again}</small>
+      {hunt.canReplay && <Button variant="secondary" onClick={hunt.replay}><RotateCw />{c.replay}</Button>}
+    </div>
+  </main>;
+  return <main className="game hunt-game" data-hunt-language={hunt.lang} aria-busy={exiting}>
     <div className="hunt-bar">
       <div className="hunt-metric"><small>{c.timeLeft}</small><strong className="hunt-time">{mm}</strong></div>
       <div className="hunt-metric"><small>{c.points}</small><strong>{score}</strong></div>
@@ -121,15 +128,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
         onPointerCancel={() => { dragging.current = false; pointer.current = null; dragPath.current = []; setPath([]); }}>
         {layout.map((o, d) => <div key={d} data-hunt={o} className={`tile hunt-tile ${shown ? 'filled' : ''} ${shown && daily && o === daily.gold ? 'present' : ''} ${path.includes(o) ? 'correct' : ''}`}>{shown && daily ? daily.board[o] : ''}</div>)}
       </div>
-      {!save && daily && <div className="hunt-start" role="dialog" aria-label={c.ready}>
-        <img src={mrB} alt="" /><h2>{c.ready}</h2><p>{c.intro}</p>{daily.bonus && <p className="hunt-note">{c.intro2}</p>}
+      <GameDialog open={!save && !!daily} onClose={() => {}} title={c.ready} description={c.intro} className="hunt-theme hunt-start-modal">
+      <div className="hunt-start-content">
+        <img src={mrB} alt="" /><h2>{c.ready}</h2><p>{c.intro}</p>{daily?.bonus && <p className="hunt-note">{c.intro2}</p>}
         <Button className="welcome-play" onClick={start}><Play />{c.start}</Button><small>{c.oneADay}</small>
-      </div>}
-      {save?.finished && daily && <div className="hunt-start" role="dialog" aria-label={c.done}>
-        <img src={mrB} alt="" /><h2>{c.done}</h2><p><b>{score}</b> {c.points} · {save.found.length} {c.of} {daily.solutions.length} {c.words}</p>
-        <Button className="welcome-play" onClick={onFinished}>{c.stats}</Button><small>{c.again}</small>
-        {hunt.canReplay && <Button variant="secondary" onClick={hunt.replay}><RotateCw />{c.replay}</Button>}
-      </div>}
+      </div></GameDialog>
     </div>
     <div className="hunt-actions">
       <Button variant="secondary" className="hunt-rotate" disabled={!playing} onClick={() => setRot(r => (r + 1) % 4)}><RotateCw /> {c.rotate}</Button>

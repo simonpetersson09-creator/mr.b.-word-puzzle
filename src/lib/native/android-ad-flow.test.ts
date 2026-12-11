@@ -29,6 +29,14 @@ async function nativeHarness(release=false) {
 }
 afterEach(()=>{vi.unstubAllEnvs();vi.doUnmock('@capacitor/core');vi.doUnmock('@capacitor-community/admob');vi.doUnmock('./ad-display-log');vi.resetModules();});
 describe('Android native AdMob contract',()=>{
+  it('prepares Ordjakt at start and confirms a single native view only on finished exit',async()=>{
+    const {app,native,record}=await nativeHarness(true);await app.initializeAds({allowPrompts:true});
+    app.dailyAds.preload('hunt:2026-12-11',1);await app.dailyAds.settled();
+    expect(native.prepareInterstitial).toHaveBeenCalledTimes(1);expect(native.showInterstitial).not.toHaveBeenCalled();
+    await app.dailyAds.afterResult('hunt:2026-12-11',false);expect(native.showInterstitial).not.toHaveBeenCalled();
+    await app.dailyAds.afterResult('hunt:2026-12-11',true);await app.dailyAds.afterResult('hunt:2026-12-11',true);
+    expect(native.showInterstitial).toHaveBeenCalledTimes(1);expect(record).toHaveBeenCalledExactlyOnceWith('hunt:2026-12-11',false);
+  });
   it('does not show the Android consent form or request ads before the milestone',async()=>{
     const {app,native}=await nativeHarness();await app.initializeAds();
     app.dailyAds.preload('2026-12-03',1);await app.dailyAds.settled();

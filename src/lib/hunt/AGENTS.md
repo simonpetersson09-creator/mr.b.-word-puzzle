@@ -1,5 +1,6 @@
 # Ordjakt architecture
 - Keep shared panels and ad exits; use monthly ranking styles, first result per day and union-based hunt backups.
+- Preload the dated hunt interstitial on start and unfinished resume; persist completion before presentation and gate result dialogs/navigation until dismissal so a visible ad cannot be bypassed, while no-fill still permits results.
 - Saved bonus values feed every score view; language-scoped rankings compare like with like.
 - Keep raw dictionaries immutable for dated board generation and legacy bonus recovery; filter playable guesses and solutions separately so safety edits cannot reroll boards or erase saved scores.
 - Keep language parity with Word Puzzle's playable locales, not UI-only locales. New languages use a separate generation epoch and whole grapheme tiles; retain original eleven schedules and bundle source provenance/licenses offline.
