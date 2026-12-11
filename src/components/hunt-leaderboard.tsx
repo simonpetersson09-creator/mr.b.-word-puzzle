@@ -3,9 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { ChevronLeft, ChevronRight, Crown, Globe2, RefreshCw, Users } from 'lucide-react';
 import { Button } from './ui/button';
 import type { Language } from '@/lib/i18n/languages';
-import { languages, languageFlags } from '@/lib/i18n/languages';
-import { huntLanguages, huntSupported } from '@/lib/hunt/engine';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './ui/select';
+import { huntSupported } from '@/lib/hunt/engine';
 import { monthlyCopy } from '@/lib/i18n/monthly-copy';
 import { monthlyFeatureCopy, monthlyYouCopy } from '@/lib/i18n/monthly-feature-copy';
 import { friendCopy } from '@/lib/i18n/friends-copy';
@@ -35,7 +33,7 @@ export function HuntLeaderboard({ appLanguage, gameLanguage, date, open }: { app
   const current = date.slice(0, 7);
   const [month, setMonth] = useState(current);
   const [scope, setScope] = useState<'world' | 'friends'>('world');
-  const [language, setLanguage] = useState<Language>(huntSupported(gameLanguage) ? gameLanguage : 'en');
+  const language = huntSupported(gameLanguage) ? gameLanguage : 'en';
   const [state, setState] = useState<{ key: string; board: HuntBoardData } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
@@ -81,10 +79,6 @@ export function HuntLeaderboard({ appLanguage, gameLanguage, date, open }: { app
       <Button variant="ghost" disabled={month !== current} aria-label={previous} title={previous} onClick={() => setMonth(previousMonth(current))}><ChevronLeft /></Button><strong>{label}</strong>
       <Button variant="ghost" disabled={month === current} aria-label={next} title={next} onClick={() => setMonth(current)}><ChevronRight /></Button>
     </div>
-    <Select value={language} onValueChange={value => { if (value in languages && huntSupported(value as Language)) setLanguage(value as Language); }}>
-      <SelectTrigger aria-label={appLanguage === 'sv' ? 'Spelspråk' : 'Game language'} className="hunt-ranking-language"><SelectValue /></SelectTrigger>
-      <SelectContent>{huntLanguages.map(lang => <SelectItem key={lang} value={lang}>{languageFlags[lang]} {languages[lang]}</SelectItem>)}</SelectContent>
-    </Select>
     {error && <p className="privacy-error" role="alert">{failed}</p>}
     {!native && !preview && <p className="monthly-note">{c.appOnly}</p>}
     {!visible && busy && <p className="monthly-note" role="status">{loading}</p>}
