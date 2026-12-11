@@ -13,8 +13,8 @@ import { resetPreviewHunt } from '@/lib/hunt/preview';
 import { extendHuntPath, huntTileAt } from '@/lib/hunt/selection';
 import { savedHuntScore, huntStatistics } from '@/lib/hunt/statistics';
 
-const sv = { title: 'Mr.B. Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den gula bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', confirmTitle: 'Vill du ge upp?', confirmText: 'Dagens ordjakt avslutas och räknas inte i statistiken. Du kan inte spela igen förrän 03.00.', confirmYes: 'Ja, ge upp', confirmNo: 'Fortsätt spela', rotate: 'Vrid', done: 'Dagens ordjakt', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt klockan 03.00 · lokal tid', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla gula bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng', of: 'av', words: 'ord', bonus: 'Dagens långa ord', bonusFound: 'Dagens långa ord!', letters: 'bokstäver', intro2: 'Dagens långa ord ger 10 extrapoäng.', stats: 'Statistik', played: 'spelade', best: 'bästa', streak: 'svit', average: 'Snittpoäng', bestScore: 'Bästa poäng', notPlayed: 'Inte spelat idag', ready: 'Redo för dagens ordjakt?', oneADay: '1 spel per dag · 2 minuter', history: 'Senaste 7 dagarna', wordsFound: 'ord' };
-const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Mr.B. Ordjakt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the gold letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', confirmTitle: 'Give up?', confirmText: "Today's word hunt ends and won't count in your statistics. You can't play again until 03:00.", confirmYes: 'Yes, give up', confirmNo: 'Keep playing', rotate: 'Rotate', done: "Today's word hunt", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt at 03:00 · local time', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the gold letter', short: 'At least 3 letters', close: 'Close', of: 'of', words: 'words', bonus: "Today's long word", bonusFound: "Today's long word!", letters: 'letters', intro2: "Today's long word gives 10 bonus points.", stats: 'Statistics', played: 'played', best: 'best', streak: 'streak', average: 'Average score', bestScore: 'Best score', notPlayed: 'Not played today', ready: "Ready for today's word hunt?", oneADay: '1 game a day · 2 minutes', history: 'Last 7 days', wordsFound: 'words' } };
+const sv = { title: 'Mr.B. Ordjakt', intro: 'Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den gula bokstaven och ha minst 3 bokstäver.', start: 'Starta', giveUp: 'Ge upp', confirmTitle: 'Vill du ge upp?', confirmText: 'Dagens ordjakt avslutas och räknas inte i statistiken. Du kan inte spela igen förrän 03.00.', confirmYes: 'Ja, ge upp', confirmNo: 'Fortsätt spela', rotate: 'Vrid', done: 'Dagens ordjakt', points: 'poäng', found: 'Dina ord', missed: 'Ord du missade', again: 'Ny ordjakt klockan 03.00 · lokal tid', unsupported: 'Ordjakt finns inte på ditt spelspråk ännu.', loading: 'Laddar…', already: 'Redan hittat', bad: 'Inte i ordlistan', needGold: 'Måste innehålla gula bokstaven', short: 'Minst 3 bokstäver', close: 'Stäng', of: 'av', words: 'ord', bonus: 'Dagens långa ord', bonusFound: 'Dagens långa ord!', letters: 'bokstäver', intro2: 'Dagens långa ord ger 10 extrapoäng.', stats: 'Statistik', played: 'spelade', best: 'bästa', streak: 'svit', average: 'Snittpoäng', bestScore: 'Bästa poäng', notPlayed: 'Inte spelat idag', ready: 'Redo för dagens ordjakt?', oneADay: '1 spel per dag · 2 minuter', history: 'Senaste 7 dagarna', wordsFound: 'ord', timeLeft: 'Tid kvar', foundCount: 'Hittade ord' };
+const copy: Partial<Record<Language, typeof sv>> = { sv, en: { title: 'Mr.B. Ordjakt', intro: 'Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the gold letter and have at least 3 letters.', start: 'Start', giveUp: 'Give up', confirmTitle: 'Give up?', confirmText: "Today's word hunt ends and won't count in your statistics. You can't play again until 03:00.", confirmYes: 'Yes, give up', confirmNo: 'Keep playing', rotate: 'Rotate', done: "Today's word hunt", points: 'points', found: 'Your words', missed: 'Words you missed', again: 'New word hunt at 03:00 · local time', unsupported: 'Word Hunt is not available in your game language yet.', loading: 'Loading…', already: 'Already found', bad: 'Not in word list', needGold: 'Must contain the gold letter', short: 'At least 3 letters', close: 'Close', of: 'of', words: 'words', bonus: "Today's long word", bonusFound: "Today's long word!", letters: 'letters', intro2: "Today's long word gives 10 bonus points.", stats: 'Statistics', played: 'played', best: 'best', streak: 'streak', average: 'Average score', bestScore: 'Best score', notPlayed: 'Not played today', ready: "Ready for today's word hunt?", oneADay: '1 game a day · 2 minutes', history: 'Last 7 days', wordsFound: 'words', timeLeft: 'Time left', foundCount: 'Words found' } };
 export const huntCopy = (l: Language) => copy[l] ?? copy.en ?? sv;
 const adKey = (date: string) => `hunt:${date}`;
 
@@ -35,7 +35,7 @@ export function useHuntBoard(date: string, language: Language) {
 }
 export type HuntBoard = ReturnType<typeof useHuntBoard>;
 
-/** Game page for Ordjakt; same tile size as Word Puzzle, start popup over a hidden board, ad before the result. */
+/** Game page for Ordjakt; responsive four-by-four board, start popup over a hidden board, ad before the result. */
 export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void }) {
   const c = huntCopy(appLanguage); const { save, setSave, words, daily } = hunt;
   const latestSave = useRef(save);
@@ -100,9 +100,14 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
   const mm = `${Math.floor((playing ? left : save?.finished ? 0 : HUNT_SECONDS) / 60)}:${String((playing ? left : save?.finished ? 0 : HUNT_SECONDS) % 60).padStart(2, '0')}`;
   if (words === null) return <main className="game"><p className="game-message">{c.unsupported}</p></main>;
   return <main className="game hunt-game">
-    <div className="hunt-bar"><span className="hunt-time">{mm}</span><span className="hunt-score">{score}</span><Button variant="secondary" disabled={!playing} onClick={() => setConfirmGiveUp(true)}>{c.giveUp}</Button></div>
+    <div className="hunt-bar">
+      <div className="hunt-metric"><small>{c.timeLeft}</small><strong className="hunt-time">{mm}</strong></div>
+      <div className="hunt-metric"><small>{c.points}</small><strong>{score}</strong></div>
+      <div className="hunt-metric"><small>{c.foundCount}</small><strong>{save?.found.length ?? 0}<span> / {daily?.solutions.length ?? '—'}</span></strong></div>
+    </div>
+    <div className="hunt-clock" role="progressbar" aria-label={c.timeLeft} aria-valuemin={0} aria-valuemax={HUNT_SECONDS} aria-valuenow={playing ? left : save?.finished ? 0 : HUNT_SECONDS}><span style={{ transform: `scaleX(${(playing ? left : save?.finished ? 0 : HUNT_SECONDS) / HUNT_SECONDS})` }} /></div>
     <GameDialog open={confirmGiveUp && playing} onClose={() => setConfirmGiveUp(false)} title={c.confirmTitle} description={c.confirmText}><h2 className="hunt-confirm-title">{c.confirmTitle}</h2><p className="hunt-confirm-text">{c.confirmText}</p><div className="hunt-confirm"><Button variant="secondary" onClick={() => setConfirmGiveUp(false)}>{c.confirmNo}</Button><Button variant="destructive" onClick={() => { const cur = latestSave.current; if (cur && !cur.finished) finish(cur, true); }}>{c.confirmYes}</Button></div></GameDialog>
-    <p className="hunt-progress">{daily ? <>{save?.found.length ?? 0} {c.of} {daily.solutions.length} {c.words}{daily.bonus && <> · {c.bonus}: {save?.found.includes(daily.bonus) ? '✓' : `${Array.from(daily.bonus).length} ${c.letters}`}</>}</> : c.loading}</p>
+    <p className="hunt-progress">{daily ? daily.bonus && <><span>{c.bonus} · {save?.found.includes(daily.bonus) ? '✓' : `${Array.from(daily.bonus).length} ${c.letters}`}</span><b>+{BONUS_POINTS} {c.points}</b></> : c.loading}</p>
     <div className="hunt-current" aria-live="polite">{flash ? <span className={flash.ok ? 'ok' : 'bad'}>{flash.text}</span> : (daily && pathWord(daily.board, path)) || '\u00a0'}</div>
     <div className="board-zone hunt-zone">
       <div ref={grid} className="board hunt-grid" role="grid" aria-label={c.title} style={{ touchAction: 'none' }}
@@ -122,7 +127,11 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
         {hunt.canReplay && <Button variant="secondary" onClick={hunt.replay}><RotateCw />Spela igen</Button>}
       </div>}
     </div>
-    <Button variant="secondary" className="hunt-rotate" disabled={!playing} onClick={() => setRot(r => (r + 1) % 4)}><RotateCw /> {c.rotate}</Button>
+    <div className="hunt-actions">
+      <Button variant="secondary" className="hunt-rotate" disabled={!playing} onClick={() => setRot(r => (r + 1) % 4)}><RotateCw /> {c.rotate}</Button>
+      <Button variant="outline" className="hunt-give-up" disabled={!playing} onClick={() => setConfirmGiveUp(true)}>{c.giveUp}</Button>
+    </div>
+    <section className="hunt-found" aria-labelledby="hunt-found-heading"><header><h2 id="hunt-found-heading">{c.found}</h2><small>{save?.found.length ?? 0} {c.words}</small></header><div className="hunt-found-scroll"><div className="hunt-words">{save?.found.map(w => <span key={w}>{w}</span>)}</div></div></section>
   </main>;
 }
 

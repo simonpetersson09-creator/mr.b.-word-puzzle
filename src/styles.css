@@ -811,16 +811,33 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .game-menu-current { border-color: rgb(212 175 55 / 0.45); }
 .game-menu-heading { margin: 10px 4px 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
 
-.hunt-game { gap: 6px; }
-.hunt-bar { width: 100%; max-width: 380px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 8px 10px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
-.hunt-bar > :last-child { justify-self: end; }
-.hunt-time { justify-self: start; padding: 3px 10px; border-radius: 8px; background: rgb(255 255 255 / 0.08); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
-.hunt-score { font-family: var(--font-display); font-size: 30px; font-weight: 700; }
-.hunt-current { min-height: 30px; text-align: center; font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: 0.08em; }
-.hunt-current .ok { color: var(--correct); } .hunt-current .bad { color: #e07a6a; font-size: 15px; letter-spacing: 0; }
-/* Same tile size as the Word Puzzle board: tile = (board-w - 4 gaps) / 5, four across. */
-.board.hunt-grid { --tile: calc((var(--board-w) - 4 * var(--board-gap)) / 5); width: calc(4 * var(--tile) + 3 * var(--board-gap)); grid-template-columns: repeat(4, var(--tile)); grid-template-rows: repeat(4, var(--tile)); user-select: none; }
-.hunt-tile { font-size: calc(var(--tile) * 0.48) !important; transition: transform .08s; }
+.hunt-game { gap: 0; padding-top: 14px; width: min(100%, 470px); }
+.hunt-bar { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hunt-metric { text-align: center; padding: 0 4px 10px; min-width: 0; }
+.hunt-metric + .hunt-metric { border-left: 1px solid var(--border); }
+.hunt-metric small { display: block; color: var(--muted-foreground); font-size: 11px; margin-bottom: 3px; }
+.hunt-metric strong { display: block; font: 700 30px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.hunt-metric strong span { font-size: 15px; color: var(--muted-foreground); }
+.hunt-time { color: var(--primary); }
+.hunt-clock { width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; overflow: hidden; margin: 2px 0 14px; flex-shrink: 0; }
+.hunt-clock span { display: block; width: 100%; height: 100%; background: var(--primary); transform-origin: left; }
+.hunt-current { width: 100%; height: 35px; flex-shrink: 0; text-align: center; font: 700 18px/1.2 var(--font-display); display: flex; align-items: center; justify-content: center; }
+.hunt-current .ok { color: var(--correct); font-size: 14px; } .hunt-current .bad { color: var(--reject-ink); font-size: 13px; }
+.hunt-zone { flex: 0 0 auto; width: min(100%, 410px, calc(var(--app-dvh, 100dvh) - 300px)); aspect-ratio: 1; margin: 0; }
+.board.hunt-grid { --tile: calc((100cqw - 3 * var(--board-gap)) / 4); width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); aspect-ratio: 1; user-select: none; --board-gap: 8px; }
+.hunt-tile { font-size: calc(var(--tile) * 0.48) !important; transition: transform .08s; border-radius: 6px; }
+.hunt-actions { width: 100%; display: flex; justify-content: center; gap: 10px; margin: 14px 0 18px; flex-shrink: 0; }
+.hunt-actions > button { width: 120px; height: 38px; }
+.hunt-actions .hunt-rotate { margin: 0; gap: 8px; }
+.hunt-give-up { color: var(--muted-foreground); }
+.hunt-found { width: 100%; min-height: 0; flex: 1; display: flex; flex-direction: column; border-top: 1px solid var(--border); padding-top: 14px; }
+.hunt-found header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-shrink: 0; }
+.hunt-found h2 { font: 700 14px var(--font-display); margin: 0; }
+.hunt-found small { font-size: 11px; color: var(--muted-foreground); }
+.hunt-found-scroll { overflow-y: auto; min-height: 0; padding-bottom: 4px; }
+.hunt-found .hunt-words { gap: 7px; }
+.hunt-found .hunt-words span { padding: 6px 10px; background: var(--secondary); color: var(--foreground); border: 1px solid var(--border); }
+@media (max-height: 650px) { .hunt-zone { width: min(100%, calc(var(--app-dvh, 100dvh) - 350px)); } .hunt-game { padding-top: 8px; } .hunt-metric strong { font-size: 25px; } .hunt-clock { margin-bottom: 8px; } .hunt-actions { margin: 8px 0 10px; } .hunt-found { padding-top: 8px; } }
 .hunt-tile.correct { transform: scale(0.94); }
 .hunt-start { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(92%, 320px); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 16px 14px; border-radius: 18px; background: color-mix(in oklch, var(--card) 94%, transparent); border: 1px solid color-mix(in oklch, var(--primary) 45%, var(--border)); box-shadow: 0 18px 40px rgb(0 0 0 / .45); }
 .hunt-start img, .hunt-rules img { width: 56px; height: 56px; object-fit: contain; }
@@ -835,7 +852,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hunt-words span { padding: 2px 7px; border-radius: 6px; background: rgb(255 255 255 / .07); font-size: 12px; font-weight: 600; }
 .hunt-words span.ok { background: var(--correct); color: var(--primary-foreground); font-weight: 700; }
 .hunt-note { opacity: .75; font-size: 13px; text-align: center; }
-.hunt-progress { font-size: 13px; opacity: .8; text-align: center; margin-bottom: -8px; }
+.hunt-progress { width: 100%; min-height: 18px; margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; flex-shrink: 0; }
+.hunt-progress span { min-width: 0; }
+.hunt-progress b { color: var(--primary); white-space: nowrap; font-size: 12px; }
 
 /* Ordjakt on friend cards and its leaderboard */
 .friend-hunt { display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:5px 8px; border-radius:8px; background:rgb(255 255 255 / .04); font-size:12px; opacity:.7; }
