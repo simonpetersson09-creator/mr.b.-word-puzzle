@@ -828,8 +828,12 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hunt-time { color: var(--primary); }
 .hunt-clock { width: 100%; height: 4px; background: var(--secondary); border-radius: 2px; overflow: hidden; margin: 2px 0 14px; flex-shrink: 0; }
 .hunt-clock span { display: block; width: 100%; height: 100%; background: var(--primary); transform-origin: left; }
-.hunt-current { width: 100%; height: 35px; flex-shrink: 0; text-align: center; font: 700 18px/1.2 var(--font-display); display: flex; align-items: center; justify-content: center; }
-.hunt-current .ok { color: var(--correct); font-size: 14px; } .hunt-current .bad { color: var(--reject-ink); font-size: 13px; }
+.hunt-current { width: 100%; height: 48px; flex-shrink: 0; text-align: center; font: 700 20px/1.2 var(--font-display); display: flex; align-items: center; justify-content: center; }
+.hunt-feedback { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 40px; max-height: 48px; padding: 4px 10px; border-radius: 6px; }
+.hunt-feedback > svg { width: 22px; height: 22px; flex-shrink: 0; }
+.hunt-feedback > span { min-width: 0; overflow-wrap: anywhere; }
+.hunt-feedback.ok { background: var(--correct); color: var(--primary-foreground); font-size: 20px; }
+.hunt-feedback.bad { background: var(--reject-fill); color: var(--reject-ink); font-size: 14px; }
 .hunt-zone { flex: 0 0 auto; width: min(100%, 410px, calc(var(--app-dvh, 100dvh) - 300px)); aspect-ratio: 1; margin: 0; }
 .board.hunt-grid { --tile: calc((100cqw - 3 * var(--board-gap)) / 4); width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); aspect-ratio: 1; user-select: none; --board-gap: 8px; }
 .hunt-tile { font-size: calc(var(--tile) * 0.48) !important; transition: transform .08s; border-radius: 6px; }

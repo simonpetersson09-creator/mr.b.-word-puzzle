@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { RotateCw, Play, ChevronDown } from 'lucide-react';
+import { RotateCw, Play, ChevronDown, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GameDialog } from '@/components/ui/game-dialog';
 import type { Language } from '@/lib/i18n/languages';
@@ -71,7 +71,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
     }; tick(); const id = setInterval(tick, 250); return () => clearInterval(id); }, [playing, save?.startedAt]);
 
   const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false, bonus: daily.bonus }; saveHunt(s); setSave(s); };
-  const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1100); };
+  const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1800); };
   const submit = (p: number[]) => {
     setPath([]); if (!daily || !save || !words || !playing || p.length === 0) return;
     if (p.length < 3) { if (p.length > 1) show(c.short, false); return; }
@@ -80,7 +80,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
     if (save.found.includes(w)) { show(c.already, false); return; }
     if (!words.has(w)) { show(c.bad, false); return; }
     const s = { ...save, found: [...save.found, w] }; saveHunt(s); setSave(s);
-    show(w === daily.bonus ? `${c.bonusFound} +${wordPoints(w) + BONUS_POINTS}` : `${w} +${wordPoints(w)}`, true);
+    show(`${w} +${wordPoints(w) + (w === daily.bonus ? BONUS_POINTS : 0)}`, true);
     navigator.vibrate?.(15);
   };
   const layout = useMemo(() => { const m = Array(16).fill(0); for (let o = 0; o < 16; o++) { let d = o; for (let k = 0; k < rot; k++) d = rotateIndex(d); m[d] = o; } return m as number[]; }, [rot]);
@@ -108,7 +108,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
     <div className="hunt-clock" role="progressbar" aria-label={c.timeLeft} aria-valuemin={0} aria-valuemax={HUNT_SECONDS} aria-valuenow={playing ? left : save?.finished ? 0 : HUNT_SECONDS}><span style={{ transform: `scaleX(${(playing ? left : save?.finished ? 0 : HUNT_SECONDS) / HUNT_SECONDS})` }} /></div>
     <GameDialog open={confirmGiveUp && playing} onClose={() => setConfirmGiveUp(false)} title={c.confirmTitle} description={c.confirmText} className="hunt-theme"><h2 className="hunt-confirm-title">{c.confirmTitle}</h2><p className="hunt-confirm-text">{c.confirmText}</p><div className="hunt-confirm"><Button variant="secondary" onClick={() => setConfirmGiveUp(false)}>{c.confirmNo}</Button><Button variant="destructive" onClick={() => { const cur = latestSave.current; if (cur && !cur.finished) finish(cur, true); }}>{c.confirmYes}</Button></div></GameDialog>
     <p className="hunt-progress">{daily ? daily.bonus && <><span>{c.bonus} · {save?.found.includes(daily.bonus) ? '✓' : `${Array.from(daily.bonus).length} ${c.letters}`}</span><b>+{BONUS_POINTS} {c.points}</b></> : c.loading}</p>
-    <div className="hunt-current" aria-live="polite">{flash ? <span className={flash.ok ? 'ok' : 'bad'}>{flash.text}</span> : (daily && pathWord(daily.board, path)) || '\u00a0'}</div>
+    <div className="hunt-current" role="status" aria-live="polite" aria-atomic="true">{flash ? <span className={`hunt-feedback ${flash.ok ? 'ok' : 'bad'}`}>{flash.ok ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}<span>{flash.text}</span></span> : (daily && pathWord(daily.board, path)) || '\u00a0'}</div>
     <div className="board-zone hunt-zone">
       <div ref={grid} className="board hunt-grid" role="grid" aria-label={c.title} style={{ touchAction: 'none' }}
         onPointerDown={e => { if (!playing || pointer.current !== null) return; const o = tileAt(e.clientX, e.clientY, false); if (o === null) return; e.preventDefault(); dragging.current = true; pointer.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); dragPath.current = [o]; setPath([o]); }}
