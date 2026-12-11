@@ -1,4 +1,10 @@
 import type { Language } from '@/lib/i18n/languages';
+import { huntSupported, legacyHuntLanguage } from './languages';
+import { huntLetters } from './graphemes';
+import { expandedHuntBoard } from './expanded-board';
+import { neighbours, solve } from './solver';
+export { huntLanguages, huntSupported } from './languages';
+export { neighbours, solve } from './solver';
 
 /** Ordjakt: one daily 4×4 board per language; words use adjacent tiles and must contain the gold tile. */
 export const HUNT_SECONDS = 120;
@@ -8,41 +14,27 @@ export const MIN_LEN = 3;
 export const MIN_WORDS = 30;
 export const BONUS_MIN_LEN = 7;
 export const BONUS_POINTS = 10;
-export const huntLanguages = ['sv','en','no','da','fi','de','fr','es','nl','it','pt'] as const satisfies readonly Language[];
-export const huntSupported = (l: Language) => (huntLanguages as readonly string[]).includes(l);
 
 const loaders = import.meta.glob('./words/*.txt', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const cache = new Map<string, Set<string>>();
 export async function loadHuntWords(l: Language): Promise<Set<string> | null> {
   if (!huntSupported(l)) return null;
-  if (!cache.has(l)) { const raw = await loaders[`./words/${l}.txt`]!(); cache.set(l, new Set(raw.split('\n'))); }
-  return cache.get(l)!;
+  if (!cache.has(l)) {
+    const loader = loaders[`./words/${l}.txt`];
+    if (!loader) return null;
+    const raw = await loader(); cache.set(l, new Set(raw.split('\n').filter(Boolean)));
+  }
+  return cache.get(l) ?? null;
 }
 
 function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function hash(s: string) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0)!, 16777619); return h >>> 0; }
 
-export const neighbours = (i: number) => { const r = Math.floor(i / HUNT_SIZE), c = i % HUNT_SIZE, out: number[] = [];
-  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { if (!dr && !dc) continue; const rr = r + dr, cc = c + dc; if (rr >= 0 && cc >= 0 && rr < HUNT_SIZE && cc < HUNT_SIZE) out.push(rr * HUNT_SIZE + cc); }
-  return out; };
 export const adjacent = (a: number, b: number) => neighbours(a).includes(b);
-
-/** Every dictionary word on the board that passes through the gold tile. */
-export function solve(board: string[], gold: number, words: Set<string>): string[] {
-  const prefixes = new Set<string>(); for (const w of words) { const ch = Array.from(w); for (let i = 1; i < ch.length; i++) prefixes.add(ch.slice(0, i).join('')); }
-  const found = new Set<string>();
-  const walk = (i: number, path: number[], s: string) => {
-    const next = s + board[i]; if (!prefixes.has(next) && !words.has(next)) return;
-    const p = [...path, i];
-    if (p.length >= MIN_LEN && words.has(next) && p.includes(gold)) found.add(next);
-    for (const n of neighbours(i)) if (!p.includes(n)) walk(n, p, next);
-  };
-  for (let i = 0; i < board.length; i++) walk(i, [], '');
-  return [...found].sort((a, b) => b.length - a.length || a.localeCompare(b));
-}
 
 /** Deterministic daily board: letters sampled from the dictionary's frequencies; the richest of several candidates wins. */
 export function dailyBoard(date: string, l: Language, words: Set<string>) {
+  if (!legacyHuntLanguage(l)) return expandedHuntBoard(date, l, words, solve);
   const counts = new Map<string, number>(); for (const w of words) for (const c of w) counts.set(c, (counts.get(c) ?? 0) + 1);
   const bag = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 26); const total = bag.reduce((s, [, n]) => s + n, 0);
   const rand = rng(hash(`${date}:${l}:hunt-v1`));
@@ -60,7 +52,7 @@ export function dailyBoard(date: string, l: Language, words: Set<string>) {
   return best!;
 }
 
-export const wordPoints = (w: string) => { const n = Array.from(w).length; return n <= 3 ? 1 : n === 4 ? 2 : n === 5 ? 4 : n === 6 ? 6 : n === 7 ? 10 : 15; };
+export const wordPoints = (w: string) => { const n = huntLetters(w).length; return n <= 3 ? 1 : n === 4 ? 2 : n === 5 ? 4 : n === 6 ? 6 : n === 7 ? 10 : 15; };
 export const pathWord = (board: string[], path: number[]) => path.map(i => board[i]).join('');
 export function validPath(path: number[], gold: number) { return path.length >= MIN_LEN && path.includes(gold) && new Set(path).size === path.length && path.every((p, i) => i === 0 || adjacent(path[i - 1]!, p)); }
 /** Rotate the grid 90° clockwise: returns new index for each old index. */

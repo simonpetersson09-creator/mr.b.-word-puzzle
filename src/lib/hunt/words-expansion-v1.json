@@ -1,0 +1,113 @@
+{
+  "source": "wordfreq",
+  "version": "3.1.1",
+  "license": "CC-BY-SA-4.0",
+  "method": "First 100000 frequency entries; NFC uppercase; 3–9 Unicode grapheme clusters; language-script letters and marks only; each grapheme starts with a letter; unique, sorted.",
+  "languages": {
+    "ca": {
+      "corpus": "ca",
+      "count": 74993,
+      "sha256": "5fe1cfd34343d822b11a44c1db1d87e645d8fcc23c2ca0f38040e1a9116d9b7f"
+    },
+    "ro": {
+      "corpus": "ro",
+      "count": 33679,
+      "sha256": "e10a986fbcd075641d12c2dbaa6464202254b8f4a7c2ff7f86013a2e52a2dd08"
+    },
+    "tr": {
+      "corpus": "tr",
+      "count": 44493,
+      "sha256": "37836fa3cda1c13fec5137aee585514b290cdcada38d43d04144d4f5d272a8f6"
+    },
+    "pl": {
+      "corpus": "pl",
+      "count": 70297,
+      "sha256": "54c90b370bffc2e39a0f446982df5bb3be40b25991744dfd4dc4229166235211"
+    },
+    "cs": {
+      "corpus": "cs",
+      "count": 79838,
+      "sha256": "0c597f6b665594ccaaa66b0055b8c33d7e2464ffa1776ed33100fc5edcb95883"
+    },
+    "sk": {
+      "corpus": "sk",
+      "count": 47131,
+      "sha256": "10e348b1234b80b547cb872123ef7fbe2c64edc1ee2bf0ce07757bc1595c0aaa"
+    },
+    "sl": {
+      "corpus": "sl",
+      "count": 42655,
+      "sha256": "e8f7ce9635ac2d81711e743743eb3564025343306b5d14a6f296c5b3c98a6e9e"
+    },
+    "hr": {
+      "corpus": "sh",
+      "count": 44061,
+      "sha256": "f0db775234a90991b6136a622e9bee5d28ea76311ecf4777ce20b739a536cb01"
+    },
+    "hu": {
+      "corpus": "hu",
+      "count": 33715,
+      "sha256": "f4f7c746180b100dd46ae50d09a92be044ac700e2c82ec73f5cc85d3d0d38882"
+    },
+    "pt-BR": {
+      "corpus": "pt",
+      "count": 74820,
+      "sha256": "12434b762a3505412d26669b554fdad5a56074a3fc2e5279097ddaa834ed2d6b"
+    },
+    "id": {
+      "corpus": "id",
+      "count": 25237,
+      "sha256": "020128335d0523e2253084ad7e2c26abc317968bf1cabd1edbe0dfeac28baaff"
+    },
+    "ms": {
+      "corpus": "ms",
+      "count": 24220,
+      "sha256": "2e455468474f76fae4aea08a38eea6f0a33f85608496159daa996615045b9adc"
+    },
+    "vi": {
+      "corpus": "vi",
+      "count": 9254,
+      "sha256": "4108f187e7a0c97975867708483a9befd45e97ead9e029124f4a1d78889fbce1"
+    },
+    "el": {
+      "corpus": "el",
+      "count": 30667,
+      "sha256": "856ca5d11a27b857a6e3fd6db1a9b66797e68355598c839783aa32e84679d61f"
+    },
+    "ru": {
+      "corpus": "ru",
+      "count": 66728,
+      "sha256": "21df6b89e9b6176301c4d657c158e6429d8f83b3d4f7cf92a4cd86e2b6944d85"
+    },
+    "uk": {
+      "corpus": "uk",
+      "count": 66235,
+      "sha256": "0fe17222b5814a436ec4d90b176519454959c7b81045695839464c7841c03e6c"
+    },
+    "ja": {
+      "corpus": "ja",
+      "count": 44725,
+      "sha256": "0b4a5ac4f5c6bb5d5c21df0f9ac4bb5449b1326d6525911cb7bbf2ce64f29935"
+    },
+    "ko": {
+      "corpus": "ko",
+      "count": 9116,
+      "sha256": "8395052f160b0a4f54e7b36d2b770748baf046230541ac30efaa41e49014b733"
+    },
+    "hi": {
+      "corpus": "hi",
+      "count": 16687,
+      "sha256": "c038d4d46aa23e1751bc029ed3480f20c252c3290a8f6ec8edaf733e5a564a87"
+    },
+    "bn": {
+      "corpus": "bn",
+      "count": 81673,
+      "sha256": "ec764aef2dfc0ebd58afbb00f78fa0a98ed7571566d669a18b4e1c3133bc959c"
+    },
+    "ta": {
+      "corpus": "ta",
+      "count": 60207,
+      "sha256": "75e5be31b1d1941d0f3856c2d339487f77afb77e93fbd19d88f390b71eaaaae2"
+    }
+  }
+}

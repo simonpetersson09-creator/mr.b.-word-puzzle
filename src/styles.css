@@ -8,10 +8,12 @@
 @import "@fontsource/space-grotesk/500.css";
 @import "@fontsource/space-grotesk/700.css";
 @import "@fontsource-variable/bodoni-moda/opsz.css";
+@import "@fontsource/noto-sans-tamil/700.css";
 
 @theme inline {
   --font-sans: "Inter", sans-serif;
   --font-display: "Space Grotesk", sans-serif;
+  --font-hunt-tamil: "Noto Sans Tamil", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -837,6 +839,8 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hunt-zone { flex: 0 0 auto; width: min(100%, 410px, calc(var(--app-dvh, 100dvh) - 300px)); aspect-ratio: 1; margin: 0; }
 .board.hunt-grid { --tile: calc((100cqw - 3 * var(--board-gap)) / 4); width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); aspect-ratio: 1; user-select: none; --board-gap: 8px; }
 .hunt-tile { font-size: calc(var(--tile) * 0.48) !important; transition: transform .08s; border-radius: 6px; }
+[data-hunt-language="ta"] .hunt-tile, [data-hunt-language="ta"] .hunt-feedback, [data-hunt-language="ta"] .hunt-words { font-family: var(--font-hunt-tamil); }
+[data-hunt-language="ta"] .hunt-tile { font-size: calc(var(--tile) * 0.34) !important; }
 .hunt-actions { width: 100%; display: flex; justify-content: center; gap: 10px; margin: 14px 0 18px; flex-shrink: 0; }
 .hunt-actions > button { width: 120px; height: 38px; }
 .hunt-actions .hunt-rotate { margin: 0; gap: 8px; }

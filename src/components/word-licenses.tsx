@@ -9,6 +9,9 @@ import cc from '@/lib/ord/words/CC-BY-SA-4.0.txt?raw';
 import apache from '@/lib/ord/words/WORDFREQ-LICENSE.txt?raw';
 import notice from '@/lib/ord/words/WORDFREQ-NOTICE.md?raw';
 import sources from '@/lib/ord/words/README.md?raw';
+import huntSources from '@/lib/hunt/README.md?raw';
+import huntExpansion from '@/lib/hunt/words-expansion-v1.json';
+import tamilFontLicense from '@/lib/hunt/NOTO-TAMIL-OFL.txt?raw';
 import guesses from '@/lib/ord/words/guesses.json';
 import inflections from '@/lib/ord/words/inflections.json';
 import packs from '@/lib/ord/words/packs.json';
@@ -16,12 +19,14 @@ import koreanV3 from '@/lib/ord/words/schedule-korean-v3.json';
 import { answers } from '@/lib/ord/words/answers';
 import { useTranslation } from '@/lib/i18n';
 
-const documents: Record<string, string> = { 'Sources & attribution': sources + '\n\n' + copyright, 'LGPL-3.0': lgpl, 'GPL-3.0': gpl, 'CC BY-SA 4.0': cc, 'Apache 2.0': apache, 'wordfreq attribution': notice };
+const documents: Record<string, string> = { 'Sources & attribution': sources + '\n\n' + huntSources + '\n\n' + copyright, 'LGPL-3.0': lgpl, 'GPL-3.0': gpl, 'CC BY-SA 4.0': cc, 'Apache 2.0': apache, 'wordfreq attribution': notice, 'Noto Sans Tamil (OFL)': tamilFontLicense };
+const huntLoaders = import.meta.glob('../lib/hunt/words/*.txt', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 export function WordLicenses() {
   const { t } = useTranslation();
   const [selected, setSelected] = useState('Sources & attribution');
-  function download() {
-    const blob = new Blob([JSON.stringify({ documents, guesses, inflections, answers, packs, koreanV3 })], { type: 'application/json' });
+  async function download() {
+    const huntWords = Object.fromEntries(await Promise.all(Object.entries(huntLoaders).map(async ([path, load]) => [path.split('/').pop()?.replace('.txt', '') ?? path, await load()])));
+    const blob = new Blob([JSON.stringify({ documents, guesses, inflections, answers, packs, koreanV3, huntWords, huntExpansion })], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url; link.download = 'mr-b-word-puzzle-wordlists-licenses.json'; link.click();

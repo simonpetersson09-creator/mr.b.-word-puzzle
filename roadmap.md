@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Ordjakt: samma 32 spelspråk som Word Puzzle, licensierade offlineordlistor, hela bokstavsenheter och separata språk i ranking. Ett ord spelat och sparat på samtliga språk; japanska och brasilianska resultat avlästa i Världen/Vänner och testspelare borttagen. 22 historiska bräden oförändrade. Full språkgranskning, översättning av nya Ordjakt-texter och fysisk telefonkontroll återstår före release.
 - [x] Ordjakt: riktad rensning av tydliga svordomar och explicita ord på 11 språk; samma filter för gissningar och möjliga ord, oförändrade brädbokstäver och sparade poäng. Full språk-/stavningsgranskning återstår.
 - [x] Ordjaktens godkända spelsida: tid, poäng, ordantal, tidsmätare, större bräde, Vrid/Ge upp och hittade ord under brädet.
 - [x] Bytt spelets namn till Mr.B. Ordjakt i rubrik, meny och regler; granska spelsidan och föreslå förbättringar utan att ändra layouten.

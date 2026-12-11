@@ -452,6 +452,10 @@ export type Database = {
         }
         Returns: Json
       }
+      hunt_language_supported: {
+        Args: { p_language: string }
+        Returns: boolean
+      }
       hunt_monthly_board: {
         Args: {
           p_device: string

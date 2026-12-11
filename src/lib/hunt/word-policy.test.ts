@@ -14,6 +14,10 @@ describe('Ordjakt word cleaning', () => {
   it.each<[Language, string]>([
     ['en', 'FUCK'], ['no', 'FAEN'], ['da', 'KUSSE'], ['fi', 'VITTU'], ['de', 'SCHEIßE'],
     ['fr', 'PUTAIN'], ['es', 'JODER'], ['it', 'CAZZO'], ['nl', 'KLOOTZAK'], ['pt', 'CARALHO'],
+    ['pt-BR', 'CARALHO'], ['ca', 'FOLLAR'], ['ro', 'PIZDĂ'], ['tr', 'SİKTİR'], ['pl', 'KURWA'],
+    ['cs', 'ČURÁK'], ['sk', 'KOKOT'], ['sl', 'PIČKA'], ['hr', 'KURAC'], ['hu', 'BAZDMEG'],
+    ['id', 'NGENTOT'], ['ms', 'PUKIMAK'], ['vi', 'ĐỊT'], ['el', 'ΜΑΛΆΚΑΣ'], ['ru', 'ЕБАТЬ'],
+    ['uk', 'ЇБАТИ'], ['ja', 'オナニー'], ['ko', '개새끼'], ['hi', 'मादरचोद'], ['bn', 'খানকি'], ['ta', 'புண்டை'],
   ])('rejects an explicit entry for %s', (language, word) => {
     expect(playableHuntWords(new Set([word]), language).size).toBe(0);
   });

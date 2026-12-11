@@ -6,6 +6,7 @@ import type { Language } from '@/lib/i18n/languages';
 import { huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, BONUS_POINTS, type HuntSave, countsInStats } from '@/lib/hunt/engine';
 import { playableDailyBoard } from '@/lib/hunt/playable-board';
 import { playableHuntWords } from '@/lib/hunt/word-policy';
+import { huntLetters } from '@/lib/hunt/graphemes';
 import { dailyAds, initializeAds } from '@/lib/native/interstitial';
 import mrB from '@/assets/mr-b.png';
 import { HuntLeaderboard } from './hunt-leaderboard';
@@ -102,7 +103,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
   const shown = playing || !!save?.finished;
   const mm = `${Math.floor((playing ? left : save?.finished ? 0 : HUNT_SECONDS) / 60)}:${String((playing ? left : save?.finished ? 0 : HUNT_SECONDS) % 60).padStart(2, '0')}`;
   if (words === null) return <main className="game"><p className="game-message">{c.unsupported}</p></main>;
-  return <main className="game hunt-game">
+  return <main className="game hunt-game" data-hunt-language={hunt.lang}>
     <div className="hunt-bar">
       <div className="hunt-metric"><small>{c.timeLeft}</small><strong className="hunt-time">{mm}</strong></div>
       <div className="hunt-metric"><small>{c.points}</small><strong>{score}</strong></div>
@@ -110,7 +111,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished }: { appLanguage:
     </div>
     <div className="hunt-clock" role="progressbar" aria-label={c.timeLeft} aria-valuemin={0} aria-valuemax={HUNT_SECONDS} aria-valuenow={playing ? left : save?.finished ? 0 : HUNT_SECONDS}><span style={{ transform: `scaleX(${(playing ? left : save?.finished ? 0 : HUNT_SECONDS) / HUNT_SECONDS})` }} /></div>
     <GameDialog open={confirmGiveUp && playing} onClose={() => setConfirmGiveUp(false)} title={c.confirmTitle} description={c.confirmText} className="hunt-theme"><h2 className="hunt-confirm-title">{c.confirmTitle}</h2><p className="hunt-confirm-text">{c.confirmText}</p><div className="hunt-confirm"><Button variant="secondary" onClick={() => setConfirmGiveUp(false)}>{c.confirmNo}</Button><Button variant="destructive" onClick={() => { const cur = latestSave.current; if (cur && !cur.finished) finish(cur, true); }}>{c.confirmYes}</Button></div></GameDialog>
-    <p className="hunt-progress">{daily ? daily.bonus && <><span>{c.bonus} · {save?.found.includes(daily.bonus) ? '✓' : `${Array.from(daily.bonus).length} ${c.letters}`}</span><b>+{BONUS_POINTS} {c.points}</b></> : c.loading}</p>
+    <p className="hunt-progress">{daily ? daily.bonus && <><span>{c.bonus} · {save?.found.includes(daily.bonus) ? '✓' : `${huntLetters(daily.bonus).length} ${c.letters}`}</span><b>+{BONUS_POINTS} {c.points}</b></> : c.loading}</p>
     <div className="hunt-current" role="status" aria-live="polite" aria-atomic="true">{flash ? <span className={`hunt-feedback ${flash.ok ? 'ok' : 'bad'}`}>{flash.ok ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}<span>{flash.text}</span></span> : (daily && pathWord(daily.board, path)) || '\u00a0'}</div>
     <div className="board-zone hunt-zone">
       <div ref={grid} className="board hunt-grid" role="grid" aria-label={c.title} style={{ touchAction: 'none' }}
