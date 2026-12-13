@@ -1,17 +1,19 @@
 import { z } from 'zod';
-export const MINI_SIZE = 5;
+export const MINI_SIZES = [5, 6] as const;
+/** Side length of a square puzzle; older saved rounds stay 5×5 while new catalogs may be 6×6. */
+export const miniSize = (puzzle: { cells: unknown[] }) => Math.round(Math.sqrt(puzzle.cells.length));
 export const miniLetters = (text: string) => Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text.normalize('NFC')), s => s.segment);
 export type Direction = 'across' | 'down';
 export type MiniEntry = { number: number; direction: Direction; cells: number[]; answer: string; clue: string };
 export type MiniPuzzle = { id: string; language: string; cells: (string | null)[]; entries: MiniEntry[] };
-const entrySchema = z.object({ number: z.number().int().positive(), direction: z.enum(['across','down']), cells: z.array(z.number().int().min(0).max(24)).min(2).max(5), answer: z.string(), clue: z.string().min(1) });
-export const puzzleSchema = z.object({ id: z.string(), language: z.string(), cells: z.array(z.string().nullable()).length(25), entries: z.array(entrySchema).min(2) });
-export const miniSaveSchema = z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), puzzle: puzzleSchema, letters: z.array(z.string().refine(s=>s==='' || miniLetters(s).length===1)).length(25), elapsed: z.number().nonnegative(), hints: z.number().int().nonnegative(), checks: z.number().int().nonnegative(), finished: z.boolean(), updatedAt: z.number().nonnegative() }).refine(s=>!s.finished || s.puzzle.cells.every((c,i)=>c===null || c===s.letters[i]));
+const entrySchema = z.object({ number: z.number().int().positive(), direction: z.enum(['across','down']), cells: z.array(z.number().int().min(0).max(35)).min(2).max(6), answer: z.string(), clue: z.string().min(1) });
+export const puzzleSchema = z.object({ id: z.string(), language: z.string(), cells: z.array(z.string().nullable()).refine(c=>c.length===25||c.length===36), entries: z.array(entrySchema).min(2) }).refine(p=>p.entries.every(e=>e.cells.every(i=>i<p.cells.length)));
+export const miniSaveSchema = z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), puzzle: puzzleSchema, letters: z.array(z.string().refine(s=>s==='' || miniLetters(s).length===1)), elapsed: z.number().nonnegative(), hints: z.number().int().nonnegative(), checks: z.number().int().nonnegative(), finished: z.boolean(), updatedAt: z.number().nonnegative() }).refine(s=>s.letters.length===s.puzzle.cells.length).refine(s=>!s.finished || s.puzzle.cells.every((c,i)=>c===null || c===s.letters[i]));
 export type MiniSave = z.infer<typeof miniSaveSchema>;
 export const entrySolved = (entry: MiniEntry, letters: string[]) => entry.cells.map(i => letters[i] ?? '').join('') === entry.answer;
 export const miniSolved = (puzzle: MiniPuzzle, letters: string[]) => puzzle.cells.every((letter,i) => letter === null || letters[i] === letter);
 export function startMini(date: string, puzzle: MiniPuzzle, now = Date.now()): MiniSave {
-  return { date, puzzle, letters: Array<string>(25).fill(''), elapsed: 0, hints: 0, checks: 0, finished: false, updatedAt: now };
+  return { date, puzzle, letters: Array<string>(puzzle.cells.length).fill(''), elapsed: 0, hints: 0, checks: 0, finished: false, updatedAt: now };
 }
 export function writeMiniLetter(save: MiniSave, cell: number, text: string, now = Date.now()): MiniSave {
   if (save.finished || !save.puzzle.cells[cell] || (text && miniLetters(text).length !== 1)) return save;

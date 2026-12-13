@@ -941,7 +941,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-metrics strong { font:700 26px/1.4 var(--font-display);font-variant-numeric:tabular-nums; }
 .mini-metrics strong span { color:var(--muted-foreground);font-size:15px; }
 .mini-board-zone { display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:170px;container-type:size; }
-.mini-board { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100cqw,100cqh,360px);aspect-ratio:1; }
+.mini-board { display:grid;grid-template-columns:repeat(var(--mini-size,5),minmax(0,1fr));gap:4px;width:min(100cqw,100cqh,360px);aspect-ratio:1; }
 .mini-cell,.mini-block { aspect-ratio:1;min-width:0;border-radius:4px; }
 .mini-block { background:color-mix(in srgb,var(--background) 70%,black);box-shadow:inset 0 1px 4px hsl(195 60% 3% / .3); }
 .mini-cell { position:relative;border:1px solid color-mix(in srgb,var(--mini-ink) 30%,var(--mini-cell));background:var(--mini-cell);color:var(--mini-ink);box-shadow:inset 0 1px 0 white;cursor:pointer;display:grid;place-items:center;padding:8px 0 0; }
