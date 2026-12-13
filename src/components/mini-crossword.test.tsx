@@ -1,7 +1,7 @@
 import {act,cleanup,fireEvent,render,waitFor} from '@testing-library/react';
 import {afterEach,describe,it,expect,vi} from 'vitest';
 import sv from '@/lib/mini/catalogs/sv.json';
-import {startMini,type MiniSave,type MiniPuzzle} from '@/lib/mini/engine';
+import {miniSize,startMini,type MiniSave,type MiniPuzzle} from '@/lib/mini/engine';
 import type {MiniCatalog} from '@/lib/mini/catalog';
 const state=vi.hoisted(()=>({saves:{} as Record<string,MiniSave>,notify:()=>{},ad:vi.fn(async()=>{}),save:vi.fn(async()=>{})}));
 vi.mock('@/lib/mini/storage',()=>({initializeMini:async()=>{},loadMini:()=>state.saves,subscribeMini:(fn:()=>void)=>{state.notify=fn;return()=>{};},saveMini:async(s:MiniSave)=>{state.saves={...state.saves,[s.date]:s};state.notify();await state.save();}}));
@@ -15,11 +15,41 @@ describe('Mini Crossword result exit',()=>{
  let dismiss=()=>{};state.ad.mockImplementationOnce(()=>new Promise<void>(resolve=>{dismiss=resolve;}));
  const s=startMini(day,puzzle);s.letters=puzzle.cells.map(c=>c??'');const last=puzzle.cells.findIndex(Boolean);s.letters[last]='';state.saves={[day]:s};
  const panel=vi.fn(),busy=vi.fn();const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={panel} onBusy={busy} onSave={()=>{}}/>);
- const cell=await view.findByRole('button',{name:`${Math.floor(last/5)+1}, ${last%5+1}: ${sv.copy.empty}`});fireEvent.click(cell);fireEvent.click(view.getByRole('button',{name:puzzle.cells[last]!}));
+ const cell=await view.findByRole('button',{name:`${Math.floor(last/miniSize(puzzle))+1}, ${last%miniSize(puzzle)+1}: ${sv.copy.empty}`});fireEvent.click(cell);fireEvent.click(view.getByRole('button',{name:puzzle.cells[last]!}));
  await waitFor(()=>expect(state.ad).toHaveBeenCalledWith(`mini:${day}`,true));expect(state.saves[day]?.finished).toBe(true);expect(view.queryByRole('heading',{name:sv.copy.done})).toBeNull();expect(panel).not.toHaveBeenCalled();expect(busy).toHaveBeenCalledWith(true);
  await act(async()=>dismiss());expect(panel).toHaveBeenCalledWith('stats');expect(busy).toHaveBeenLastCalledWith(false);
  });
  it('opens results when no ad is available and never replays ads for restored games',async()=>{
  const completed={...startMini(day,puzzle),letters:puzzle.cells.map(c=>c??''),finished:true};state.saves={[day]:completed};const panel=vi.fn();const view=render(<MiniCrossword date={day} language="en" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);await view.findByRole('heading',{name:sv.copy.done});expect(state.ad).not.toHaveBeenCalled();fireEvent.click(view.getByRole('button',{name:sv.copy.stats}));expect(panel).toHaveBeenCalledWith('stats');expect(view.queryByRole('button',{name:sv.copy.start})).toBeNull();
  });
+ it('addresses the sixth row and column and never wraps arrows across a row',async()=>{
+ const dense:MiniPuzzle={id:'mini-v2:sv:test',language:'sv',cells:Array<string>(36).fill('A'),entries:[
+ {number:1,direction:'across',cells:[0,1,2,3,4,5],answer:'AAAAAA',clue:'Test'},
+ {number:2,direction:'across',cells:[30,31,32,33,34,35],answer:'AAAAAA',clue:'Test'},
+ {number:3,direction:'down',cells:[5,11,17,23,29,35],answer:'AAAAAA',clue:'Test'}]};
+ state.saves={[day]:startMini(day,dense)};
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
+ const last=await view.findByRole('button',{name:`6, 6: ${sv.copy.empty}`});fireEvent.click(last);fireEvent.keyDown(document.body,{key:'ArrowRight'});expect(last.getAttribute('aria-pressed')).toBe('true');
+ fireEvent.keyDown(document.body,{key:'ArrowUp'});expect(view.getByRole('button',{name:`5, 6: ${sv.copy.empty}`}).getAttribute('aria-pressed')).toBe('true');
+ fireEvent.keyDown(document.body,{key:'A'});await waitFor(()=>expect(state.saves[day]?.letters[29]).toBe('A'));
+ expect(state.saves[day]?.puzzle).toEqual(dense);expect(state.saves[day]?.letters).toHaveLength(36);
+ });
+
+ it('waits for a hint ad before revealing the letter and ignores repeated presses',async()=>{
+ let dismiss=()=>{};state.ad.mockImplementationOnce(()=>new Promise<void>(resolve=>{dismiss=resolve;}));
+ const saved=startMini(day,puzzle);state.saves={[day]:saved};const busy=vi.fn();
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={busy} onSave={()=>{}}/>);
+ const hint=await view.findByRole('button',{name:sv.copy.hint});fireEvent.click(hint);fireEvent.click(hint);
+ expect(state.ad).toHaveBeenCalledTimes(1);expect(state.ad).toHaveBeenCalledWith(`mini:${day}:h1`,true);expect(state.saves[day]?.hints).toBe(0);expect(state.saves[day]?.letters.every(c=>!c)).toBe(true);
+ await act(async()=>dismiss());await waitFor(()=>expect(state.saves[day]?.hints).toBe(1));const first=puzzle.entries[0]!.cells[0]!;expect(state.saves[day]?.letters[first]).toBe(puzzle.cells[first]);expect(busy).toHaveBeenLastCalledWith(false);
+ });
+ it('keeps results hidden after a solving hint until the separate completion ad closes',async()=>{
+ let closeHint=()=>{},closeResult=()=>{};state.ad.mockImplementationOnce(()=>new Promise<void>(r=>{closeHint=r;})).mockImplementationOnce(()=>new Promise<void>(r=>{closeResult=r;}));
+ const saved=startMini(day,puzzle);saved.letters=puzzle.cells.map(c=>c??'');const last=puzzle.entries[0]!.cells[0]!;saved.letters[last]='';state.saves={[day]:saved};const panel=vi.fn();
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);
+ fireEvent.click(await view.findByRole('button',{name:sv.copy.hint}));await act(async()=>closeHint());
+ await waitFor(()=>expect(state.ad).toHaveBeenCalledWith(`mini:${day}`,true));expect(state.saves[day]?.finished).toBe(true);expect(state.saves[day]?.hints).toBe(1);expect(panel).not.toHaveBeenCalled();expect(view.queryByRole('heading',{name:sv.copy.done})).toBeNull();
+ await act(async()=>closeResult());expect(panel).toHaveBeenCalledWith('stats');
+ });
+
 });

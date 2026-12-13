@@ -934,7 +934,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 /* Third game: lilac ink, warm engraved cells, shared Mr.B. shell. */
 .mini-theme { --primary: hsl(260 78% 79%); --primary-light: hsl(260 84% 88%); --gold-fill: linear-gradient(135deg,var(--primary-light),var(--primary)); --mini-cell: hsl(38 30% 90%); --mini-ink: hsl(195 50% 14%); --mini-word: hsl(260 55% 83%); }
 .mini-theme .brand-label small { letter-spacing: .3px; white-space: normal; }
-.mini-game { gap: 9px; padding-top: 12px; overflow-y: auto; }
+.mini-game { display:flex;gap: 9px; padding-top: 12px; overflow-y: auto; }
 .mini-metrics { display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;flex-shrink:0; }
 .mini-metrics > div + div { border-left:1px solid var(--border); }
 .mini-metrics small { display:block;font-size:11px;color:var(--muted-foreground); }
@@ -1026,4 +1026,13 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-clue-list strong { display:block;color:var(--primary);margin-top:8px; }
 .mini-unavailable { text-align:center;margin:auto; }
 @media(max-width:370px),(max-height:650px) { .mini-game { gap:6px;padding-top:6px; }.mini-key-row button { height:32px;font-size:13px; }.mini-clue { min-height:54px; }.mini-clue p { font-size:12px; }.mini-metrics strong { font-size:23px; }.mini-actions button { font-size:9px;padding-inline:5px; } }
-@media(orientation:landscape) and (max-height:550px) { .mini-game { flex-shrink:0; }.mini-board-zone { flex:none;height:230px; }.mini-theme.app-screen { overflow-y:auto; }.mini-theme .app-header { padding-block:5px; } }
+@media(orientation:landscape) and (max-height:600px) {
+ .mini-game { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);gap:4px 18px;align-items:start;width:100%;padding:8px 12px; }
+ .mini-board-zone { grid-column:1;grid-row:1 / 6;align-self:center;min-height:170px;height:min(280px,calc(var(--app-dvh,100dvh) - 100px)); }
+ .mini-metrics { grid-column:2;grid-row:1; }
+ .mini-clue,.mini-completed { grid-column:2;grid-row:2; }
+ .mini-actions { grid-column:2;grid-row:3; }
+ .mini-status { grid-column:2;grid-row:4; }
+ .mini-keyboard,.mini-native-input { grid-column:2;grid-row:5; }
+ .mini-theme .app-header { padding-block:5px; }
+}
