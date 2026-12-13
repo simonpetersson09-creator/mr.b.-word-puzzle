@@ -1,0 +1,9609 @@
+{
+  "copy": {
+    "daily": "Ô chữ hằng ngày",
+    "time": "Thời gian",
+    "solved": "Từ đã giải",
+    "across": "Hàng ngang",
+    "down": "Hàng dọc",
+    "hint": "Gợi ý",
+    "check": "Kiểm tra",
+    "erase": "Xóa",
+    "start": "Bắt đầu",
+    "intro": "Mỗi ngày một ô chữ mini 6 × 6 mới.",
+    "next": "Tiếp theo",
+    "previous": "Trước",
+    "ready": "Sẵn sàng",
+    "done": "Xong",
+    "again": "Ô chữ mới có lúc 03:00 theo giờ địa phương.",
+    "stats": "Thống kê",
+    "rules": "Luật chơi",
+    "rulesText": "Chạm vào một ô rồi nhập chữ cái. Chạm hai lần vào ô để chuyển giữa hàng ngang và hàng dọc. Không giới hạn thời gian. Nếu dùng gợi ý, kết quả sẽ được đánh dấu là đã giải có trợ giúp.",
+    "correct": "Đúng",
+    "incorrect": "Sai",
+    "helped": "Đã giải có trợ giúp",
+    "best": "Thời gian tốt nhất",
+    "played": "Số lượt chơi",
+    "empty": "Nhập chữ cái",
+    "loading": "Đang tải…",
+    "unavailable": "Không khả dụng",
+    "saveError": "Không thể lưu tiến độ."
+  },
+  "puzzles": {
+    "2026-12-13": {
+      "id": "mini-v2:vi:2026-12-13",
+      "language": "vi",
+      "cells": [
+        "T",
+        "I",
+        "Ề",
+        "N",
+        null,
+        "G",
+        "R",
+        null,
+        null,
+        "G",
+        "Ử",
+        "I",
+        "Ư",
+        null,
+        null,
+        "Õ",
+        null,
+        "Ư",
+        "Ở",
+        null,
+        "R",
+        null,
+        null,
+        "Ơ",
+        "N",
+        "Ộ",
+        "I",
+        null,
+        null,
+        "N",
+        "G",
+        null,
+        "M",
+        "Ừ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "TIỀN",
+          "clue": "Sức mua được cất trong ví"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "GỬI",
+          "clue": "Nhờ bưu điện mang lời mình đi"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "NỘI",
+          "clue": "Bà là mẹ của bố chứ không phải của mẹ"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "MỪNG",
+          "clue": "Nhận thư báo đỗ, em cười mãi không thôi"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "TRƯỞNG",
+          "clue": "Lạc đường, cả đội quay sang hỏi đội ___"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "NGÕ",
+          "clue": "Xe lớn vào khó, lối nhỏ này dẫn tới cửa nhà"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "GIƯƠNG",
+          "clue": "Cánh buồm mở ra để đón gió ngoài khơi"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "RIM",
+          "clue": "Lửa nhỏ chờ nước sốt bám đều vào thức ăn"
+        }
+      ]
+    },
+    "2026-12-14": {
+      "id": "mini-v2:vi:2026-12-14",
+      "language": "vi",
+      "cells": [
+        "N",
+        "G",
+        "H",
+        "I",
+        "Ê",
+        "N",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "Ữ",
+        null,
+        "M",
+        "Ệ",
+        "T",
+        null,
+        "A",
+        "L",
+        null,
+        "P",
+        "H",
+        "Ó",
+        null,
+        "Ự",
+        null,
+        null,
+        "Ấ",
+        null,
+        null,
+        "C",
+        "H",
+        "U",
+        "Y",
+        "Ê",
+        "N"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "NGHIÊN",
+          "clue": "Mẫu đất lạ được gửi về phòng ___ cứu"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15
+          ],
+          "answer": "MỆT",
+          "clue": "Cơ thể đang xin một quãng nghỉ"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22
+          ],
+          "answer": "PHÓ",
+          "clue": "Ghế ngay sau trưởng, sẵn sàng giúp việc"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "CHUYÊN",
+          "clue": "Gặp lỗi khó, cả nhóm gọi ___ gia đến xem"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "HIỆP",
+          "clue": "Trận bóng nghỉ giữa hai phần này"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "NỮA",
+          "clue": "Đã nghe một lần vẫn muốn nghe thêm lần ___"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "THẤY",
+          "clue": "Kính vừa đeo lên, chữ nhỏ đã hiện rõ"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "LỰC",
+          "clue": "Cú đẩy làm xe lăn đi, chứng tỏ có ___ tác dụng"
+        }
+      ]
+    },
+    "2026-12-15": {
+      "cells": [
+        "H",
+        "Ố",
+        "T",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        "H",
+        "Ư",
+        "N",
+        "G",
+        "N",
+        "G",
+        "Ọ",
+        null,
+        null,
+        "Ố",
+        "Ê",
+        null,
+        null,
+        "H",
+        "Ứ",
+        "C",
+        "N",
+        "G",
+        "O",
+        "A",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        "G",
+        "Õ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "HỐT",
+          "clue": "Chổi đã vun xong, tới lượt ki gom rác",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "answer": "NHƯNG",
+          "clue": "Tôi định đi, ___ trời bỗng đổ mưa",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "NGỌ",
+          "clue": "Hẹn chính ___, đến khi mặt trời gần đỉnh đầu",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "HỨC",
+          "clue": "Đang khóc, em bật ra một tiếng nấc",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "answer": "NGOAN",
+          "clue": "Bé biết xếp đồ lại trước khi đi ngủ",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "NGÕ",
+          "clue": "Xe lớn vào khó, lối nhỏ này dẫn tới cửa nhà",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "ỐNG",
+          "clue": "Nước có thể đi qua chiếc đường hầm tròn này",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "THỌ",
+          "clue": "Bánh sinh nhật nhiều nến để mừng cụ sống lâu",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23
+          ],
+          "answer": "GỐC",
+          "clue": "Thân cây vươn cao nhưng vẫn bắt đầu từ đây",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24
+          ],
+          "answer": "NÊN",
+          "clue": "Trời mưa ___ chúng tôi ở lại trong nhà",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "HAN",
+          "clue": "Xa lâu mới gặp, bạn hỏi ___ đủ chuyện",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "ỨNG",
+          "clue": "Trò chơi mới nằm trong mục ___ dụng điện thoại",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-15",
+      "language": "vi"
+    },
+    "2026-12-16": {
+      "cells": [
+        "C",
+        "H",
+        "U",
+        "Y",
+        "Ể",
+        "N",
+        null,
+        "I",
+        null,
+        "Ê",
+        null,
+        null,
+        null,
+        "Ề",
+        null,
+        "N",
+        "G",
+        "Ọ",
+        "Ố",
+        "N",
+        "G",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "Ấ",
+        null,
+        "À",
+        null,
+        "C",
+        "H",
+        "U",
+        "Ô",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "CHUYỂN",
+          "clue": "Thùng đồ đổi địa chỉ từ nhà cũ sang nhà mới",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "NGỌ",
+          "clue": "Hẹn chính ___, đến khi mặt trời gần đỉnh đầu",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ỐNG",
+          "clue": "Nước có thể đi qua chiếc đường hầm tròn này",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "CHUÔNG",
+          "clue": "Cửa nhà lên tiếng khi khách bấm nút",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "HIỀN",
+          "clue": "Chú chó để em bé vuốt ve mà chẳng gầm gừ",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "YÊN",
+          "clue": "Mặt hồ không gợn sau khi gió đã ngừng",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "GIÀN",
+          "clue": "Ngôi nhà thoáng mái của cây leo",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "GẤU",
+          "clue": "Mê mật ong, cũng hay biến thành đồ ôm",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-16",
+      "language": "vi"
+    },
+    "2026-12-17": {
+      "cells": [
+        "T",
+        "R",
+        "U",
+        "Y",
+        "Ệ",
+        "N",
+        "Í",
+        null,
+        "Ổ",
+        null,
+        null,
+        null,
+        "C",
+        "Ũ",
+        "N",
+        "G",
+        null,
+        "H",
+        "H",
+        null,
+        "G",
+        "I",
+        "A",
+        "O",
+        null,
+        null,
+        null,
+        "À",
+        null,
+        "Ạ",
+        "T",
+        "H",
+        "U",
+        "Y",
+        "Ế",
+        "T"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TRUYỆN",
+          "clue": "Chuyến phiêu lưu nằm giữa hai bìa sách",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "CŨNG",
+          "clue": "Bạn thích trà? Tôi ___ thích như bạn",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GIAO",
+          "clue": "Bưu tá đưa kiện hàng đến đúng người nhận",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "THUYẾT",
+          "clue": "Thí nghiệm mai sẽ kiểm tra giả ___ vừa nêu",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "TÍCH",
+          "clue": "Ngày xửa ngày xưa thường mở truyện cổ ___",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "UỔNG",
+          "clue": "Đi hết phố thì tiệm đóng cửa: thật ___ công",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "GIÀY",
+          "clue": "Cả đôi cùng đi xa mà chẳng tự bước",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "HOẠT",
+          "clue": "Nhân vật vẽ bắt đầu cử động trong phim ___ hình",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-17",
+      "language": "vi"
+    },
+    "2026-12-18": {
+      "cells": [
+        null,
+        "K",
+        null,
+        "T",
+        "R",
+        "A",
+        "T",
+        "Í",
+        "C",
+        "H",
+        null,
+        null,
+        null,
+        "N",
+        "H",
+        "A",
+        "N",
+        null,
+        null,
+        "H",
+        "O",
+        "N",
+        "G",
+        null,
+        null,
+        null,
+        "N",
+        "H",
+        "Ó",
+        "M",
+        "Ứ",
+        "N",
+        "G",
+        null,
+        "N",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "TRA",
+          "clue": "Gặp từ lạ, tôi mở từ điển ra để ___",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "TÍCH",
+          "clue": "Ngày xửa ngày xưa thường mở truyện cổ ___",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15,
+            16
+          ],
+          "answer": "NHAN",
+          "clue": "Tấm ảnh lưu lại dung ___ thời trẻ của bà",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "answer": "HONG",
+          "clue": "Khăn ướt tìm chỗ có gió để trả nước cho trời",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "NHÓM",
+          "clue": "Cô chia lớp thành từng ___ để cùng giải bài khó",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "ỨNG",
+          "clue": "Trò chơi mới nằm trong mục ___ dụng điện thoại",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "KÍNH",
+          "clue": "Đôi mắt cận có hai ô cửa mang theo",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21,
+            27
+          ],
+          "answer": "THANH",
+          "clue": "Thiếu một ___ gỗ, chân bàn vẫn chưa đóng xong",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "CHONG",
+          "clue": "Đêm chưa ngủ, ngọn đèn vẫn ___",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "NGÓN",
+          "clue": "Dấu vân tay chọn chỗ này để ở",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-18",
+      "language": "vi"
+    },
+    "2026-12-19": {
+      "id": "mini-v2:vi:2026-12-19",
+      "language": "vi",
+      "cells": [
+        "C",
+        null,
+        "T",
+        "Ổ",
+        "N",
+        "G",
+        "Á",
+        null,
+        "H",
+        null,
+        null,
+        null,
+        "C",
+        "H",
+        "Ứ",
+        "C",
+        null,
+        "T",
+        "H",
+        null,
+        "C",
+        "H",
+        "Â",
+        "U",
+        null,
+        null,
+        null,
+        "Ắ",
+        null,
+        "Ổ",
+        "Đ",
+        "Ư",
+        "Ợ",
+        "C",
+        null,
+        "I"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TỔNG",
+          "clue": "Các số góp lại rồi cùng đứng sau dấu bằng"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "CHỨC",
+          "clue": "Lên ___: bàn làm việc có thể đổi chỗ cao hơn"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "CHÂU",
+          "clue": "Á và Âu có thể chung đất mà vẫn khác phần lớn này"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "ĐƯỢC",
+          "clue": "Sửa xong máy, bật lên thấy «chạy ___ rồi!»"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "CÁCH",
+          "clue": "Cùng một bài toán, mỗi người tìm một lối làm"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "THỨC",
+          "clue": "Đèn đã tắt mà mắt vẫn chưa chịu ngủ"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "CHẮC",
+          "clue": "Chiếc ghế này chẳng lung lay khi ngồi xuống"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "TUỔI",
+          "clue": "Nến trên bánh mỗi năm lại muốn thêm một cây"
+        }
+      ]
+    },
+    "2026-12-20": {
+      "cells": [
+        "N",
+        "G",
+        "H",
+        "I",
+        "Ề",
+        "N",
+        "H",
+        null,
+        null,
+        null,
+        null,
+        "G",
+        "Ư",
+        "Ớ",
+        "C",
+        null,
+        null,
+        "Ư",
+        "Ợ",
+        null,
+        null,
+        "N",
+        "G",
+        "Ỡ",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        "G",
+        "I",
+        "Ư",
+        "Ờ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "NGHIỀN",
+          "clue": "Hạt tiêu gặp cối rồi chẳng còn nguyên hạt",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "ƯỚC",
+          "clue": "Điều thầm nghĩ trước khi thổi nến",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "NGỠ",
+          "clue": "Tưởng bạn đã về, ai ___ vẫn đang đợi",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "GIƯỜNG",
+          "clue": "Chỗ ta nằm nạp sức mà không cần cắm điện",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NHƯỢNG",
+          "clue": "Để người khác đi trước là biết ___ đường",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGƯỠNG",
+          "clue": "Cửa nhà đặt một bậc nhỏ thử bước chân khách",
+          "number": 2
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-20",
+      "language": "vi"
+    },
+    "2026-12-21": {
+      "id": "mini-v2:vi:2026-12-21",
+      "language": "vi",
+      "cells": [
+        "N",
+        null,
+        null,
+        "L",
+        null,
+        "N",
+        "G",
+        "I",
+        "Ư",
+        "Ờ",
+        "N",
+        "G",
+        "H",
+        null,
+        null,
+        "I",
+        null,
+        "Ư",
+        "Ị",
+        null,
+        "D",
+        null,
+        null,
+        "Ỡ",
+        "C",
+        "H",
+        "U",
+        "Y",
+        "Ế",
+        "N",
+        "H",
+        null,
+        "Y",
+        null,
+        null,
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "answer": "GIƯỜNG",
+          "clue": "Chỗ ta nằm nạp sức mà không cần cắm điện"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "CHUYẾN",
+          "clue": "Tấm vé đưa ta vào một ___ đi mới"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NGHỊCH",
+          "clue": "Bé biến chiếc hộp thành cả một trò chơi"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "LỜI",
+          "clue": "Nói ra là câu, buôn bán khéo thì lại là lãi"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGƯỠNG",
+          "clue": "Cửa nhà đặt một bậc nhỏ thử bước chân khách"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "DUY",
+          "clue": "Chiếc vé ___ nhất đã có người nhận"
+        }
+      ]
+    },
+    "2026-12-22": {
+      "cells": [
+        "C",
+        "H",
+        "U",
+        "Y",
+        "Ê",
+        "N",
+        "H",
+        null,
+        null,
+        null,
+        null,
+        "G",
+        "U",
+        null,
+        null,
+        "Ế",
+        "C",
+        "H",
+        "Y",
+        "Ê",
+        "N",
+        null,
+        null,
+        "I",
+        "Ế",
+        null,
+        null,
+        null,
+        null,
+        "Ề",
+        "N",
+        "H",
+        "U",
+        "Y",
+        "Ễ",
+        "N"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "CHUYÊN",
+          "clue": "Gặp lỗi khó, cả nhóm gọi ___ gia đến xem",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "YÊN",
+          "clue": "Mặt hồ không gợn sau khi gió đã ngừng",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NHUYỄN",
+          "clue": "Bát bột đã xay kỹ, chẳng tìm được hạt lợn cợn",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "CHUYẾN",
+          "clue": "Tấm vé đưa ta vào một ___ đi mới",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGHIỀN",
+          "clue": "Hạt tiêu gặp cối rồi chẳng còn nguyên hạt",
+          "number": 2
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-22",
+      "language": "vi"
+    },
+    "2026-12-23": {
+      "id": "mini-v2:vi:2026-12-23",
+      "language": "vi",
+      "cells": [
+        "T",
+        "R",
+        "A",
+        null,
+        null,
+        "Đ",
+        null,
+        "Ử",
+        null,
+        "N",
+        null,
+        "Ứ",
+        "M",
+        "A",
+        "N",
+        "G",
+        null,
+        "N",
+        "I",
+        null,
+        "G",
+        "Ọ",
+        "N",
+        "G",
+        "Ề",
+        null,
+        "Ớ",
+        null,
+        "Ế",
+        null,
+        "N",
+        null,
+        null,
+        "Q",
+        "U",
+        "Á"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "TRA",
+          "clue": "Gặp từ lạ, tôi mở từ điển ra để ___"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "MANG",
+          "clue": "Đi xa nhớ ___ ô, trời đang nhiều mây"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GỌNG",
+          "clue": "Hai mắt kính cùng nhờ bộ khung này để ở yên"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "QUÁ",
+          "clue": "Bát canh mặn đến mức phải kêu «mặn ___!»"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "RỬA",
+          "clue": "Bát đĩa gặp nước và xà phòng sau bữa ăn"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "ĐỨNG",
+          "clue": "Chiếc ghế vẫn trống vì người chưa ngồi"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            9,
+            15,
+            21
+          ],
+          "answer": "NGỌ",
+          "clue": "Hẹn chính ___, đến khi mặt trời gần đỉnh đầu"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "MIỀN",
+          "clue": "Bạn từ ___ Trung mang quà ra thăm tôi ở Hà Nội"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26
+          ],
+          "answer": "NGỚ",
+          "clue": "Bạn gọi ba lần, nó vẫn đứng ___ ra vì quá bất ngờ"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "NẾU",
+          "clue": "___ trời tạnh, chúng ta sẽ ra công viên"
+        }
+      ]
+    },
+    "2026-12-24": {
+      "cells": [
+        "N",
+        "H",
+        "U",
+        "Y",
+        "Ễ",
+        "N",
+        "G",
+        null,
+        null,
+        null,
+        null,
+        "G",
+        "H",
+        "Ẹ",
+        "N",
+        null,
+        null,
+        "U",
+        "I",
+        null,
+        null,
+        "D",
+        "U",
+        "Y",
+        "Ề",
+        null,
+        null,
+        null,
+        null,
+        "Ê",
+        "N",
+        "G",
+        "H",
+        "I",
+        "Ê",
+        "N"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "NHUYỄN",
+          "clue": "Bát bột đã xay kỹ, chẳng tìm được hạt lợn cợn",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "HẸN",
+          "clue": "Hai người đã cùng dành một giờ để gặp nhau",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "DUY",
+          "clue": "Chiếc vé ___ nhất đã có người nhận",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGHIÊN",
+          "clue": "Mẫu đất lạ được gửi về phòng ___ cứu",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NGHIỀN",
+          "clue": "Hạt tiêu gặp cối rồi chẳng còn nguyên hạt",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGUYÊN",
+          "clue": "Chiếc bánh chưa mất lấy một miếng",
+          "number": 2
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-24",
+      "language": "vi"
+    },
+    "2026-12-25": {
+      "id": "mini-v2:vi:2026-12-25",
+      "language": "vi",
+      "cells": [
+        null,
+        "L",
+        "Ị",
+        "C",
+        "H",
+        null,
+        "D",
+        null,
+        null,
+        "H",
+        "Ộ",
+        "P",
+        "Ụ",
+        null,
+        "M",
+        "Ạ",
+        "C",
+        "H",
+        "N",
+        "H",
+        "Ả",
+        "Y",
+        null,
+        "Ẩ",
+        "G",
+        "Ọ",
+        "N",
+        null,
+        null,
+        "M",
+        null,
+        "C",
+        "H",
+        "I",
+        "M",
+        null
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "LỊCH",
+          "clue": "Cuối năm, những tờ cuối cùng cũng sắp hết việc"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HỘP",
+          "clue": "Căn nhà nhỏ của món quà"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "MẠCH",
+          "clue": "Dòng điện cần lối kín này để đèn chịu sáng"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "NHẢY",
+          "clue": "Đôi chân rời mặt đất một thoáng"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "GỌN",
+          "clue": "Ít chiếm chỗ, dễ xếp vào va li"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "CHIM",
+          "clue": "Khách có cánh của bầu trời"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "CHẠY",
+          "clue": "Đôi chân chuyển sang số nhanh"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "HỘC",
+          "clue": "Chiếc bàn bí mật giấu đồ dưới mặt gỗ"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "DỤNG",
+          "clue": "Mua về mới hỏi công ___ của món đồ này"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "PHẨM",
+          "clue": "Tác ___ đầu tay vừa ra, mẹ đã mua một chồng"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "MẢNH",
+          "clue": "Tấm gương vỡ để lại nhiều phần thế này"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "HỌC",
+          "clue": "Điều chưa biết dần thành hiểu sau mỗi buổi lên lớp"
+        }
+      ]
+    },
+    "2026-12-26": {
+      "cells": [
+        "C",
+        "H",
+        "U",
+        "N",
+        "G",
+        null,
+        "Á",
+        null,
+        "Ố",
+        null,
+        null,
+        null,
+        "C",
+        "Ũ",
+        "N",
+        "G",
+        null,
+        "H",
+        "H",
+        null,
+        "G",
+        "I",
+        "A",
+        "O",
+        null,
+        null,
+        null,
+        "Á",
+        null,
+        "Ã",
+        null,
+        "N",
+        "G",
+        "O",
+        "A",
+        "N"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "CHUNG",
+          "clue": "Một chiếc ô che cả hai người",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "CŨNG",
+          "clue": "Bạn thích trà? Tôi ___ thích như bạn",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GIAO",
+          "clue": "Bưu tá đưa kiện hàng đến đúng người nhận",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGOAN",
+          "clue": "Bé biết xếp đồ lại trước khi đi ngủ",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "CÁCH",
+          "clue": "Cùng một bài toán, mỗi người tìm một lối làm",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "UỐNG",
+          "clue": "Nước từ cốc giúp cơn khát rời đi",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "GIÁO",
+          "clue": "Học trò quên bài, cô ___ viên phải giảng lại",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "HOÃN",
+          "clue": "Buổi diễn chưa mất, chỉ đổi sang ngày khác",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-26",
+      "language": "vi"
+    },
+    "2026-12-27": {
+      "id": "mini-v2:vi:2026-12-27",
+      "language": "vi",
+      "cells": [
+        "T",
+        "R",
+        "Ư",
+        "Ơ",
+        "N",
+        "G",
+        null,
+        null,
+        "Ớ",
+        null,
+        null,
+        "I",
+        "C",
+        "Ụ",
+        "C",
+        null,
+        null,
+        "Á",
+        "U",
+        null,
+        null,
+        "T",
+        "Ó",
+        "M",
+        "Ộ",
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "C",
+        "H",
+        "Ư",
+        "Ơ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TRƯƠNG",
+          "clue": "Hạt đậu ngâm nước lâu trông phình to hơn"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "CỤC",
+          "clue": "Một ___ đá bé cũng khiến giày đi khó chịu"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "TÓM",
+          "clue": "Chuyện dài quá, xin kể ___ lại trong một câu"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "CHƯƠNG",
+          "clue": "Tiểu thuyết cho người đọc nghỉ giữa hai phần này"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "ƯỚC",
+          "clue": "Điều thầm nghĩ trước khi thổi nến"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "GIÁM",
+          "clue": "Khán giả vỗ tay, ban ___ khảo vẫn đang cộng điểm"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "CUỘC",
+          "clue": "Bàn cờ mở màn cho một ___ chơi mới"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "TRƠ",
+          "clue": "Cây rụng hết lá, chỉ còn cành đứng ___"
+        }
+      ]
+    },
+    "2026-12-28": {
+      "id": "mini-v2:vi:2026-12-28",
+      "language": "vi",
+      "cells": [
+        "T",
+        null,
+        "M",
+        "I",
+        "Ề",
+        "N",
+        "R",
+        "Ử",
+        "A",
+        null,
+        null,
+        null,
+        "A",
+        null,
+        "N",
+        "G",
+        "Ớ",
+        null,
+        null,
+        "N",
+        "G",
+        "Ọ",
+        null,
+        "Q",
+        null,
+        null,
+        null,
+        "N",
+        "Ế",
+        "U",
+        "Đ",
+        "Ứ",
+        "N",
+        "G",
+        null,
+        "Á"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "MIỀN",
+          "clue": "Bạn từ ___ Trung mang quà ra thăm tôi ở Hà Nội"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8
+          ],
+          "answer": "RỬA",
+          "clue": "Bát đĩa gặp nước và xà phòng sau bữa ăn"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "NGỚ",
+          "clue": "Bạn gọi ba lần, nó vẫn đứng ___ ra vì quá bất ngờ"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "NGỌ",
+          "clue": "Hẹn chính ___, đến khi mặt trời gần đỉnh đầu"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            27,
+            28,
+            29
+          ],
+          "answer": "NẾU",
+          "clue": "___ trời tạnh, chúng ta sẽ ra công viên"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "ĐỨNG",
+          "clue": "Chiếc ghế vẫn trống vì người chưa ngồi"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "TRA",
+          "clue": "Gặp từ lạ, tôi mở từ điển ra để ___"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "MANG",
+          "clue": "Đi xa nhớ ___ ô, trời đang nhiều mây"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "GỌNG",
+          "clue": "Hai mắt kính cùng nhờ bộ khung này để ở yên"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "QUÁ",
+          "clue": "Bát canh mặn đến mức phải kêu «mặn ___!»"
+        }
+      ]
+    },
+    "2026-12-29": {
+      "cells": [
+        null,
+        "T",
+        "U",
+        "Y",
+        "Ể",
+        "N",
+        "T",
+        null,
+        "Ố",
+        null,
+        null,
+        "G",
+        "H",
+        "Ì",
+        "N",
+        "H",
+        null,
+        "À",
+        "À",
+        null,
+        "G",
+        "I",
+        "À",
+        "N",
+        "N",
+        null,
+        null,
+        "Ệ",
+        null,
+        "H",
+        "H",
+        "Ư",
+        "Ớ",
+        "N",
+        "G",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TUYỂN",
+          "clue": "Cửa hàng đang chọn người mới vào làm",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "HÌNH",
+          "clue": "Khoảnh khắc đã nằm yên trong máy ảnh",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GIÀN",
+          "clue": "Ngôi nhà thoáng mái của cây leo",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "HƯỚNG",
+          "clue": "La bàn cho người lạc đường một câu trả lời",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "UỐNG",
+          "clue": "Nước từ cốc giúp cơn khát rời đi",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "NGÀNH",
+          "clue": "Cùng mê máy móc, họ nộp hồ sơ vào một ___ học",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "THÀNH",
+          "clue": "Tường cũ ôm vòng quanh một kinh đô",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "HIỆN",
+          "clue": "Quá khứ đã qua, tương lai chưa tới: ___ tại",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-29",
+      "language": "vi"
+    },
+    "2026-12-30": {
+      "cells": [
+        null,
+        "C",
+        null,
+        "C",
+        "Ụ",
+        "C",
+        "B",
+        "Á",
+        "N",
+        "H",
+        null,
+        "H",
+        null,
+        "C",
+        "H",
+        "Ú",
+        null,
+        "Ỉ",
+        "H",
+        null,
+        "A",
+        "N",
+        "H",
+        null,
+        "O",
+        null,
+        "N",
+        "G",
+        "Ọ",
+        "N",
+        "Á",
+        "N",
+        "H",
+        null,
+        "C",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "CỤC",
+          "clue": "Một ___ đá bé cũng khiến giày đi khó chịu",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "BÁNH",
+          "clue": "Lò nướng chờ bột nở thành món này",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15
+          ],
+          "answer": "CHÚ",
+          "clue": "Bố bảo em trai chở con đi: con cảm ơn ___",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22
+          ],
+          "answer": "ANH",
+          "clue": "Trong nhà, em trai gọi người sinh trước mình thế này",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "NGỌN",
+          "clue": "Phía cây vươn lên cao nhất để đón gió",
+          "number": 10
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "ÁNH",
+          "clue": "Trăng gửi chút ___ xuống sân đêm rằm",
+          "number": 11
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "CÁC",
+          "clue": "Lời chào cả lớp: xin chào ___ bạn!",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21,
+            27
+          ],
+          "answer": "CHÚNG",
+          "clue": "Không chỉ một mình: ___ tôi cùng đến",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "CHỈ",
+          "clue": "Đi qua lỗ kim để nối hai mép vải",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "NHANH",
+          "clue": "Rùa mới quay đầu, thỏ đã tới đích",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "HOÁ",
+          "clue": "Ống nghiệm có việc làm trong tiết ___ học",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "HỌC",
+          "clue": "Điều chưa biết dần thành hiểu sau mỗi buổi lên lớp",
+          "number": 9
+        }
+      ],
+      "id": "mini-v2:vi:2026-12-30",
+      "language": "vi"
+    },
+    "2026-12-31": {
+      "id": "mini-v2:vi:2026-12-31",
+      "language": "vi",
+      "cells": [
+        null,
+        "T",
+        "U",
+        "Y",
+        "Ể",
+        "N",
+        null,
+        "H",
+        null,
+        "Ê",
+        null,
+        "H",
+        null,
+        "O",
+        null,
+        "N",
+        "G",
+        "Ỡ",
+        "Đ",
+        "Ả",
+        "M",
+        null,
+        "I",
+        null,
+        "Ơ",
+        null,
+        "È",
+        null,
+        "Ả",
+        null,
+        "N",
+        "G",
+        "O",
+        "Á",
+        "I",
+        null
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TUYỂN",
+          "clue": "Cửa hàng đang chọn người mới vào làm"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "NGỠ",
+          "clue": "Tưởng bạn đã về, ai ___ vẫn đang đợi"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ĐẢM",
+          "clue": "Dù hơi run, em vẫn bước lên sân khấu: thật can ___"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "NGOÁI",
+          "clue": "Tết ___ đã qua trước Tết năm nay"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "THOẢ",
+          "clue": "Không ai còn thắc mắc vì cả hai đã ___ thuận"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "YÊN",
+          "clue": "Mặt hồ không gợn sau khi gió đã ngừng"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "NHỠ",
+          "clue": "Đi sớm để lỡ ___ tắc đường vẫn kịp giờ"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "GIẢI",
+          "clue": "Nỗ lực của nhà vô địch được gói thành phần thưởng"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "ĐƠN",
+          "clue": "Muốn xin nghỉ, phải viết giấy này nộp lên"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "MÈO",
+          "clue": "Bạn cùng nhà thường kêu meo"
+        }
+      ]
+    },
+    "2027-01-01": {
+      "cells": [
+        "C",
+        "H",
+        "U",
+        "Y",
+        "Ê",
+        "N",
+        null,
+        "O",
+        null,
+        "Ê",
+        null,
+        null,
+        null,
+        "Ã",
+        null,
+        "N",
+        "G",
+        "Ớ",
+        "Ứ",
+        "N",
+        "G",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "Ấ",
+        null,
+        "À",
+        null,
+        "C",
+        "H",
+        "U",
+        "Ô",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "CHUYÊN",
+          "clue": "Gặp lỗi khó, cả nhóm gọi ___ gia đến xem",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "NGỚ",
+          "clue": "Bạn gọi ba lần, nó vẫn đứng ___ ra vì quá bất ngờ",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ỨNG",
+          "clue": "Trò chơi mới nằm trong mục ___ dụng điện thoại",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "CHUÔNG",
+          "clue": "Cửa nhà lên tiếng khi khách bấm nút",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "HOÃN",
+          "clue": "Buổi diễn chưa mất, chỉ đổi sang ngày khác",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "YÊN",
+          "clue": "Mặt hồ không gợn sau khi gió đã ngừng",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "GIÀN",
+          "clue": "Ngôi nhà thoáng mái của cây leo",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "GẤU",
+          "clue": "Mê mật ong, cũng hay biến thành đồ ôm",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-01",
+      "language": "vi"
+    },
+    "2027-01-02": {
+      "cells": [
+        "N",
+        null,
+        "H",
+        "O",
+        "Ạ",
+        "T",
+        "G",
+        null,
+        "Ã",
+        null,
+        null,
+        "R",
+        "H",
+        "À",
+        "N",
+        "H",
+        null,
+        "U",
+        "I",
+        null,
+        "G",
+        "I",
+        "Ầ",
+        "Y",
+        "Ề",
+        null,
+        null,
+        "Ế",
+        null,
+        "Ệ",
+        "N",
+        "H",
+        "Ó",
+        "M",
+        null,
+        "N"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "HOẠT",
+          "clue": "Nhân vật vẽ bắt đầu cử động trong phim ___ hình",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "HÀNH",
+          "clue": "Củ khiến đầu bếp có thể rơi nước mắt khi thái",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GIẦY",
+          "clue": "Bạn đồng hành luôn ở dưới chân",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "NHÓM",
+          "clue": "Cô chia lớp thành từng ___ để cùng giải bài khó",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NGHIỀN",
+          "clue": "Hạt tiêu gặp cối rồi chẳng còn nguyên hạt",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "HÃNG",
+          "clue": "Nhiều món hàng cùng mang một tên nhà sản xuất",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "TRUYỆN",
+          "clue": "Chuyến phiêu lưu nằm giữa hai bìa sách",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "HIẾM",
+          "clue": "Tìm khắp các cửa hàng vẫn khó thấy món thứ hai",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-02",
+      "language": "vi"
+    },
+    "2027-01-03": {
+      "id": "mini-v2:vi:2027-01-03",
+      "language": "vi",
+      "cells": [
+        "N",
+        null,
+        "B",
+        "I",
+        "Ế",
+        "T",
+        "G",
+        null,
+        "I",
+        null,
+        null,
+        "R",
+        "H",
+        "I",
+        "Ệ",
+        "N",
+        null,
+        "U",
+        "I",
+        null,
+        "T",
+        "H",
+        "A",
+        "Y",
+        "Ệ",
+        null,
+        null,
+        "Â",
+        null,
+        "Ệ",
+        "M",
+        "U",
+        "Ố",
+        "N",
+        null,
+        "N"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "BIẾT",
+          "clue": "Bí mật không còn bí mật với mình nữa"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "HIỆN",
+          "clue": "Quá khứ đã qua, tương lai chưa tới: ___ tại"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "THAY",
+          "clue": "Bóng đèn cũ đã hỏng, tới lúc ___ bóng mới"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "MUỐN",
+          "clue": "Bánh chưa tới mà lòng đã đòi thêm một miếng"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NGHIỆM",
+          "clue": "Thay số này vào, hai vế phương trình mới bằng nhau"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "BIỆT",
+          "clue": "Tạm ___: lời nói trước lúc lên đường"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "TRUYỆN",
+          "clue": "Chuyến phiêu lưu nằm giữa hai bìa sách"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "NHÂN",
+          "clue": "Bảy túi cùng bảy viên: phép này đỡ đếm từng viên"
+        }
+      ]
+    },
+    "2027-01-04": {
+      "cells": [
+        "T",
+        "I",
+        "Ế",
+        "N",
+        "G",
+        null,
+        "H",
+        null,
+        null,
+        "H",
+        "Ọ",
+        "C",
+        "Ơ",
+        null,
+        "H",
+        "A",
+        "N",
+        null,
+        null,
+        "M",
+        "Ã",
+        "N",
+        null,
+        "N",
+        "R",
+        "Ắ",
+        "N",
+        null,
+        null,
+        "Ổ",
+        null,
+        "N",
+        "G",
+        "O",
+        "Á",
+        "I"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "TIẾNG",
+          "clue": "Ở xa chưa thấy người mà đã nghe giọng",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HỌC",
+          "clue": "Điều chưa biết dần thành hiểu sau mỗi buổi lên lớp",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "HAN",
+          "clue": "Xa lâu mới gặp, bạn hỏi ___ đủ chuyện",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "MÃN",
+          "clue": "Không còn đòi gì thêm, lòng đã ___ nguyện",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "RẮN",
+          "clue": "Đi cả đời mà chẳng cần tới đôi chân",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGOÁI",
+          "clue": "Tết ___ đã qua trước Tết năm nay",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "THƠ",
+          "clue": "Bà kể chuyện bằng câu sáu tám: bà đang đọc gì?",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NHAN",
+          "clue": "Tấm ảnh lưu lại dung ___ thời trẻ của bà",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "GỌN",
+          "clue": "Ít chiếm chỗ, dễ xếp vào va li",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "HÃNG",
+          "clue": "Nhiều món hàng cùng mang một tên nhà sản xuất",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "MẮN",
+          "clue": "Không chờ mà lại trúng quà: thật may ___!",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "NỔI",
+          "clue": "Miếng phao không chịu xuống đáy",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-04",
+      "language": "vi"
+    },
+    "2027-01-05": {
+      "id": "mini-v2:vi:2027-01-05",
+      "language": "vi",
+      "cells": [
+        null,
+        "D",
+        "Ụ",
+        "N",
+        "G",
+        null,
+        "L",
+        null,
+        null,
+        "H",
+        "Ọ",
+        "C",
+        "Ị",
+        null,
+        "M",
+        "Ả",
+        "N",
+        "H",
+        "C",
+        "H",
+        "Ạ",
+        "Y",
+        null,
+        "I",
+        "H",
+        "Ộ",
+        "C",
+        null,
+        null,
+        "M",
+        null,
+        "P",
+        "H",
+        "Ẩ",
+        "M",
+        null
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "DỤNG",
+          "clue": "Mua về mới hỏi công ___ của món đồ này"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HỌC",
+          "clue": "Điều chưa biết dần thành hiểu sau mỗi buổi lên lớp"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "MẢNH",
+          "clue": "Tấm gương vỡ để lại nhiều phần thế này"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "CHẠY",
+          "clue": "Đôi chân chuyển sang số nhanh"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "HỘC",
+          "clue": "Chiếc bàn bí mật giấu đồ dưới mặt gỗ"
+        },
+        {
+          "number": 11,
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "PHẨM",
+          "clue": "Tác ___ đầu tay vừa ra, mẹ đã mua một chồng"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NHẢY",
+          "clue": "Đôi chân rời mặt đất một thoáng"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "GỌN",
+          "clue": "Ít chiếm chỗ, dễ xếp vào va li"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "LỊCH",
+          "clue": "Cuối năm, những tờ cuối cùng cũng sắp hết việc"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "CHIM",
+          "clue": "Khách có cánh của bầu trời"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "MẠCH",
+          "clue": "Dòng điện cần lối kín này để đèn chịu sáng"
+        },
+        {
+          "number": 9,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "HỘP",
+          "clue": "Căn nhà nhỏ của món quà"
+        }
+      ]
+    },
+    "2027-01-06": {
+      "cells": [
+        "T",
+        "R",
+        "Í",
+        "C",
+        "H",
+        null,
+        "R",
+        null,
+        null,
+        "H",
+        "Ẹ",
+        "P",
+        "A",
+        null,
+        "M",
+        "Ắ",
+        "N",
+        null,
+        null,
+        "H",
+        "Ạ",
+        "C",
+        null,
+        "A",
+        "G",
+        "Ố",
+        "C",
+        null,
+        null,
+        "N",
+        null,
+        "T",
+        "H",
+        "À",
+        "N",
+        "H"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "TRÍCH",
+          "clue": "Viết bài nhớ ___ dẫn đúng câu nói của tác giả",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HẸP",
+          "clue": "Lối này khiến hai người khó đi ngang nhau",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "MẮN",
+          "clue": "Không chờ mà lại trúng quà: thật may ___!",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "HẠC",
+          "clue": "Dáng chim chân dài thường xuất hiện cạnh cây tùng",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "GỐC",
+          "clue": "Thân cây vươn cao nhưng vẫn bắt đầu từ đây",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "THÀNH",
+          "clue": "Tường cũ ôm vòng quanh một kinh đô",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "TRA",
+          "clue": "Gặp từ lạ, tôi mở từ điển ra để ___",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "CHẮC",
+          "clue": "Chiếc ghế này chẳng lung lay khi ngồi xuống",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "HẸN",
+          "clue": "Hai người đã cùng dành một giờ để gặp nhau",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "MẠCH",
+          "clue": "Dòng điện cần lối kín này để đèn chịu sáng",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "HỐT",
+          "clue": "Chổi đã vun xong, tới lượt ki gom rác",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "ANH",
+          "clue": "Trong nhà, em trai gọi người sinh trước mình thế này",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-06",
+      "language": "vi"
+    },
+    "2027-01-07": {
+      "cells": [
+        "T",
+        "R",
+        "Ọ",
+        "N",
+        "G",
+        null,
+        null,
+        "Á",
+        null,
+        "G",
+        null,
+        null,
+        null,
+        "C",
+        "H",
+        "O",
+        "N",
+        "G",
+        "P",
+        "H",
+        "O",
+        "N",
+        "G",
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "Ọ",
+        null,
+        null,
+        "N",
+        "G",
+        "Ẩ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "TRỌNG",
+          "clue": "Lời khuyên của thầy được em coi ___",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "CHONG",
+          "clue": "Đêm chưa ngủ, ngọn đèn vẫn ___",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "answer": "PHONG",
+          "clue": "Du khách dừng xe vì ___ cảnh đẹp bên đường",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGẨNG",
+          "clue": "Muốn nhìn diều, đầu phải đổi từ cúi sang gì?",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "RÁCH",
+          "clue": "Chiếc áo nhờ kim vá lại một vết hở",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NGON",
+          "clue": "Đầu bếp muốn nghe một tiếng này sau bữa tối",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "HONG",
+          "clue": "Khăn ướt tìm chỗ có gió để trả nước cho trời",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "NGỌN",
+          "clue": "Phía cây vươn lên cao nhất để đón gió",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-07",
+      "language": "vi"
+    },
+    "2027-01-08": {
+      "id": "mini-v2:vi:2027-01-08",
+      "language": "vi",
+      "cells": [
+        "T",
+        "R",
+        "U",
+        "Y",
+        "Ề",
+        "N",
+        "H",
+        null,
+        "Ố",
+        null,
+        null,
+        "G",
+        "U",
+        "Ổ",
+        "N",
+        "G",
+        null,
+        "U",
+        "Y",
+        null,
+        "G",
+        "I",
+        "Â",
+        "Y",
+        "Ế",
+        null,
+        null,
+        "À",
+        null,
+        "Ê",
+        "T",
+        "H",
+        "U",
+        "Y",
+        "Ề",
+        "N"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TRUYỀN",
+          "clue": "Tin đi từ người này tới người khác"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "UỔNG",
+          "clue": "Đi hết phố thì tiệm đóng cửa: thật ___ công"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GIÂY",
+          "clue": "Kim dài nhường chỗ cho kim chạy nhanh nhất đếm"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "THUYỀN",
+          "clue": "Muốn qua sông, đôi khi phải nhờ mái chèo của nó"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "THUYẾT",
+          "clue": "Thí nghiệm mai sẽ kiểm tra giả ___ vừa nêu"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "UỐNG",
+          "clue": "Nước từ cốc giúp cơn khát rời đi"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGUYÊN",
+          "clue": "Chiếc bánh chưa mất lấy một miếng"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "GIÀY",
+          "clue": "Cả đôi cùng đi xa mà chẳng tự bước"
+        }
+      ]
+    },
+    "2027-01-09": {
+      "id": "mini-v2:vi:2027-01-09",
+      "language": "vi",
+      "cells": [
+        "T",
+        "R",
+        "Ư",
+        "Ở",
+        "N",
+        "G",
+        "I",
+        null,
+        null,
+        null,
+        "Ộ",
+        null,
+        "Ề",
+        null,
+        null,
+        "R",
+        "I",
+        "M",
+        "N",
+        "G",
+        "Õ",
+        null,
+        null,
+        "Ừ",
+        null,
+        "Ử",
+        null,
+        null,
+        null,
+        "N",
+        "G",
+        "I",
+        "Ư",
+        "Ơ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TRƯỞNG",
+          "clue": "Lạc đường, cả đội quay sang hỏi đội ___"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "RIM",
+          "clue": "Lửa nhỏ chờ nước sốt bám đều vào thức ăn"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "NGÕ",
+          "clue": "Xe lớn vào khó, lối nhỏ này dẫn tới cửa nhà"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "GIƯƠNG",
+          "clue": "Cánh buồm mở ra để đón gió ngoài khơi"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "TIỀN",
+          "clue": "Sức mua được cất trong ví"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "NỘI",
+          "clue": "Bà là mẹ của bố chứ không phải của mẹ"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "MỪNG",
+          "clue": "Nhận thư báo đỗ, em cười mãi không thôi"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "GỬI",
+          "clue": "Nhờ bưu điện mang lời mình đi"
+        }
+      ]
+    },
+    "2027-01-10": {
+      "cells": [
+        "G",
+        null,
+        "T",
+        "Í",
+        "N",
+        "H",
+        "Ặ",
+        null,
+        "H",
+        null,
+        "G",
+        null,
+        "T",
+        "R",
+        "Ơ",
+        null,
+        "Ô",
+        null,
+        null,
+        "Á",
+        null,
+        "K",
+        "I",
+        "M",
+        null,
+        "C",
+        null,
+        "H",
+        null,
+        "Ã",
+        "T",
+        "H",
+        "E",
+        "O",
+        null,
+        "N"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "TÍNH",
+          "clue": "Chưa biết trả bao nhiêu nên nhẩm lại các số",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "TRƠ",
+          "clue": "Cây rụng hết lá, chỉ còn cành đứng ___",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "KIM",
+          "clue": "Dẫn sợi nhỏ qua vải để vá áo",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "THEO",
+          "clue": "Bạn đi trước, tôi đi sau để không lạc đường",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "GẶT",
+          "clue": "Cánh đồng đã vàng, tới lượt liềm làm việc",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "THƠ",
+          "clue": "Bà kể chuyện bằng câu sáu tám: bà đang đọc gì?",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16,
+            22
+          ],
+          "answer": "NGÔI",
+          "clue": "Một ___ nhà đủ giữ ấm cả gia đình",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            13,
+            19,
+            25,
+            31
+          ],
+          "answer": "RÁCH",
+          "clue": "Chiếc áo nhờ kim vá lại một vết hở",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "KHO",
+          "clue": "Hàng chưa đến kệ, còn nghỉ ở đây",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "MÃN",
+          "clue": "Không còn đòi gì thêm, lòng đã ___ nguyện",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-10",
+      "language": "vi"
+    },
+    "2027-01-11": {
+      "cells": [
+        "N",
+        "G",
+        "À",
+        "N",
+        "H",
+        null,
+        null,
+        null,
+        null,
+        "H",
+        null,
+        "P",
+        "Ế",
+        null,
+        "M",
+        "Ả",
+        "N",
+        "H",
+        "C",
+        "H",
+        "Ạ",
+        "Y",
+        null,
+        "Ó",
+        "H",
+        null,
+        "C",
+        null,
+        null,
+        null,
+        null,
+        "C",
+        "H",
+        "Ú",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "NGÀNH",
+          "clue": "Cùng mê máy móc, họ nộp hồ sơ vào một ___ học",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "MẢNH",
+          "clue": "Tấm gương vỡ để lại nhiều phần thế này",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "CHẠY",
+          "clue": "Đôi chân chuyển sang số nhanh",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "CHÚNG",
+          "clue": "Không chỉ một mình: ___ tôi cùng đến",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NHẢY",
+          "clue": "Đôi chân rời mặt đất một thoáng",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23
+          ],
+          "answer": "PHÓ",
+          "clue": "Ghế ngay sau trưởng, sẵn sàng giúp việc",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "MẠCH",
+          "clue": "Dòng điện cần lối kín này để đèn chịu sáng",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-11",
+      "language": "vi"
+    },
+    "2027-01-12": {
+      "id": "mini-v2:vi:2027-01-12",
+      "language": "vi",
+      "cells": [
+        "C",
+        "Á",
+        "C",
+        "H",
+        null,
+        "Đ",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        "Ư",
+        "T",
+        "H",
+        "Ứ",
+        "C",
+        null,
+        "Ợ",
+        "Ổ",
+        null,
+        "C",
+        "H",
+        "Ắ",
+        "C",
+        "N",
+        null,
+        null,
+        "Â",
+        null,
+        null,
+        "G",
+        null,
+        "T",
+        "U",
+        "Ổ",
+        "I"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "CÁCH",
+          "clue": "Cùng một bài toán, mỗi người tìm một lối làm"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "THỨC",
+          "clue": "Đèn đã tắt mà mắt vẫn chưa chịu ngủ"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "CHẮC",
+          "clue": "Chiếc ghế này chẳng lung lay khi ngồi xuống"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "TUỔI",
+          "clue": "Nến trên bánh mỗi năm lại muốn thêm một cây"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "CHỨC",
+          "clue": "Lên ___: bàn làm việc có thể đổi chỗ cao hơn"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "ĐƯỢC",
+          "clue": "Sửa xong máy, bật lên thấy «chạy ___ rồi!»"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "TỔNG",
+          "clue": "Các số góp lại rồi cùng đứng sau dấu bằng"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "CHÂU",
+          "clue": "Á và Âu có thể chung đất mà vẫn khác phần lớn này"
+        }
+      ]
+    },
+    "2027-01-13": {
+      "cells": [
+        "C",
+        "H",
+        "U",
+        "Y",
+        "Ể",
+        "N",
+        null,
+        "Ộ",
+        null,
+        null,
+        null,
+        "H",
+        "G",
+        "I",
+        "Á",
+        null,
+        null,
+        "E",
+        "I",
+        null,
+        null,
+        "K",
+        "H",
+        "O",
+        "À",
+        null,
+        null,
+        null,
+        "Ứ",
+        null,
+        "N",
+        "G",
+        "H",
+        "Ị",
+        "C",
+        "H"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "CHUYỂN",
+          "clue": "Thùng đồ đổi địa chỉ từ nhà cũ sang nhà mới",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "GIÁ",
+          "clue": "Nhìn nhãn này mới biết ví có chịu nổi không",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "KHO",
+          "clue": "Hàng chưa đến kệ, còn nghỉ ở đây",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGHỊCH",
+          "clue": "Bé biến chiếc hộp thành cả một trò chơi",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "HỘI",
+          "clue": "Ngày cả làng cùng ra sân đình vui chung",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "NHEO",
+          "clue": "Nắng quá, mắt phải ___ lại mới đọc được biển",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "GIÀN",
+          "clue": "Ngôi nhà thoáng mái của cây leo",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "HỨC",
+          "clue": "Đang khóc, em bật ra một tiếng nấc",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-13",
+      "language": "vi"
+    },
+    "2027-01-14": {
+      "id": "mini-v2:vi:2027-01-14",
+      "language": "vi",
+      "cells": [
+        "N",
+        "G",
+        "H",
+        "È",
+        "O",
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "T",
+        "K",
+        "I",
+        "Ế",
+        "M",
+        null,
+        "À",
+        "É",
+        null,
+        "M",
+        "Ư",
+        "Ơ",
+        "I",
+        "O",
+        null,
+        null,
+        "Ờ",
+        null,
+        null,
+        null,
+        "T",
+        "R",
+        "I",
+        "Ệ",
+        "U"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "NGHÈO",
+          "clue": "Chiếc ví thường trống hơn điều mình cần mua"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "KIẾM",
+          "clue": "Đói rồi, mèo đi ___ đồ ăn quanh bếp"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "MƯƠI",
+          "clue": "Vé ba ___ nghìn; đưa năm chục, nhận lại hai chục"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "TRIỆU",
+          "clue": "Số một dẫn theo sáu số không"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "HIẾM",
+          "clue": "Tìm khắp các cửa hàng vẫn khó thấy món thứ hai"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23
+          ],
+          "answer": "TÀI",
+          "clue": "Bản đàn khiến ai cũng khen có ___ năng"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24
+          ],
+          "answer": "KÉO",
+          "clue": "Sợi dây giúp đưa con diều về gần tay hơn"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "MƯỜI",
+          "clue": "Đếm đủ hai bàn tay thì dừng ở số này"
+        }
+      ]
+    },
+    "2027-01-15": {
+      "id": "mini-v2:vi:2027-01-15",
+      "language": "vi",
+      "cells": [
+        "N",
+        "G",
+        "H",
+        "Ị",
+        "C",
+        "H",
+        null,
+        "I",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        "Ư",
+        null,
+        "D",
+        "U",
+        "Y",
+        "L",
+        "Ờ",
+        "I",
+        null,
+        "Y",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        "Ế",
+        null,
+        "N",
+        "G",
+        "Ư",
+        "Ỡ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "NGHỊCH",
+          "clue": "Bé biến chiếc hộp thành cả một trò chơi"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "DUY",
+          "clue": "Chiếc vé ___ nhất đã có người nhận"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "LỜI",
+          "clue": "Nói ra là câu, buôn bán khéo thì lại là lãi"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGƯỠNG",
+          "clue": "Cửa nhà đặt một bậc nhỏ thử bước chân khách"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19,
+            25,
+            31
+          ],
+          "answer": "GIƯỜNG",
+          "clue": "Chỗ ta nằm nạp sức mà không cần cắm điện"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "CHUYẾN",
+          "clue": "Tấm vé đưa ta vào một ___ đi mới"
+        }
+      ]
+    },
+    "2027-01-16": {
+      "cells": [
+        "N",
+        null,
+        "H",
+        "Ẹ",
+        "P",
+        null,
+        "H",
+        "O",
+        "À",
+        null,
+        "H",
+        null,
+        "Ị",
+        null,
+        "N",
+        "G",
+        "Ó",
+        null,
+        null,
+        "T",
+        "H",
+        "Ọ",
+        null,
+        "Á",
+        null,
+        "H",
+        null,
+        "N",
+        "Ê",
+        "N",
+        null,
+        "Ứ",
+        "N",
+        "G",
+        null,
+        "H"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4
+          ],
+          "answer": "HẸP",
+          "clue": "Lối này khiến hai người khó đi ngang nhau",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8
+          ],
+          "answer": "HOÀ",
+          "clue": "Cả hai đội đều chẳng hơn nhau trên bảng điểm",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "NGÓ",
+          "clue": "Tò mò nên ghé mắt xem có ai ở cửa",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "THỌ",
+          "clue": "Bánh sinh nhật nhiều nến để mừng cụ sống lâu",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            27,
+            28,
+            29
+          ],
+          "answer": "NÊN",
+          "clue": "Trời mưa ___ chúng tôi ở lại trong nhà",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33
+          ],
+          "answer": "ỨNG",
+          "clue": "Trò chơi mới nằm trong mục ___ dụng điện thoại",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "NHỊ",
+          "clue": "Trong hoa, những bao phấn chọn bộ phận này làm giá đỡ",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "HÀNH",
+          "clue": "Củ khiến đầu bếp có thể rơi nước mắt khi thái",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "PHÓ",
+          "clue": "Ghế ngay sau trưởng, sẵn sàng giúp việc",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "GỌNG",
+          "clue": "Hai mắt kính cùng nhờ bộ khung này để ở yên",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "THỨ",
+          "clue": "Chưa tới Chủ nhật, lịch còn phải gọi «___ Bảy»",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "ÁNH",
+          "clue": "Trăng gửi chút ___ xuống sân đêm rằm",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-16",
+      "language": "vi"
+    },
+    "2027-01-17": {
+      "cells": [
+        null,
+        "L",
+        null,
+        "Q",
+        "U",
+        "Á",
+        "M",
+        "Ắ",
+        "N",
+        null,
+        null,
+        "N",
+        null,
+        "N",
+        "H",
+        "A",
+        "N",
+        "H",
+        "N",
+        "G",
+        "À",
+        "N",
+        "H",
+        null,
+        "Ê",
+        null,
+        null,
+        "H",
+        "A",
+        "N",
+        "N",
+        "G",
+        "Ã",
+        null,
+        "N",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "QUÁ",
+          "clue": "Bát canh mặn đến mức phải kêu «mặn ___!»",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8
+          ],
+          "answer": "MẮN",
+          "clue": "Không chờ mà lại trúng quà: thật may ___!",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "NHANH",
+          "clue": "Rùa mới quay đầu, thỏ đã tới đích",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "answer": "NGÀNH",
+          "clue": "Cùng mê máy móc, họ nộp hồ sơ vào một ___ học",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            27,
+            28,
+            29
+          ],
+          "answer": "HAN",
+          "clue": "Xa lâu mới gặp, bạn hỏi ___ đủ chuyện",
+          "number": 10
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "NGÃ",
+          "clue": "Một dấu đặt lên «ma» để thành con ngựa Hán Việt",
+          "number": 11
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "LẮNG",
+          "clue": "Cả lớp ___ nghe khi câu chuyện tới đoạn hay",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "ÁNH",
+          "clue": "Trăng gửi chút ___ xuống sân đêm rằm",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20
+          ],
+          "answer": "NHÀ",
+          "clue": "Sau chuyến đi dài, chìa khóa đưa ta về đây",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27
+          ],
+          "answer": "ANH",
+          "clue": "Trong nhà, em trai gọi người sinh trước mình thế này",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "NHAN",
+          "clue": "Tấm ảnh lưu lại dung ___ thời trẻ của bà",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "NÊN",
+          "clue": "Trời mưa ___ chúng tôi ở lại trong nhà",
+          "number": 9
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-17",
+      "language": "vi"
+    },
+    "2027-01-18": {
+      "cells": [
+        "P",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        "H",
+        "O",
+        "N",
+        "G",
+        null,
+        "C",
+        "O",
+        null,
+        "H",
+        "À",
+        "N",
+        "H",
+        "N",
+        "H",
+        "A",
+        "N",
+        null,
+        "U",
+        "G",
+        null,
+        "N",
+        "H",
+        "Ì",
+        "N",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "HONG",
+          "clue": "Khăn ướt tìm chỗ có gió để trả nước cho trời",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "HÀNH",
+          "clue": "Củ khiến đầu bếp có thể rơi nước mắt khi thái",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "NHAN",
+          "clue": "Tấm ảnh lưu lại dung ___ thời trẻ của bà",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "NHÌN",
+          "clue": "Bức tranh muốn được ngắm chứ không được nghe",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "PHONG",
+          "clue": "Du khách dừng xe vì ___ cảnh đẹp bên đường",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21,
+            27
+          ],
+          "answer": "NGÀNH",
+          "clue": "Cùng mê máy móc, họ nộp hồ sơ vào một ___ học",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "NHANH",
+          "clue": "Rùa mới quay đầu, thỏ đã tới đích",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "CHUNG",
+          "clue": "Một chiếc ô che cả hai người",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-18",
+      "language": "vi"
+    },
+    "2027-01-19": {
+      "cells": [
+        "N",
+        "G",
+        "U",
+        "Y",
+        "Ệ",
+        "N",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "H",
+        "C",
+        "Á",
+        "C",
+        null,
+        null,
+        "E",
+        "H",
+        null,
+        null,
+        "K",
+        "H",
+        "O",
+        "Í",
+        null,
+        null,
+        null,
+        "Ẳ",
+        null,
+        "P",
+        "H",
+        "Ư",
+        "Ờ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "NGUYỆN",
+          "clue": "Đã tự hứa với lòng, em giữ trọn ước ___",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "CÁC",
+          "clue": "Lời chào cả lớp: xin chào ___ bạn!",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "KHO",
+          "clue": "Hàng chưa đến kệ, còn nghỉ ở đây",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "PHƯỜNG",
+          "clue": "Cùng thành phố, khác ___ thì thư dễ đi nhầm",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "GIÁ",
+          "clue": "Nhìn nhãn này mới biết ví có chịu nổi không",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "NHEO",
+          "clue": "Nắng quá, mắt phải ___ lại mới đọc được biển",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "CHÍP",
+          "clue": "Mảnh bé xíu lo tính toán trong máy",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "HẲN",
+          "clue": "Có vé trong tay rồi, chắc ___ bạn sẽ đi",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-19",
+      "language": "vi"
+    },
+    "2027-01-20": {
+      "cells": [
+        "G",
+        "I",
+        "Ư",
+        "Ơ",
+        "N",
+        "G",
+        "I",
+        null,
+        null,
+        null,
+        "Ê",
+        null,
+        "À",
+        null,
+        null,
+        "Ố",
+        "N",
+        "G",
+        "N",
+        "G",
+        "Ỡ",
+        null,
+        null,
+        "Ắ",
+        null,
+        "Ử",
+        null,
+        null,
+        null,
+        "N",
+        "G",
+        "I",
+        "Ư",
+        "Ờ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "GIƯƠNG",
+          "clue": "Cánh buồm mở ra để đón gió ngoài khơi",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "ỐNG",
+          "clue": "Nước có thể đi qua chiếc đường hầm tròn này",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "NGỠ",
+          "clue": "Tưởng bạn đã về, ai ___ vẫn đang đợi",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "GIƯỜNG",
+          "clue": "Chỗ ta nằm nạp sức mà không cần cắm điện",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "GIÀN",
+          "clue": "Ngôi nhà thoáng mái của cây leo",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "NÊN",
+          "clue": "Trời mưa ___ chúng tôi ở lại trong nhà",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "GẮNG",
+          "clue": "Mệt rồi nhưng vẫn cố ___ thêm một đoạn",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "GỬI",
+          "clue": "Nhờ bưu điện mang lời mình đi",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-20",
+      "language": "vi"
+    },
+    "2027-01-21": {
+      "id": "mini-v2:vi:2027-01-21",
+      "language": "vi",
+      "cells": [
+        "T",
+        "R",
+        "Í",
+        "C",
+        "H",
+        null,
+        "Ư",
+        null,
+        null,
+        "H",
+        "Ẹ",
+        "P",
+        "Ơ",
+        null,
+        "K",
+        "Í",
+        "N",
+        "H",
+        "N",
+        "H",
+        "Í",
+        "P",
+        null,
+        "O",
+        "G",
+        "Ố",
+        "C",
+        null,
+        null,
+        "N",
+        null,
+        "T",
+        "H",
+        "Á",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "TRÍCH",
+          "clue": "Viết bài nhớ ___ dẫn đúng câu nói của tác giả"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HẸP",
+          "clue": "Lối này khiến hai người khó đi ngang nhau"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "KÍNH",
+          "clue": "Đôi mắt cận có hai ô cửa mang theo"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "NHÍP",
+          "clue": "Hai đầu nhỏ chụm lại gắp được hạt rất bé"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "GỐC",
+          "clue": "Thân cây vươn cao nhưng vẫn bắt đầu từ đây"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "THÁNG",
+          "clue": "Mỗi lần lật trang lớn, lịch lại sang đơn vị này"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "TƯƠNG",
+          "clue": "Đậu nành đổi nghề làm nước chấm"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "CHÍP",
+          "clue": "Mảnh bé xíu lo tính toán trong máy"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "HẸN",
+          "clue": "Hai người đã cùng dành một giờ để gặp nhau"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "PHONG",
+          "clue": "Du khách dừng xe vì ___ cảnh đẹp bên đường"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "KÍCH",
+          "clue": "Áo cùng màu nhưng khác ___ thước"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "HỐT",
+          "clue": "Chổi đã vun xong, tới lượt ki gom rác"
+        }
+      ]
+    },
+    "2027-01-22": {
+      "id": "mini-v2:vi:2027-01-22",
+      "language": "vi",
+      "cells": [
+        "N",
+        null,
+        null,
+        "L",
+        "Ự",
+        "C",
+        "G",
+        null,
+        "M",
+        null,
+        null,
+        "H",
+        "H",
+        "I",
+        "Ệ",
+        "P",
+        null,
+        "U",
+        "I",
+        null,
+        "T",
+        "H",
+        "Ấ",
+        "Y",
+        "Ê",
+        null,
+        null,
+        "Ó",
+        null,
+        "Ê",
+        "N",
+        "Ữ",
+        "A",
+        null,
+        null,
+        "N"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "LỰC",
+          "clue": "Cú đẩy làm xe lăn đi, chứng tỏ có ___ tác dụng"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "HIỆP",
+          "clue": "Trận bóng nghỉ giữa hai phần này"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "THẤY",
+          "clue": "Kính vừa đeo lên, chữ nhỏ đã hiện rõ"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "NỮA",
+          "clue": "Đã nghe một lần vẫn muốn nghe thêm lần ___"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NGHIÊN",
+          "clue": "Mẫu đất lạ được gửi về phòng ___ cứu"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "CHUYÊN",
+          "clue": "Gặp lỗi khó, cả nhóm gọi ___ gia đến xem"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20
+          ],
+          "answer": "MỆT",
+          "clue": "Cơ thể đang xin một quãng nghỉ"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27
+          ],
+          "answer": "PHÓ",
+          "clue": "Ghế ngay sau trưởng, sẵn sàng giúp việc"
+        }
+      ]
+    },
+    "2027-01-23": {
+      "cells": [
+        "P",
+        "H",
+        "Ư",
+        "Ơ",
+        "N",
+        "G",
+        "H",
+        null,
+        "Ớ",
+        null,
+        null,
+        "I",
+        "Ư",
+        null,
+        "C",
+        null,
+        null,
+        "Ư",
+        "Ờ",
+        null,
+        null,
+        "G",
+        null,
+        "Ơ",
+        "N",
+        null,
+        null,
+        "I",
+        null,
+        "N",
+        "G",
+        "I",
+        "Ư",
+        "Ờ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "PHƯƠNG",
+          "clue": "La bàn chỉ bốn ___ chính cho người đi xa",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "GIƯỜNG",
+          "clue": "Chỗ ta nằm nạp sức mà không cần cắm điện",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "PHƯỜNG",
+          "clue": "Cùng thành phố, khác ___ thì thư dễ đi nhầm",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "ƯỚC",
+          "clue": "Điều thầm nghĩ trước khi thổi nến",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "GIƯƠNG",
+          "clue": "Cánh buồm mở ra để đón gió ngoài khơi",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "GIỜ",
+          "clue": "Kim phút đi một vòng, đơn vị này vừa trôi qua",
+          "number": 4
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-23",
+      "language": "vi"
+    },
+    "2027-01-24": {
+      "cells": [
+        "N",
+        "G",
+        "Ộ",
+        null,
+        null,
+        "K",
+        null,
+        "I",
+        null,
+        "C",
+        null,
+        "I",
+        "C",
+        "Á",
+        "C",
+        "H",
+        null,
+        "Ế",
+        "H",
+        null,
+        "H",
+        "I",
+        "Ế",
+        "M",
+        "Â",
+        null,
+        "Ú",
+        null,
+        "C",
+        null,
+        "U",
+        null,
+        null,
+        "N",
+        "H",
+        "Ỡ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "NGỘ",
+          "clue": "Chú mèo đeo nơ làm cả nhà bật cười: trông ___ ghê!",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "CÁCH",
+          "clue": "Cùng một bài toán, mỗi người tìm một lối làm",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "HIẾM",
+          "clue": "Tìm khắp các cửa hàng vẫn khó thấy món thứ hai",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "NHỠ",
+          "clue": "Đi sớm để lỡ ___ tắc đường vẫn kịp giờ",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "GIÁ",
+          "clue": "Nhìn nhãn này mới biết ví có chịu nổi không",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "KIẾM",
+          "clue": "Đói rồi, mèo đi ___ đồ ăn quanh bếp",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            9,
+            15,
+            21
+          ],
+          "answer": "CHI",
+          "clue": "Tiền rời ví trong sổ thu ___",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "CHÂU",
+          "clue": "Á và Âu có thể chung đất mà vẫn khác phần lớn này",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26
+          ],
+          "answer": "CHÚ",
+          "clue": "Bố bảo em trai chở con đi: con cảm ơn ___",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-24",
+      "language": "vi"
+    },
+    "2027-01-25": {
+      "cells": [
+        "N",
+        "G",
+        "H",
+        "Ị",
+        "C",
+        "H",
+        "Ê",
+        null,
+        "O",
+        null,
+        "Á",
+        null,
+        "N",
+        "H",
+        "À",
+        null,
+        "C",
+        null,
+        null,
+        "À",
+        null,
+        "T",
+        "H",
+        "Ứ",
+        null,
+        "N",
+        null,
+        "R",
+        null,
+        "N",
+        "P",
+        "H",
+        "Ư",
+        "Ơ",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "NGHỊCH",
+          "clue": "Bé biến chiếc hộp thành cả một trò chơi",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "NHÀ",
+          "clue": "Sau chuyến đi dài, chìa khóa đưa ta về đây",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "THỨ",
+          "clue": "Chưa tới Chủ nhật, lịch còn phải gọi «___ Bảy»",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "PHƯƠNG",
+          "clue": "La bàn chỉ bốn ___ chính cho người đi xa",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "NÊN",
+          "clue": "Trời mưa ___ chúng tôi ở lại trong nhà",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "HOÀ",
+          "clue": "Cả hai đội đều chẳng hơn nhau trên bảng điểm",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16,
+            22
+          ],
+          "answer": "CÁCH",
+          "clue": "Cùng một bài toán, mỗi người tìm một lối làm",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            13,
+            19,
+            25,
+            31
+          ],
+          "answer": "HÀNH",
+          "clue": "Củ khiến đầu bếp có thể rơi nước mắt khi thái",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "TRƠ",
+          "clue": "Cây rụng hết lá, chỉ còn cành đứng ___",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "ỨNG",
+          "clue": "Trò chơi mới nằm trong mục ___ dụng điện thoại",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-25",
+      "language": "vi"
+    },
+    "2027-01-26": {
+      "cells": [
+        "N",
+        "G",
+        "Ã",
+        null,
+        null,
+        "D",
+        null,
+        "I",
+        null,
+        "N",
+        "Ữ",
+        "A",
+        "C",
+        "Á",
+        "C",
+        "H",
+        null,
+        "N",
+        "Ũ",
+        null,
+        "H",
+        "À",
+        "N",
+        "H",
+        "N",
+        "Ổ",
+        "I",
+        null,
+        "H",
+        null,
+        "G",
+        null,
+        null,
+        "K",
+        "É",
+        "O"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "NGÃ",
+          "clue": "Một dấu đặt lên «ma» để thành con ngựa Hán Việt",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "NỮA",
+          "clue": "Đã nghe một lần vẫn muốn nghe thêm lần ___",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "CÁCH",
+          "clue": "Cùng một bài toán, mỗi người tìm một lối làm",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "HÀNH",
+          "clue": "Củ khiến đầu bếp có thể rơi nước mắt khi thái",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "NỔI",
+          "clue": "Miếng phao không chịu xuống đáy",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "KÉO",
+          "clue": "Sợi dây giúp đưa con diều về gần tay hơn",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "GIÁ",
+          "clue": "Nhìn nhãn này mới biết ví có chịu nổi không",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "DANH",
+          "clue": "Có tiếng mà chẳng cần lên giọng",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            9,
+            15,
+            21
+          ],
+          "answer": "NHÀ",
+          "clue": "Sau chuyến đi dài, chìa khóa đưa ta về đây",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "CŨNG",
+          "clue": "Bạn thích trà? Tôi ___ thích như bạn",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26
+          ],
+          "answer": "CHI",
+          "clue": "Tiền rời ví trong sổ thu ___",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "NHÉ",
+          "clue": "Cuộc hẹn nghe dịu hơn: mai gặp lại ___!",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-26",
+      "language": "vi"
+    },
+    "2027-01-27": {
+      "id": "mini-v2:vi:2027-01-27",
+      "language": "vi",
+      "cells": [
+        "N",
+        "G",
+        "H",
+        "I",
+        "Ệ",
+        "M",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "U",
+        "B",
+        "I",
+        "Ệ",
+        "T",
+        null,
+        "Ố",
+        "I",
+        null,
+        "N",
+        "H",
+        "Â",
+        "N",
+        "Ế",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "T",
+        "R",
+        "U",
+        "Y",
+        "Ệ",
+        "N"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "NGHIỆM",
+          "clue": "Thay số này vào, hai vế phương trình mới bằng nhau"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "BIỆT",
+          "clue": "Tạm ___: lời nói trước lúc lên đường"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "NHÂN",
+          "clue": "Bảy túi cùng bảy viên: phép này đỡ đếm từng viên"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "TRUYỆN",
+          "clue": "Chuyến phiêu lưu nằm giữa hai bìa sách"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "HIỆN",
+          "clue": "Quá khứ đã qua, tương lai chưa tới: ___ tại"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "MUỐN",
+          "clue": "Bánh chưa tới mà lòng đã đòi thêm một miếng"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "BIẾT",
+          "clue": "Bí mật không còn bí mật với mình nữa"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "THAY",
+          "clue": "Bóng đèn cũ đã hỏng, tới lúc ___ bóng mới"
+        }
+      ]
+    },
+    "2027-01-28": {
+      "cells": [
+        null,
+        "C",
+        null,
+        "C",
+        "Ụ",
+        "C",
+        null,
+        "Á",
+        "N",
+        "H",
+        null,
+        "U",
+        null,
+        "C",
+        "H",
+        "Ú",
+        null,
+        "A",
+        "T",
+        null,
+        "A",
+        "N",
+        "H",
+        null,
+        "H",
+        null,
+        "N",
+        "G",
+        "Ọ",
+        null,
+        "Ế",
+        "C",
+        "H",
+        null,
+        "C",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "CỤC",
+          "clue": "Một ___ đá bé cũng khiến giày đi khó chịu",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            7,
+            8,
+            9
+          ],
+          "answer": "ÁNH",
+          "clue": "Trăng gửi chút ___ xuống sân đêm rằm",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15
+          ],
+          "answer": "CHÚ",
+          "clue": "Bố bảo em trai chở con đi: con cảm ơn ___",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22
+          ],
+          "answer": "ANH",
+          "clue": "Trong nhà, em trai gọi người sinh trước mình thế này",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28
+          ],
+          "answer": "NGỌ",
+          "clue": "Hẹn chính ___, đến khi mặt trời gần đỉnh đầu",
+          "number": 10
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 11
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "CÁC",
+          "clue": "Lời chào cả lớp: xin chào ___ bạn!",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21,
+            27
+          ],
+          "answer": "CHÚNG",
+          "clue": "Không chỉ một mình: ___ tôi cùng đến",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "CUA",
+          "clue": "Vị khách bãi bùn đi ngang",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "NHANH",
+          "clue": "Rùa mới quay đầu, thỏ đã tới đích",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "THẾ",
+          "clue": "Bạn gấp máy bay như ___ nào mà bay xa vậy?",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "HỌC",
+          "clue": "Điều chưa biết dần thành hiểu sau mỗi buổi lên lớp",
+          "number": 9
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-28",
+      "language": "vi"
+    },
+    "2027-01-29": {
+      "id": "mini-v2:vi:2027-01-29",
+      "language": "vi",
+      "cells": [
+        "N",
+        null,
+        "K",
+        "É",
+        "O",
+        null,
+        "G",
+        null,
+        "I",
+        null,
+        null,
+        "T",
+        "H",
+        "I",
+        "Ế",
+        "M",
+        null,
+        "R",
+        "È",
+        null,
+        "M",
+        "Ư",
+        "Ờ",
+        "I",
+        "O",
+        null,
+        null,
+        "Ơ",
+        null,
+        "Ệ",
+        null,
+        "T",
+        "À",
+        "I",
+        null,
+        "U"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4
+          ],
+          "answer": "KÉO",
+          "clue": "Sợi dây giúp đưa con diều về gần tay hơn"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "HIẾM",
+          "clue": "Tìm khắp các cửa hàng vẫn khó thấy món thứ hai"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "MƯỜI",
+          "clue": "Đếm đủ hai bàn tay thì dừng ở số này"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33
+          ],
+          "answer": "TÀI",
+          "clue": "Bản đàn khiến ai cũng khen có ___ năng"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "NGHÈO",
+          "clue": "Chiếc ví thường trống hơn điều mình cần mua"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "KIẾM",
+          "clue": "Đói rồi, mèo đi ___ đồ ăn quanh bếp"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "TRIỆU",
+          "clue": "Số một dẫn theo sáu số không"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "MƯƠI",
+          "clue": "Vé ba ___ nghìn; đưa năm chục, nhận lại hai chục"
+        }
+      ]
+    },
+    "2027-01-30": {
+      "id": "mini-v2:vi:2027-01-30",
+      "language": "vi",
+      "cells": [
+        null,
+        null,
+        null,
+        "Đ",
+        "Ơ",
+        "N",
+        "T",
+        "H",
+        "O",
+        "Ả",
+        null,
+        "G",
+        "U",
+        null,
+        null,
+        "M",
+        "È",
+        "O",
+        "Y",
+        "Ê",
+        "N",
+        null,
+        null,
+        "Á",
+        "Ể",
+        null,
+        "G",
+        "I",
+        "Ả",
+        "I",
+        "N",
+        "H",
+        "Ỡ",
+        null,
+        null,
+        null
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "ĐƠN",
+          "clue": "Muốn xin nghỉ, phải viết giấy này nộp lên"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "THOẢ",
+          "clue": "Không ai còn thắc mắc vì cả hai đã ___ thuận"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "MÈO",
+          "clue": "Bạn cùng nhà thường kêu meo"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "YÊN",
+          "clue": "Mặt hồ không gợn sau khi gió đã ngừng"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "GIẢI",
+          "clue": "Nỗ lực của nhà vô địch được gói thành phần thưởng"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "NHỠ",
+          "clue": "Đi sớm để lỡ ___ tắc đường vẫn kịp giờ"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "ĐẢM",
+          "clue": "Dù hơi run, em vẫn bước lên sân khấu: thật can ___"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "NGOÁI",
+          "clue": "Tết ___ đã qua trước Tết năm nay"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "TUYỂN",
+          "clue": "Cửa hàng đang chọn người mới vào làm"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "NGỠ",
+          "clue": "Tưởng bạn đã về, ai ___ vẫn đang đợi"
+        }
+      ]
+    },
+    "2027-01-31": {
+      "cells": [
+        "C",
+        "H",
+        "Ấ",
+        "N",
+        null,
+        "Ế",
+        null,
+        null,
+        null,
+        "H",
+        "Ứ",
+        "C",
+        null,
+        "T",
+        "H",
+        "A",
+        "N",
+        "H",
+        "T",
+        "R",
+        "O",
+        "N",
+        "G",
+        null,
+        "H",
+        "A",
+        "N",
+        null,
+        null,
+        null,
+        "U",
+        null,
+        "G",
+        "I",
+        "Á",
+        "O"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "CHẤN",
+          "clue": "Động đất đã qua mà dư ___ vẫn còn",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HỨC",
+          "clue": "Đang khóc, em bật ra một tiếng nấc",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "THANH",
+          "clue": "Thiếu một ___ gỗ, chân bàn vẫn chưa đóng xong",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "answer": "TRONG",
+          "clue": "Cá ở ___ bể, còn mèo đứng nhìn phía bên kia",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "HAN",
+          "clue": "Xa lâu mới gặp, bạn hỏi ___ đủ chuyện",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "GIÁO",
+          "clue": "Học trò quên bài, cô ___ viên phải giảng lại",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NHAN",
+          "clue": "Tấm ảnh lưu lại dung ___ thời trẻ của bà",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            10,
+            16,
+            22
+          ],
+          "answer": "ỨNG",
+          "clue": "Trò chơi mới nằm trong mục ___ dụng điện thoại",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            13,
+            19,
+            25
+          ],
+          "answer": "TRA",
+          "clue": "Gặp từ lạ, tôi mở từ điển ra để ___",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "HONG",
+          "clue": "Khăn ướt tìm chỗ có gió để trả nước cho trời",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "THU",
+          "clue": "Mùa cây thay áo vàng",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:vi:2027-01-31",
+      "language": "vi"
+    },
+    "2027-02-01": {
+      "cells": [
+        null,
+        "T",
+        null,
+        "H",
+        "Ố",
+        "T",
+        null,
+        "H",
+        "Ứ",
+        "A",
+        null,
+        "H",
+        null,
+        "E",
+        null,
+        "N",
+        "G",
+        "Ọ",
+        "T",
+        "O",
+        "A",
+        null,
+        "I",
+        null,
+        "H",
+        null,
+        "N",
+        "H",
+        "À",
+        null,
+        "Ế",
+        "C",
+        "H",
+        null,
+        "Y",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "HỐT",
+          "clue": "Chổi đã vun xong, tới lượt ki gom rác",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            7,
+            8,
+            9
+          ],
+          "answer": "HỨA",
+          "clue": "Đặt lời mình làm tin cho ngày mai",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "NGỌ",
+          "clue": "Hẹn chính ___, đến khi mặt trời gần đỉnh đầu",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "TOA",
+          "clue": "Một phần đoàn tàu nhận khách qua cửa riêng",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28
+          ],
+          "answer": "NHÀ",
+          "clue": "Sau chuyến đi dài, chìa khóa đưa ta về đây",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "THEO",
+          "clue": "Bạn đi trước, tôi đi sau để không lạc đường",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "HAN",
+          "clue": "Xa lâu mới gặp, bạn hỏi ___ đủ chuyện",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "THỌ",
+          "clue": "Bánh sinh nhật nhiều nến để mừng cụ sống lâu",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "GIÀY",
+          "clue": "Cả đôi cùng đi xa mà chẳng tự bước",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "THẾ",
+          "clue": "Bạn gấp máy bay như ___ nào mà bay xa vậy?",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "ANH",
+          "clue": "Trong nhà, em trai gọi người sinh trước mình thế này",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:vi:2027-02-01",
+      "language": "vi"
+    },
+    "2027-02-02": {
+      "cells": [
+        "C",
+        "H",
+        "U",
+        "Ô",
+        "N",
+        "G",
+        null,
+        null,
+        "Ố",
+        null,
+        null,
+        "I",
+        "H",
+        "Ứ",
+        "N",
+        "G",
+        null,
+        "Ấ",
+        "O",
+        null,
+        "G",
+        "I",
+        "À",
+        "Y",
+        "Ã",
+        null,
+        null,
+        "Ớ",
+        null,
+        null,
+        "N",
+        "G",
+        "H",
+        "I",
+        "Ề",
+        "N"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "CHUÔNG",
+          "clue": "Cửa nhà lên tiếng khi khách bấm nút",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "HỨNG",
+          "clue": "Cái chậu đặt dưới mái dột đang làm việc này",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GIÀY",
+          "clue": "Cả đôi cùng đi xa mà chẳng tự bước",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGHIỀN",
+          "clue": "Hạt tiêu gặp cối rồi chẳng còn nguyên hạt",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "UỐNG",
+          "clue": "Nước từ cốc giúp cơn khát rời đi",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "GIẤY",
+          "clue": "Nơi nét mực bắt đầu cuộc đời của mình",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "HOÃN",
+          "clue": "Buổi diễn chưa mất, chỉ đổi sang ngày khác",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "GIỚI",
+          "clue": "Cả địa cầu nằm trong hai tiếng «thế ___»",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:vi:2027-02-02",
+      "language": "vi"
+    },
+    "2027-02-03": {
+      "cells": [
+        "N",
+        null,
+        "Q",
+        null,
+        null,
+        "N",
+        "G",
+        null,
+        "U",
+        "Ổ",
+        "N",
+        "G",
+        "H",
+        "O",
+        "Á",
+        null,
+        null,
+        "Ư",
+        "Ị",
+        null,
+        null,
+        "N",
+        "G",
+        "Ỡ",
+        "C",
+        "Ũ",
+        "N",
+        "G",
+        null,
+        "N",
+        "H",
+        null,
+        null,
+        "Ũ",
+        null,
+        "G"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "answer": "UỔNG",
+          "clue": "Đi hết phố thì tiệm đóng cửa: thật ___ công",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "HOÁ",
+          "clue": "Ống nghiệm có việc làm trong tiết ___ học",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "NGỠ",
+          "clue": "Tưởng bạn đã về, ai ___ vẫn đang đợi",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "answer": "CŨNG",
+          "clue": "Bạn thích trà? Tôi ___ thích như bạn",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NGHỊCH",
+          "clue": "Bé biến chiếc hộp thành cả một trò chơi",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "QUÁ",
+          "clue": "Bát canh mặn đến mức phải kêu «mặn ___!»",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGƯỠNG",
+          "clue": "Cửa nhà đặt một bậc nhỏ thử bước chân khách",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "NGŨ",
+          "clue": "Mâm quả có năm thứ nên được gọi ___ quả",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2027-02-03",
+      "language": "vi"
+    },
+    "2027-02-04": {
+      "cells": [
+        null,
+        "C",
+        null,
+        "C",
+        "Ụ",
+        "C",
+        null,
+        "Á",
+        "N",
+        "H",
+        null,
+        "Ò",
+        null,
+        "C",
+        "H",
+        "Ú",
+        null,
+        "N",
+        "T",
+        null,
+        "A",
+        "N",
+        "H",
+        null,
+        "H",
+        null,
+        "N",
+        "G",
+        "Ộ",
+        null,
+        "Ế",
+        "C",
+        "H",
+        null,
+        "P",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "CỤC",
+          "clue": "Một ___ đá bé cũng khiến giày đi khó chịu",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            7,
+            8,
+            9
+          ],
+          "answer": "ÁNH",
+          "clue": "Trăng gửi chút ___ xuống sân đêm rằm",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15
+          ],
+          "answer": "CHÚ",
+          "clue": "Bố bảo em trai chở con đi: con cảm ơn ___",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22
+          ],
+          "answer": "ANH",
+          "clue": "Trong nhà, em trai gọi người sinh trước mình thế này",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28
+          ],
+          "answer": "NGỘ",
+          "clue": "Chú mèo đeo nơ làm cả nhà bật cười: trông ___ ghê!",
+          "number": 10
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 11
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "CÁC",
+          "clue": "Lời chào cả lớp: xin chào ___ bạn!",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21,
+            27
+          ],
+          "answer": "CHÚNG",
+          "clue": "Không chỉ một mình: ___ tôi cùng đến",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "CÒN",
+          "clue": "Bình chưa cạn, trong đó vẫn ___ nước",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "NHANH",
+          "clue": "Rùa mới quay đầu, thỏ đã tới đích",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "THẾ",
+          "clue": "Bạn gấp máy bay như ___ nào mà bay xa vậy?",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "HỘP",
+          "clue": "Căn nhà nhỏ của món quà",
+          "number": 9
+        }
+      ],
+      "id": "mini-v2:vi:2027-02-04",
+      "language": "vi"
+    },
+    "2027-02-05": {
+      "id": "mini-v2:vi:2027-02-05",
+      "language": "vi",
+      "cells": [
+        "T",
+        "H",
+        "U",
+        "Y",
+        "Ế",
+        "T",
+        "R",
+        null,
+        "Ổ",
+        null,
+        null,
+        "H",
+        "U",
+        "Ố",
+        "N",
+        "G",
+        null,
+        "U",
+        "Y",
+        null,
+        "G",
+        "I",
+        "À",
+        "Y",
+        "Ề",
+        null,
+        null,
+        "Â",
+        null,
+        "Ề",
+        "N",
+        "G",
+        "U",
+        "Y",
+        "Ê",
+        "N"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "THUYẾT",
+          "clue": "Thí nghiệm mai sẽ kiểm tra giả ___ vừa nêu"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "UỐNG",
+          "clue": "Nước từ cốc giúp cơn khát rời đi"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "GIÀY",
+          "clue": "Cả đôi cùng đi xa mà chẳng tự bước"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGUYÊN",
+          "clue": "Chiếc bánh chưa mất lấy một miếng"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "TRUYỀN",
+          "clue": "Tin đi từ người này tới người khác"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "UỔNG",
+          "clue": "Đi hết phố thì tiệm đóng cửa: thật ___ công"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "THUYỀN",
+          "clue": "Muốn qua sông, đôi khi phải nhờ mái chèo của nó"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "GIÂY",
+          "clue": "Kim dài nhường chỗ cho kim chạy nhanh nhất đếm"
+        }
+      ]
+    },
+    "2027-02-06": {
+      "id": "mini-v2:vi:2027-02-06",
+      "language": "vi",
+      "cells": [
+        "T",
+        null,
+        "C",
+        "U",
+        "Ộ",
+        "C",
+        "R",
+        null,
+        "Ụ",
+        null,
+        null,
+        "H",
+        "Ư",
+        "Ớ",
+        "C",
+        null,
+        null,
+        "Ư",
+        "Ơ",
+        null,
+        null,
+        "T",
+        "R",
+        "Ơ",
+        "N",
+        null,
+        null,
+        "Ó",
+        null,
+        "N",
+        "G",
+        "I",
+        "Á",
+        "M",
+        null,
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "CUỘC",
+          "clue": "Bàn cờ mở màn cho một ___ chơi mới"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "ƯỚC",
+          "clue": "Điều thầm nghĩ trước khi thổi nến"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "TRƠ",
+          "clue": "Cây rụng hết lá, chỉ còn cành đứng ___"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "GIÁM",
+          "clue": "Khán giả vỗ tay, ban ___ khảo vẫn đang cộng điểm"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "TRƯƠNG",
+          "clue": "Hạt đậu ngâm nước lâu trông phình to hơn"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "CỤC",
+          "clue": "Một ___ đá bé cũng khiến giày đi khó chịu"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "CHƯƠNG",
+          "clue": "Tiểu thuyết cho người đọc nghỉ giữa hai phần này"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "TÓM",
+          "clue": "Chuyện dài quá, xin kể ___ lại trong một câu"
+        }
+      ]
+    },
+    "2027-02-07": {
+      "cells": [
+        null,
+        "U",
+        "Ố",
+        "N",
+        "G",
+        null,
+        null,
+        null,
+        null,
+        "H",
+        "Ố",
+        "T",
+        "Ế",
+        null,
+        "K",
+        "Í",
+        "C",
+        "H",
+        "C",
+        "H",
+        "Í",
+        "P",
+        null,
+        "Ơ",
+        "H",
+        "Ẹ",
+        "N",
+        null,
+        null,
+        null,
+        null,
+        "P",
+        "H",
+        "Ẩ",
+        "M",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "UỐNG",
+          "clue": "Nước từ cốc giúp cơn khát rời đi",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HỐT",
+          "clue": "Chổi đã vun xong, tới lượt ki gom rác",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "KÍCH",
+          "clue": "Áo cùng màu nhưng khác ___ thước",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "CHÍP",
+          "clue": "Mảnh bé xíu lo tính toán trong máy",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "HẸN",
+          "clue": "Hai người đã cùng dành một giờ để gặp nhau",
+          "number": 10
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "PHẨM",
+          "clue": "Tác ___ đầu tay vừa ra, mẹ đã mua một chồng",
+          "number": 11
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NHÍP",
+          "clue": "Hai đầu nhỏ chụm lại gắp được hạt rất bé",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "GỐC",
+          "clue": "Thân cây vươn cao nhưng vẫn bắt đầu từ đây",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23
+          ],
+          "answer": "THƠ",
+          "clue": "Bà kể chuyện bằng câu sáu tám: bà đang đọc gì?",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "KÍNH",
+          "clue": "Đôi mắt cận có hai ô cửa mang theo",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "HẸP",
+          "clue": "Lối này khiến hai người khó đi ngang nhau",
+          "number": 9
+        }
+      ],
+      "id": "mini-v2:vi:2027-02-07",
+      "language": "vi"
+    },
+    "2027-02-08": {
+      "id": "mini-v2:vi:2027-02-08",
+      "language": "vi",
+      "cells": [
+        "T",
+        "H",
+        "Ứ",
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        null,
+        "M",
+        "Ắ",
+        "N",
+        "Ế",
+        null,
+        "H",
+        "Ã",
+        "N",
+        "G",
+        "N",
+        "G",
+        "O",
+        "N",
+        null,
+        "O",
+        "G",
+        "I",
+        "Á",
+        null,
+        null,
+        "À",
+        null,
+        "Ờ",
+        null,
+        "H",
+        "Ộ",
+        "I"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "THỨ",
+          "clue": "Chưa tới Chủ nhật, lịch còn phải gọi «___ Bảy»"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "MẮN",
+          "clue": "Không chờ mà lại trúng quà: thật may ___!"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "HÃNG",
+          "clue": "Nhiều món hàng cùng mang một tên nhà sản xuất"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "NGON",
+          "clue": "Đầu bếp muốn nghe một tiếng này sau bữa tối"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "GIÁ",
+          "clue": "Nhìn nhãn này mới biết ví có chịu nổi không"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "HỘI",
+          "clue": "Ngày cả làng cùng ra sân đình vui chung"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "TIẾNG",
+          "clue": "Ở xa chưa thấy người mà đã nghe giọng"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "RẮN",
+          "clue": "Đi cả đời mà chẳng cần tới đôi chân"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            9,
+            15,
+            21
+          ],
+          "answer": "MÃN",
+          "clue": "Không còn đòi gì thêm, lòng đã ___ nguyện"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGOÀI",
+          "clue": "Mưa ở phía bên kia cánh cửa đóng kín"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26
+          ],
+          "answer": "HOÁ",
+          "clue": "Ống nghiệm có việc làm trong tiết ___ học"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "GIỜ",
+          "clue": "Kim phút đi một vòng, đơn vị này vừa trôi qua"
+        }
+      ]
+    },
+    "2027-02-09": {
+      "id": "mini-v2:vi:2027-02-09",
+      "language": "vi",
+      "cells": [
+        "T",
+        "I",
+        "Ế",
+        "N",
+        "G",
+        null,
+        "H",
+        null,
+        null,
+        "G",
+        "I",
+        "Ờ",
+        "Ứ",
+        null,
+        "H",
+        "O",
+        "Á",
+        null,
+        null,
+        "M",
+        "Ã",
+        "N",
+        null,
+        "H",
+        "R",
+        "Ắ",
+        "N",
+        null,
+        null,
+        "Ộ",
+        null,
+        "N",
+        "G",
+        "O",
+        "À",
+        "I"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "TIẾNG",
+          "clue": "Ở xa chưa thấy người mà đã nghe giọng"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "GIỜ",
+          "clue": "Kim phút đi một vòng, đơn vị này vừa trôi qua"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "HOÁ",
+          "clue": "Ống nghiệm có việc làm trong tiết ___ học"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "MÃN",
+          "clue": "Không còn đòi gì thêm, lòng đã ___ nguyện"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "RẮN",
+          "clue": "Đi cả đời mà chẳng cần tới đôi chân"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "NGOÀI",
+          "clue": "Mưa ở phía bên kia cánh cửa đóng kín"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "THỨ",
+          "clue": "Chưa tới Chủ nhật, lịch còn phải gọi «___ Bảy»"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NGON",
+          "clue": "Đầu bếp muốn nghe một tiếng này sau bữa tối"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "GIÁ",
+          "clue": "Nhìn nhãn này mới biết ví có chịu nổi không"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "HÃNG",
+          "clue": "Nhiều món hàng cùng mang một tên nhà sản xuất"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "MẮN",
+          "clue": "Không chờ mà lại trúng quà: thật may ___!"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "HỘI",
+          "clue": "Ngày cả làng cùng ra sân đình vui chung"
+        }
+      ]
+    },
+    "2027-02-10": {
+      "cells": [
+        "N",
+        null,
+        "C",
+        null,
+        null,
+        "N",
+        "G",
+        null,
+        "U",
+        "Ổ",
+        "N",
+        "G",
+        "H",
+        "Ứ",
+        "A",
+        null,
+        null,
+        "H",
+        "Ị",
+        null,
+        null,
+        "G",
+        "Ử",
+        "I",
+        "C",
+        "Á",
+        "C",
+        "H",
+        null,
+        "Ệ",
+        "H",
+        null,
+        null,
+        "É",
+        null,
+        "M"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "answer": "UỔNG",
+          "clue": "Đi hết phố thì tiệm đóng cửa: thật ___ công",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "HỨA",
+          "clue": "Đặt lời mình làm tin cho ngày mai",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "GỬI",
+          "clue": "Nhờ bưu điện mang lời mình đi",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "answer": "CÁCH",
+          "clue": "Cùng một bài toán, mỗi người tìm một lối làm",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "NGHỊCH",
+          "clue": "Bé biến chiếc hộp thành cả một trò chơi",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "CUA",
+          "clue": "Vị khách bãi bùn đi ngang",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "NGHIỆM",
+          "clue": "Thay số này vào, hai vế phương trình mới bằng nhau",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "GHÉ",
+          "clue": "Chưa về nhà ngay, tôi tạt qua thăm bạn một lát",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:vi:2027-02-10",
+      "language": "vi"
+    },
+    "2027-02-11": {
+      "cells": [
+        null,
+        "H",
+        "Ẹ",
+        "N",
+        null,
+        "L",
+        null,
+        "A",
+        null,
+        "G",
+        "I",
+        "Ờ",
+        null,
+        "N",
+        "G",
+        "Ọ",
+        null,
+        "I",
+        "Ế",
+        null,
+        "Á",
+        "N",
+        "H",
+        null,
+        "C",
+        "Ò",
+        "N",
+        null,
+        "Ứ",
+        null,
+        "H",
+        null,
+        "H",
+        "Ộ",
+        "C",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3
+          ],
+          "answer": "HẸN",
+          "clue": "Hai người đã cùng dành một giờ để gặp nhau",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "GIỜ",
+          "clue": "Kim phút đi một vòng, đơn vị này vừa trôi qua",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            13,
+            14,
+            15
+          ],
+          "answer": "NGỌ",
+          "clue": "Hẹn chính ___, đến khi mặt trời gần đỉnh đầu",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22
+          ],
+          "answer": "ÁNH",
+          "clue": "Trăng gửi chút ___ xuống sân đêm rằm",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "CÒN",
+          "clue": "Bình chưa cạn, trong đó vẫn ___ nước",
+          "number": 10
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34
+          ],
+          "answer": "HỘC",
+          "clue": "Chiếc bàn bí mật giấu đồ dưới mặt gỗ",
+          "number": 11
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "HAN",
+          "clue": "Xa lâu mới gặp, bạn hỏi ___ đủ chuyện",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NGỌN",
+          "clue": "Phía cây vươn lên cao nhất để đón gió",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "LỜI",
+          "clue": "Nói ra là câu, buôn bán khéo thì lại là lãi",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "GÁNH",
+          "clue": "Hai thúng cùng nhờ một đòn tre để lên đường",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "ẾCH",
+          "clue": "Dàn nhạc ao làng cất tiếng ộp ộp sau mưa",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "HỨC",
+          "clue": "Đang khóc, em bật ra một tiếng nấc",
+          "number": 9
+        }
+      ],
+      "id": "mini-v2:vi:2027-02-11",
+      "language": "vi"
+    },
+    "2027-02-12": {
+      "id": "mini-v2:vi:2027-02-12",
+      "language": "vi",
+      "cells": [
+        "T",
+        "Ư",
+        "Ơ",
+        "N",
+        "G",
+        null,
+        "R",
+        null,
+        null,
+        "H",
+        "Ố",
+        "T",
+        "Í",
+        null,
+        "K",
+        "Í",
+        "C",
+        "H",
+        "C",
+        "H",
+        "Í",
+        "P",
+        null,
+        "Á",
+        "H",
+        "Ẹ",
+        "N",
+        null,
+        null,
+        "N",
+        null,
+        "P",
+        "H",
+        "O",
+        "N",
+        "G"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "TƯƠNG",
+          "clue": "Đậu nành đổi nghề làm nước chấm"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "HỐT",
+          "clue": "Chổi đã vun xong, tới lượt ki gom rác"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "KÍCH",
+          "clue": "Áo cùng màu nhưng khác ___ thước"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "CHÍP",
+          "clue": "Mảnh bé xíu lo tính toán trong máy"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "HẸN",
+          "clue": "Hai người đã cùng dành một giờ để gặp nhau"
+        },
+        {
+          "number": 10,
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "PHONG",
+          "clue": "Du khách dừng xe vì ___ cảnh đẹp bên đường"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "TRÍCH",
+          "clue": "Viết bài nhớ ___ dẫn đúng câu nói của tác giả"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "NHÍP",
+          "clue": "Hai đầu nhỏ chụm lại gắp được hạt rất bé"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "GỐC",
+          "clue": "Thân cây vươn cao nhưng vẫn bắt đầu từ đây"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "THÁNG",
+          "clue": "Mỗi lần lật trang lớn, lịch lại sang đơn vị này"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "KÍNH",
+          "clue": "Đôi mắt cận có hai ô cửa mang theo"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "HẸP",
+          "clue": "Lối này khiến hai người khó đi ngang nhau"
+        }
+      ]
+    }
+  }
+}

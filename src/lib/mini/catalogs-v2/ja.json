@@ -1,0 +1,9367 @@
+{
+  "copy": {
+    "daily": "今日のパズル",
+    "time": "タイム",
+    "solved": "解けた単語",
+    "across": "ヨコ",
+    "down": "タテ",
+    "hint": "ヒント",
+    "check": "チェック",
+    "erase": "消す",
+    "start": "はじめる",
+    "intro": "毎日、新しい6×6のクロスワード。",
+    "next": "次へ",
+    "previous": "前へ",
+    "ready": "準備はいい？",
+    "done": "完了",
+    "again": "新しいパズルは現地時間の午前3時に登場。",
+    "stats": "成績",
+    "rules": "遊び方",
+    "rulesText": "マスをタップして文字を入力します。同じマスをもう一度タップすると、ヨコとタテが切り替わります。制限時間はありません。ヒントを使うと、ヒント使用ありのクリアとして記録されます。",
+    "correct": "正解！",
+    "incorrect": "まちがいがあります",
+    "helped": "ヒント使用あり",
+    "best": "ベストタイム",
+    "played": "プレイ回数",
+    "empty": "文字を入力",
+    "loading": "読み込み中…",
+    "unavailable": "現在利用できません",
+    "saveError": "進行状況を保存できませんでした。"
+  },
+  "puzzles": {
+    "2026-12-13": {
+      "id": "mini-v2:ja:2026-12-13",
+      "language": "ja",
+      "cells": [
+        "コ",
+        "ン",
+        "セ",
+        "ン",
+        "サ",
+        "ス",
+        "ン",
+        null,
+        "ー",
+        null,
+        null,
+        "プ",
+        "ピ",
+        "ク",
+        "ル",
+        "ス",
+        null,
+        "リ",
+        "ュ",
+        null,
+        "ス",
+        "タ",
+        "メ",
+        "ン",
+        "ー",
+        null,
+        null,
+        "ー",
+        null,
+        "タ",
+        "タ",
+        "ペ",
+        "ス",
+        "ト",
+        "リ",
+        "ー"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "コンセンサス",
+          "clue": "全員が「その案で」とうなずくまでの着地点"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "ピクルス",
+          "clue": "ハンバーガーの中で、酸味を担当する野菜"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "スタメン",
+          "clue": "試合の笛が鳴る前から、出番が決まっている面々"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "タペストリー",
+          "clue": "壁が額縁ではなく、織物をまとったら"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "コンピュータ",
+          "clue": "計算も作曲もできる、机の上の働き者"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "セールス",
+          "clue": "商品を見せて「いかがですか」と売り込む仕事"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "スプリンター",
+          "clue": "景色を楽しむ暇なく、短距離を駆け抜ける人"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "スタート",
+          "clue": "ゴールを目指して、まずここを越える"
+        }
+      ]
+    },
+    "2026-12-14": {
+      "id": "mini-v2:ja:2026-12-14",
+      "language": "ja",
+      "cells": [
+        "ド",
+        null,
+        "サ",
+        "バ",
+        "ン",
+        "ナ",
+        "リ",
+        "プ",
+        "ラ",
+        "イ",
+        null,
+        null,
+        "ン",
+        null,
+        "リ",
+        "リ",
+        "ー",
+        "ス",
+        "ク",
+        "リ",
+        "ー",
+        "ン",
+        null,
+        "タ",
+        null,
+        null,
+        "マ",
+        "ガ",
+        "ジ",
+        "ン",
+        "ジ",
+        "ャ",
+        "ン",
+        "ル",
+        null,
+        "ス"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "サバンナ",
+          "clue": "草原の見張り役は、首の長いキリン"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "リプライ",
+          "clue": "届いた投稿へ、言葉のボールを投げ返す"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "リリース",
+          "clue": "新曲が、制作室から世の中へ旅立つ日"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "クリーン",
+          "clue": "掃除後の部屋にも、公正な勝負にも使う言葉"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "マガジン",
+          "clue": "毎月の楽しみが、書店の同じ棚に届く雑誌"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "ジャンル",
+          "clue": "小説を推理や恋愛に分ける棚の見出し"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "ドリンク",
+          "clue": "メニューで、渇いた喉が先に見る欄"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "サラリーマン",
+          "clue": "給料日を待ちながら、会社へ通う人"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "バイリンガル",
+          "clue": "二つの言語を、通訳なしで行き来できる人"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある"
+        }
+      ]
+    },
+    "2026-12-15": {
+      "cells": [
+        "デ",
+        "ィ",
+        "レ",
+        "イ",
+        null,
+        "ア",
+        null,
+        null,
+        "ッ",
+        null,
+        null,
+        "ダ",
+        "ス",
+        null,
+        "ス",
+        "タ",
+        "ン",
+        "プ",
+        "ト",
+        "ラ",
+        "ン",
+        "ク",
+        null,
+        "タ",
+        "ロ",
+        null,
+        null,
+        "シ",
+        null,
+        null,
+        "ー",
+        null,
+        "ノ",
+        "ー",
+        "マ",
+        "ル"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "ディレイ",
+          "clue": "音を少し遅らせて、もう一度響かせる効果",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "スタンプ",
+          "clue": "切符やノートに、ぽんと残す小さな印",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "トランク",
+          "clue": "車の後ろで、買い物袋が帰りを待つ場所",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "ノーマル",
+          "clue": "特別仕様ではない、いつもの標準版",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "レッスン",
+          "clue": "鍵盤の前で、先生から指に宿題をもらう時間",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "アダプタ",
+          "clue": "差し込み口が合わない二人の仲介役",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ストロー",
+          "clue": "コップを持ち上げず、ジュースだけ口へ招く管",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-15",
+      "language": "ja"
+    },
+    "2026-12-16": {
+      "cells": [
+        "プ",
+        "ラ",
+        "イ",
+        "ベ",
+        "ー",
+        "ト",
+        null,
+        null,
+        "オ",
+        null,
+        null,
+        "ラ",
+        "タ",
+        "ー",
+        "ン",
+        null,
+        null,
+        "ン",
+        "レ",
+        null,
+        null,
+        "ル",
+        "ー",
+        "プ",
+        "ン",
+        null,
+        null,
+        "ー",
+        null,
+        null,
+        "ト",
+        "ッ",
+        "プ",
+        "ク",
+        "ラ",
+        "ス"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "プライベート",
+          "clue": "勤務表の外で過ごす、自分だけの時間",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "ターン",
+          "clue": "プールの端まで来たら、壁で向きを変える",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "ループ",
+          "clue": "終点まで来たはずが、また始点に戻る仕組み",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "トップクラス",
+          "clue": "順位表で、下を探す必要がない実力派",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "イオン",
+          "clue": "電子を失った原子は、電気を帯びた何者に？",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "トランプ",
+          "clue": "王様も数字も、一組で遊べる五十二枚",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "タレント",
+          "clue": "番組表のあちこちで、顔を見かける人気者",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "ルーク",
+          "clue": "チェスの城の形の駒は、縦と横を遠くまで行く",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-16",
+      "language": "ja"
+    },
+    "2026-12-17": {
+      "id": "mini-v2:ja:2026-12-17",
+      "language": "ja",
+      "cells": [
+        "ホ",
+        "ー",
+        "ム",
+        "ス",
+        "テ",
+        "イ",
+        "ー",
+        null,
+        null,
+        "ト",
+        null,
+        "ン",
+        "ム",
+        "ー",
+        "ビ",
+        "ー",
+        null,
+        "タ",
+        "ペ",
+        null,
+        "タ",
+        "ン",
+        "カ",
+        "ー",
+        "ー",
+        null,
+        "ミ",
+        null,
+        null,
+        "ホ",
+        "ジ",
+        "ャ",
+        "ン",
+        "ジ",
+        "ャ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ホームステイ",
+          "clue": "旅先のホテルではなく、家族の食卓にお邪魔"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "ムービー",
+          "clue": "写真がじっとしていない、動く映像の呼び名"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "タンカー",
+          "clue": "海の上を進む、石油の大きな引っ越し便"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "ジャンジャン",
+          "clue": "遠慮せず、景気よく追加を頼む調子"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ホームページ",
+          "clue": "会社の窓口は閉まっても、ネットの案内所は開く"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "ストーン",
+          "clue": "カーリングでは、氷の上を滑る丸い主役"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "インターホン",
+          "clue": "玄関の外と中で、ドアを開けずに会話"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "ビタミン",
+          "clue": "量は少しでよくても、不足すると体が困る栄養素"
+        }
+      ]
+    },
+    "2026-12-18": {
+      "cells": [
+        "エ",
+        "リ",
+        "カ",
+        null,
+        null,
+        "コ",
+        "レ",
+        null,
+        "ラ",
+        "イ",
+        "オ",
+        "ン",
+        "ベ",
+        null,
+        "ー",
+        null,
+        null,
+        "ピ",
+        "ー",
+        null,
+        null,
+        "ク",
+        null,
+        "ュ",
+        "タ",
+        "ン",
+        "カ",
+        "ー",
+        null,
+        "ー",
+        "ー",
+        null,
+        null,
+        "ル",
+        "ー",
+        "タ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "エリカ",
+          "clue": "小さな釣り鐘が枝いっぱいに咲く低木",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "answer": "ライオン",
+          "clue": "たてがみを着た、草原の大きなネコの仲間",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "answer": "タンカー",
+          "clue": "海の上を進む、石油の大きな引っ越し便",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "ルータ",
+          "clue": "家庭の複数端末へ、通信の行き先を振り分ける箱",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "エレベーター",
+          "clue": "乗った部屋は同じなのに、出口の階が違う",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "コンピュータ",
+          "clue": "計算も作曲もできる、机の上の働き者",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "クール",
+          "clue": "暑くない、または慌てず格好いい",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-18",
+      "language": "ja"
+    },
+    "2026-12-19": {
+      "cells": [
+        "ペ",
+        null,
+        null,
+        "ス",
+        null,
+        "ホ",
+        "ッ",
+        null,
+        null,
+        "タ",
+        "ワ",
+        "ー",
+        "ト",
+        "レ",
+        "イ",
+        "ン",
+        null,
+        "ム",
+        "ボ",
+        null,
+        "コ",
+        "ス",
+        "モ",
+        "ス",
+        "ト",
+        "レ",
+        "ー",
+        null,
+        null,
+        "テ",
+        "ル",
+        null,
+        "ル",
+        null,
+        null,
+        "イ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "タワー",
+          "clue": "空へ背伸びする、細長い建造物",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "トレイン",
+          "clue": "駅を結び、何両も連なって走る列車の外来語",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "コスモス",
+          "clue": "秋風に揺れる花を、宇宙と同じ音で",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "トレー",
+          "clue": "何杯ものコップを、まとめて運ぶ小さな舞台",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ペットボトル",
+          "clue": "飲み終わると、ラベルとふたを外して資源へ",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "ホームステイ",
+          "clue": "旅先のホテルではなく、家族の食卓にお邪魔",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "イコール",
+          "clue": "式の左右を「同じ」と握手させる記号",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-19",
+      "language": "ja"
+    },
+    "2026-12-20": {
+      "cells": [
+        "ア",
+        null,
+        null,
+        "サ",
+        "ル",
+        "サ",
+        "ッ",
+        null,
+        "イ",
+        null,
+        null,
+        "ラ",
+        "プ",
+        "リ",
+        "ン",
+        "ス",
+        null,
+        "リ",
+        "ル",
+        null,
+        "ク",
+        "ー",
+        "ラ",
+        "ー",
+        "パ",
+        null,
+        null,
+        "プ",
+        null,
+        "マ",
+        "イ",
+        "ワ",
+        "シ",
+        null,
+        null,
+        "ン"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "サルサ",
+          "clue": "トマトのソースと、陽気な踊りの共通名",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "プリンス",
+          "clue": "今は王様ではないけれど、王位に近い男の子",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "クーラー",
+          "clue": "真夏の部屋で、冬の気配を作る家電",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "イワシ",
+          "clue": "群れで海を泳いだあと、丸干しでも人気",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "アップルパイ",
+          "clue": "リンゴが薄い生地の層にくるまれたおやつ",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "サラリーマン",
+          "clue": "給料日を待ちながら、会社へ通う人",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27
+          ],
+          "answer": "スープ",
+          "clue": "前菜では、スプーンの出番になりがち",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-20",
+      "language": "ja"
+    },
+    "2026-12-21": {
+      "id": "mini-v2:ja:2026-12-21",
+      "language": "ja",
+      "cells": [
+        "プ",
+        "ロ",
+        "ジ",
+        "ェ",
+        "ク",
+        "ト",
+        "ロ",
+        null,
+        "ョ",
+        null,
+        null,
+        "ッ",
+        "デ",
+        "ザ",
+        "ー",
+        "ト",
+        null,
+        "プ",
+        "ュ",
+        null,
+        "ク",
+        "リ",
+        "ッ",
+        "ク",
+        "ー",
+        null,
+        null,
+        "プ",
+        null,
+        "ラ",
+        "ス",
+        "ク",
+        "ー",
+        "ル",
+        "バ",
+        "ス"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "プロジェクト",
+          "clue": "目標と締め切りを決め、大勢で進めるひと仕事"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "デザート",
+          "clue": "メインが済んだら、甘党の本番"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "クリック",
+          "clue": "マウスをなでるだけでは、リンクは開かない"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "スクールバス",
+          "clue": "停留所の顔ぶれが、みんな同じ学校の子"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "プロデュース",
+          "clue": "作品の表より裏で、企画から完成まで取り仕切る"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "ジョーク",
+          "clue": "本気にしないで、笑って聞いてほしいひと言"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "トップクラス",
+          "clue": "順位表で、下を探す必要がない実力派"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "トリプル",
+          "clue": "一つでも二つでも物足りない人の、三つ分"
+        }
+      ]
+    },
+    "2026-12-22": {
+      "cells": [
+        "ス",
+        null,
+        null,
+        "リ",
+        "ッ",
+        "プ",
+        "ク",
+        "ー",
+        "ラ",
+        "ー",
+        null,
+        "ラ",
+        "ー",
+        null,
+        null,
+        "ド",
+        "ラ",
+        "イ",
+        "ル",
+        "ー",
+        "ト",
+        null,
+        null,
+        "ベ",
+        "バ",
+        null,
+        "レ",
+        "ー",
+        "サ",
+        "ー",
+        "ス",
+        "ル",
+        "ー",
+        null,
+        null,
+        "ト"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "リップ",
+          "clue": "唇に色や潤いを足す、ポーチの一本",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "クーラー",
+          "clue": "真夏の部屋で、冬の気配を作る家電",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "ドライ",
+          "clue": "感情より理屈で割り切る、乾いた態度",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ルート",
+          "clue": "目的地が同じでも、最短とは限らない道筋",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "レーサー",
+          "clue": "最短時間を求め、サーキットを何周もする人",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "スルー",
+          "clue": "話題が目の前を通っても、返事をせず素通り",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "スクールバス",
+          "clue": "停留所の顔ぶれが、みんな同じ学校の子",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "リード",
+          "clue": "犬は先に行きたいのに、飼い主と一本でつながる",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "プライベート",
+          "clue": "勤務表の外で過ごす、自分だけの時間",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "トレー",
+          "clue": "何杯ものコップを、まとめて運ぶ小さな舞台",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-22",
+      "language": "ja"
+    },
+    "2026-12-23": {
+      "id": "mini-v2:ja:2026-12-23",
+      "language": "ja",
+      "cells": [
+        "ネ",
+        "ク",
+        "タ",
+        "イ",
+        null,
+        "ア",
+        "ッ",
+        null,
+        "レ",
+        null,
+        null,
+        "ッ",
+        "ト",
+        "ラ",
+        "ン",
+        "プ",
+        null,
+        "プ",
+        "ワ",
+        null,
+        "ト",
+        "ラ",
+        "ブ",
+        "ル",
+        "ー",
+        null,
+        null,
+        "チ",
+        null,
+        "パ",
+        "ク",
+        null,
+        "ト",
+        "ナ",
+        "カ",
+        "イ"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "ネクタイ",
+          "clue": "襟元で結ばれて、仕事顔に仕上げる一本"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "トランプ",
+          "clue": "王様も数字も、一組で遊べる五十二枚"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "トラブル",
+          "clue": "旅行の予定表には、入れたくない出来事"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "トナカイ",
+          "clue": "クリスマスの空便を、角付きで手伝う動物"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ネットワーク",
+          "clue": "一台では届かない情報も、つながれば届く"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "タレント",
+          "clue": "番組表のあちこちで、顔を見かける人気者"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "アップルパイ",
+          "clue": "リンゴが薄い生地の層にくるまれたおやつ"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "プラチナ",
+          "clue": "金に負けない輝きで、白金の指輪になる金属"
+        }
+      ]
+    },
+    "2026-12-24": {
+      "cells": [
+        null,
+        null,
+        "ト",
+        "ナ",
+        "カ",
+        "イ",
+        "ル",
+        null,
+        "レ",
+        null,
+        "ラ",
+        null,
+        "ー",
+        null,
+        "イ",
+        "コ",
+        "ー",
+        "ル",
+        "プ",
+        "リ",
+        "ン",
+        "ス",
+        null,
+        "ー",
+        null,
+        "ニ",
+        null,
+        "モ",
+        null,
+        "タ",
+        "オ",
+        "ア",
+        "シ",
+        "ス",
+        null,
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "トナカイ",
+          "clue": "クリスマスの空便を、角付きで手伝う動物",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "イコール",
+          "clue": "式の左右を「同じ」と握手させる記号",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "プリンス",
+          "clue": "今は王様ではないけれど、王位に近い男の子",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "オアシス",
+          "clue": "砂漠の旅人に、水と木陰のご褒美",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "トレイン",
+          "clue": "駅を結び、何両も連なって走る列車の外来語",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18
+          ],
+          "answer": "ループ",
+          "clue": "終点まで来たはずが、また始点に戻る仕組み",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "コスモス",
+          "clue": "秋風に揺れる花を、宇宙と同じ音で",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29
+          ],
+          "answer": "ルータ",
+          "clue": "家庭の複数端末へ、通信の行き先を振り分ける箱",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "リニア",
+          "clue": "一直線の意味から、浮いて走る列車の名にも",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-24",
+      "language": "ja"
+    },
+    "2026-12-25": {
+      "cells": [
+        "イ",
+        "ン",
+        "ク",
+        null,
+        null,
+        "ス",
+        "ン",
+        null,
+        "リ",
+        null,
+        null,
+        "プ",
+        "タ",
+        "ロ",
+        "ッ",
+        "ト",
+        null,
+        "リ",
+        "ー",
+        null,
+        "ク",
+        "リ",
+        "ー",
+        "ン",
+        "ホ",
+        null,
+        null,
+        "プ",
+        null,
+        "タ",
+        "ン",
+        null,
+        null,
+        "ル",
+        "ア",
+        "ー"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "タロット",
+          "clue": "カードをめくるのは、勝つためでなく未来を占うため",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "クリーン",
+          "clue": "掃除後の部屋にも、公正な勝負にも使う言葉",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "ルアー",
+          "clue": "釣り道具箱の中で、本物そっくりに魚を演じる物",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "インターホン",
+          "clue": "玄関の外と中で、ドアを開けずに会話",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "クリック",
+          "clue": "マウスをなでるだけでは、リンクは開かない",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "スプリンター",
+          "clue": "景色を楽しむ暇なく、短距離を駆け抜ける人",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "トリプル",
+          "clue": "一つでも二つでも物足りない人の、三つ分",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-25",
+      "language": "ja"
+    },
+    "2026-12-26": {
+      "cells": [
+        "ク",
+        "ラ",
+        "イ",
+        "ア",
+        "ン",
+        "ト",
+        null,
+        "イ",
+        null,
+        null,
+        null,
+        "レ",
+        null,
+        "オ",
+        null,
+        "ス",
+        "ル",
+        "ー",
+        "イ",
+        "ン",
+        "ク",
+        null,
+        "ー",
+        null,
+        "ワ",
+        null,
+        null,
+        null,
+        "タ",
+        null,
+        "シ",
+        "ミ",
+        "ュ",
+        "レ",
+        "ー",
+        "タ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "クライアント",
+          "clue": "デザイナーが企画を見せる相手は、発注した誰？",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "スルー",
+          "clue": "話題が目の前を通っても、返事をせず素通り",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "シミュレータ",
+          "clue": "本物の飛行機に乗る前、失敗してもよい操縦席",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "ライオン",
+          "clue": "たてがみを着た、草原の大きなネコの仲間",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "トレー",
+          "clue": "何杯ものコップを、まとめて運ぶ小さな舞台",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "イワシ",
+          "clue": "群れで海を泳いだあと、丸干しでも人気",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-26",
+      "language": "ja"
+    },
+    "2026-12-27": {
+      "cells": [
+        "ク",
+        null,
+        null,
+        "ル",
+        null,
+        "フ",
+        "ラ",
+        "イ",
+        "オ",
+        "ン",
+        null,
+        "ァ",
+        "イ",
+        null,
+        null,
+        "バ",
+        "ト",
+        "ン",
+        "ア",
+        "ル",
+        "ト",
+        null,
+        null,
+        "タ",
+        "ン",
+        null,
+        "ラ",
+        "ウ",
+        "ン",
+        "ジ",
+        "ト",
+        null,
+        "イ",
+        null,
+        null,
+        "ー"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "ライオン",
+          "clue": "たてがみを着た、草原の大きなネコの仲間",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "バトン",
+          "clue": "走る人は替わっても、これだけは手から手へ",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "アルト",
+          "clue": "合唱の女声で、高い方を相棒に支える役",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "ラウンジ",
+          "clue": "ロビーの近くで、旅人がソファにひと休み",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "クライアント",
+          "clue": "デザイナーが企画を見せる相手は、発注した誰？",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "ルンバ",
+          "clue": "ダンスフロアで、ゆったりリズムを刻むラテンの踊り",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "ファンタジー",
+          "clue": "魔法が起きても、物語の中なら不思議じゃない",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "トライ",
+          "clue": "成功するかは後のこと、まずは挑戦",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-27",
+      "language": "ja"
+    },
+    "2026-12-28": {
+      "cells": [
+        "プ",
+        null,
+        "ス",
+        "カ",
+        "ー",
+        "ト",
+        "ロ",
+        null,
+        "タ",
+        null,
+        null,
+        "ッ",
+        "ジ",
+        "ョ",
+        "ー",
+        "ク",
+        null,
+        "プ",
+        "ェ",
+        null,
+        "ト",
+        "リ",
+        "ッ",
+        "ク",
+        "ク",
+        null,
+        null,
+        "ー",
+        null,
+        "ラ",
+        "ト",
+        "レ",
+        "イ",
+        "ン",
+        null,
+        "ス"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "スカート",
+          "clue": "左右の脚に仕切りを作らない服",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "ジョーク",
+          "clue": "本気にしないで、笑って聞いてほしいひと言",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "トリック",
+          "clue": "手品師が、拍手のあとも秘密にする仕掛け",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "トレイン",
+          "clue": "駅を結び、何両も連なって走る列車の外来語",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "プロジェクト",
+          "clue": "目標と締め切りを決め、大勢で進めるひと仕事",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "スタート",
+          "clue": "ゴールを目指して、まずここを越える",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "トップクラス",
+          "clue": "順位表で、下を探す必要がない実力派",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "クリーン",
+          "clue": "掃除後の部屋にも、公正な勝負にも使う言葉",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-28",
+      "language": "ja"
+    },
+    "2026-12-29": {
+      "id": "mini-v2:ja:2026-12-29",
+      "language": "ja",
+      "cells": [
+        "ネ",
+        "ッ",
+        "ト",
+        "ワ",
+        "ー",
+        "ク",
+        "ク",
+        null,
+        "ラ",
+        null,
+        null,
+        null,
+        "タ",
+        "レ",
+        "ン",
+        "ト",
+        null,
+        "ト",
+        "イ",
+        null,
+        "プ",
+        "ラ",
+        "チ",
+        "ナ",
+        null,
+        null,
+        null,
+        "ブ",
+        null,
+        "カ",
+        "ア",
+        "ッ",
+        "プ",
+        "ル",
+        "パ",
+        "イ"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ネットワーク",
+          "clue": "一台では届かない情報も、つながれば届く"
+        },
+        {
+          "number": 3,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "タレント",
+          "clue": "番組表のあちこちで、顔を見かける人気者"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "プラチナ",
+          "clue": "金に負けない輝きで、白金の指輪になる金属"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "アップルパイ",
+          "clue": "リンゴが薄い生地の層にくるまれたおやつ"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "ネクタイ",
+          "clue": "襟元で結ばれて、仕事顔に仕上げる一本"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "トランプ",
+          "clue": "王様も数字も、一組で遊べる五十二枚"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "トラブル",
+          "clue": "旅行の予定表には、入れたくない出来事"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "トナカイ",
+          "clue": "クリスマスの空便を、角付きで手伝う動物"
+        }
+      ]
+    },
+    "2026-12-30": {
+      "cells": [
+        "プ",
+        "リ",
+        "ク",
+        "ラ",
+        null,
+        "ル",
+        null,
+        "プ",
+        null,
+        "ス",
+        null,
+        "ア",
+        null,
+        "ラ",
+        null,
+        "ト",
+        "レ",
+        "ー",
+        "ラ",
+        "イ",
+        "ス",
+        null,
+        "ー",
+        null,
+        "ン",
+        null,
+        "ト",
+        null,
+        "サ",
+        null,
+        "チ",
+        null,
+        "ア",
+        "リ",
+        "ー",
+        "ナ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "プリクラ",
+          "clue": "撮った顔を飾って、シールで友達と分ける遊び",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "トレー",
+          "clue": "何杯ものコップを、まとめて運ぶ小さな舞台",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ライス",
+          "clue": "洋食屋では、ご飯もカタカナの顔で登場",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "アリーナ",
+          "clue": "客席にぐるりと見守られる中央の舞台",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "リプライ",
+          "clue": "届いた投稿へ、言葉のボールを投げ返す",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "ラスト",
+          "clue": "ページをめくっても、もう続きはない",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "ルアー",
+          "clue": "釣り道具箱の中で、本物そっくりに魚を演じる物",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "レーサー",
+          "clue": "最短時間を求め、サーキットを何周もする人",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "ランチ",
+          "clue": "朝食には遅く、夕食には早いお楽しみ",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "ストア",
+          "clue": "買い物客が、商品と出会う場所の外来語",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:ja:2026-12-30",
+      "language": "ja"
+    },
+    "2026-12-31": {
+      "id": "mini-v2:ja:2026-12-31",
+      "language": "ja",
+      "cells": [
+        "ホ",
+        "ー",
+        "ム",
+        "ペ",
+        "ー",
+        "ジ",
+        "ー",
+        null,
+        "ー",
+        null,
+        null,
+        "ャ",
+        "ム",
+        null,
+        "ビ",
+        "タ",
+        "ミ",
+        "ン",
+        "ス",
+        "ト",
+        "ー",
+        "ン",
+        null,
+        "ジ",
+        "テ",
+        null,
+        null,
+        "カ",
+        null,
+        "ャ",
+        "イ",
+        "ン",
+        "タ",
+        "ー",
+        "ホ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ホームページ",
+          "clue": "会社の窓口は閉まっても、ネットの案内所は開く"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "ビタミン",
+          "clue": "量は少しでよくても、不足すると体が困る栄養素"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "ストーン",
+          "clue": "カーリングでは、氷の上を滑る丸い主役"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "インターホン",
+          "clue": "玄関の外と中で、ドアを開けずに会話"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ホームステイ",
+          "clue": "旅先のホテルではなく、家族の食卓にお邪魔"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "ムービー",
+          "clue": "写真がじっとしていない、動く映像の呼び名"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "ジャンジャン",
+          "clue": "遠慮せず、景気よく追加を頼む調子"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "タンカー",
+          "clue": "海の上を進む、石油の大きな引っ越し便"
+        }
+      ]
+    },
+    "2027-01-01": {
+      "cells": [
+        null,
+        "ネ",
+        null,
+        "ト",
+        "ラ",
+        "イ",
+        "タ",
+        "ク",
+        "シ",
+        "ー",
+        null,
+        null,
+        null,
+        "タ",
+        null,
+        "ク",
+        "ル",
+        "マ",
+        "ダ",
+        "イ",
+        "ブ",
+        null,
+        "ッ",
+        null,
+        null,
+        null,
+        "ク",
+        "ル",
+        "ク",
+        "ル",
+        "パ",
+        "ー",
+        "マ",
+        null,
+        "ス",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "トライ",
+          "clue": "成功するかは後のこと、まずは挑戦",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "クルマ",
+          "clue": "家族で遠出する朝、ガレージから起こす一台",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ダイブ",
+          "clue": "水面を目がけて、思い切って飛び込む一瞬",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "クルクル",
+          "clue": "メリーゴーラウンドが、休まず回る様子",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "パーマ",
+          "clue": "毎朝巻かなくても、髪に波が残る施術",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "ネクタイ",
+          "clue": "襟元で結ばれて、仕事顔に仕上げる一本",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "トーク",
+          "clue": "歌の合間、司会者の口が働く時間",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "ルックス",
+          "clue": "写真からは分かっても、経歴欄からは分からないもの",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "ブクマ",
+          "clue": "また来たいページに、デジタルのしおりを略して",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-01",
+      "language": "ja"
+    },
+    "2027-01-02": {
+      "id": "mini-v2:ja:2027-01-02",
+      "language": "ja",
+      "cells": [
+        "デ",
+        "パ",
+        "ー",
+        "ト",
+        null,
+        "ナ",
+        "ィ",
+        null,
+        null,
+        "ラ",
+        "イ",
+        "ン",
+        "レ",
+        "ッ",
+        "ス",
+        "ン",
+        null,
+        "バ",
+        "ク",
+        null,
+        "タ",
+        "ク",
+        "シ",
+        "ー",
+        "タ",
+        "ー",
+        "ン",
+        null,
+        null,
+        "ワ",
+        "ー",
+        null,
+        "プ",
+        "レ",
+        "ゼ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "デパート",
+          "clue": "階を変えるだけで、服から食品まで買える店"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "ライン",
+          "clue": "一本引くだけで、内と外が生まれる"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "レッスン",
+          "clue": "鍵盤の前で、先生から指に宿題をもらう時間"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "ターン",
+          "clue": "プールの端まで来たら、壁で向きを変える"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "プレゼン",
+          "clue": "企画書を映し、聞き手の首を縦に振らせたい発表"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ディレクター",
+          "clue": "映像の現場で、演じる人より指示を出す人"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "トランク",
+          "clue": "車の後ろで、買い物袋が帰りを待つ場所"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "ナンバーワン",
+          "clue": "順位表で、自分より上を見なくてよい人"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "スタンプ",
+          "clue": "切符やノートに、ぽんと残す小さな印"
+        }
+      ]
+    },
+    "2027-01-03": {
+      "cells": [
+        null,
+        null,
+        "ス",
+        "タ",
+        "ン",
+        "ス",
+        "ギ",
+        null,
+        "ト",
+        null,
+        null,
+        "タ",
+        "タ",
+        "ロ",
+        "ッ",
+        "ト",
+        null,
+        "ー",
+        "リ",
+        null,
+        "ク",
+        "ラ",
+        "ス",
+        "タ",
+        "ス",
+        null,
+        null,
+        "ブ",
+        null,
+        "ー",
+        "ト",
+        "リ",
+        "プ",
+        "ル",
+        null,
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "タロット",
+          "clue": "カードをめくるのは、勝つためでなく未来を占うため",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "クラスタ",
+          "clue": "星もデータも、まとまればこう呼ばれる集団",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "トリプル",
+          "clue": "一つでも二つでも物足りない人の、三つ分",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "ストック",
+          "clue": "買い物に行けない日を助ける、戸棚の蓄え",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "スターター",
+          "clue": "競走を始める合図は、この係を待つ",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ギタリスト",
+          "clue": "六本の弦で、客席を夢中にする人",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "トラブル",
+          "clue": "旅行の予定表には、入れたくない出来事",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-03",
+      "language": "ja"
+    },
+    "2027-01-04": {
+      "cells": [
+        "ア",
+        "サ",
+        "リ",
+        null,
+        null,
+        "ム",
+        null,
+        "ソ",
+        null,
+        "カ",
+        null,
+        "ー",
+        "プ",
+        "リ",
+        "ク",
+        "ラ",
+        null,
+        "ビ",
+        "レ",
+        null,
+        "ル",
+        "ー",
+        "タ",
+        "ー",
+        "ゼ",
+        null,
+        "マ",
+        null,
+        "イ",
+        null,
+        "ン",
+        null,
+        null,
+        "ア",
+        "ル",
+        "ト"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "アサリ",
+          "clue": "潮干狩りのバケツから、みそ汁のお椀へ",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "プリクラ",
+          "clue": "撮った顔を飾って、シールで友達と分ける遊び",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "アルト",
+          "clue": "合唱の女声で、高い方を相棒に支える役",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "サソリ",
+          "clue": "砂漠の夜、紫外線で体が光るはさみ持ち",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "ムービー",
+          "clue": "写真がじっとしていない、動く映像の呼び名",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            9,
+            15,
+            21
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "プレゼン",
+          "clue": "企画書を映し、聞き手の首を縦に振らせたい発表",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26
+          ],
+          "answer": "クルマ",
+          "clue": "家族で遠出する朝、ガレージから起こす一台",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "タイル",
+          "clue": "壁や床に、小さな四角がきちんと整列",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-04",
+      "language": "ja"
+    },
+    "2027-01-05": {
+      "cells": [
+        "ア",
+        "ッ",
+        "プ",
+        "ル",
+        "パ",
+        "イ",
+        "シ",
+        null,
+        "リ",
+        null,
+        "ー",
+        null,
+        "カ",
+        null,
+        "ク",
+        "ル",
+        "マ",
+        null,
+        null,
+        "カ",
+        "ラ",
+        "ー",
+        null,
+        "パ",
+        null,
+        "ツ",
+        null,
+        "タ",
+        null,
+        "イ",
+        "サ",
+        "ラ",
+        "リ",
+        "ー",
+        "マ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "アップルパイ",
+          "clue": "リンゴが薄い生地の層にくるまれたおやつ",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "クルマ",
+          "clue": "家族で遠出する朝、ガレージから起こす一台",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "サラリーマン",
+          "clue": "給料日を待ちながら、会社へ通う人",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "アシカ",
+          "clue": "水族館でひれを使って拍手する芸達者",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "プリクラ",
+          "clue": "撮った顔を飾って、シールで友達と分ける遊び",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "パーマ",
+          "clue": "毎朝巻かなくても、髪に波が残る施術",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "カツラ",
+          "clue": "髪を切らずに、丸ごと別の髪形へ",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "パイン",
+          "clue": "輪切りの缶詰で、真ん中が丸く抜けた果物",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-05",
+      "language": "ja"
+    },
+    "2027-01-06": {
+      "cells": [
+        "ク",
+        "ー",
+        "ル",
+        null,
+        "リ",
+        null,
+        null,
+        null,
+        "ア",
+        "ダ",
+        "プ",
+        "タ",
+        "フ",
+        "リ",
+        "ー",
+        null,
+        "ラ",
+        null,
+        null,
+        "リ",
+        null,
+        "ラ",
+        "イ",
+        "ブ",
+        "セ",
+        "ー",
+        "ル",
+        "ス",
+        null,
+        null,
+        null,
+        "フ",
+        null,
+        "ト",
+        "ル",
+        "ク"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "クール",
+          "clue": "暑くない、または慌てず格好いい",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "answer": "アダプタ",
+          "clue": "差し込み口が合わない二人の仲介役",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "フリー",
+          "clue": "入場料の財布が、今日は出番なし",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "ライブ",
+          "clue": "録音の再生では出せない、その場の臨場感",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "answer": "セールス",
+          "clue": "商品を見せて「いかがですか」と売り込む仕事",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "トルク",
+          "clue": "ねじを回すとき、力だけでなく腕の長さも関係",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "ルアー",
+          "clue": "釣り道具箱の中で、本物そっくりに魚を演じる物",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16,
+            22
+          ],
+          "answer": "リプライ",
+          "clue": "届いた投稿へ、言葉のボールを投げ返す",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            13,
+            19,
+            25,
+            31
+          ],
+          "answer": "リリーフ",
+          "clue": "先発がベンチに戻ると、マウンドで頼られる役",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "ラスト",
+          "clue": "ページをめくっても、もう続きはない",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-06",
+      "language": "ja"
+    },
+    "2027-01-07": {
+      "cells": [
+        "プ",
+        "ラ",
+        "イ",
+        "ベ",
+        "ー",
+        "ト",
+        "リ",
+        null,
+        "ラ",
+        null,
+        null,
+        null,
+        "ン",
+        null,
+        "ス",
+        "キ",
+        "ー",
+        null,
+        null,
+        "バ",
+        "ト",
+        "ン",
+        null,
+        "ネ",
+        null,
+        null,
+        null,
+        "キ",
+        null,
+        "イ",
+        "バ",
+        "イ",
+        "リ",
+        "ン",
+        "ガ",
+        "ル"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "プライベート",
+          "clue": "勤務表の外で過ごす、自分だけの時間",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "スキー",
+          "clue": "白銀の斜面を、二本の板で滑り降りる楽しみ",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "バトン",
+          "clue": "走る人は替わっても、これだけは手から手へ",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "バイリンガル",
+          "clue": "二つの言語を、通訳なしで行き来できる人",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "プリン",
+          "clue": "卵がぷるんと固まり、底にはカラメルのご褒美",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "イラスト",
+          "clue": "文字だけのページに、絵でひと息",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "キンキン",
+          "clue": "冷えすぎたグラスが、口より先に指を驚かす",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "ネイル",
+          "clue": "指先が、小さなキャンバスになるおしゃれ",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-07",
+      "language": "ja"
+    },
+    "2027-01-08": {
+      "cells": [
+        null,
+        "ト",
+        "ナ",
+        "カ",
+        "イ",
+        null,
+        "ダ",
+        null,
+        null,
+        "ワ",
+        null,
+        "ナ",
+        "ー",
+        null,
+        "ク",
+        "イ",
+        "ー",
+        "ン",
+        "リ",
+        "プ",
+        "ラ",
+        "イ",
+        null,
+        "バ",
+        "ン",
+        null,
+        "ス",
+        null,
+        null,
+        "ー",
+        null,
+        "ス",
+        "タ",
+        "メ",
+        "ン",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "トナカイ",
+          "clue": "クリスマスの空便を、角付きで手伝う動物",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "クイーン",
+          "clue": "チェスで、王より身軽に縦横斜めを行く駒",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "リプライ",
+          "clue": "届いた投稿へ、言葉のボールを投げ返す",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "スタメン",
+          "clue": "試合の笛が鳴る前から、出番が決まっている面々",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "カワイイ",
+          "clue": "ぬいぐるみを前に、思わず高くなる声",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "ダーリン",
+          "clue": "夫をいつもより甘く呼ぶと、少し照れる外来語",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "ナンバー",
+          "clue": "ユニホームの背中で、名前の代わりに目立つ数字",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "クラスタ",
+          "clue": "星もデータも、まとまればこう呼ばれる集団",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-08",
+      "language": "ja"
+    },
+    "2027-01-09": {
+      "id": "mini-v2:ja:2027-01-09",
+      "language": "ja",
+      "cells": [
+        "ご",
+        null,
+        "そ",
+        "う",
+        "と",
+        "う",
+        "め",
+        "ざ",
+        "し",
+        null,
+        null,
+        "さ",
+        "ん",
+        null,
+        "た",
+        "い",
+        "へ",
+        "ん",
+        "な",
+        "め",
+        "ら",
+        "か",
+        null,
+        "く",
+        "さ",
+        null,
+        null,
+        "な",
+        "ぎ",
+        "さ",
+        "い",
+        "わ",
+        "ゆ",
+        "る",
+        null,
+        "い"
+      ],
+      "entries": [
+        {
+          "number": 2,
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "そうとう",
+          "clue": "この難問、手こずる覚悟がかなり必要"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8
+          ],
+          "answer": "めざし",
+          "clue": "イワシが目を通され、横一列で干された姿"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "たいへん",
+          "clue": "「宿題が山ほど！」と困って出る四文字"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "なめらか",
+          "clue": "プリンの舌触りが、ざらざらとは正反対"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            27,
+            28,
+            29
+          ],
+          "answer": "なぎさ",
+          "clue": "波が何度も砂浜へあいさつに来る所"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "いわゆる",
+          "clue": "「世間で言うところの」を五文字で前置き"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ごめんなさい",
+          "clue": "割った花瓶は戻らなくても、まずこの言葉"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "そしたら",
+          "clue": "「そうすれば」をおしゃべりの調子にすると"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "うさんくさい",
+          "clue": "うますぎる話に鼻ならぬ勘が反応する"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "いかなる",
+          "clue": "「どんな場合でも」を硬く言うと「___場合も」"
+        }
+      ]
+    },
+    "2027-01-10": {
+      "id": "mini-v2:ja:2027-01-10",
+      "language": "ja",
+      "cells": [
+        "ご",
+        "め",
+        "ん",
+        "な",
+        "さ",
+        "い",
+        null,
+        "ざ",
+        null,
+        "め",
+        null,
+        "わ",
+        "そ",
+        "し",
+        "た",
+        "ら",
+        null,
+        "ゆ",
+        "う",
+        null,
+        "い",
+        "か",
+        "な",
+        "る",
+        "と",
+        null,
+        "へ",
+        null,
+        "ぎ",
+        null,
+        "う",
+        "さ",
+        "ん",
+        "く",
+        "さ",
+        "い"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ごめんなさい",
+          "clue": "割った花瓶は戻らなくても、まずこの言葉"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "そしたら",
+          "clue": "「そうすれば」をおしゃべりの調子にすると"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "いかなる",
+          "clue": "「どんな場合でも」を硬く言うと「___場合も」"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "うさんくさい",
+          "clue": "うますぎる話に鼻ならぬ勘が反応する"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "めざし",
+          "clue": "イワシが目を通され、横一列で干された姿"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "なめらか",
+          "clue": "プリンの舌触りが、ざらざらとは正反対"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "いわゆる",
+          "clue": "「世間で言うところの」を五文字で前置き"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "そうとう",
+          "clue": "この難問、手こずる覚悟がかなり必要"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "たいへん",
+          "clue": "「宿題が山ほど！」と困って出る四文字"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "なぎさ",
+          "clue": "波が何度も砂浜へあいさつに来る所"
+        }
+      ]
+    },
+    "2027-01-11": {
+      "cells": [
+        null,
+        null,
+        null,
+        "ラ",
+        "イ",
+        "ス",
+        "ス",
+        "タ",
+        "ン",
+        "ス",
+        null,
+        "ゴ",
+        null,
+        "ー",
+        null,
+        "ト",
+        "ラ",
+        "イ",
+        "ル",
+        "ン",
+        "バ",
+        null,
+        "イ",
+        null,
+        "ー",
+        null,
+        "ト",
+        "ラ",
+        "ブ",
+        "ル",
+        "プ",
+        "リ",
+        "ン",
+        null,
+        null,
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "ライス",
+          "clue": "洋食屋では、ご飯もカタカナの顔で登場",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "トライ",
+          "clue": "成功するかは後のこと、まずは挑戦",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ルンバ",
+          "clue": "ダンスフロアで、ゆったりリズムを刻むラテンの踊り",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "トラブル",
+          "clue": "旅行の予定表には、入れたくない出来事",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "プリン",
+          "clue": "卵がぷるんと固まり、底にはカラメルのご褒美",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "ラスト",
+          "clue": "ページをめくっても、もう続きはない",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "スゴイ",
+          "clue": "言葉をなくしたはずなのに、まず出る三文字",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            7,
+            13,
+            19
+          ],
+          "answer": "ターン",
+          "clue": "プールの端まで来たら、壁で向きを変える",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28
+          ],
+          "answer": "ライブ",
+          "clue": "録音の再生では出せない、その場の臨場感",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "ループ",
+          "clue": "終点まで来たはずが、また始点に戻る仕組み",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "バトン",
+          "clue": "走る人は替わっても、これだけは手から手へ",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-11",
+      "language": "ja"
+    },
+    "2027-01-12": {
+      "cells": [
+        "ネ",
+        null,
+        "ス",
+        "ト",
+        "ッ",
+        "ク",
+        "ッ",
+        null,
+        "タ",
+        null,
+        null,
+        "ラ",
+        "ト",
+        "ラ",
+        "ン",
+        "プ",
+        null,
+        "イ",
+        "ワ",
+        null,
+        "プ",
+        "レ",
+        "ミ",
+        "ア",
+        "ー",
+        null,
+        null,
+        "ゼ",
+        null,
+        "ン",
+        "ク",
+        "リ",
+        "ー",
+        "ン",
+        null,
+        "ト"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ストック",
+          "clue": "買い物に行けない日を助ける、戸棚の蓄え",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "トランプ",
+          "clue": "王様も数字も、一組で遊べる五十二枚",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "プレミア",
+          "clue": "発売日に売り切れた品、翌日は値札だけが背伸び",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "クリーン",
+          "clue": "掃除後の部屋にも、公正な勝負にも使う言葉",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ネットワーク",
+          "clue": "一台では届かない情報も、つながれば届く",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "スタンプ",
+          "clue": "切符やノートに、ぽんと残す小さな印",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "クライアント",
+          "clue": "デザイナーが企画を見せる相手は、発注した誰？",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "プレゼン",
+          "clue": "企画書を映し、聞き手の首を縦に振らせたい発表",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-12",
+      "language": "ja"
+    },
+    "2027-01-13": {
+      "cells": [
+        "ミ",
+        null,
+        null,
+        "イ",
+        "ン",
+        "ク",
+        "ュ",
+        null,
+        null,
+        "コ",
+        null,
+        "ラ",
+        "ー",
+        null,
+        "セ",
+        "ー",
+        "ル",
+        "ス",
+        "ジ",
+        "ャ",
+        "ン",
+        "ル",
+        null,
+        "メ",
+        "カ",
+        null,
+        "タ",
+        null,
+        null,
+        "ー",
+        "ル",
+        "ア",
+        "ー",
+        null,
+        null,
+        "ト"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "セールス",
+          "clue": "商品を見せて「いかがですか」と売り込む仕事",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "ジャンル",
+          "clue": "小説を推理や恋愛に分ける棚の見出し",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "ルアー",
+          "clue": "釣り道具箱の中で、本物そっくりに魚を演じる物",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ミュージカル",
+          "clue": "会話の途中から、気持ちが歌い出す舞台",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "イコール",
+          "clue": "式の左右を「同じ」と握手させる記号",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "クラスメート",
+          "clue": "同じ黒板を、毎日それぞれの席から見る仲間",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "センター",
+          "clue": "両端から同じだけ歩くと、ここで会う",
+          "number": 4
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-13",
+      "language": "ja"
+    },
+    "2027-01-14": {
+      "cells": [
+        "コ",
+        "ス",
+        "モ",
+        "ス",
+        null,
+        "タ",
+        null,
+        null,
+        null,
+        "ト",
+        "ー",
+        "ク",
+        "ト",
+        "ロ",
+        "ト",
+        "ロ",
+        null,
+        "シ",
+        "ナ",
+        null,
+        "レ",
+        "ー",
+        "サ",
+        "ー",
+        "カ",
+        "ラ",
+        "ー",
+        null,
+        null,
+        null,
+        "イ",
+        null,
+        "ス",
+        "カ",
+        "ー",
+        "ト"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "コスモス",
+          "clue": "秋風に揺れる花を、宇宙と同じ音で",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "トーク",
+          "clue": "歌の合間、司会者の口が働く時間",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "トロトロ",
+          "clue": "弱火で煮込むと、硬かった肉もこの柔らかさ",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "レーサー",
+          "clue": "最短時間を求め、サーキットを何周もする人",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "スカート",
+          "clue": "左右の脚に仕切りを作らない服",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "ストロー",
+          "clue": "コップを持ち上げず、ジュースだけ口へ招く管",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "トナカイ",
+          "clue": "クリスマスの空便を、角付きで手伝う動物",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "トレース",
+          "clue": "透明な紙を重ね、下の線を追いかける作業",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-14",
+      "language": "ja"
+    },
+    "2027-01-15": {
+      "cells": [
+        null,
+        "ト",
+        "ル",
+        "ク",
+        null,
+        "ム",
+        null,
+        "レ",
+        null,
+        "リ",
+        null,
+        "ー",
+        "サ",
+        "ー",
+        "バ",
+        "ー",
+        null,
+        "ビ",
+        "フ",
+        null,
+        "タ",
+        "ン",
+        "カ",
+        "ー",
+        "ラ",
+        null,
+        "バ",
+        null,
+        "ラ",
+        null,
+        "ン",
+        null,
+        "タ",
+        "ワ",
+        "ー",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3
+          ],
+          "answer": "トルク",
+          "clue": "ねじを回すとき、力だけでなく腕の長さも関係",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "サーバー",
+          "clue": "注文に応じて、端末へデータを届ける裏方",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "タンカー",
+          "clue": "海の上を進む、石油の大きな引っ越し便",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34
+          ],
+          "answer": "タワー",
+          "clue": "空へ背伸びする、細長い建造物",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "トレー",
+          "clue": "何杯ものコップを、まとめて運ぶ小さな舞台",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "クリーン",
+          "clue": "掃除後の部屋にも、公正な勝負にも使う言葉",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "ムービー",
+          "clue": "写真がじっとしていない、動く映像の呼び名",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "サフラン",
+          "clue": "ひとつまみで、ご飯に金色の晴れ着",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "バタバタ",
+          "clue": "出発五分前に、荷造りがまだ終わらない様子",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-15",
+      "language": "ja"
+    },
+    "2027-01-16": {
+      "cells": [
+        "シ",
+        "ミ",
+        "ュ",
+        "レ",
+        "ー",
+        "タ",
+        "ラ",
+        null,
+        null,
+        "ッ",
+        null,
+        null,
+        "ス",
+        null,
+        "ラ",
+        "ス",
+        "ト",
+        null,
+        null,
+        "ラ",
+        "イ",
+        "ン",
+        null,
+        "パ",
+        null,
+        null,
+        "オ",
+        null,
+        null,
+        "イ",
+        "ジ",
+        "ャ",
+        "ン",
+        "ジ",
+        "ャ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "シミュレータ",
+          "clue": "本物の飛行機に乗る前、失敗してもよい操縦席",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "ラスト",
+          "clue": "ページをめくっても、もう続きはない",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "ライン",
+          "clue": "一本引くだけで、内と外が生まれる",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "ジャンジャン",
+          "clue": "遠慮せず、景気よく追加を頼む調子",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "シラス",
+          "clue": "海の小さな白い群れが、ご飯の上にも集合",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "レッスン",
+          "clue": "鍵盤の前で、先生から指に宿題をもらう時間",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "ライオン",
+          "clue": "たてがみを着た、草原の大きなネコの仲間",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "パイン",
+          "clue": "輪切りの缶詰で、真ん中が丸く抜けた果物",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-16",
+      "language": "ja"
+    },
+    "2027-01-17": {
+      "cells": [
+        "フ",
+        "リ",
+        "ル",
+        null,
+        null,
+        "フ",
+        "ァ",
+        null,
+        null,
+        "ペ",
+        null,
+        "ァ",
+        "ン",
+        null,
+        "レ",
+        "ッ",
+        "ス",
+        "ン",
+        "タ",
+        "レ",
+        "ン",
+        "ト",
+        null,
+        "ク",
+        "ジ",
+        null,
+        "ズ",
+        null,
+        null,
+        "ラ",
+        "ー",
+        null,
+        null,
+        "ロ",
+        "ー",
+        "ブ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "フリル",
+          "clue": "袖や裾の端が、小さな波でおめかし",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "レッスン",
+          "clue": "鍵盤の前で、先生から指に宿題をもらう時間",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "タレント",
+          "clue": "番組表のあちこちで、顔を見かける人気者",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "ローブ",
+          "clue": "魔法使いの絵で、足元までをふんわり包む衣装",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ファンタジー",
+          "clue": "魔法が起きても、物語の中なら不思議じゃない",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "ファンクラブ",
+          "clue": "舞台には立たず、客席から同じ人を応援する会",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            9,
+            15,
+            21
+          ],
+          "answer": "ペット",
+          "clue": "家賃は払わないけれど、家族として迎える動物",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26
+          ],
+          "answer": "レンズ",
+          "clue": "撮る前にピントを合わせる、カメラのガラスの目",
+          "number": 4
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-17",
+      "language": "ja"
+    },
+    "2027-01-18": {
+      "cells": [
+        null,
+        null,
+        "ル",
+        "ー",
+        "プ",
+        null,
+        "ト",
+        "レ",
+        "ー",
+        null,
+        null,
+        "テ",
+        "レ",
+        null,
+        "タ",
+        "ク",
+        "シ",
+        "ー",
+        "イ",
+        "コ",
+        "ー",
+        "ル",
+        null,
+        "ブ",
+        "ン",
+        null,
+        null,
+        "ク",
+        "ー",
+        "ル",
+        null,
+        "ロ",
+        "ー",
+        "ル",
+        null,
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4
+          ],
+          "answer": "ループ",
+          "clue": "終点まで来たはずが、また始点に戻る仕組み",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8
+          ],
+          "answer": "トレー",
+          "clue": "何杯ものコップを、まとめて運ぶ小さな舞台",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "イコール",
+          "clue": "式の左右を「同じ」と握手させる記号",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            27,
+            28,
+            29
+          ],
+          "answer": "クール",
+          "clue": "暑くない、または慌てず格好いい",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33
+          ],
+          "answer": "ロール",
+          "clue": "くるりと巻けば、パンもケーキもこの名に",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "トレイン",
+          "clue": "駅を結び、何両も連なって走る列車の外来語",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "テーブル",
+          "clue": "皿を何枚載せても、自分では食べない家具",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "クルクル",
+          "clue": "メリーゴーラウンドが、休まず回る様子",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-18",
+      "language": "ja"
+    },
+    "2027-01-19": {
+      "id": "mini-v2:ja:2027-01-19",
+      "language": "ja",
+      "cells": [
+        "プ",
+        "ロ",
+        "デ",
+        "ュ",
+        "ー",
+        "ス",
+        "ロ",
+        null,
+        "ザ",
+        null,
+        null,
+        "ク",
+        "ジ",
+        "ョ",
+        "ー",
+        "ク",
+        null,
+        "ー",
+        "ェ",
+        null,
+        "ト",
+        "リ",
+        "プ",
+        "ル",
+        "ク",
+        null,
+        null,
+        "ッ",
+        null,
+        "バ",
+        "ト",
+        "ッ",
+        "プ",
+        "ク",
+        "ラ",
+        "ス"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "プロデュース",
+          "clue": "作品の表より裏で、企画から完成まで取り仕切る"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "ジョーク",
+          "clue": "本気にしないで、笑って聞いてほしいひと言"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "トリプル",
+          "clue": "一つでも二つでも物足りない人の、三つ分"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "トップクラス",
+          "clue": "順位表で、下を探す必要がない実力派"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "プロジェクト",
+          "clue": "目標と締め切りを決め、大勢で進めるひと仕事"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "デザート",
+          "clue": "メインが済んだら、甘党の本番"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "スクールバス",
+          "clue": "停留所の顔ぶれが、みんな同じ学校の子"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "クリック",
+          "clue": "マウスをなでるだけでは、リンクは開かない"
+        }
+      ]
+    },
+    "2027-01-20": {
+      "cells": [
+        "ウ",
+        null,
+        "ラ",
+        "ス",
+        "ト",
+        null,
+        "エ",
+        null,
+        null,
+        "カ",
+        null,
+        "ア",
+        "ス",
+        null,
+        "ル",
+        "ー",
+        "タ",
+        "ー",
+        "タ",
+        "ロ",
+        "ッ",
+        "ト",
+        null,
+        "ケ",
+        "ン",
+        null,
+        "ク",
+        null,
+        null,
+        "ー",
+        null,
+        "コ",
+        "ス",
+        "メ",
+        null,
+        "ド"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4
+          ],
+          "answer": "ラスト",
+          "clue": "ページをめくっても、もう続きはない",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "タロット",
+          "clue": "カードをめくるのは、勝つためでなく未来を占うため",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            31,
+            32,
+            33
+          ],
+          "answer": "コスメ",
+          "clue": "ポーチの中で、鏡の出番を待つ品々",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "ウエスタン",
+          "clue": "ブーツと広いつばの帽子で、装いは西部劇風",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "スカート",
+          "clue": "左右の脚に仕切りを作らない服",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "アーケード",
+          "clue": "雨でも傘を閉じて歩ける商店街の屋根",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "ルックス",
+          "clue": "写真からは分かっても、経歴欄からは分からないもの",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-20",
+      "language": "ja"
+    },
+    "2027-01-21": {
+      "cells": [
+        "デ",
+        "ザ",
+        "ー",
+        "ト",
+        null,
+        "ナ",
+        "ィ",
+        null,
+        null,
+        "ラ",
+        "イ",
+        "ン",
+        "レ",
+        "ッ",
+        "ス",
+        "ン",
+        null,
+        "バ",
+        "ク",
+        null,
+        "タ",
+        "ク",
+        "シ",
+        "ー",
+        "タ",
+        "ー",
+        "ン",
+        null,
+        null,
+        "ワ",
+        "ー",
+        null,
+        "プ",
+        "レ",
+        "ゼ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "デザート",
+          "clue": "メインが済んだら、甘党の本番",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "ライン",
+          "clue": "一本引くだけで、内と外が生まれる",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "レッスン",
+          "clue": "鍵盤の前で、先生から指に宿題をもらう時間",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "ターン",
+          "clue": "プールの端まで来たら、壁で向きを変える",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "プレゼン",
+          "clue": "企画書を映し、聞き手の首を縦に振らせたい発表",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ディレクター",
+          "clue": "映像の現場で、演じる人より指示を出す人",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "トランク",
+          "clue": "車の後ろで、買い物袋が帰りを待つ場所",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "ナンバーワン",
+          "clue": "順位表で、自分より上を見なくてよい人",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "スタンプ",
+          "clue": "切符やノートに、ぽんと残す小さな印",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-21",
+      "language": "ja"
+    },
+    "2027-01-22": {
+      "id": "mini-v2:ja:2027-01-22",
+      "language": "ja",
+      "cells": [
+        "ド",
+        "リ",
+        "ン",
+        "ク",
+        null,
+        "ジ",
+        null,
+        "プ",
+        null,
+        "リ",
+        null,
+        "ャ",
+        "サ",
+        "ラ",
+        "リ",
+        "ー",
+        "マ",
+        "ン",
+        "バ",
+        "イ",
+        "リ",
+        "ン",
+        "ガ",
+        "ル",
+        "ン",
+        null,
+        "ー",
+        null,
+        "ジ",
+        null,
+        "ナ",
+        null,
+        "ス",
+        "タ",
+        "ン",
+        "ス"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "ドリンク",
+          "clue": "メニューで、渇いた喉が先に見る欄"
+        },
+        {
+          "number": 5,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "サラリーマン",
+          "clue": "給料日を待ちながら、会社へ通う人"
+        },
+        {
+          "number": 8,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "バイリンガル",
+          "clue": "二つの言語を、通訳なしで行き来できる人"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "リプライ",
+          "clue": "届いた投稿へ、言葉のボールを投げ返す"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "クリーン",
+          "clue": "掃除後の部屋にも、公正な勝負にも使う言葉"
+        },
+        {
+          "number": 4,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "ジャンル",
+          "clue": "小説を推理や恋愛に分ける棚の見出し"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "サバンナ",
+          "clue": "草原の見張り役は、首の長いキリン"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "リリース",
+          "clue": "新曲が、制作室から世の中へ旅立つ日"
+        },
+        {
+          "number": 7,
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "マガジン",
+          "clue": "毎月の楽しみが、書店の同じ棚に届く雑誌"
+        }
+      ]
+    },
+    "2027-01-23": {
+      "cells": [
+        null,
+        "ギ",
+        "タ",
+        "リ",
+        "ス",
+        "ト",
+        "イ",
+        null,
+        "ク",
+        null,
+        null,
+        null,
+        "ン",
+        null,
+        "シ",
+        "イ",
+        "タ",
+        "ケ",
+        "ク",
+        "リ",
+        "ー",
+        "ン",
+        null,
+        "ー",
+        null,
+        null,
+        null,
+        "ド",
+        null,
+        "キ",
+        "ミ",
+        "デ",
+        "ィ",
+        "ア",
+        "ム",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ギタリスト",
+          "clue": "六本の弦で、客席を夢中にする人",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "シイタケ",
+          "clue": "傘をかぶって丸太から顔を出す食材",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "クリーン",
+          "clue": "掃除後の部屋にも、公正な勝負にも使う言葉",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "ミディアム",
+          "clue": "生すぎず焼きすぎず、と肉にお願いする焼き加減",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "インドア",
+          "clue": "休日は山より、家のソファが呼んでいる派",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29
+          ],
+          "answer": "ケーキ",
+          "clue": "誕生日には、食べる前に火を消すお菓子",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-23",
+      "language": "ja"
+    },
+    "2027-01-24": {
+      "cells": [
+        "ソ",
+        null,
+        "イ",
+        "ラ",
+        "ス",
+        "ト",
+        "フ",
+        null,
+        "ン",
+        null,
+        null,
+        "ッ",
+        "ト",
+        "ル",
+        "ク",
+        null,
+        null,
+        "プ",
+        "ウ",
+        null,
+        null,
+        "ル",
+        "ー",
+        "ク",
+        "ェ",
+        null,
+        null,
+        "ー",
+        null,
+        "ラ",
+        "ア",
+        "ダ",
+        "プ",
+        "タ",
+        null,
+        "ス"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "イラスト",
+          "clue": "文字だけのページに、絵でひと息",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "トルク",
+          "clue": "ねじを回すとき、力だけでなく腕の長さも関係",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "ルーク",
+          "clue": "チェスの城の形の駒は、縦と横を遠くまで行く",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "アダプタ",
+          "clue": "差し込み口が合わない二人の仲介役",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ソフトウェア",
+          "clue": "パソコンの中で働く、手ではつかめない道具",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "トップクラス",
+          "clue": "順位表で、下を探す必要がない実力派",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "ルータ",
+          "clue": "家庭の複数端末へ、通信の行き先を振り分ける箱",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-24",
+      "language": "ja"
+    },
+    "2027-01-25": {
+      "cells": [
+        "タ",
+        "ー",
+        "ビ",
+        "ン",
+        null,
+        "ス",
+        "ペ",
+        null,
+        "タ",
+        null,
+        null,
+        "プ",
+        "ス",
+        null,
+        "ミ",
+        "ス",
+        "テ",
+        "リ",
+        "ト",
+        "ラ",
+        "ン",
+        "プ",
+        null,
+        "ン",
+        "リ",
+        null,
+        null,
+        "レ",
+        null,
+        "タ",
+        "ー",
+        null,
+        "ル",
+        "ー",
+        "タ",
+        "ー"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "タービン",
+          "clue": "流れる水や蒸気で、羽根車が仕事を始める",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "ミステリ",
+          "clue": "最後のページで、探偵の推理にうなる読み物",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "トランプ",
+          "clue": "王様も数字も、一組で遊べる五十二枚",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "タペストリー",
+          "clue": "壁が額縁ではなく、織物をまとったら",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "ビタミン",
+          "clue": "量は少しでよくても、不足すると体が困る栄養素",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "スプリンター",
+          "clue": "景色を楽しむ暇なく、短距離を駆け抜ける人",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "スプレー",
+          "clue": "液体が細かな霧になって、髪や花に届く道具",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-25",
+      "language": "ja"
+    },
+    "2027-01-26": {
+      "cells": [
+        "ス",
+        "ク",
+        "ー",
+        "ル",
+        "バ",
+        "ス",
+        "ト",
+        null,
+        null,
+        "ー",
+        null,
+        null,
+        "ッ",
+        null,
+        null,
+        "ト",
+        "ル",
+        "ク",
+        "ク",
+        "ー",
+        "ル",
+        null,
+        null,
+        "イ",
+        null,
+        null,
+        "ー",
+        null,
+        null,
+        "ー",
+        "イ",
+        "ン",
+        "タ",
+        "ー",
+        "ホ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "スクールバス",
+          "clue": "停留所の顔ぶれが、みんな同じ学校の子",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "トルク",
+          "clue": "ねじを回すとき、力だけでなく腕の長さも関係",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "クール",
+          "clue": "暑くない、または慌てず格好いい",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "インターホン",
+          "clue": "玄関の外と中で、ドアを開けずに会話",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "ストック",
+          "clue": "買い物に行けない日を助ける、戸棚の蓄え",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "ルート",
+          "clue": "目的地が同じでも、最短とは限らない道筋",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "クイーン",
+          "clue": "チェスで、王より身軽に縦横斜めを行く駒",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "ルータ",
+          "clue": "家庭の複数端末へ、通信の行き先を振り分ける箱",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-26",
+      "language": "ja"
+    },
+    "2027-01-27": {
+      "cells": [
+        null,
+        "ラ",
+        "イ",
+        "セ",
+        "ン",
+        "ス",
+        null,
+        null,
+        null,
+        "ン",
+        null,
+        "タ",
+        "ク",
+        "ラ",
+        "ス",
+        "タ",
+        null,
+        "メ",
+        "リ",
+        null,
+        "タ",
+        "ー",
+        "ビ",
+        "ン",
+        "ッ",
+        null,
+        "ン",
+        null,
+        null,
+        null,
+        "ク",
+        "リ",
+        "ス",
+        "マ",
+        "ス",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ライセンス",
+          "clue": "腕前は足りても、これがなければ運転席はお預け",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "クラスタ",
+          "clue": "星もデータも、まとまればこう呼ばれる集団",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "タービン",
+          "clue": "流れる水や蒸気で、羽根車が仕事を始める",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "クリスマス",
+          "clue": "トナカイがひときわ忙しい、十二月のお祭り",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "センター",
+          "clue": "両端から同じだけ歩くと、ここで会う",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "スタメン",
+          "clue": "試合の笛が鳴る前から、出番が決まっている面々",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "クリック",
+          "clue": "マウスをなでるだけでは、リンクは開かない",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-27",
+      "language": "ja"
+    },
+    "2027-01-28": {
+      "cells": [
+        "ボ",
+        "ラ",
+        "ン",
+        "テ",
+        "ィ",
+        "ア",
+        null,
+        "イ",
+        null,
+        null,
+        null,
+        "プ",
+        null,
+        "オ",
+        null,
+        "ア",
+        "サ",
+        "リ",
+        "ル",
+        "ン",
+        "バ",
+        null,
+        "ー",
+        null,
+        "ー",
+        null,
+        null,
+        null,
+        "バ",
+        null,
+        "プ",
+        "ロ",
+        "デ",
+        "ュ",
+        "ー",
+        "ス"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ボランティア",
+          "clue": "報酬より「役に立てた」がうれしい活動",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "アサリ",
+          "clue": "潮干狩りのバケツから、みそ汁のお椀へ",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ルンバ",
+          "clue": "ダンスフロアで、ゆったりリズムを刻むラテンの踊り",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "プロデュース",
+          "clue": "作品の表より裏で、企画から完成まで取り仕切る",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "ライオン",
+          "clue": "たてがみを着た、草原の大きなネコの仲間",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "アプリ",
+          "clue": "スマホの小さな絵を押すと、便利な道具に",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "サーバー",
+          "clue": "注文に応じて、端末へデータを届ける裏方",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "ループ",
+          "clue": "終点まで来たはずが、また始点に戻る仕組み",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-28",
+      "language": "ja"
+    },
+    "2027-01-29": {
+      "cells": [
+        "エ",
+        "ッ",
+        "ク",
+        "ス",
+        null,
+        null,
+        "ン",
+        null,
+        null,
+        "タ",
+        null,
+        "ク",
+        "ト",
+        "レ",
+        "イ",
+        "ン",
+        null,
+        "リ",
+        "リ",
+        null,
+        "コ",
+        "ス",
+        "モ",
+        "ス",
+        "ー",
+        null,
+        "ー",
+        null,
+        null,
+        "マ",
+        null,
+        null,
+        "ル",
+        "ッ",
+        "ク",
+        "ス"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "answer": "エックス",
+          "clue": "式で正体を探したら、アルファベットの二十四番目",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "トレイン",
+          "clue": "駅を結び、何両も連なって走る列車の外来語",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "コスモス",
+          "clue": "秋風に揺れる花を、宇宙と同じ音で",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "ルックス",
+          "clue": "写真からは分かっても、経歴欄からは分からないもの",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "answer": "エントリー",
+          "clue": "大会で走る前に、名簿へまず自分の名前を",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "クリスマス",
+          "clue": "トナカイがひときわ忙しい、十二月のお祭り",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "イコール",
+          "clue": "式の左右を「同じ」と握手させる記号",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-29",
+      "language": "ja"
+    },
+    "2027-01-30": {
+      "cells": [
+        "オ",
+        null,
+        null,
+        "カ",
+        "ツ",
+        "ラ",
+        "ー",
+        null,
+        "カ",
+        null,
+        null,
+        "イ",
+        "ケ",
+        null,
+        "ラ",
+        "イ",
+        "オ",
+        "ン",
+        "ス",
+        "ト",
+        "ー",
+        "ン",
+        null,
+        "ナ",
+        "ト",
+        null,
+        null,
+        "ク",
+        null,
+        "ッ",
+        "ラ",
+        "イ",
+        "ン",
+        null,
+        null,
+        "プ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "カツラ",
+          "clue": "髪を切らずに、丸ごと別の髪形へ",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "ライオン",
+          "clue": "たてがみを着た、草原の大きなネコの仲間",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "ストーン",
+          "clue": "カーリングでは、氷の上を滑る丸い主役",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "ライン",
+          "clue": "一本引くだけで、内と外が生まれる",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "オーケストラ",
+          "clue": "指揮棒一本に、大勢の楽器が息を合わせる",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "ラインナップ",
+          "clue": "新商品たちが、発表会でずらりと勢ぞろい",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            8,
+            14,
+            20
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-30",
+      "language": "ja"
+    },
+    "2027-01-31": {
+      "cells": [
+        "プ",
+        null,
+        "サ",
+        "バ",
+        "ン",
+        "ナ",
+        "リ",
+        "プ",
+        "ラ",
+        "イ",
+        null,
+        null,
+        "ン",
+        null,
+        "リ",
+        "リ",
+        "ー",
+        "ス",
+        "ス",
+        "ト",
+        "ー",
+        "ン",
+        null,
+        "タ",
+        null,
+        null,
+        "マ",
+        "ガ",
+        "ジ",
+        "ン",
+        "ジ",
+        "ャ",
+        "ン",
+        "ル",
+        null,
+        "プ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "サバンナ",
+          "clue": "草原の見張り役は、首の長いキリン",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "リプライ",
+          "clue": "届いた投稿へ、言葉のボールを投げ返す",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "リリース",
+          "clue": "新曲が、制作室から世の中へ旅立つ日",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "ストーン",
+          "clue": "カーリングでは、氷の上を滑る丸い主役",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "マガジン",
+          "clue": "毎月の楽しみが、書店の同じ棚に届く雑誌",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "ジャンル",
+          "clue": "小説を推理や恋愛に分ける棚の見出し",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "プリンス",
+          "clue": "今は王様ではないけれど、王位に近い男の子",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "サラリーマン",
+          "clue": "給料日を待ちながら、会社へ通う人",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "バイリンガル",
+          "clue": "二つの言語を、通訳なしで行き来できる人",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "スタンプ",
+          "clue": "切符やノートに、ぽんと残す小さな印",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-01-31",
+      "language": "ja"
+    },
+    "2027-02-01": {
+      "cells": [
+        null,
+        "リ",
+        "ー",
+        "ド",
+        null,
+        "ア",
+        "ト",
+        null,
+        null,
+        "リ",
+        "ッ",
+        "プ",
+        "レ",
+        "ッ",
+        "ス",
+        "ン",
+        null,
+        "ロ",
+        "ー",
+        null,
+        "タ",
+        "ク",
+        "シ",
+        "ー",
+        "ラ",
+        "イ",
+        "ン",
+        null,
+        null,
+        "チ",
+        "ー",
+        null,
+        "ス",
+        "ゴ",
+        "イ",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3
+          ],
+          "answer": "リード",
+          "clue": "犬は先に行きたいのに、飼い主と一本でつながる",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            9,
+            10,
+            11
+          ],
+          "answer": "リップ",
+          "clue": "唇に色や潤いを足す、ポーチの一本",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "レッスン",
+          "clue": "鍵盤の前で、先生から指に宿題をもらう時間",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める",
+          "number": 8
+        },
+        {
+          "direction": "across",
+          "cells": [
+            24,
+            25,
+            26
+          ],
+          "answer": "ライン",
+          "clue": "一本引くだけで、内と外が生まれる",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            32,
+            33,
+            34
+          ],
+          "answer": "スゴイ",
+          "clue": "言葉をなくしたはずなのに、まず出る三文字",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "ドリンク",
+          "clue": "メニューで、渇いた喉が先に見る欄",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "アプローチ",
+          "clue": "同じ難問にも、登り口は一つじゃない",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "トレーラー",
+          "clue": "後ろを引かれて荷物を運ぶ、動力なしの車",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "スタンス",
+          "clue": "意見にも、打席に立つ足の構えにもある",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-01",
+      "language": "ja"
+    },
+    "2027-02-02": {
+      "cells": [
+        "ホ",
+        null,
+        null,
+        "ト",
+        "ラ",
+        "イ",
+        "ー",
+        null,
+        null,
+        "レ",
+        null,
+        "ン",
+        "ム",
+        "ー",
+        "ビ",
+        "ー",
+        null,
+        "タ",
+        "ス",
+        null,
+        "タ",
+        "ン",
+        "カ",
+        "ー",
+        "テ",
+        null,
+        "ミ",
+        null,
+        null,
+        "ホ",
+        "イ",
+        "オ",
+        "ン",
+        null,
+        null,
+        "ン"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "トライ",
+          "clue": "成功するかは後のこと、まずは挑戦",
+          "number": 2
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "ムービー",
+          "clue": "写真がじっとしていない、動く映像の呼び名",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "タンカー",
+          "clue": "海の上を進む、石油の大きな引っ越し便",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "イオン",
+          "clue": "電子を失った原子は、電気を帯びた何者に？",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ホームステイ",
+          "clue": "旅先のホテルではなく、家族の食卓にお邪魔",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "トレーン",
+          "clue": "花嫁が進んだあとも、床に続いている裾",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "インターホン",
+          "clue": "玄関の外と中で、ドアを開けずに会話",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "ビタミン",
+          "clue": "量は少しでよくても、不足すると体が困る栄養素",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-02",
+      "language": "ja"
+    },
+    "2027-02-03": {
+      "cells": [
+        null,
+        "ス",
+        "ト",
+        "レ",
+        "ー",
+        "ト",
+        null,
+        null,
+        "ロ",
+        null,
+        null,
+        "ラ",
+        "コ",
+        null,
+        "ト",
+        "レ",
+        "イ",
+        "ン",
+        "ス",
+        "ト",
+        "ロ",
+        "ー",
+        null,
+        "プ",
+        "モ",
+        null,
+        null,
+        "サ",
+        null,
+        null,
+        "ス",
+        "ト",
+        "ロ",
+        "ー",
+        "ク",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ストレート",
+          "clue": "球も返事も、ひねりがなければこの一語",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "トレイン",
+          "clue": "駅を結び、何両も連なって走る列車の外来語",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "ストロー",
+          "clue": "コップを持ち上げず、ジュースだけ口へ招く管",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "ストローク",
+          "clue": "泳ぎのひとかきも、ラケットのひと振りも",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "トロトロ",
+          "clue": "弱火で煮込むと、硬かった肉もこの柔らかさ",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "トランプ",
+          "clue": "王様も数字も、一組で遊べる五十二枚",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "コスモス",
+          "clue": "秋風に揺れる花を、宇宙と同じ音で",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "レーサー",
+          "clue": "最短時間を求め、サーキットを何周もする人",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-03",
+      "language": "ja"
+    },
+    "2027-02-04": {
+      "cells": [
+        null,
+        "コ",
+        null,
+        "エ",
+        null,
+        "ス",
+        "ミ",
+        "ス",
+        "テ",
+        "リ",
+        null,
+        "キ",
+        null,
+        "モ",
+        null,
+        "カ",
+        "ラ",
+        "ー",
+        "エ",
+        "ス",
+        "テ",
+        null,
+        "ウ",
+        null,
+        "ラ",
+        null,
+        "ラ",
+        "ウ",
+        "ン",
+        "ジ",
+        "ー",
+        null,
+        "ス",
+        null,
+        "ド",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "ミステリ",
+          "clue": "最後のページで、探偵の推理にうなる読み物",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "エステ",
+          "clue": "お肌を磨きに行く、昼寝だけではない店",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "ラウンジ",
+          "clue": "ロビーの近くで、旅人がソファにひと休み",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "answer": "コスモス",
+          "clue": "秋風に揺れる花を、宇宙と同じ音で",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "エリカ",
+          "clue": "小さな釣り鐘が枝いっぱいに咲く低木",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "スキー",
+          "clue": "白銀の斜面を、二本の板で滑り降りる楽しみ",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28,
+            34
+          ],
+          "answer": "ラウンド",
+          "clue": "ゴルフ場で、十八ホールを一巡して一区切り",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "エラー",
+          "clue": "完璧なはずのプログラムが出した赤信号",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "テラス",
+          "clue": "室内から一歩外へ、風と一緒にお茶する場所",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-04",
+      "language": "ja"
+    },
+    "2027-02-05": {
+      "cells": [
+        "ジ",
+        "ャ",
+        "ン",
+        "ジ",
+        "ャ",
+        "ン",
+        "ェ",
+        null,
+        null,
+        "ャ",
+        null,
+        null,
+        "ル",
+        null,
+        "ル",
+        "ン",
+        "バ",
+        null,
+        null,
+        "ク",
+        "ー",
+        "ル",
+        null,
+        "テ",
+        null,
+        null,
+        "タ",
+        null,
+        null,
+        "ラ",
+        "ス",
+        "ク",
+        "ー",
+        "ル",
+        "バ",
+        "ス"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ジャンジャン",
+          "clue": "遠慮せず、景気よく追加を頼む調子",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "ルンバ",
+          "clue": "ダンスフロアで、ゆったりリズムを刻むラテンの踊り",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "クール",
+          "clue": "暑くない、または慌てず格好いい",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "スクールバス",
+          "clue": "停留所の顔ぶれが、みんな同じ学校の子",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "ジェル",
+          "clue": "液体ほど流れず、髪形をぴたりと決めるもの",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "ジャンル",
+          "clue": "小説を推理や恋愛に分ける棚の見出し",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "テラス",
+          "clue": "室内から一歩外へ、風と一緒にお茶する場所",
+          "number": 5
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-05",
+      "language": "ja"
+    },
+    "2027-02-06": {
+      "cells": [
+        "ア",
+        "ッ",
+        "プ",
+        "ル",
+        "パ",
+        "イ",
+        "サ",
+        null,
+        "リ",
+        null,
+        "ー",
+        null,
+        "リ",
+        null,
+        "ク",
+        "ル",
+        "マ",
+        null,
+        null,
+        "カ",
+        "ラ",
+        "ー",
+        null,
+        "バ",
+        null,
+        "ツ",
+        null,
+        "タ",
+        null,
+        "ト",
+        "サ",
+        "ラ",
+        "リ",
+        "ー",
+        "マ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "アップルパイ",
+          "clue": "リンゴが薄い生地の層にくるまれたおやつ",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16
+          ],
+          "answer": "クルマ",
+          "clue": "家族で遠出する朝、ガレージから起こす一台",
+          "number": 4
+        },
+        {
+          "direction": "across",
+          "cells": [
+            19,
+            20,
+            21
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "サラリーマン",
+          "clue": "給料日を待ちながら、会社へ通う人",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12
+          ],
+          "answer": "アサリ",
+          "clue": "潮干狩りのバケツから、みそ汁のお椀へ",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "プリクラ",
+          "clue": "撮った顔を飾って、シールで友達と分ける遊び",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "パーマ",
+          "clue": "毎朝巻かなくても、髪に波が残る施術",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "ルーター",
+          "clue": "家のネットで、端末たちに通信の道を案内する機器",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "カツラ",
+          "clue": "髪を切らずに、丸ごと別の髪形へ",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            23,
+            29,
+            35
+          ],
+          "answer": "バトン",
+          "clue": "走る人は替わっても、これだけは手から手へ",
+          "number": 7
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-06",
+      "language": "ja"
+    },
+    "2027-02-07": {
+      "cells": [
+        null,
+        null,
+        null,
+        "ス",
+        "ペ",
+        "ア",
+        "ス",
+        "カ",
+        "ー",
+        "ト",
+        null,
+        "プ",
+        null,
+        "ラ",
+        null,
+        "ア",
+        "サ",
+        "リ",
+        "ル",
+        "ー",
+        "ト",
+        null,
+        "ル",
+        null,
+        "ー",
+        null,
+        "レ",
+        "ー",
+        "サ",
+        "ー",
+        "タ",
+        "ワ",
+        "ー",
+        null,
+        null,
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "answer": "スペア",
+          "clue": "パンクしたとき、車の中で出番を待つ一本",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "answer": "スカート",
+          "clue": "左右の脚に仕切りを作らない服",
+          "number": 3
+        },
+        {
+          "direction": "across",
+          "cells": [
+            15,
+            16,
+            17
+          ],
+          "answer": "アサリ",
+          "clue": "潮干狩りのバケツから、みそ汁のお椀へ",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20
+          ],
+          "answer": "ルート",
+          "clue": "目的地が同じでも、最短とは限らない道筋",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "answer": "レーサー",
+          "clue": "最短時間を求め、サーキットを何周もする人",
+          "number": 9
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32
+          ],
+          "answer": "タワー",
+          "clue": "空へ背伸びする、細長い建造物",
+          "number": 10
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15
+          ],
+          "answer": "ストア",
+          "clue": "買い物客が、商品と出会う場所の外来語",
+          "number": 1
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17
+          ],
+          "answer": "アプリ",
+          "clue": "スマホの小さな絵を押すと、便利な道具に",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            7,
+            13,
+            19
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            16,
+            22,
+            28
+          ],
+          "answer": "サルサ",
+          "clue": "トマトのソースと、陽気な踊りの共通名",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            18,
+            24,
+            30
+          ],
+          "answer": "ルータ",
+          "clue": "家庭の複数端末へ、通信の行き先を振り分ける箱",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            20,
+            26,
+            32
+          ],
+          "answer": "トレー",
+          "clue": "何杯ものコップを、まとめて運ぶ小さな舞台",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-07",
+      "language": "ja"
+    },
+    "2027-02-08": {
+      "id": "mini-v2:ja:2027-02-08",
+      "language": "ja",
+      "cells": [
+        "デ",
+        "ィ",
+        "レ",
+        "ク",
+        "タ",
+        "ー",
+        "パ",
+        null,
+        "ッ",
+        null,
+        "ー",
+        null,
+        "ー",
+        null,
+        "ス",
+        "タ",
+        "ン",
+        "プ",
+        "ト",
+        "ラ",
+        "ン",
+        "ク",
+        null,
+        "レ",
+        null,
+        "イ",
+        null,
+        "シ",
+        null,
+        "ゼ",
+        "ナ",
+        "ン",
+        "バ",
+        "ー",
+        "ワ",
+        "ン"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ディレクター",
+          "clue": "映像の現場で、演じる人より指示を出す人"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "answer": "スタンプ",
+          "clue": "切符やノートに、ぽんと残す小さな印"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "answer": "トランク",
+          "clue": "車の後ろで、買い物袋が帰りを待つ場所"
+        },
+        {
+          "number": 9,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "ナンバーワン",
+          "clue": "順位表で、自分より上を見なくてよい人"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "answer": "デパート",
+          "clue": "階を変えるだけで、服から食品まで買える店"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "レッスン",
+          "clue": "鍵盤の前で、先生から指に宿題をもらう時間"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            4,
+            10,
+            16
+          ],
+          "answer": "ターン",
+          "clue": "プールの端まで来たら、壁で向きを変える"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "タクシー",
+          "clue": "行き先を告げたら、メーターが旅を数え始める"
+        },
+        {
+          "number": 6,
+          "direction": "down",
+          "cells": [
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "プレゼン",
+          "clue": "企画書を映し、聞き手の首を縦に振らせたい発表"
+        },
+        {
+          "number": 8,
+          "direction": "down",
+          "cells": [
+            19,
+            25,
+            31
+          ],
+          "answer": "ライン",
+          "clue": "一本引くだけで、内と外が生まれる"
+        }
+      ]
+    },
+    "2027-02-09": {
+      "cells": [
+        "エ",
+        "リ",
+        "カ",
+        null,
+        null,
+        "コ",
+        null,
+        "ッ",
+        null,
+        "ラ",
+        null,
+        "ン",
+        "リ",
+        "プ",
+        "ラ",
+        "イ",
+        null,
+        "ベ",
+        "ロ",
+        null,
+        "イ",
+        "ン",
+        "ド",
+        "ア",
+        "ー",
+        null,
+        "ブ",
+        null,
+        "ラ",
+        null,
+        "ド",
+        null,
+        null,
+        "ダ",
+        "イ",
+        "ブ"
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2
+          ],
+          "answer": "エリカ",
+          "clue": "小さな釣り鐘が枝いっぱいに咲く低木",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "リプライ",
+          "clue": "届いた投稿へ、言葉のボールを投げ返す",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "インドア",
+          "clue": "休日は山より、家のソファが呼んでいる派",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            33,
+            34,
+            35
+          ],
+          "answer": "ダイブ",
+          "clue": "水面を目がけて、思い切って飛び込む一瞬",
+          "number": 9
+        },
+        {
+          "direction": "down",
+          "cells": [
+            1,
+            7,
+            13
+          ],
+          "answer": "リップ",
+          "clue": "唇に色や潤いを足す、ポーチの一本",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23
+          ],
+          "answer": "コンベア",
+          "clue": "工場の荷物が、足なしで進む道",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            9,
+            15,
+            21
+          ],
+          "answer": "ライン",
+          "clue": "一本引くだけで、内と外が生まれる",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "リロード",
+          "clue": "更新されたか気になって、同じページを再読込",
+          "number": 5
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26
+          ],
+          "answer": "ライブ",
+          "clue": "録音の再生では出せない、その場の臨場感",
+          "number": 6
+        },
+        {
+          "direction": "down",
+          "cells": [
+            22,
+            28,
+            34
+          ],
+          "answer": "ドライ",
+          "clue": "感情より理屈で割り切る、乾いた態度",
+          "number": 8
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-09",
+      "language": "ja"
+    },
+    "2027-02-10": {
+      "id": "mini-v2:ja:2027-02-10",
+      "language": "ja",
+      "cells": [
+        "コ",
+        "ン",
+        "ピ",
+        "ュ",
+        "ー",
+        "タ",
+        "ン",
+        null,
+        "ク",
+        null,
+        null,
+        "ペ",
+        "セ",
+        "ー",
+        "ル",
+        "ス",
+        null,
+        "ス",
+        "ン",
+        null,
+        "ス",
+        "タ",
+        "ー",
+        "ト",
+        "サ",
+        null,
+        null,
+        "メ",
+        null,
+        "リ",
+        "ス",
+        "プ",
+        "リ",
+        "ン",
+        "タ",
+        "ー"
+      ],
+      "entries": [
+        {
+          "number": 1,
+          "direction": "across",
+          "cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "コンピュータ",
+          "clue": "計算も作曲もできる、机の上の働き者"
+        },
+        {
+          "number": 4,
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "セールス",
+          "clue": "商品を見せて「いかがですか」と売り込む仕事"
+        },
+        {
+          "number": 6,
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "スタート",
+          "clue": "ゴールを目指して、まずここを越える"
+        },
+        {
+          "number": 7,
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "answer": "スプリンター",
+          "clue": "景色を楽しむ暇なく、短距離を駆け抜ける人"
+        },
+        {
+          "number": 1,
+          "direction": "down",
+          "cells": [
+            0,
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "コンセンサス",
+          "clue": "全員が「その案で」とうなずくまでの着地点"
+        },
+        {
+          "number": 2,
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14,
+            20
+          ],
+          "answer": "ピクルス",
+          "clue": "ハンバーガーの中で、酸味を担当する野菜"
+        },
+        {
+          "number": 3,
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "answer": "タペストリー",
+          "clue": "壁が額縁ではなく、織物をまとったら"
+        },
+        {
+          "number": 5,
+          "direction": "down",
+          "cells": [
+            15,
+            21,
+            27,
+            33
+          ],
+          "answer": "スタメン",
+          "clue": "試合の笛が鳴る前から、出番が決まっている面々"
+        }
+      ]
+    },
+    "2027-02-11": {
+      "cells": [
+        null,
+        null,
+        "コ",
+        "ス",
+        "モ",
+        "ス",
+        "ス",
+        null,
+        null,
+        "ト",
+        null,
+        "ト",
+        "ト",
+        "ロ",
+        "ト",
+        "ロ",
+        null,
+        "レ",
+        "ロ",
+        null,
+        "レ",
+        "ー",
+        "サ",
+        "ー",
+        "ー",
+        null,
+        "ー",
+        null,
+        null,
+        "ト",
+        "ク",
+        "ラ",
+        "ス",
+        "タ",
+        null,
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "コスモス",
+          "clue": "秋風に揺れる花を、宇宙と同じ音で",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "answer": "トロトロ",
+          "clue": "弱火で煮込むと、硬かった肉もこの柔らかさ",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "answer": "レーサー",
+          "clue": "最短時間を求め、サーキットを何周もする人",
+          "number": 7
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "answer": "クラスタ",
+          "clue": "星もデータも、まとまればこう呼ばれる集団",
+          "number": 8
+        },
+        {
+          "direction": "down",
+          "cells": [
+            3,
+            9,
+            15,
+            21
+          ],
+          "answer": "ストロー",
+          "clue": "コップを持ち上げず、ジュースだけ口へ招く管",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "ストレート",
+          "clue": "球も返事も、ひねりがなければこの一語",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ストローク",
+          "clue": "泳ぎのひとかきも、ラケットのひと振りも",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            14,
+            20,
+            26,
+            32
+          ],
+          "answer": "トレース",
+          "clue": "透明な紙を重ね、下の線を追いかける作業",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-11",
+      "language": "ja"
+    },
+    "2027-02-12": {
+      "cells": [
+        null,
+        "ス",
+        "ト",
+        "レ",
+        "ー",
+        "ト",
+        "ラ",
+        null,
+        "ル",
+        null,
+        null,
+        "レ",
+        "イ",
+        "ン",
+        "ク",
+        null,
+        null,
+        "ー",
+        "セ",
+        null,
+        null,
+        "カ",
+        "ツ",
+        "ラ",
+        "ン",
+        null,
+        null,
+        "ラ",
+        null,
+        "ー",
+        "ス",
+        "ト",
+        "ロ",
+        "ー",
+        "ク",
+        null
+      ],
+      "entries": [
+        {
+          "direction": "across",
+          "cells": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "answer": "ストレート",
+          "clue": "球も返事も、ひねりがなければこの一語",
+          "number": 1
+        },
+        {
+          "direction": "across",
+          "cells": [
+            12,
+            13,
+            14
+          ],
+          "answer": "インク",
+          "clue": "ペンの中にいる間は、まだ文字になれない",
+          "number": 5
+        },
+        {
+          "direction": "across",
+          "cells": [
+            21,
+            22,
+            23
+          ],
+          "answer": "カツラ",
+          "clue": "髪を切らずに、丸ごと別の髪形へ",
+          "number": 6
+        },
+        {
+          "direction": "across",
+          "cells": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "answer": "ストローク",
+          "clue": "泳ぎのひとかきも、ラケットのひと振りも",
+          "number": 7
+        },
+        {
+          "direction": "down",
+          "cells": [
+            2,
+            8,
+            14
+          ],
+          "answer": "トルク",
+          "clue": "ねじを回すとき、力だけでなく腕の長さも関係",
+          "number": 2
+        },
+        {
+          "direction": "down",
+          "cells": [
+            5,
+            11,
+            17,
+            23,
+            29
+          ],
+          "answer": "トレーラー",
+          "clue": "後ろを引かれて荷物を運ぶ、動力なしの車",
+          "number": 3
+        },
+        {
+          "direction": "down",
+          "cells": [
+            6,
+            12,
+            18,
+            24,
+            30
+          ],
+          "answer": "ライセンス",
+          "clue": "腕前は足りても、これがなければ運転席はお預け",
+          "number": 4
+        },
+        {
+          "direction": "down",
+          "cells": [
+            21,
+            27,
+            33
+          ],
+          "answer": "カラー",
+          "clue": "白黒写真が欲しがるもの",
+          "number": 6
+        }
+      ],
+      "id": "mini-v2:ja:2027-02-12",
+      "language": "ja"
+    }
+  }
+}

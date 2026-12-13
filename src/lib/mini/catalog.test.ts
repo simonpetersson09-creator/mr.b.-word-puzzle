@@ -2,7 +2,10 @@ import {describe,it,expect} from 'vitest';
 import {huntLanguages} from '@/lib/hunt/languages';
 import {gameDate} from '@/lib/ord/engine';
 import {miniLetters,miniSolved,puzzleSchema} from './engine';
-import type {MiniCatalog} from './catalog';
+import {loadMiniCatalog,type MiniCatalog} from './catalog';
+type EditorialApproval = { reviewedAnswers:string[]; excludedAnswers:string[] };
+const reviewFiles = import.meta.glob('./catalog-review-v2.json',{eager:true,import:'default'}) as Record<string,Record<string,EditorialApproval>>;
+const approvals = reviewFiles['./catalog-review-v2.json']!;
 const epochs = { legacy: import.meta.glob('./catalogs/*.json',{eager:true,import:'default'}) as Record<string,MiniCatalog>, current: import.meta.glob('./catalogs-v2/*.json',{eager:true,import:'default'}) as Record<string,MiniCatalog> };
 describe.each(Object.entries(epochs))('Frozen %s daily mini crosswords',(epoch,catalogs)=>{
  it('has the exact same 32 playable languages and 62 different dated boards per language',()=>{expect(Object.keys(catalogs)).toHaveLength(32);for(const lang of huntLanguages){const catalog=catalogs[`./${epoch==='legacy'?'catalogs':'catalogs-v2'}/${lang}.json`];expect(catalog).toBeDefined();const puzzles=Object.values(catalog!.puzzles);expect(puzzles).toHaveLength(62);expect(new Set(puzzles.map(p=>JSON.stringify(p.cells))).size).toBe(62);}});
@@ -25,4 +28,26 @@ describe.each(Object.entries(epochs))('Frozen %s daily mini crosswords',(epoch,c
   }
  });
 
+});
+describe('Reviewed 6×6 answer policy',()=>{
+ it('permits only independently reviewed answers from the same language and rejects excluded answers',()=>{
+  expect(Object.keys(approvals)).toHaveLength(32);
+  for(const lang of huntLanguages){
+   const policy=approvals[lang]!;
+   const allowed=new Set(policy.reviewedAnswers),excluded=new Set(policy.excludedAnswers);
+   const catalog=epochs.current[`./catalogs-v2/${lang}.json`]!;
+   for(const puzzle of Object.values(catalog.puzzles))for(const entry of puzzle.entries){
+    expect(allowed.has(entry.answer),`${puzzle.id}: ${entry.answer}`).toBe(true);
+    expect(excluded.has(entry.answer),`${puzzle.id}: ${entry.answer}`).toBe(false);
+   }
+  }
+ });
+ it('keeps English-only and flagged inappropriate answers out of Swedish approvals',()=>{
+  for(const answer of ['ABOUT','HOUSE','KUK','AGA','ANAL'])expect(approvals['sv']!.reviewedAnswers).not.toContain(answer);
+ });
+ it('loads the new frozen size for a round that has not started',async()=>{
+  const catalog=await loadMiniCatalog('sv');
+  expect(catalog?.puzzles['2026-12-13']?.cells).toHaveLength(36);
+  expect(catalog?.puzzles['2026-12-13']?.id).toBe('mini-v2:sv:2026-12-13');
+ });
 });

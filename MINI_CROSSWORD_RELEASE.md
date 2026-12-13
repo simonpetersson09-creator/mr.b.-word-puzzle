@@ -1,7 +1,7 @@
 # Mr.B. Mini Crossword
 
 ## Current scope
-- Third game under Ordjakt in the existing native-safe game screen; original 5×5 grids and lilac styling.
+- Third game under Ordjakt in the existing native-safe game screen; new 6×6 grids and lilac styling. Saved original 5×5 rounds retain their full snapshots.
 - One crossword per local game day, using the existing 03.00 boundary; no difficulty selector.
 - 32 playable languages, with separate original clue vocabulary and 62 unique frozen grids per language: 13 December 2026–12 February 2027. No silent rotation after the last date.
 - Across/down selection, physical keyboard, in-game keyboard with extra accent letters, and native text input for syllabic scripts.
@@ -12,6 +12,8 @@
 
 ## Editorial quality
 Vocabulary and clues are original AI-assisted drafts, not material copied from NYT. Structural checks cover every scheduled crossword, grapheme length, numbering/crossing references, all contiguous word runs and connected white cells. These checks do not certify the linguistic accuracy, naturalness or difficulty of clues. Independent native-speaker editorial review is needed for every language before store release. Limited seed vocabulary repeats across different daily grids, although no entire grid repeats in the 62-day schedule.
+
+The 6×6 epoch has a full AI-assisted editorial pass on every retained answer and clue in all 32 languages, with separate frozen language approvals/exclusions. Each language has 62 unique connected grids, at least 24 white cells and no excluded answers. Romanian and Norwegian use additional separately reviewed replacement vocabulary. All grids are prepared before release; there is no runtime generation. Original catalogs remain untouched.
 
 ## Verified in this session
 - Full suite: 741 passing tests; targeted final checks also pass.
