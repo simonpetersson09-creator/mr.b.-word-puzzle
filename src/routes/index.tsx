@@ -2,6 +2,8 @@ import { Capacitor } from '@capacitor/core';
 import { randomPlayerNumber } from '@/lib/i18n/player-copy';
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { MiniCrossword } from '@/components/mini-crossword';
+import { syncCloudBackup } from '@/lib/ord/cloud-backup';
 import { GameMenu } from '@/components/game-menu';
 import { WordHunt, HuntStats, HuntRules, useHuntBoard, huntCopy } from '@/components/word-hunt';
 import { ChartNoAxesColumnIncreasing, Settings, Delete, ArrowRight, Users } from 'lucide-react';
@@ -61,7 +63,8 @@ function Index() {
   const [welcome,setWelcome]=useState(true);
   const [save,setSave] = useState<Save>(emptySave);
   const [date,setDate] = useState('2026-11-12');
-  const [game,setGame]=useState<'word'|'hunt'>('word'); const [huntPanel,setHuntPanel]=useState<null|'stats'|'rules'>(null);
+  const [game,setGame]=useState<'word'|'hunt'|'mini'>('word'); const [huntPanel,setHuntPanel]=useState<null|'stats'|'rules'>(null);
+  const [miniPanel,setMiniPanel]=useState<null|'stats'|'rules'>(null);
   const [huntExiting,setHuntExiting]=useState(false);
   const dateRef = useRef(date);
   useEffect(() => { dateRef.current = date; }, [date]);
@@ -280,7 +283,7 @@ function Index() {
   useEffect(()=>installAndroidBack({busy:()=>backActions.current.busy(),dismissOverlay:()=>backActions.current.dismissOverlay(),save:()=>backActions.current.save()}),[]);
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
-      if(panel || friendsOpen || friendNoticeOpen || welcome || celebrating || !rows || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+      if(game!=='word' || panel || friendsOpen || friendNoticeOpen || welcome || celebrating || !rows || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
       if(event.key === 'Enter') { event.preventDefault(); enter(); }
       else if(event.key === 'Backspace') { event.preventDefault(); erase(); }
       else if(/^[\p{L}\p{M}]$/u.test(event.key)) { event.preventDefault(); type(uppercase(event.key,wordLanguage)); }
@@ -290,15 +293,15 @@ function Index() {
   const hunt = useHuntBoard(date, wordLanguage);
   const formatted = new Intl.DateTimeFormat(language === 'no' ? 'nb' : language,{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
   return (
-    <div className={`app-screen ${game === 'hunt' ? 'hunt-theme' : ''} ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
+    <div className={`app-screen ${game === 'hunt' ? 'hunt-theme' : game === 'mini' ? 'mini-theme' : ''} ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
       <header className="app-header"><nav className="header-tools header-tools-left" aria-label={t('rules')}>
-        <GameMenu language={language} disabled={reveal.row!==null || huntExiting || exitingResult} game={game} onGame={g=>{setGame(g);setPanel(null);setHuntPanel(null);}} onRules={() => game==='hunt' ? setHuntPanel('rules') : setPanel('rules')} />
+        <GameMenu language={language} disabled={reveal.row!==null || huntExiting || exitingResult} game={game} onGame={g=>{setGame(g);setPanel(null);setHuntPanel(null);setMiniPanel(null);}} onRules={() => game==='mini' ? setMiniPanel('rules') : game==='hunt' ? setHuntPanel('rules') : setPanel('rules')} />
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || !ready || huntExiting || exitingResult} aria-label={friendCopy(language).friends} title={friendCopy(language).friends} onClick={()=>setFriendsOpen(true)}><Users /></Button><span className="tool-label">{friendCopy(language).friends}</span></span>
-      </nav><div className="brand"><div className="brand-label"><h1>{game==='hunt' ? huntCopy(language).title : 'Mr.B. Word Puzzle'}</h1><small>{game==='hunt' ? `${huntCopy(language).oneADay.split(' · ')[0]} · ${formatted}` : `${t('word')} ${slot+1}/${DAILY_WORDS} · ${formatted}`}</small></div></div><nav className="header-tools header-tools-right" aria-label={t('settings')}>
-        <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || huntExiting || exitingResult} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => game==='hunt' ? setHuntPanel('stats') : done ? void openResult() : setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>
+      </nav><div className="brand"><div className="brand-label"><h1>{game==='mini' ? 'Mr.B. Mini Crossword' : game==='hunt' ? huntCopy(language).title : 'Mr.B. Word Puzzle'}</h1><small>{game==='mini' ? formatted : game==='hunt' ? `${huntCopy(language).oneADay.split(' · ')[0]} · ${formatted}` : `${t('word')} ${slot+1}/${DAILY_WORDS} · ${formatted}`}</small></div></div><nav className="header-tools header-tools-right" aria-label={t('settings')}>
+        <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || huntExiting || exitingResult} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => game==='mini' ? setMiniPanel('stats') : game==='hunt' ? setHuntPanel('stats') : done ? void openResult() : setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>
         <Button className="tool-button" variant="ghost" disabled={reveal.row!==null || huntExiting || exitingResult} aria-label={t('settings')} title={t('settings')} onClick={() => setPanel('settings')}><Settings /></Button>
       </nav></header>
-      {game==="hunt" ? <WordHunt appLanguage={language} hunt={hunt} date={date} onExitChange={busy=>{setHuntExiting(busy);if(busy){setHuntPanel(null);setFriendsOpen(false);setPanel(null);}}} onFinished={()=>{setHuntPanel('stats');void syncSocialResults(saveRef.current,dateRef.current);}} /> : <main className="game">
+      {game==="mini" ? <MiniCrossword date={date} language={desiredLanguage} panel={miniPanel} onPanel={setMiniPanel} onBusy={busy=>{setHuntExiting(busy);if(busy){setMiniPanel(null);setFriendsOpen(false);setPanel(null);}}} onSave={()=>{void syncCloudBackup(saveRef.current).catch(()=>{});}} /> : game==="hunt" ? <WordHunt appLanguage={language} hunt={hunt} date={date} onExitChange={busy=>{setHuntExiting(busy);if(busy){setHuntPanel(null);setFriendsOpen(false);setPanel(null);}}} onFinished={()=>{setHuntPanel('stats');void syncSocialResults(saveRef.current,dateRef.current);}} /> : <main className="game">
         <div className="board-zone"><div className="board" role="grid" aria-label={t('board')}>{Array.from({length:6},(_,row) => {
           const guess=round.guesses[row], active=reveal.row === null && !done && row===round.guesses.length;
           const chars=guess ? letters(guess) : active ? cellLetters(input) : []; const colors=guess ? evaluate(guess,round.answer) : [];
@@ -312,8 +315,8 @@ function Index() {
       <HuntRules open={huntPanel==='rules'} onClose={()=>setHuntPanel(null)} appLanguage={language} />
       {celebrating && <WordCelebration round={round} rounds={save.rounds} dailyDone={dailyDone} onNext={()=>{if(resultExit.current || isAdFlowBusy())return;void Promise.resolve(closePanel()).then(nextWord);}} onResult={finishCelebration} />}
       <FriendsPanel open={friendsOpen} close={()=>setFriendsOpen(false)} save={save} day={date} setSettings={settings=>commit({...saveRef.current,settings})} />
-      <FriendNotifications enabled={ready} blocked={huntExiting || exitingResult || welcome || !!panel || friendsOpen || celebrating || reveal.row!==null} openFriends={()=>setFriendsOpen(true)} onActiveChange={setFriendNoticeOpen} />
-      <PlaceNotice enabled={ready && Capacitor.isNativePlatform()} blocked={huntExiting || exitingResult || welcome || !!panel || friendsOpen || friendNoticeOpen || celebrating || reveal.row!==null} refresh={()=>monthlyBoard(currentMonth(gameDate()),saveRef.current,gameDate(),'list')} show={()=>{setPanel('stats');setMonthlyRequest(n=>n+1);}} />
+      <FriendNotifications enabled={ready} blocked={huntExiting || exitingResult || welcome || !!miniPanel || !!panel || friendsOpen || celebrating || reveal.row!==null} openFriends={()=>setFriendsOpen(true)} onActiveChange={setFriendNoticeOpen} />
+      <PlaceNotice enabled={ready && Capacitor.isNativePlatform()} blocked={huntExiting || exitingResult || welcome || !!miniPanel || !!panel || friendsOpen || friendNoticeOpen || celebrating || reveal.row!==null} refresh={()=>monthlyBoard(currentMonth(gameDate()),saveRef.current,gameDate(),'list')} show={()=>{setPanel('stats');setMonthlyRequest(n=>n+1);}} />
       <OrdDialogs welcome={ready && welcome && !panel} dismissWelcome={()=>{setWelcome(false); if(done) setPanel('stats');}} nextWord={nextWord} dailyDone={dailyDone} monthlyRequest={monthlyRequest} phoneLanguage={phoneLanguage} panel={panel} close={closePanel} save={save} round={round} restoreSave={restoreRecoveredSave} setSettings={settings => {commit({...saveRef.current,settings});setAppLanguage(settings.language && settings.language!=='auto' ? settings.language : phoneLanguage);setInput('');}} />
     </div>
   );

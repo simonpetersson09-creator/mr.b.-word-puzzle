@@ -23,6 +23,7 @@ describe('ad diagnostic recovery', () => {
     await log.record({ ...event, roundId: `hunt:${round}` });
     await log.flush(); expect(send).toHaveBeenCalledTimes(3);
   });
+  it('logs Mini Crossword separately from both existing games', async () => { const send=vi.fn(async()=>{});const log=createAdDiagnosticLog({read:async()=>[],write:async()=>{}},send,clock);await log.record({...event,roundId:`mini:${round}`});await log.flush();expect(send).toHaveBeenCalledExactlyOnceWith({...event,roundId:`mini:${round}`}); });
   it('rejects web events', async () => {
     const send = vi.fn(async () => {}), log = createAdDiagnosticLog({ read: async () => [], write: async () => {} }, send, clock);
     await log.record({ ...event, platform: 'web' } as unknown as AdDiagnostic);

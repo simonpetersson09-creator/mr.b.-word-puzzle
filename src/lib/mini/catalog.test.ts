@@ -1,0 +1,19 @@
+import {describe,it,expect} from 'vitest';
+import {huntLanguages} from '@/lib/hunt/languages';
+import {gameDate} from '@/lib/ord/engine';
+import {miniLetters,miniSolved,puzzleSchema} from './engine';
+import type {MiniCatalog} from './catalog';
+const catalogs=import.meta.glob('./catalogs/*.json',{eager:true,import:'default'}) as Record<string,MiniCatalog>;
+describe('Frozen daily mini crosswords',()=>{
+ it('has the exact same 32 playable languages and 62 different dated boards per language',()=>{expect(Object.keys(catalogs)).toHaveLength(32);for(const lang of huntLanguages){const catalog=catalogs[`./catalogs/${lang}.json`];expect(catalog).toBeDefined();const puzzles=Object.values(catalog!.puzzles);expect(puzzles).toHaveLength(62);expect(new Set(puzzles.map(p=>JSON.stringify(p.cells))).size).toBe(62);}});
+ it('gives every crossing and white cell a real clued word, with no unlisted accidental words',()=>{for(const catalog of Object.values(catalogs))for(const puzzle of Object.values(catalog.puzzles)){
+  expect(puzzleSchema.safeParse(puzzle).success,puzzle.id).toBe(true);
+  expect(puzzle.entries.length,puzzle.id).toBeGreaterThanOrEqual(4);
+  const listed=new Set(puzzle.entries.map(e=>`${e.direction}:${e.cells.join(',')}`));
+  for(const entry of puzzle.entries){expect(entry.cells.map(i=>puzzle.cells[i]).join(''),puzzle.id).toBe(entry.answer);expect(miniLetters(entry.answer).length).toBe(entry.cells.length);expect(entry.clue.length).toBeGreaterThan(0);}
+  for(const direction of ['across','down'])for(let axis=0;axis<5;axis++){let run:number[]=[];const check=()=>{if(run.length>=2)expect(listed.has(`${direction}:${run.join(',')}`),`${puzzle.id} ${direction} ${run}`).toBe(true);run=[];};for(let pos=0;pos<=5;pos++){const i=direction==='across'?axis*5+pos:pos*5+axis;if(pos<5&&puzzle.cells[i])run.push(i);else check();}}
+  const white=puzzle.cells.flatMap((c,i)=>c?[i]:[]),seen=new Set<number>(),queue=[white[0]!];while(queue.length){const i=queue.pop()!;if(seen.has(i))continue;seen.add(i);for(const n of [i-5,i+5,...(i%5?[i-1]:[]),...(i%5<4?[i+1]:[])])if(n>=0&&n<25&&puzzle.cells[n]&&!seen.has(n))queue.push(n);}
+  expect(seen.size,puzzle.id).toBe(white.length);for(const i of white){expect(miniLetters(puzzle.cells[i]!).length).toBe(1);expect(puzzle.entries.some(e=>e.cells.includes(i))).toBe(true);}expect(miniSolved(puzzle,puzzle.cells.map(c=>c??''))).toBe(true);
+ }});
+ it('uses the common local 03.00 day boundary',()=>{expect(gameDate(new Date(2026,11,14,2,59))).toBe('2026-12-13');expect(gameDate(new Date(2026,11,14,3,0))).toBe('2026-12-14');});
+});

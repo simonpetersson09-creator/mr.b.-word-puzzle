@@ -10,7 +10,7 @@ export const menuCopy = (language: Language) => {
   return { menu: c.menu, how: c.how, games: c.gamesMenu, current: c.current, daily: c.oneADay };
 };
 
-export function GameMenu({ language, disabled, onRules, game, onGame }: { language: Language; disabled?: boolean; onRules: () => void; game: 'word' | 'hunt'; onGame: (g: 'word' | 'hunt') => void }) {
+export function GameMenu({ language, disabled, onRules, game, onGame }: { language: Language; disabled?: boolean; onRules: () => void; game: 'word' | 'hunt' | 'mini'; onGame: (g: 'word' | 'hunt' | 'mini') => void }) {
   const [open, setOpen] = useState(false); const c = menuCopy(language);
   return <>
     <Button className="tool-button" variant="ghost" disabled={disabled} aria-label={c.menu} title={c.menu} onClick={() => setOpen(true)}><Menu /></Button>
@@ -19,7 +19,7 @@ export function GameMenu({ language, disabled, onRules, game, onGame }: { langua
         <SheetHeader><SheetTitle>Mr.B. Word Puzzle</SheetTitle><SheetDescription className="sr-only">{c.menu}</SheetDescription></SheetHeader>
         <Button variant="ghost" className="game-menu-item h-auto whitespace-normal" onClick={() => { setOpen(false); onRules(); }}><CircleHelp /><span>{c.how}</span></Button>
         <h3 className="game-menu-heading">{c.games}</h3>
-        {([['word', 'Mr.B. Word Puzzle', Gamepad2, null], ['hunt', huntCopy(language).title, Grid2x2, c.daily]] as const).map(([id, name, Icon, sub]) =>
+        {([['word', 'Mr.B. Word Puzzle', Gamepad2, null], ['hunt', huntCopy(language).title, Grid2x2, c.daily], ['mini', 'Mr.B. Mini Crossword', Grid2x2, c.daily]] as const).map(([id, name, Icon, sub]) =>
           <Button key={id} variant="ghost" className={`game-menu-item h-auto whitespace-normal ${game === id ? 'game-menu-current' : ''}`} aria-current={game === id ? 'page' : undefined} onClick={() => { setOpen(false); onGame(id); }}><Icon /><span>{name}</span>{game === id ? <small><Check size={14} /> {c.current}</small> : sub && <small>{sub}</small>}</Button>)}
       </SheetContent>
     </Sheet>

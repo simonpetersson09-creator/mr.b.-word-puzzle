@@ -6,7 +6,7 @@ import type { AdDiagnosticEvent, AdDiagnosticReason } from './ad-diagnostic-poli
 
 const KEY = 'mrb-word-puzzle:ad-diagnostics-v1';
 const schema = z.object({
-  roundId: z.string().regex(/^(hunt:)?\d{4}-\d{2}-\d{2}(:[23])?$/),
+  roundId: z.string().regex(/^((hunt|mini):)?\d{4}-\d{2}-\d{2}(:[23])?$/),
   event: z.enum(['load_started','loaded','load_failed','show_requested','shown','show_failed','skipped','dismissed']),
   reason: z.enum(['none','not_eligible','consent_error','no_fill','network','timeout','internal','unknown','loading','not_ready','expired','wrong_round','consent_changed','unavailable']),
   platform: z.enum(['ios','android']), isTest: z.boolean(), occurredAt: z.string().datetime(),
@@ -95,8 +95,8 @@ export function recordAdDiagnostic(roundId: string, event: AdDiagnosticEvent, re
   if (typeof window !== 'undefined') {
     try {
       window.__lovableEvents?.track?.('project.ad_diagnostic', {
-        game: roundId.startsWith('hunt:') ? 'hunt' : 'word_puzzle',
-        slot: roundId.startsWith('hunt:') ? 1 : Number(roundId.split(':')[1] ?? 1),
+        game: roundId.startsWith('mini:') ? 'mini_crossword' : roundId.startsWith('hunt:') ? 'hunt' : 'word_puzzle',
+        slot: /^(hunt|mini):/.test(roundId) ? 1 : Number(roundId.split(':')[1] ?? 1),
         phase: event, reason, platform, is_test: isTest,
       });
     } catch { /* Analytics must not interrupt native telemetry or gameplay. */ }

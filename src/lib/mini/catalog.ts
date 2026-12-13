@@ -1,0 +1,9 @@
+import type { Language } from '@/lib/i18n/languages';
+import type { MiniPuzzle } from './engine';
+export type MiniCopy = Record<'daily'|'time'|'solved'|'across'|'down'|'hint'|'check'|'erase'|'start'|'intro'|'next'|'previous'|'ready'|'done'|'again'|'stats'|'rules'|'rulesText'|'correct'|'incorrect'|'helped'|'best'|'played'|'empty'|'loading'|'unavailable'|'saveError',string>;
+export type MiniCatalog = { copy: MiniCopy; puzzles: Record<string,MiniPuzzle> };
+const loaders = import.meta.glob('./catalogs/*.json', { import:'default' }) as Record<string,()=>Promise<MiniCatalog>>;
+export async function loadMiniCatalog(language: Language): Promise<MiniCatalog | null> {
+ const loader = loaders[`./catalogs/${language}.json`]; return loader ? loader() : null;
+}
+export const miniFallback: MiniCopy = { daily:'Dagens mini',time:'Tid',solved:'Lösta ord',across:'Vågrätt',down:'Lodrätt',hint:'Ledtråd',check:'Kontrollera',erase:'Radera',start:'Starta',intro:'Ett litet korsord varje dag. Ingen tidsgräns – lös det i din egen takt.',next:'Nästa ledtråd',previous:'Föregående ledtråd',ready:'Dagens minikorsord',done:'Korsordet är löst!',again:'Nytt korsord klockan 03.00 · lokal tid',stats:'Statistik',rules:'Hur spelar man?',rulesText:'Tryck på en ruta och fyll i bokstäver efter ledtråden. Tryck igen för att växla mellan vågrätt och lodrätt. Ledtråd fyller i en bokstav; Kontrollera granskar dina svar. Hjälp markeras i statistiken. Ingen tidsgräns.',correct:'Alla ifyllda bokstäver är rätt.',incorrect:'Felaktiga bokstäver är markerade.',helped:'Med hjälp',best:'Bästa tid utan hjälp',played:'Lösta korsord',empty:'Skriv bokstäver',loading:'Laddar korsord…',unavailable:'Inget korsord är tillgängligt för detta datum och språk.',saveError:'Kopian kunde inte sparas. Ditt spel finns kvar här; försök igen innan du stänger appen.' };

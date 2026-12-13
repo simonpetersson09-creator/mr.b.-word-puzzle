@@ -930,3 +930,61 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .hunt-actions > button { min-height: 34px; font-size: 12px; }
   .hunt-found header { margin-bottom: 4px; }
 }
+
+/* Third game: lilac ink, warm engraved cells, shared Mr.B. shell. */
+.mini-theme { --primary: hsl(260 78% 79%); --primary-light: hsl(260 84% 88%); --gold-fill: linear-gradient(135deg,var(--primary-light),var(--primary)); --mini-cell: hsl(38 30% 90%); --mini-ink: hsl(195 50% 14%); --mini-word: hsl(260 55% 83%); }
+.mini-theme .brand-label small { letter-spacing: .3px; white-space: normal; }
+.mini-game { gap: 9px; padding-top: 12px; overflow-y: auto; }
+.mini-metrics { display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;flex-shrink:0; }
+.mini-metrics > div + div { border-left:1px solid var(--border); }
+.mini-metrics small { display:block;font-size:11px;color:var(--muted-foreground); }
+.mini-metrics strong { font:700 26px/1.4 var(--font-display);font-variant-numeric:tabular-nums; }
+.mini-metrics strong span { color:var(--muted-foreground);font-size:15px; }
+.mini-board-zone { display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:170px;container-type:size; }
+.mini-board { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100cqw,100cqh,360px);aspect-ratio:1; }
+.mini-cell,.mini-block { aspect-ratio:1;min-width:0;border-radius:4px; }
+.mini-block { background:color-mix(in srgb,var(--background) 70%,black);box-shadow:inset 0 1px 4px hsl(195 60% 3% / .3); }
+.mini-cell { position:relative;border:1px solid color-mix(in srgb,var(--mini-ink) 30%,var(--mini-cell));background:var(--mini-cell);color:var(--mini-ink);box-shadow:inset 0 -3px 0 hsl(195 50% 6% / .13),inset 0 1px 0 white;cursor:pointer;display:grid;place-items:center;padding:8px 0 0; }
+.mini-cell > span { font:700 clamp(18px,5cqw,30px)/1 var(--font-display); }
+.mini-cell > small { position:absolute;left:5px;top:4px;font:600 10px/1 var(--font-sans); }
+.mini-cell.mini-word { background:var(--mini-word); }
+.mini-cell.mini-selected { background:var(--primary-light);box-shadow:inset 0 0 0 2px var(--mini-ink),inset 0 -3px 0 hsl(195 50% 6% / .15); }
+.mini-cell.mini-wrong { color:var(--destructive);box-shadow:inset 0 0 0 2px var(--destructive); }
+.mini-cell:disabled { cursor:default; }
+.mini-clue { flex-shrink:0;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;width:100%;align-items:center;border:1px solid color-mix(in srgb,var(--primary) 40%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--primary) 8%,var(--card));min-height:66px; }
+.mini-clue > div { min-width:0;padding:9px 2px; }
+.mini-clue small { font-size:10px;font-weight:700;color:var(--primary); }
+.mini-clue p { margin:4px 0 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere; }
+.mini-clue button { padding:0;width:36px;color:var(--primary); }
+.mini-actions { display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;width:100%;flex-shrink:0; }
+.mini-actions button { min-width:0;height:34px;padding:0 8px;font-size:10px;gap:4px; }
+.mini-actions button svg { width:13px;height:13px; }
+.mini-direction { display:flex;border-radius:5px;background:var(--card); }
+.mini-direction button { flex:1;padding:0 4px; }
+.mini-status { min-height:16px;font-size:10px;text-align:center;flex-shrink:0; }
+.mini-status button { border:0;background:none;color:var(--primary);font:inherit; }
+.mini-keyboard { width:100%;display:flex;flex-direction:column;gap:5px;flex-shrink:0; }
+.mini-key-row { display:flex;justify-content:center;gap:4px; }
+.mini-key-row button { flex:1;max-width:45px;min-width:0;padding:0;height:40px;font:700 15px var(--font-display);box-shadow:var(--key-shadow); }
+.mini-native-input { display:flex;gap:6px;width:100%;flex-shrink:0; }
+.mini-native-input input { min-width:0;flex:1;border:1px solid var(--primary);border-radius:5px;background:var(--card);color:var(--foreground);padding:10px;font:16px var(--font-sans); }
+.mini-start { text-align:center;padding:24px 8px 8px;display:grid;gap:16px; }
+.mini-start h2 { font:700 26px var(--font-display);margin:0;color:var(--primary); }
+.mini-start p,.mini-rules { font-size:14px;line-height:1.7; }
+.mini-start > small { color:var(--muted-foreground);font-size:11px; }
+.mini-start button { min-height:48px; }
+.mini-completed { display:grid;justify-items:center;text-align:center;gap:8px;padding:12px 0;flex-shrink:0; }
+.mini-completed > svg { color:var(--primary); }
+.mini-completed h2 { font:700 20px var(--font-display);margin:0; }
+.mini-completed p { margin:0;font-size:12px; }
+.mini-completed small { font-size:11px;color:var(--muted-foreground); }
+.mini-stats-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.mini-stats section { background:var(--card);padding:16px 10px;border:1px solid var(--border);border-radius:7px;text-align:center;margin:12px 0; }
+.mini-stats section small { display:block;font-size:11px;color:var(--muted-foreground); }
+.mini-stats section strong { display:block;font:700 26px var(--font-display);margin-top:7px;color:var(--primary); }
+.mini-clue-list details { border-bottom:1px solid var(--border);padding:12px 0;font-size:12px;line-height:1.5; }
+.mini-clue-list summary { cursor:pointer; }
+.mini-clue-list strong { display:block;color:var(--primary);margin-top:8px; }
+.mini-unavailable { text-align:center;margin:auto; }
+@media(max-width:370px),(max-height:650px) { .mini-game { gap:6px;padding-top:6px; }.mini-key-row button { height:32px;font-size:13px; }.mini-clue { min-height:54px; }.mini-clue p { font-size:12px; }.mini-metrics strong { font-size:23px; }.mini-actions button { font-size:9px;padding-inline:5px; } }
+@media(orientation:landscape) and (max-height:550px) { .mini-game { flex-shrink:0; }.mini-board-zone { flex:none;height:230px; }.mini-theme.app-screen { overflow-y:auto; }.mini-theme .app-header { padding-block:5px; } }
