@@ -944,7 +944,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-board { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100cqw,100cqh,360px);aspect-ratio:1; }
 .mini-cell,.mini-block { aspect-ratio:1;min-width:0;border-radius:4px; }
 .mini-block { background:color-mix(in srgb,var(--background) 70%,black);box-shadow:inset 0 1px 4px hsl(195 60% 3% / .3); }
-.mini-cell { position:relative;border:1px solid color-mix(in srgb,var(--mini-ink) 30%,var(--mini-cell));background:var(--mini-cell);color:var(--mini-ink);box-shadow:inset 0 -3px 0 hsl(195 50% 6% / .13),inset 0 1px 0 white;cursor:pointer;display:grid;place-items:center;padding:8px 0 0; }
+.mini-cell { position:relative;border:1px solid color-mix(in srgb,var(--mini-ink) 30%,var(--mini-cell));background:var(--mini-cell);color:var(--mini-ink);box-shadow:inset 0 1px 0 white;cursor:pointer;display:grid;place-items:center;padding:8px 0 0; }
 .mini-cell > span { font:700 clamp(18px,5cqw,30px)/1 var(--font-display); }
 .mini-cell > small { position:absolute;left:5px;top:4px;font:600 10px/1 var(--font-sans); }
 .mini-cell { transition:background .15s ease,box-shadow .15s ease,transform .15s ease; }
