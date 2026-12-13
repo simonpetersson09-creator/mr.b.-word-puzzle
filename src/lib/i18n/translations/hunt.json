@@ -1,7 +1,7 @@
 {
   "sv": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste innehålla den orange bokstaven och ha minst 3 bokstäver.",
+    "intro": "Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste ha minst 3 bokstäver.",
     "start": "Starta",
     "giveUp": "Ge upp",
     "confirmTitle": "Vill du ge upp?",
@@ -52,11 +52,12 @@
     "how": "Hur spelar man?",
     "gamesMenu": "Våra spel",
     "current": "Spelas nu",
-    "pathRule": "Du kan också dra diagonalt. Använd varje ruta högst en gång per ord."
+    "pathRule": "Du kan också dra diagonalt. Använd varje ruta högst en gång per ord.",
+    "goldDouble": "Ord som går genom den orange bokstaven ger dubbla poäng."
   },
   "en": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must contain the orange letter and have at least 3 letters.",
+    "intro": "Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must have at least 3 letters.",
     "start": "Start",
     "giveUp": "Give up",
     "confirmTitle": "Give up?",
@@ -107,11 +108,12 @@
     "how": "How to play",
     "gamesMenu": "Our games",
     "current": "Playing now",
-    "pathRule": "Diagonals count too. Use each tile only once per word."
+    "pathRule": "Diagonals count too. Use each tile only once per word.",
+    "goldDouble": "Words that use the orange letter score double points."
   },
   "no": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Finn så mange ord du kan på 2 minutter. Sveip over bokstaver som ligger ved siden av hverandre. Hvert ord må inneholde den oransje bokstaven og ha minst 3 bokstaver.",
+    "intro": "Finn så mange ord du kan på 2 minutter. Dra over bokstaver som ligger ved siden av hverandre. Hvert ord må ha minst 3 bokstaver.",
     "start": "Start",
     "giveUp": "Gi opp",
     "confirmTitle": "Vil du gi opp?",
@@ -162,11 +164,12 @@
     "how": "Slik spiller du",
     "gamesMenu": "Spillene våre",
     "current": "Spiller nå",
-    "pathRule": "Diagonaler teller også. Bruk hver rute bare én gang per ord."
+    "pathRule": "Diagonaler teller også. Bruk hver rute bare én gang per ord.",
+    "goldDouble": "Ord som går gjennom den oransje bokstaven gir dobbelt poeng."
   },
   "da": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Find så mange ord som muligt på 2 minutter. Stryg over bogstaver, der ligger ved siden af hinanden. Hvert ord skal indeholde det orange bogstav og have mindst 3 bogstaver.",
+    "intro": "Find så mange ord, du kan, på 2 minutter. Træk hen over bogstaver, der ligger ved siden af hinanden. Hvert ord skal have mindst 3 bogstaver.",
     "start": "Start",
     "giveUp": "Giv op",
     "confirmTitle": "Vil du give op?",
@@ -217,11 +220,12 @@
     "how": "Sådan spiller du",
     "gamesMenu": "Vores spil",
     "current": "Spiller nu",
-    "pathRule": "Diagonaler tæller også. Brug hvert felt kun én gang pr. ord."
+    "pathRule": "Diagonaler tæller også. Brug hvert felt kun én gang pr. ord.",
+    "goldDouble": "Ord, der går gennem det orange bogstav, giver dobbelt point."
   },
   "fi": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Löydä mahdollisimman monta sanaa 2 minuutissa. Pyyhkäise vierekkäisten kirjainten yli. Jokaisessa sanassa on oltava oranssi kirjain ja vähintään 3 kirjainta.",
+    "intro": "Löydä 2 minuutissa niin monta sanaa kuin pystyt. Vedä vierekkäisten kirjainten yli. Jokaisessa sanassa on oltava vähintään 3 kirjainta.",
     "start": "Aloita",
     "giveUp": "Luovuta",
     "confirmTitle": "Haluatko luovuttaa?",
@@ -272,11 +276,12 @@
     "how": "Peliohjeet",
     "gamesMenu": "Pelimme",
     "current": "Nyt pelissä",
-    "pathRule": "Myös vinottain voi kulkea. Käytä kutakin ruutua vain kerran sanassa."
+    "pathRule": "Myös vinottain voi kulkea. Käytä kutakin ruutua vain kerran sanassa.",
+    "goldDouble": "Oranssin kirjaimen kautta kulkevat sanat antavat tuplapisteet."
   },
   "es": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Encuentra tantas palabras como puedas en 2 minutos. Desliza el dedo por letras contiguas. Cada palabra debe incluir la letra naranja y tener al menos 3 letras.",
+    "intro": "Encuentra tantas palabras como puedas en 2 minutos. Desliza por letras contiguas. Cada palabra debe tener al menos 3 letras.",
     "start": "Empezar",
     "giveUp": "Rendirse",
     "confirmTitle": "¿Quieres rendirte?",
@@ -327,11 +332,12 @@
     "how": "Cómo jugar",
     "gamesMenu": "Nuestros juegos",
     "current": "Jugando ahora",
-    "pathRule": "Las diagonales también cuentan. Usa cada casilla solo una vez por palabra."
+    "pathRule": "Las diagonales también cuentan. Usa cada casilla solo una vez por palabra.",
+    "goldDouble": "Las palabras que usan la letra naranja valen el doble."
   },
   "fr": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Trouvez un maximum de mots en 2 minutes. Glissez sur des lettres voisines. Chaque mot doit contenir la lettre orange et au moins 3 lettres.",
+    "intro": "Trouvez autant de mots que possible en 2 minutes. Glissez sur des lettres voisines. Chaque mot doit avoir au moins 3 lettres.",
     "start": "Jouer",
     "giveUp": "Abandonner",
     "confirmTitle": "Abandonner ?",
@@ -382,11 +388,12 @@
     "how": "Comment jouer",
     "gamesMenu": "Nos jeux",
     "current": "En cours de jeu",
-    "pathRule": "Les diagonales comptent aussi. Utilisez chaque case une seule fois par mot."
+    "pathRule": "Les diagonales comptent aussi. Utilisez chaque case une seule fois par mot.",
+    "goldDouble": "Les mots qui passent par la lettre orange rapportent le double de points."
   },
   "it": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Trova più parole che puoi in 2 minuti. Scorri sulle lettere adiacenti. Ogni parola deve contenere la lettera arancione e avere almeno 3 lettere.",
+    "intro": "Trova più parole che puoi in 2 minuti. Scorri sulle lettere vicine. Ogni parola deve avere almeno 3 lettere.",
     "start": "Inizia",
     "giveUp": "Abbandona",
     "confirmTitle": "Vuoi abbandonare?",
@@ -437,11 +444,12 @@
     "how": "Come si gioca",
     "gamesMenu": "I nostri giochi",
     "current": "In gioco ora",
-    "pathRule": "Valgono anche le diagonali. Usa ogni casella una sola volta per parola."
+    "pathRule": "Valgono anche le diagonali. Usa ogni casella una sola volta per parola.",
+    "goldDouble": "Le parole che usano la lettera arancione valgono il doppio."
   },
   "de": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Finde in 2 Minuten so viele Wörter wie möglich. Wische über benachbarte Buchstaben. Jedes Wort muss den orangefarbenen Buchstaben enthalten und mindestens 3 Buchstaben lang sein.",
+    "intro": "Finde in 2 Minuten so viele Wörter wie möglich. Wische über benachbarte Buchstaben. Jedes Wort muss mindestens 3 Buchstaben haben.",
     "start": "Starten",
     "giveUp": "Aufgeben",
     "confirmTitle": "Aufgeben?",
@@ -492,11 +500,12 @@
     "how": "Spielanleitung",
     "gamesMenu": "Unsere Spiele",
     "current": "Wird gerade gespielt",
-    "pathRule": "Diagonalen zählen auch. Nutze jedes Feld nur einmal pro Wort."
+    "pathRule": "Diagonalen zählen auch. Nutze jedes Feld nur einmal pro Wort.",
+    "goldDouble": "Wörter mit dem orangefarbenen Buchstaben zählen doppelt."
   },
   "nl": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Vind zo veel mogelijk woorden in 2 minuten. Veeg over aangrenzende letters. Elk woord moet de oranje letter bevatten en minstens 3 letters hebben.",
+    "intro": "Vind zoveel mogelijk woorden in 2 minuten. Veeg over aangrenzende letters. Elk woord moet minstens 3 letters hebben.",
     "start": "Starten",
     "giveUp": "Opgeven",
     "confirmTitle": "Wil je opgeven?",
@@ -547,11 +556,12 @@
     "how": "Zo speel je",
     "gamesMenu": "Onze spellen",
     "current": "Nu aan het spelen",
-    "pathRule": "Diagonaal mag ook. Gebruik elk vakje maar één keer per woord."
+    "pathRule": "Diagonaal mag ook. Gebruik elk vakje maar één keer per woord.",
+    "goldDouble": "Woorden met de oranje letter leveren dubbele punten op."
   },
   "ca": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Troba tantes paraules com puguis en 2 minuts. Fes lliscar el dit per lletres adjacents. Cada paraula ha d’incloure la lletra taronja i tenir almenys 3 lletres.",
+    "intro": "Troba tantes paraules com puguis en 2 minuts. Llisca per lletres veïnes. Cada paraula ha de tenir com a mínim 3 lletres.",
     "start": "Comença",
     "giveUp": "Abandona",
     "confirmTitle": "Vols abandonar?",
@@ -602,11 +612,12 @@
     "how": "Com s’hi juga",
     "gamesMenu": "Els nostres jocs",
     "current": "Jugant ara",
-    "pathRule": "Les diagonals també compten. Fes servir cada casella només un cop per paraula."
+    "pathRule": "Les diagonals també compten. Fes servir cada casella només un cop per paraula.",
+    "goldDouble": "Les paraules que fan servir la lletra taronja valen el doble."
   },
   "ro": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Găsește cât mai multe cuvinte în 2 minute. Glisează peste litere alăturate. Fiecare cuvânt trebuie să conțină litera portocalie și să aibă cel puțin 3 litere.",
+    "intro": "Găsește cât mai multe cuvinte în 2 minute. Glisează peste litere vecine. Fiecare cuvânt trebuie să aibă cel puțin 3 litere.",
     "start": "Începe",
     "giveUp": "Renunță",
     "confirmTitle": "Vrei să renunți?",
@@ -657,11 +668,12 @@
     "how": "Cum se joacă",
     "gamesMenu": "Jocurile noastre",
     "current": "În joc acum",
-    "pathRule": "Sunt permise și diagonalele. Folosește fiecare căsuță o singură dată pe cuvânt."
+    "pathRule": "Sunt permise și diagonalele. Folosește fiecare căsuță o singură dată pe cuvânt.",
+    "goldDouble": "Cuvintele care folosesc litera portocalie primesc puncte duble."
   },
   "tr": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 dakikada bulabildiğin kadar çok kelime bul. Parmağını komşu harflerin üzerinde kaydır. Her kelime turuncu harfi içermeli ve en az 3 harften oluşmalı.",
+    "intro": "2 dakikada bulabildiğin kadar çok kelime bul. Yan yana olan harflerin üzerinden kaydır. Her kelime en az 3 harfli olmalı.",
     "start": "Başla",
     "giveUp": "Vazgeç",
     "confirmTitle": "Vazgeçmek istiyor musun?",
@@ -712,11 +724,12 @@
     "how": "Nasıl oynanır",
     "gamesMenu": "Oyunlarımız",
     "current": "Şu an oynanıyor",
-    "pathRule": "Çapraz bağlantılar da geçerli. Her kareyi bir kelimede yalnızca bir kez kullan."
+    "pathRule": "Çapraz bağlantılar da geçerli. Her kareyi bir kelimede yalnızca bir kez kullan.",
+    "goldDouble": "Turuncu harfi kullanan kelimeler çift puan kazandırır."
   },
   "pl": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Znajdź jak najwięcej słów w 2 minuty. Przesuwaj palcem po sąsiadujących literach. Każde słowo musi zawierać pomarańczową literę i mieć co najmniej 3 litery.",
+    "intro": "Znajdź jak najwięcej słów w 2 minuty. Przesuwaj palcem po sąsiednich literach. Każde słowo musi mieć co najmniej 3 litery.",
     "start": "Zacznij",
     "giveUp": "Poddaj się",
     "confirmTitle": "Chcesz się poddać?",
@@ -767,11 +780,12 @@
     "how": "Jak grać",
     "gamesMenu": "Nasze gry",
     "current": "Teraz w grze",
-    "pathRule": "Możesz łączyć też po skosie. Każdego pola użyj tylko raz w jednym słowie."
+    "pathRule": "Możesz łączyć też po skosie. Każdego pola użyj tylko raz w jednym słowie.",
+    "goldDouble": "Słowa przechodzące przez pomarańczową literę dają podwójne punkty."
   },
   "cs": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Najdi co nejvíce slov za 2 minuty. Táhni prstem přes sousední písmena. Každé slovo musí obsahovat oranžové písmeno a mít alespoň 3 písmena.",
+    "intro": "Najdi za 2 minuty co nejvíce slov. Táhni přes sousední písmena. Každé slovo musí mít alespoň 3 písmena.",
     "start": "Začít",
     "giveUp": "Vzdát se",
     "confirmTitle": "Chceš to vzdát?",
@@ -822,11 +836,12 @@
     "how": "Jak hrát",
     "gamesMenu": "Naše hry",
     "current": "Právě se hraje",
-    "pathRule": "Spojovat můžeš i šikmo. Každé políčko použij ve slově jen jednou."
+    "pathRule": "Spojovat můžeš i šikmo. Každé políčko použij ve slově jen jednou.",
+    "goldDouble": "Slova, která vedou přes oranžové písmeno, mají dvojnásobek bodů."
   },
   "sk": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Nájdi čo najviac slov za 2 minúty. Ťahaj prstom cez susedné písmená. Každé slovo musí obsahovať oranžové písmeno a mať aspoň 3 písmená.",
+    "intro": "Nájdi za 2 minúty čo najviac slov. Ťahaj cez susedné písmená. Každé slovo musí mať aspoň 3 písmená.",
     "start": "Začať",
     "giveUp": "Vzdať sa",
     "confirmTitle": "Chceš to vzdať?",
@@ -877,11 +892,12 @@
     "how": "Ako hrať",
     "gamesMenu": "Naše hry",
     "current": "Práve sa hrá",
-    "pathRule": "Spájať môžeš aj šikmo. Každé políčko použi v slove len raz."
+    "pathRule": "Spájať môžeš aj šikmo. Každé políčko použi v slove len raz.",
+    "goldDouble": "Slová, ktoré vedú cez oranžové písmeno, majú dvojnásobok bodov."
   },
   "sl": {
     "title": "Mr.B. Ordjakt",
-    "intro": "V 2 minutah poišči čim več besed. S prstom povleci čez sosednje črke. Vsaka beseda mora vsebovati oranžno črko in imeti vsaj 3 črke.",
+    "intro": "V 2 minutah najdi čim več besed. Povleci čez sosednje črke. Vsaka beseda mora imeti vsaj 3 črke.",
     "start": "Začni",
     "giveUp": "Odnehaj",
     "confirmTitle": "Želiš odnehati?",
@@ -932,11 +948,12 @@
     "how": "Kako igrati",
     "gamesMenu": "Naše igre",
     "current": "Trenutno v igri",
-    "pathRule": "Povezuješ lahko tudi diagonalno. Vsako polje uporabi le enkrat na besedo."
+    "pathRule": "Povezuješ lahko tudi diagonalno. Vsako polje uporabi le enkrat na besedo.",
+    "goldDouble": "Besede, ki gredo skozi oranžno črko, prinesejo dvojne točke."
   },
   "hr": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Pronađi što više riječi u 2 minute. Povlači prstom preko susjednih slova. Svaka riječ mora sadržavati narančasto slovo i imati najmanje 3 slova.",
+    "intro": "Pronađi što više riječi u 2 minute. Povuci preko susjednih slova. Svaka riječ mora imati najmanje 3 slova.",
     "start": "Započni",
     "giveUp": "Odustani",
     "confirmTitle": "Želiš odustati?",
@@ -987,11 +1004,12 @@
     "how": "Kako igrati",
     "gamesMenu": "Naše igre",
     "current": "Trenutačno u igri",
-    "pathRule": "Možeš povezivati i dijagonalno. Svako polje upotrijebi samo jednom po riječi."
+    "pathRule": "Možeš povezivati i dijagonalno. Svako polje upotrijebi samo jednom po riječi.",
+    "goldDouble": "Riječi koje prolaze kroz narančasto slovo donose dvostruke bodove."
   },
   "hu": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Találj minél több szót 2 perc alatt! Húzd végig az ujjad a szomszédos betűkön. Minden szónak tartalmaznia kell a narancssárga betűt, és legalább 3 betűből kell állnia.",
+    "intro": "Találj minél több szót 2 perc alatt. Húzd az ujjad a szomszédos betűkön. Minden szó legalább 3 betűs legyen.",
     "start": "Kezdés",
     "giveUp": "Feladás",
     "confirmTitle": "Feladod?",
@@ -1042,11 +1060,12 @@
     "how": "Játékszabályok",
     "gamesMenu": "Játékaink",
     "current": "Most játékban",
-    "pathRule": "Átlósan is haladhatsz. Egy szón belül minden mezőt csak egyszer használj."
+    "pathRule": "Átlósan is haladhatsz. Egy szón belül minden mezőt csak egyszer használj.",
+    "goldDouble": "A narancssárga betűt tartalmazó szavak dupla pontot érnek."
   },
   "pt": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Encontra o máximo de palavras em 2 minutos. Desliza o dedo sobre letras adjacentes. Cada palavra tem de incluir a letra laranja e ter pelo menos 3 letras.",
+    "intro": "Encontra o máximo de palavras que conseguires em 2 minutos. Desliza por letras vizinhas. Cada palavra tem de ter pelo menos 3 letras.",
     "start": "Começar",
     "giveUp": "Desistir",
     "confirmTitle": "Queres desistir?",
@@ -1097,11 +1116,12 @@
     "how": "Como jogar",
     "gamesMenu": "Os nossos jogos",
     "current": "A jogar agora",
-    "pathRule": "As diagonais também contam. Usa cada casa apenas uma vez por palavra."
+    "pathRule": "As diagonais também contam. Usa cada casa apenas uma vez por palavra.",
+    "goldDouble": "As palavras que usam a letra laranja valem o dobro."
   },
   "pt-BR": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Encontre o máximo de palavras em 2 minutos. Deslize o dedo sobre letras vizinhas. Cada palavra deve incluir a letra laranja e ter pelo menos 3 letras.",
+    "intro": "Encontre o máximo de palavras que puder em 2 minutos. Deslize por letras vizinhas. Cada palavra precisa ter pelo menos 3 letras.",
     "start": "Começar",
     "giveUp": "Desistir",
     "confirmTitle": "Quer desistir?",
@@ -1152,11 +1172,12 @@
     "how": "Como jogar",
     "gamesMenu": "Nossos jogos",
     "current": "Jogando agora",
-    "pathRule": "As diagonais também contam. Use cada casa apenas uma vez por palavra."
+    "pathRule": "As diagonais também contam. Use cada casa apenas uma vez por palavra.",
+    "goldDouble": "Palavras que usam a letra laranja valem o dobro."
   },
   "id": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Temukan kata sebanyak mungkin dalam 2 menit. Usap huruf-huruf yang bersebelahan. Setiap kata harus memuat huruf oranye dan terdiri dari minimal 3 huruf.",
+    "intro": "Temukan sebanyak mungkin kata dalam 2 menit. Geser melewati huruf yang bersebelahan. Setiap kata harus terdiri dari minimal 3 huruf.",
     "start": "Mulai",
     "giveUp": "Menyerah",
     "confirmTitle": "Menyerah?",
@@ -1207,11 +1228,12 @@
     "how": "Cara bermain",
     "gamesMenu": "Game kami",
     "current": "Sedang dimainkan",
-    "pathRule": "Diagonal juga boleh. Gunakan setiap petak hanya sekali per kata."
+    "pathRule": "Diagonal juga boleh. Gunakan setiap petak hanya sekali per kata.",
+    "goldDouble": "Kata yang memakai huruf oranye mendapat poin ganda."
   },
   "ms": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Cari sebanyak mungkin perkataan dalam 2 minit. Leret huruf yang bersebelahan. Setiap perkataan mesti mengandungi huruf jingga dan sekurang-kurangnya 3 huruf.",
+    "intro": "Cari seberapa banyak perkataan yang boleh dalam 2 minit. Leret merentasi huruf yang bersebelahan. Setiap perkataan mesti mempunyai sekurang-kurangnya 3 huruf.",
     "start": "Mula",
     "giveUp": "Mengalah",
     "confirmTitle": "Mahu mengalah?",
@@ -1262,11 +1284,12 @@
     "how": "Cara bermain",
     "gamesMenu": "Permainan kami",
     "current": "Sedang dimainkan",
-    "pathRule": "Laluan pepenjuru juga dibenarkan. Gunakan setiap petak sekali sahaja bagi setiap perkataan."
+    "pathRule": "Laluan pepenjuru juga dibenarkan. Gunakan setiap petak sekali sahaja bagi setiap perkataan.",
+    "goldDouble": "Perkataan yang menggunakan huruf oren mendapat mata berganda."
   },
   "vi": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Tìm càng nhiều từ càng tốt trong 2 phút. Vuốt qua các chữ cái liền kề. Mỗi từ phải chứa chữ cái màu cam và có ít nhất 3 chữ cái.",
+    "intro": "Tìm càng nhiều từ càng tốt trong 2 phút. Vuốt qua các chữ cái liền kề. Mỗi từ phải có ít nhất 3 chữ cái.",
     "start": "Bắt đầu",
     "giveUp": "Bỏ cuộc",
     "confirmTitle": "Bỏ cuộc?",
@@ -1317,11 +1340,12 @@
     "how": "Cách chơi",
     "gamesMenu": "Trò chơi của chúng tôi",
     "current": "Đang chơi",
-    "pathRule": "Có thể nối chéo. Mỗi ô chỉ được dùng một lần trong mỗi từ."
+    "pathRule": "Có thể nối chéo. Mỗi ô chỉ được dùng một lần trong mỗi từ.",
+    "goldDouble": "Từ đi qua chữ cái màu cam được nhân đôi điểm."
   },
   "el": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Βρες όσες περισσότερες λέξεις μπορείς σε 2 λεπτά. Σύρε το δάχτυλο πάνω από γειτονικά γράμματα. Κάθε λέξη πρέπει να περιέχει το πορτοκαλί γράμμα και τουλάχιστον 3 γράμματα.",
+    "intro": "Βρες όσες περισσότερες λέξεις μπορείς σε 2 λεπτά. Σύρε πάνω από γειτονικά γράμματα. Κάθε λέξη πρέπει να έχει τουλάχιστον 3 γράμματα.",
     "start": "Έναρξη",
     "giveUp": "Εγκατάλειψη",
     "confirmTitle": "Θέλεις να τα παρατήσεις;",
@@ -1372,11 +1396,12 @@
     "how": "Πώς παίζεται",
     "gamesMenu": "Τα παιχνίδια μας",
     "current": "Παίζεις τώρα",
-    "pathRule": "Μετράνε και οι διαγώνιες κινήσεις. Χρησιμοποίησε κάθε πλακίδιο μόνο μία φορά ανά λέξη."
+    "pathRule": "Μετράνε και οι διαγώνιες κινήσεις. Χρησιμοποίησε κάθε πλακίδιο μόνο μία φορά ανά λέξη.",
+    "goldDouble": "Οι λέξεις που περνούν από το πορτοκαλί γράμμα παίρνουν διπλούς πόντους."
   },
   "ru": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Найдите как можно больше слов за 2 минуты. Проводите по соседним буквам. Каждое слово должно содержать оранжевую букву и состоять минимум из 3 букв.",
+    "intro": "Найди как можно больше слов за 2 минуты. Проводи пальцем по соседним буквам. В каждом слове должно быть не меньше 3 букв.",
     "start": "Начать",
     "giveUp": "Сдаться",
     "confirmTitle": "Сдаться?",
@@ -1427,11 +1452,12 @@
     "how": "Как играть",
     "gamesMenu": "Наши игры",
     "current": "Сейчас играете",
-    "pathRule": "Можно двигаться и по диагонали. Каждую плитку можно использовать лишь один раз в каждом слове."
+    "pathRule": "Можно двигаться и по диагонали. Каждую плитку можно использовать лишь один раз в каждом слове.",
+    "goldDouble": "Слова с оранжевой буквой приносят двойные очки."
   },
   "uk": {
     "title": "Mr.B. Ordjakt",
-    "intro": "Знайдіть якомога більше слів за 2 хвилини. Проводьте по сусідніх літерах. Кожне слово має містити помаранчеву літеру та складатися щонайменше з 3 літер.",
+    "intro": "Знайди якомога більше слів за 2 хвилини. Проводь пальцем по сусідніх літерах. У кожному слові має бути щонайменше 3 літери.",
     "start": "Почати",
     "giveUp": "Здатися",
     "confirmTitle": "Здатися?",
@@ -1482,11 +1508,12 @@
     "how": "Як грати",
     "gamesMenu": "Наші ігри",
     "current": "Зараз граєте",
-    "pathRule": "Можна рухатися й по діагоналі. Кожну плитку можна використати лише один раз у кожному слові."
+    "pathRule": "Можна рухатися й по діагоналі. Кожну плитку можна використати лише один раз у кожному слові.",
+    "goldDouble": "Слова з помаранчевою літерою дають подвійні бали."
   },
   "ja": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2分間でできるだけ多くの単語を見つけましょう。隣り合う文字をなぞってつなげます。各単語にはオレンジ色の文字を含め、3文字以上にしてください。",
+    "intro": "2分間でできるだけ多くの言葉を見つけよう。隣り合う文字をなぞってください。各言葉は3文字以上が必要です。",
     "start": "開始",
     "giveUp": "あきらめる",
     "confirmTitle": "あきらめますか？",
@@ -1537,11 +1564,12 @@
     "how": "遊び方",
     "gamesMenu": "ゲーム一覧",
     "current": "プレイ中",
-    "pathRule": "斜めにもつなげられます。1つの単語で同じマスを使えるのは1回だけです。"
+    "pathRule": "斜めにもつなげられます。1つの単語で同じマスを使えるのは1回だけです。",
+    "goldDouble": "オレンジの文字を通る言葉は得点が2倍になります。"
   },
   "ko": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2분 동안 최대한 많은 단어를 찾아보세요. 이웃한 글자들을 손가락으로 이어 주세요. 모든 단어는 주황색 글자를 포함하고 3글자 이상이어야 합니다.",
+    "intro": "2분 안에 최대한 많은 단어를 찾으세요. 이웃한 글자를 따라 밀어 주세요. 단어는 3글자 이상이어야 합니다.",
     "start": "시작",
     "giveUp": "포기",
     "confirmTitle": "포기할까요?",
@@ -1592,11 +1620,12 @@
     "how": "게임 방법",
     "gamesMenu": "다른 게임",
     "current": "플레이 중",
-    "pathRule": "대각선으로도 연결할 수 있습니다. 한 단어에서 각 칸은 한 번만 사용할 수 있습니다."
+    "pathRule": "대각선으로도 연결할 수 있습니다. 한 단어에서 각 칸은 한 번만 사용할 수 있습니다.",
+    "goldDouble": "주황색 글자를 지나는 단어는 점수가 두 배입니다."
   },
   "th": {
     "title": "Mr.B. Ordjakt",
-    "intro": "หาคำให้ได้มากที่สุดใน 2 นาที ลากผ่านตัวอักษรที่อยู่ติดกัน แต่ละคำต้องมีตัวอักษรสีส้มและมีอย่างน้อย 3 ตัวอักษร",
+    "intro": "หาคำให้ได้มากที่สุดภายใน 2 นาที ลากผ่านตัวอักษรที่อยู่ติดกัน แต่ละคำต้องมีอย่างน้อย 3 ตัวอักษร",
     "start": "เริ่ม",
     "giveUp": "ยอมแพ้",
     "confirmTitle": "ยอมแพ้ไหม?",
@@ -1647,11 +1676,12 @@
     "how": "วิธีเล่น",
     "gamesMenu": "เกมของเรา",
     "current": "กำลังเล่น",
-    "pathRule": "เชื่อมแนวทแยงได้ด้วย แต่ละช่องใช้ได้เพียงครั้งเดียวต่อคำ"
+    "pathRule": "เชื่อมแนวทแยงได้ด้วย แต่ละช่องใช้ได้เพียงครั้งเดียวต่อคำ",
+    "goldDouble": "คำที่ผ่านตัวอักษรสีส้มได้คะแนนสองเท่า"
   },
   "hi": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 मिनट में ज़्यादा से ज़्यादा शब्द खोजें। पास-पास के अक्षरों पर उंगली फेरें। हर शब्द में नारंगी अक्षर होना चाहिए और कम से कम 3 अक्षर होने चाहिए।",
+    "intro": "2 मिनट में जितने हो सकें उतने शब्द खोजें। पास-पास के अक्षरों पर उंगली फिराएँ। हर शब्द में कम से कम 3 अक्षर होने चाहिए।",
     "start": "शुरू करें",
     "giveUp": "हार मानें",
     "confirmTitle": "हार मान लें?",
@@ -1702,11 +1732,12 @@
     "how": "कैसे खेलें",
     "gamesMenu": "हमारे खेल",
     "current": "अभी खेल रहे हैं",
-    "pathRule": "तिरछे भी जोड़ सकते हैं। हर शब्द में हर खाने का सिर्फ़ एक बार इस्तेमाल करें।"
+    "pathRule": "तिरछे भी जोड़ सकते हैं। हर शब्द में हर खाने का सिर्फ़ एक बार इस्तेमाल करें।",
+    "goldDouble": "नारंगी अक्षर से गुज़रने वाले शब्दों पर दोगुने अंक मिलते हैं।"
   },
   "bn": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 মিনিটে যত বেশি সম্ভব শব্দ খুঁজুন। পাশাপাশি থাকা অক্ষরগুলোর ওপর আঙুল টানুন। প্রতিটি শব্দে কমলা অক্ষরটি থাকতে হবে এবং অন্তত 3টি অক্ষর থাকতে হবে।",
+    "intro": "২ মিনিটে যত বেশি সম্ভব শব্দ খুঁজুন। পাশাপাশি অক্ষরের ওপর দিয়ে টানুন। প্রতিটি শব্দে অন্তত ৩টি অক্ষর থাকতে হবে।",
     "start": "শুরু করুন",
     "giveUp": "হাল ছাড়ুন",
     "confirmTitle": "হাল ছাড়বেন?",
@@ -1757,11 +1788,12 @@
     "how": "খেলার নিয়ম",
     "gamesMenu": "আমাদের খেলা",
     "current": "এখন খেলছেন",
-    "pathRule": "তির্যকভাবেও জোড়া যায়। প্রতি শব্দে প্রতিটি ঘর মাত্র একবার ব্যবহার করুন।"
+    "pathRule": "তির্যকভাবেও জোড়া যায়। প্রতি শব্দে প্রতিটি ঘর মাত্র একবার ব্যবহার করুন।",
+    "goldDouble": "কমলা অক্ষর দিয়ে যাওয়া শব্দে দ্বিগুণ পয়েন্ট মেলে।"
   },
   "gu": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 મિનિટમાં શક્ય તેટલા વધુ શબ્દો શોધો. બાજુબાજુના અક્ષરો પર આંગળી ફેરવો. દરેક શબ્દમાં નારંગી અક્ષર હોવો જોઈએ અને ઓછામાં ઓછા 3 અક્ષરો હોવા જોઈએ.",
+    "intro": "2 મિનિટમાં શક્ય તેટલા શબ્દો શોધો. બાજુબાજુના અક્ષરો પર આંગળી ફેરવો. દરેક શબ્દમાં ઓછામાં ઓછા 3 અક્ષર હોવા જોઈએ.",
     "start": "શરૂ કરો",
     "giveUp": "હાર માનો",
     "confirmTitle": "હાર માનવી છે?",
@@ -1812,11 +1844,12 @@
     "how": "કેવી રીતે રમવું",
     "gamesMenu": "અમારી રમતો",
     "current": "હાલ રમી રહ્યા છો",
-    "pathRule": "ત્રાંસા પણ જોડી શકાય છે. દરેક શબ્દમાં દરેક ખાનાનો માત્ર એક જ વાર ઉપયોગ કરો."
+    "pathRule": "ત્રાંસા પણ જોડી શકાય છે. દરેક શબ્દમાં દરેક ખાનાનો માત્ર એક જ વાર ઉપયોગ કરો.",
+    "goldDouble": "નારંગી અક્ષરમાંથી પસાર થતા શબ્દોને બમણા પોઈન્ટ મળે છે."
   },
   "kn": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 ನಿಮಿಷಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು ಪದಗಳನ್ನು ಹುಡುಕಿ. ಅಕ್ಕಪಕ್ಕದ ಅಕ್ಷರಗಳ ಮೇಲೆ ಬೆರಳಾಡಿಸಿ. ಪ್ರತಿ ಪದದಲ್ಲಿ ಕಿತ್ತಳೆ ಬಣ್ಣದ ಅಕ್ಷರ ಇರಬೇಕು ಮತ್ತು ಕನಿಷ್ಠ 3 ಅಕ್ಷರಗಳಿರಬೇಕು.",
+    "intro": "2 ನಿಮಿಷಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು ಪದಗಳನ್ನು ಹುಡುಕಿ. ಪಕ್ಕದ ಅಕ್ಷರಗಳ ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ. ಪ್ರತಿಯೊಂದು ಪದದಲ್ಲಿ ಕನಿಷ್ಠ 3 ಅಕ್ಷರಗಳಿರಬೇಕು.",
     "start": "ಪ್ರಾರಂಭಿಸಿ",
     "giveUp": "ಕೈಬಿಡಿ",
     "confirmTitle": "ಕೈಬಿಡುವಿರಾ?",
@@ -1867,11 +1900,12 @@
     "how": "ಆಡುವ ವಿಧಾನ",
     "gamesMenu": "ನಮ್ಮ ಆಟಗಳು",
     "current": "ಈಗ ಆಡುತ್ತಿರುವುದು",
-    "pathRule": "ಕರ್ಣೀಯವಾಗಿಯೂ ಜೋಡಿಸಬಹುದು. ಪ್ರತಿ ಪದದಲ್ಲಿ ಪ್ರತಿ ಚೌಕವನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಬಳಸಿ."
+    "pathRule": "ಕರ್ಣೀಯವಾಗಿಯೂ ಜೋಡಿಸಬಹುದು. ಪ್ರತಿ ಪದದಲ್ಲಿ ಪ್ರತಿ ಚೌಕವನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಬಳಸಿ.",
+    "goldDouble": "ಕಿತ್ತಳೆ ಅಕ್ಷರದ ಮೂಲಕ ಹೋಗುವ ಪದಗಳಿಗೆ ದ್ವಿಗುಣ ಅಂಕಗಳು."
   },
   "ml": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 മിനിറ്റിൽ കഴിയുന്നത്ര വാക്കുകൾ കണ്ടെത്തൂ. അടുത്തടുത്തുള്ള അക്ഷരങ്ങളിലൂടെ വിരൽ നീക്കൂ. ഓരോ വാക്കിലും ഓറഞ്ച് അക്ഷരവും കുറഞ്ഞത് 3 അക്ഷരങ്ങളും ഉണ്ടായിരിക്കണം.",
+    "intro": "2 മിനിറ്റിൽ കഴിയുന്നത്ര വാക്കുകൾ കണ്ടെത്തൂ. അടുത്തടുത്തുള്ള അക്ഷരങ്ങളിലൂടെ സ്വൈപ്പ് ചെയ്യൂ. ഓരോ വാക്കിനും കുറഞ്ഞത് 3 അക്ഷരങ്ങൾ വേണം.",
     "start": "തുടങ്ങുക",
     "giveUp": "പിന്മാറുക",
     "confirmTitle": "പിന്മാറണോ?",
@@ -1922,11 +1956,12 @@
     "how": "കളിക്കുന്ന വിധം",
     "gamesMenu": "ഞങ്ങളുടെ കളികൾ",
     "current": "ഇപ്പോൾ കളിക്കുന്നത്",
-    "pathRule": "കോണോടുകോണായും ബന്ധിപ്പിക്കാം. ഓരോ വാക്കിലും ഓരോ കളവും ഒരിക്കൽ മാത്രം ഉപയോഗിക്കുക."
+    "pathRule": "കോണോടുകോണായും ബന്ധിപ്പിക്കാം. ഓരോ വാക്കിലും ഓരോ കളവും ഒരിക്കൽ മാത്രം ഉപയോഗിക്കുക.",
+    "goldDouble": "ഓറഞ്ച് അക്ഷരത്തിലൂടെ പോകുന്ന വാക്കുകൾക്ക് ഇരട്ടി പോയിന്റ്."
   },
   "mr": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 मिनिटांत जास्तीत जास्त शब्द शोधा. शेजारील अक्षरांवरून बोट फिरवा. प्रत्येक शब्दात नारिंगी अक्षर आणि किमान 3 अक्षरे असणे आवश्यक आहे.",
+    "intro": "2 मिनिटांत शक्य तितके शब्द शोधा. शेजारच्या अक्षरांवरून बोट फिरवा. प्रत्येक शब्दात किमान 3 अक्षरे असावीत.",
     "start": "सुरू करा",
     "giveUp": "हार माना",
     "confirmTitle": "हार मानायची?",
@@ -1977,11 +2012,12 @@
     "how": "कसे खेळावे",
     "gamesMenu": "आमचे खेळ",
     "current": "सध्या खेळत आहात",
-    "pathRule": "तिरपेही जोडता येते. प्रत्येक शब्दात प्रत्येक चौकट फक्त एकदाच वापरा."
+    "pathRule": "तिरपेही जोडता येते. प्रत्येक शब्दात प्रत्येक चौकट फक्त एकदाच वापरा.",
+    "goldDouble": "नारिंगी अक्षरातून जाणाऱ्या शब्दांना दुप्पट गुण मिळतात."
   },
   "or": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 ମିନିଟ୍‌ରେ ଯେତେ ସମ୍ଭବ ଶବ୍ଦ ଖୋଜନ୍ତୁ। ପାଖାପାଖି ଥିବା ଅକ୍ଷରଗୁଡ଼ିକ ଉପରେ ଆଙ୍ଗୁଠି ଟାଣନ୍ତୁ। ପ୍ରତି ଶବ୍ଦରେ କମଳା ରଙ୍ଗର ଅକ୍ଷର ଏବଂ ଅତି କମରେ 3ଟି ଅକ୍ଷର ରହିବା ଦରକାର।",
+    "intro": "2 ମିନିଟରେ ଯେତେ ସମ୍ଭବ ଶବ୍ଦ ଖୋଜନ୍ତୁ। ପାଖାପାଖି ଅକ୍ଷର ଉପରେ ସ୍ୱାଇପ୍ କରନ୍ତୁ। ପ୍ରତ୍ୟେକ ଶବ୍ଦରେ ଅତି କମରେ 3ଟି ଅକ୍ଷର ରହିବା ଆବଶ୍ୟକ।",
     "start": "ଆରମ୍ଭ କରନ୍ତୁ",
     "giveUp": "ହାର ମାନନ୍ତୁ",
     "confirmTitle": "ହାର ମାନିବେ?",
@@ -2032,11 +2068,12 @@
     "how": "କିପରି ଖେଳିବେ",
     "gamesMenu": "ଆମ ଖେଳ",
     "current": "ଏବେ ଖେଳୁଛନ୍ତି",
-    "pathRule": "ତିର୍ଯ୍ୟକ ଭାବରେ ମଧ୍ୟ ଯୋଡ଼ିପାରିବେ। ପ୍ରତି ଶବ୍ଦରେ ପ୍ରତ୍ୟେକ ଘରକୁ କେବଳ ଥରେ ବ୍ୟବହାର କରନ୍ତୁ।"
+    "pathRule": "ତିର୍ଯ୍ୟକ ଭାବରେ ମଧ୍ୟ ଯୋଡ଼ିପାରିବେ। ପ୍ରତି ଶବ୍ଦରେ ପ୍ରତ୍ୟେକ ଘରକୁ କେବଳ ଥରେ ବ୍ୟବହାର କରନ୍ତୁ।",
+    "goldDouble": "କମଳା ଅକ୍ଷର ଦେଇ ଯାଉଥିବା ଶବ୍ଦକୁ ଦୁଇଗୁଣ ପଏଣ୍ଟ ମିଳେ।"
   },
   "pa": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 ਮਿੰਟਾਂ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਸ਼ਬਦ ਲੱਭੋ। ਨਾਲ-ਨਾਲ ਦੇ ਅੱਖਰਾਂ ਉੱਤੇ ਉਂਗਲ ਫੇਰੋ। ਹਰ ਸ਼ਬਦ ਵਿੱਚ ਸੰਤਰੀ ਅੱਖਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਘੱਟੋ-ਘੱਟ 3 ਅੱਖਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
+    "intro": "2 ਮਿੰਟਾਂ ਵਿੱਚ ਜਿੰਨੇ ਹੋ ਸਕਣ ਸ਼ਬਦ ਲੱਭੋ। ਨਾਲ-ਨਾਲ ਦੇ ਅੱਖਰਾਂ ਉੱਤੇ ਉਂਗਲ ਫੇਰੋ। ਹਰ ਸ਼ਬਦ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ 3 ਅੱਖਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
     "start": "ਸ਼ੁਰੂ ਕਰੋ",
     "giveUp": "ਹਾਰ ਮੰਨੋ",
     "confirmTitle": "ਹਾਰ ਮੰਨਣੀ ਹੈ?",
@@ -2087,11 +2124,12 @@
     "how": "ਕਿਵੇਂ ਖੇਡਣਾ ਹੈ",
     "gamesMenu": "ਸਾਡੀਆਂ ਖੇਡਾਂ",
     "current": "ਹੁਣ ਖੇਡ ਰਹੇ ਹੋ",
-    "pathRule": "ਤਿਰਛੇ ਵੀ ਜੋੜ ਸਕਦੇ ਹੋ। ਹਰ ਸ਼ਬਦ ਵਿੱਚ ਹਰ ਖਾਨੇ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਵਰਤੋ।"
+    "pathRule": "ਤਿਰਛੇ ਵੀ ਜੋੜ ਸਕਦੇ ਹੋ। ਹਰ ਸ਼ਬਦ ਵਿੱਚ ਹਰ ਖਾਨੇ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਵਰਤੋ।",
+    "goldDouble": "ਸੰਤਰੀ ਅੱਖਰ ਵਿੱਚੋਂ ਲੰਘਣ ਵਾਲੇ ਸ਼ਬਦਾਂ ਨੂੰ ਦੁੱਗਣੇ ਅੰਕ ਮਿਲਦੇ ਹਨ।"
   },
   "ta": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 நிமிடங்களில் முடிந்தவரை பல சொற்களைக் கண்டறியுங்கள். அடுத்தடுத்த எழுத்துகளின் மீது விரலை நகர்த்துங்கள். ஒவ்வொரு சொல்லிலும் ஆரஞ்சு நிற எழுத்தும் குறைந்தது 3 எழுத்துகளும் இருக்க வேண்டும்.",
+    "intro": "2 நிமிடங்களில் முடிந்தவரை பல சொற்களைக் கண்டுபிடியுங்கள். அருகிலுள்ள எழுத்துகளின் மேல் இழுக்கவும். ஒவ்வொரு சொல்லிலும் குறைந்தது 3 எழுத்துகள் இருக்க வேண்டும்.",
     "start": "தொடங்கு",
     "giveUp": "கைவிடு",
     "confirmTitle": "கைவிட வேண்டுமா?",
@@ -2142,11 +2180,12 @@
     "how": "விளையாடுவது எப்படி",
     "gamesMenu": "எங்கள் விளையாட்டுகள்",
     "current": "இப்போது விளையாடுவது",
-    "pathRule": "குறுக்காகவும் இணைக்கலாம். ஒவ்வொரு சொல்லிலும் ஒவ்வொரு கட்டத்தையும் ஒருமுறை மட்டுமே பயன்படுத்தவும்."
+    "pathRule": "குறுக்காகவும் இணைக்கலாம். ஒவ்வொரு சொல்லிலும் ஒவ்வொரு கட்டத்தையும் ஒருமுறை மட்டுமே பயன்படுத்தவும்.",
+    "goldDouble": "ஆரஞ்சு எழுத்து வழியாகச் செல்லும் சொற்களுக்கு இரட்டிப்பு புள்ளிகள்."
   },
   "te": {
     "title": "Mr.B. Ordjakt",
-    "intro": "2 నిమిషాల్లో వీలైనన్ని ఎక్కువ పదాలను కనుగొనండి. పక్కపక్కన ఉన్న అక్షరాల మీదుగా వేలు జరపండి. ప్రతి పదంలో నారింజ రంగు అక్షరం ఉండాలి, కనీసం 3 అక్షరాలు ఉండాలి.",
+    "intro": "2 నిమిషాల్లో వీలైనన్ని పదాలను కనుగొనండి. పక్కపక్కనే ఉన్న అక్షరాలపై స్వైప్ చేయండి. ప్రతి పదంలో కనీసం 3 అక్షరాలు ఉండాలి.",
     "start": "ప్రారంభించండి",
     "giveUp": "వదిలేయండి",
     "confirmTitle": "వదిలేయాలా?",
@@ -2197,6 +2236,7 @@
     "how": "ఆడే విధానం",
     "gamesMenu": "మా ఆటలు",
     "current": "ప్రస్తుతం ఆడుతున్నది",
-    "pathRule": "వికర్ణంగా కూడా కలపవచ్చు. ప్రతి పదంలో ప్రతి గడిని ఒక్కసారి మాత్రమే వాడండి."
+    "pathRule": "వికర్ణంగా కూడా కలపవచ్చు. ప్రతి పదంలో ప్రతి గడిని ఒక్కసారి మాత్రమే వాడండి.",
+    "goldDouble": "నారింజ అక్షరం గుండా వెళ్లే పదాలకు రెట్టింపు పాయింట్లు."
   }
 }

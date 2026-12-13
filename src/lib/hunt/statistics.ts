@@ -2,10 +2,10 @@ import { countsInStats, dailyBoard, huntScore, loadHuntScheduleWords, type HuntS
 
 /** Use the saved bonus when available; legacy rounds resolve it from their original language/day. */
 export async function savedHuntScore(game: HuntSave): Promise<number> {
-  if (game.bonus !== undefined) return huntScore(game.found, game.bonus);
+  if (game.bonus !== undefined) return huntScore(game.found, game.bonus, game.golden);
   const words = await loadHuntScheduleWords(game.language);
   if (!words) throw new Error('Cannot resolve saved hunt language');
-  return huntScore(game.found, dailyBoard(game.date, game.language, words).bonus);
+  return huntScore(game.found, dailyBoard(game.date, game.language, words).bonus, game.golden);
 }
 
 export function huntStatistics(games: HuntSave[], scores: Record<string, number>) {

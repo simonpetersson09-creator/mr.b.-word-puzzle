@@ -10,7 +10,7 @@ export const neighbours = (i: number) => {
   return out;
 };
 const prefixCache = new WeakMap<Set<string>, Set<string>>();
-export function solve(board: string[], gold: number, words: Set<string>): string[] {
+export function solve(board: string[], gold: number, words: Set<string>, requireGold = true): string[] {
   let prefixes = prefixCache.get(words);
   if (!prefixes) {
     prefixes = new Set<string>();
@@ -26,7 +26,7 @@ export function solve(board: string[], gold: number, words: Set<string>): string
     const next = text + board[i];
     if (!knownPrefixes.has(next) && !words.has(next)) return;
     const extended = [...path, i];
-    if (extended.length >= 3 && words.has(next) && extended.includes(gold)) found.add(next);
+    if (extended.length >= 3 && words.has(next) && (!requireGold || extended.includes(gold))) found.add(next);
     for (const n of neighbours(i)) if (!extended.includes(n)) walk(n, extended, next);
   };
   for (let i = 0; i < board.length; i++) walk(i, [], '');

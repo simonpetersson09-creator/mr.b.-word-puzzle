@@ -60,7 +60,7 @@ describe('Ordjakt word cleaning', () => {
     const cleaned = playableDailyBoard(date, 'sv', words);
     expect(cleaned.board).toEqual(original.board);
     expect(cleaned.gold).toBe(original.gold);
-    expect(cleaned.solutions).toEqual(original.solutions.filter(word => allowedHuntWord(word, 'sv')));
+    expect(cleaned.solutions).toEqual(solve(original.board, original.gold, words, false).filter(word => allowedHuntWord(word, 'sv')));
     if (cleaned.bonus) expect(allowedHuntWord(cleaned.bonus, 'sv')).toBe(true);
   });
   it('does not remove words or points from previously saved results', () => {

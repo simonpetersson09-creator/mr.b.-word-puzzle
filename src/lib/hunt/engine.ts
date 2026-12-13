@@ -7,7 +7,7 @@ import { loadHuntLanguagePolicy } from './word-policy';
 export { huntLanguages, huntSupported } from './languages';
 export { neighbours, solve } from './solver';
 
-/** Ordjakt: one daily 4×4 board per language; words use adjacent tiles and must contain the gold tile. */
+/** Ordjakt: one daily 4×4 board per language; words use adjacent tiles, and words through the gold tile score double. Boards are still generated from gold-tile words so schedules never reroll. */
 export const HUNT_SECONDS = 120;
 export const HUNT_SIZE = 4;
 export const MIN_LEN = 3;
@@ -62,15 +62,19 @@ export function dailyBoard(date: string, l: Language, words: Set<string>) {
 
 export const wordPoints = (w: string) => { const n = huntLetters(w).length; return n <= 3 ? 1 : n === 4 ? 2 : n === 5 ? 4 : n === 6 ? 6 : n === 7 ? 10 : 15; };
 export const pathWord = (board: string[], path: number[]) => path.map(i => board[i]).join('');
-export function validPath(path: number[], gold: number) { return path.length >= MIN_LEN && path.includes(gold) && new Set(path).size === path.length && path.every((p, i) => i === 0 || adjacent(path[i - 1]!, p)); }
+export const GOLD_MULTIPLIER = 2;
+export function validPath(path: number[]) { return path.length >= MIN_LEN && new Set(path).size === path.length && path.every((p, i) => i === 0 || adjacent(path[i - 1]!, p)); }
 /** Rotate the grid 90° clockwise: returns new index for each old index. */
 export const rotateIndex = (i: number) => { const r = Math.floor(i / HUNT_SIZE), c = i % HUNT_SIZE; return c * HUNT_SIZE + (HUNT_SIZE - 1 - r); };
 
-export type HuntSave = { date: string; language: Language; startedAt: number; found: string[]; finished: boolean; bonus?: string | null; gaveUp?: boolean; total?: number };
+export type HuntSave = { date: string; language: Language; startedAt: number; found: string[]; finished: boolean; bonus?: string | null; gaveUp?: boolean; total?: number; golden?: string[] };
 /** Given-up rounds use up the day but never count in statistics or rankings. */
 export const countsInStats = (s: HuntSave | undefined | null) => !!s?.finished && !s.gaveUp;
 const KEY = 'mrb-word-puzzle:hunt-v1';
 export function loadHunt(): Record<string, HuntSave> { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } }
 export function saveHunt(s: HuntSave) { const all = loadHunt(); all[s.date] = s; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* storage full: play continues */ } }
-export const huntScore = (found: string[], bonus: string | null = null) => found.reduce((s, w) => s + wordPoints(w) + (w === bonus ? BONUS_POINTS : 0), 0);
+/** Points for one found word: gold-tile words double their base points; the bonus stays a flat extra. */
+export const foundWordPoints = (w: string, bonus: string | null, gold: boolean) => wordPoints(w) * (gold ? GOLD_MULTIPLIER : 1) + (w === bonus ? BONUS_POINTS : 0);
+/** `golden` undefined = legacy round (every word used gold, single points), so saved scores never change. */
+export const huntScore = (found: string[], bonus: string | null = null, golden?: string[]) => found.reduce((s, w) => s + foundWordPoints(w, bonus, !!golden?.includes(w)), 0);
 export const remaining = (s: HuntSave, now = Date.now()) => s.finished ? 0 : Math.max(0, HUNT_SECONDS - Math.floor((now - s.startedAt) / 1000));

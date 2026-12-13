@@ -3,7 +3,7 @@ import { RotateCw, Play, ChevronDown, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GameDialog } from '@/components/ui/game-dialog';
 import type { Language } from '@/lib/i18n/languages';
-import { huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, wordPoints, BONUS_POINTS, type HuntSave, countsInStats } from '@/lib/hunt/engine';
+import { huntScore, HUNT_SECONDS, loadHunt, loadHuntWords, pathWord, remaining, rotateIndex, saveHunt, validPath, foundWordPoints, BONUS_POINTS, type HuntSave, countsInStats } from '@/lib/hunt/engine';
 import { playableDailyBoard } from '@/lib/hunt/playable-board';
 import { playableHuntWords } from '@/lib/hunt/word-policy';
 import { huntLetters } from '@/lib/hunt/graphemes';
@@ -75,17 +75,21 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: 
       const r = remaining(current); setLeft(r); if (r <= 0) finish(current);
     }; tick(); const id = setInterval(tick, 250); return () => clearInterval(id); }, [playing, save?.startedAt]);
 
-  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false, bonus: daily.bonus, total: daily.solutions.length }; saveHunt(s); setSave(s); void initializeAds().then(() => dailyAds.preload(adKey(s.date), 1)); };
+  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], golden: [], finished: false, bonus: daily.bonus, total: daily.solutions.length }; saveHunt(s); setSave(s); void initializeAds().then(() => dailyAds.preload(adKey(s.date), 1)); };
   const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1800); };
   const submit = (p: number[]) => {
     setPath([]); if (!daily || !save || !words || !playing || ending.current || p.length === 0) return;
     if (p.length < 3) { if (p.length > 1) show(c.short, false); return; }
-    if (!validPath(p, daily.gold)) { show(c.needGold, false); return; }
-    const w = pathWord(daily.board, p);
-    if (save.found.includes(w)) { show(c.already, false); return; }
-    if (!words.has(w)) { show(c.bad, false); return; }
-    const s = { ...save, found: [...save.found, w] }; saveHunt(s); setSave(s);
-    show(`${w} +${wordPoints(w) + (w === daily.bonus ? BONUS_POINTS : 0)}`, true);
+    if (!validPath(p)) { show(c.bad, false); return; }
+    const w = pathWord(daily.board, p), gold = p.includes(daily.gold), golden = save.golden ?? [];
+    const bonus = save.bonus === undefined ? daily.bonus : save.bonus;
+    if (!daily.solutions.includes(w) || !words.has(w)) { show(c.bad, false); return; }
+    // A word first found without the gold tile can be upgraded to double points once.
+    if (save.found.includes(w) && (!gold || golden.includes(w) || save.golden === undefined)) { show(c.already, false); return; }
+    const upgrade = save.found.includes(w);
+    const s = { ...save, found: upgrade ? save.found : [...save.found, w], golden: gold ? [...golden, w] : golden }; saveHunt(s); setSave(s);
+    const pts = upgrade ? foundWordPoints(w, null, true) - foundWordPoints(w, null, false) : foundWordPoints(w, bonus, gold);
+    show(`${w} +${pts}${gold ? ' ×2' : ''}`, true);
     navigator.vibrate?.(15);
   };
   const layout = useMemo(() => { const m = Array(16).fill(0); for (let o = 0; o < 16; o++) { let d = o; for (let k = 0; k < rot; k++) d = rotateIndex(d); m[d] = o; } return m as number[]; }, [rot]);
@@ -100,7 +104,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: 
     return huntTileAt(x, y, tiles, moving);
   };
 
-  const score = save ? huntScore(save.found, save.bonus === undefined ? daily?.bonus ?? null : save.bonus) : 0;
+  const score = save ? huntScore(save.found, save.bonus === undefined ? daily?.bonus ?? null : save.bonus, save.golden) : 0;
   const shown = playing || !!save?.finished;
   const mm = `${Math.floor((playing ? left : save?.finished ? 0 : HUNT_SECONDS) / 60)}:${String((playing ? left : save?.finished ? 0 : HUNT_SECONDS) % 60).padStart(2, '0')}`;
   if (words === null) return <main className="game"><p className="game-message">{c.unsupported}</p></main>;
@@ -130,7 +134,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: 
       </div>
       <GameDialog open={!save && !!daily} onClose={() => {}} title={c.ready} description={c.intro} className="hunt-theme hunt-start-modal">
       <div className="hunt-start-content">
-        <img src={mrB} alt="" /><h2>{c.ready}</h2><p>{c.intro}</p>{daily?.bonus && <p className="hunt-note">{c.intro2}</p>}
+        <img src={mrB} alt="" /><h2>{c.ready}</h2><p>{c.intro}</p><p className="hunt-note">{c.goldDouble}</p>{daily?.bonus && <p className="hunt-note">{c.intro2}</p>}
         <Button className="welcome-play" onClick={start}><Play />{c.start}</Button><small>{c.oneADay}</small>
       </div></GameDialog>
     </div>
@@ -138,7 +142,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: 
       <Button variant="secondary" className="hunt-rotate" disabled={!playing} onClick={() => setRot(r => (r + 1) % 4)}><RotateCw /> {c.rotate}</Button>
       <Button variant="outline" className="hunt-give-up" disabled={!playing} onClick={() => setConfirmGiveUp(true)}>{c.giveUp}</Button>
     </div>
-    <section className="hunt-found" aria-labelledby="hunt-found-heading"><header><h2 id="hunt-found-heading">{c.found}</h2><small>{save?.found.length ?? 0} {c.words}</small></header><div className="hunt-found-scroll"><div className="hunt-words">{save?.found.map(w => <span key={w}>{w}</span>)}</div></div></section>
+    <section className="hunt-found" aria-labelledby="hunt-found-heading"><header><h2 id="hunt-found-heading">{c.found}</h2><small>{save?.found.length ?? 0} {c.words}</small></header><div className="hunt-found-scroll"><div className="hunt-words">{save?.found.map(w => <span key={w} className={save.golden?.includes(w) ? 'gold' : undefined}>{w}{save.golden?.includes(w) ? ' ×2' : ''}</span>)}</div></div></section>
   </main>;
 }
 
@@ -188,6 +192,6 @@ export function HuntStats({ open, onClose, appLanguage, hunt, date }: { open: bo
 export function HuntRules({ open, onClose, appLanguage }: { open: boolean; onClose: () => void; appLanguage: Language }) {
   const c = huntCopy(appLanguage);
   return <GameDialog open={open} onClose={onClose} title={c.title} description={c.intro} className="hunt-theme">
-    <div className="hunt-rules"><img src={mrB} alt="" /><h2>{c.title}</h2><p>{c.intro}</p><p>{c.pathRule}</p><p>{c.intro2}</p><p className="hunt-note">3 = 1 · 4 = 2 · 5 = 4 · 6 = 6 · 7 = 10 · 8+ = 15 {c.points}</p><p className="next-puzzle">{c.oneADay}</p></div>
+    <div className="hunt-rules"><img src={mrB} alt="" /><h2>{c.title}</h2><p>{c.intro}</p><p>{c.pathRule}</p><p>{c.goldDouble}</p><p>{c.intro2}</p><p className="hunt-note">3 = 1 · 4 = 2 · 5 = 4 · 6 = 6 · 7 = 10 · 8+ = 15 {c.points}</p><p className="next-puzzle">{c.oneADay}</p></div>
   </GameDialog>;
 }

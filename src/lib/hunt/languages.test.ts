@@ -34,7 +34,8 @@ describe('Ordjakt language parity', () => {
     // The historical count includes rejected foreign words; never use it to approve vocabulary.
     expect(dailyBoard('2026-12-11', language, words).solutions.length).toBeGreaterThanOrEqual(30);
     expect(board.solutions.length).toBeGreaterThan(0);
-    expect(board.solutions).toEqual(dailyBoard('2026-12-11', language, words).solutions.filter(word => allowedHuntWord(word, language)));
+    expect(board.solutions).toEqual(solve(board.board, board.gold, words, false).filter(word => allowedHuntWord(word, language)));
+    expect(dailyBoard('2026-12-11', language, words).solutions.filter(word => allowedHuntWord(word, language)).every(word => board.solutions.includes(word))).toBe(true);
     expect(board.solutions.every(word => words.has(word))).toBe(true);
     expect(solve(board.board, board.gold, words)).toEqual(dailyBoard('2026-12-11', language, words).solutions);
   }, 30000);
@@ -58,7 +59,7 @@ describe('Ordjakt language parity', () => {
     for (const date of ['2026-12-12', '2027-01-01']) {
       const playable = playableDailyBoard(date, language as Language, words);
       expect(playable.solutions.length).toBeGreaterThan(0);
-      expect(playable.solutions).toEqual(dailyBoard(date, language as Language, words).solutions.filter(word => allowedHuntWord(word, language as Language)));
+      expect(playable.solutions).toEqual(solve(playable.board, playable.gold, words, false).filter(word => allowedHuntWord(word, language as Language)));
     }
   });
   it.each(Object.entries(legacyBoards))('preserves the prior assigned puzzle %s exactly', (key, fixture) => {
