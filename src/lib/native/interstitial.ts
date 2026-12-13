@@ -42,6 +42,8 @@ export function createDailyAds(adapter: AdAdapter, clock = Date.now, diagnostic:
       report(roundId,'show_requested');
       try { await adapter.show(roundId); } catch(error:unknown) { report(roundId,'show_failed',adFailureReason(error)); }
     },
+    /** Reuse ready inventory prepared for another unconsumed round of the same game, so one preload serves whichever exit comes first. */
+    retarget(from:string,to:string){if(prepared?.roundId===from && !consumed.has(to)){prepared={...prepared,roundId:to};report(to,'loaded');}},
     settled:()=>pending ?? Promise.resolve(),
     invalidate() { generation++;eligible=false;eligibilityReason='consent_changed';prepared=null;pendingRound=null; },
   };

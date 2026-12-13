@@ -274,6 +274,13 @@
       "when": 1797165802349,
       "tag": "0038_mini_crossword_ad_diagnostics",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1797180767353,
+      "tag": "0039_mini_hint_ad_diagnostics",
+      "breakpoints": true
     }
   ]
 }

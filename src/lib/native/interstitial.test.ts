@@ -1,6 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { AD_TTL, createDailyAds } from './interstitial';
 describe('daily interstitial policy', () => {
+  it('shows one ad per Mini hint and reuses the next hint inventory for completion',async()=>{
+    const adapter={consent:async()=>true,prepare:vi.fn().mockResolvedValue(undefined),show:vi.fn().mockResolvedValue(undefined)};
+    const ads=createDailyAds(adapter);await ads.initialize();
+    ads.preload('mini:2026-12-13:h1',1);await ads.settled();await ads.afterResult('mini:2026-12-13:h1',true);await ads.afterResult('mini:2026-12-13:h1',true);
+    ads.preload('mini:2026-12-13:h2',1);await ads.settled();ads.retarget('mini:2026-12-13:h2','mini:2026-12-13');await ads.afterResult('mini:2026-12-13',true);
+    expect(adapter.show.mock.calls.map(c=>c[0])).toEqual(['mini:2026-12-13:h1','mini:2026-12-13']);
+  });
   it('exits every completed word when loading never completes, without waiting for an unavailable ad',async()=>{
     const adapter={consent:async()=>true,prepare:()=>new Promise<void>(()=>{}),show:vi.fn()};
     const ads=createDailyAds(adapter);await ads.initialize();
