@@ -1,0 +1,12 @@
+import { describe,expect,it } from 'vitest';
+import { startMini, type MiniPuzzle } from './engine';
+import { miniStatisticsSummary } from './statistics';
+const puzzle: MiniPuzzle = {id:'test',language:'sv',cells:['S','O','L',...Array<null>(22).fill(null)],entries:[{number:1,direction:'across',cells:[0,1,2],answer:'SOL',clue:'Lyser'}]};
+const result = (date:string,elapsed=60,hints=0,checks=0) => ({...startMini(date,puzzle),finished:true,letters:puzzle.cells.map(c=>c??''),elapsed,hints,checks});
+describe('Mini statistics',()=>{
+ it('counts assisted solves but excludes hints and checks from best and average',()=>{const s=miniStatisticsSummary({'2026-12-11':result('2026-12-11',90),'2026-12-12':result('2026-12-12',10,1),'2026-12-13':result('2026-12-13',20,0,1)},'2026-12-13');expect(s).toMatchObject({played:3,helped:2,unassisted:1,best:90,average:90,streak:3});});
+ it('excludes unfinished rounds from all completed statistics and history',()=>{const s=miniStatisticsSummary({'2026-12-13':startMini('2026-12-13',puzzle)},'2026-12-13');expect(s).toMatchObject({played:0,average:null,best:null,streak:0,longest:0,history:[]});expect(s.week.every(d=>d.save===null)).toBe(true);});
+ it('uses only the latest 30 unassisted completions for the average',()=>{const saves=Object.fromEntries(Array.from({length:31},(_,i)=>{const date=`2026-12-${String(i+1).padStart(2,'0')}`;return [date,result(date,i?60:600)];}));expect(miniStatisticsSummary(saves,'2026-12-31').average).toBe(60);});
+ it('keeps yesterday’s streak until today is missed, while longest survives gaps',()=>{const saves=Object.fromEntries(['2026-11-30','2026-12-01','2026-12-02','2026-12-05'].map(d=>[d,result(d)]));expect(miniStatisticsSummary(saves,'2026-12-03')).toMatchObject({streak:3,longest:3,played:3});expect(miniStatisticsSummary(saves,'2026-12-04')).toMatchObject({streak:0,longest:3});expect(miniStatisticsSummary(saves,'2026-12-06').streak).toBe(1);});
+ it('returns exactly seven dated results including today and assisted times',()=>{const s=miniStatisticsSummary({'2026-12-13':result('2026-12-13',120,1)},'2026-12-13');expect(s.week.map(d=>d.date)).toEqual(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13']);expect(s.week[6]?.save?.elapsed).toBe(120);});
+});

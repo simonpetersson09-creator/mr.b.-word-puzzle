@@ -2,9 +2,10 @@ import { useEffect,useMemo,useRef,useState } from 'react';
 import { ArrowLeft,ArrowRight,Check,Delete,Lightbulb,Play } from 'lucide-react';
 import { Button } from './ui/button';
 import { GameDialog } from './ui/game-dialog';
+import { MiniStatistics } from './mini-statistics';
 import type { Language } from '@/lib/i18n/languages';
 import { loadMiniCatalog,miniFallback,type MiniCatalog } from '@/lib/mini/catalog';
-import { entrySolved,hintMini,miniLetters,miniStatistics,miniTime,startMini,writeMiniLetter,wrongMiniCells,type MiniEntry,type MiniSave } from '@/lib/mini/engine';
+import { entrySolved,hintMini,miniLetters,miniTime,startMini,writeMiniLetter,wrongMiniCells,type MiniEntry,type MiniSave } from '@/lib/mini/engine';
 import { initializeMini,loadMini,saveMini,subscribeMini } from '@/lib/mini/storage';
 import { keyboardRows,uppercase } from '@/lib/ord/words/localized';
 import { dailyAds,initializeAds } from '@/lib/native/interstitial';
@@ -38,7 +39,6 @@ export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave }: { d
  const erase=()=>{const s=latest.current;if(!s||!playing||!entry||busy.current)return;const at=s.letters[cell]?cell:entry.cells[Math.max(0,entry.cells.indexOf(cell)-1)] ?? cell;setCell(at);commit(writeMiniLetter(s,at,''));setWrong(w=>w.filter(i=>i!==at));};
  useEffect(()=>{if(!playing||panel)return;const keydown=(event:KeyboardEvent)=>{const target=event.target as HTMLElement|null;if(target?.closest('input,textarea,[role="dialog"]')||document.querySelector('[role="dialog"]')||event.ctrlKey||event.metaKey||event.altKey)return;if(event.key==='Backspace'){event.preventDefault();erase();}else if(event.key==='Tab'){event.preventDefault();if(puzzle&&entry){const index=puzzle.entries.indexOf(entry);selectEntry(puzzle.entries[(index+(event.shiftKey?-1:1)+puzzle.entries.length)%puzzle.entries.length]!);}}else if(event.key==='ArrowRight'||event.key==='ArrowLeft'||event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();if(puzzle){const d=event.key==='ArrowUp'||event.key==='ArrowDown'?-5:1;const step=event.key==='ArrowLeft'?-1:event.key==='ArrowDown'?5:d;let at=cell+step;while(at>=0&&at<25&&!puzzle.cells[at])at+=step;if(at>=0&&at<25&&puzzle.cells[at]){setCell(at);setDirection(Math.abs(step)===5?'down':'across');}}}else if(miniLetters(event.key).length===1&&/\p{L}/u.test(event.key)){event.preventDefault();type(event.key);}};window.addEventListener('keydown',keydown);return()=>window.removeEventListener('keydown',keydown);});
  const rows=useMemo(()=>{const base=keyboardRows(lang);if(!base)return null;const used=new Set(base.flat());const extra=[...new Set(Object.values(catalog?.puzzles ?? {}).flatMap(p=>p.cells.filter((c):c is string=>!!c)))].filter(c=>!used.has(c));const result=base.map(r=>[...r]);for(let i=0;i<extra.length;i+=11)result.push(extra.slice(i,i+11));return result;},[lang,catalog]);
- const stats=miniStatistics(all);
  const numbers=new Map(puzzle?.entries.map(e=>[e.cells[0],e.number]));
  const navigate=(delta:number)=>{if(!puzzle||!entry)return;selectEntry(puzzle.entries[(puzzle.entries.indexOf(entry)+delta+puzzle.entries.length)%puzzle.entries.length]!);};
  const start=()=>{if(puzzle&&storageReady){commit(startMini(date,puzzle));void initializeAds().then(()=>dailyAds.preload(`mini:${date}`,1)).catch(()=>{});}};
@@ -57,6 +57,6 @@ export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave }: { d
  </>}
  </main>
  <GameDialog open={panel==='rules'} onClose={()=>onPanel(null)} title={c.rules} description={c.rulesText} className="mini-theme" fullscreen><h2>Mr.B. Mini Crossword</h2><p className="mini-rules">{c.rulesText}</p></GameDialog>
- <GameDialog open={panel==='stats'&&!exiting} onClose={()=>onPanel(null)} title={c.stats} description={c.stats} className="mini-theme" fullscreen><div className="mini-stats"><h2>Mr.B. Mini Crossword</h2><div className="mini-stats-grid"><section><small>{c.played}</small><strong>{stats.played}</strong></section><section><small>{c.best}</small><strong>{stats.best===null?'—':miniTime(stats.best)}</strong></section><section><small>{c.helped}</small><strong>{stats.helped}</strong></section></div>{current?.finished&&<section><h3>{c.done}</h3><p>{miniTime(current.elapsed)}</p><small>{c.again}</small></section>}<div className="mini-clue-list">{puzzle?.entries.map(e=><details key={`${e.direction}-${e.number}`}><summary>{e.number} {e.direction==='across'?c.across:c.down} · {e.clue}</summary>{current?.finished?<strong>{e.answer}</strong>:<span>{e.cells.length}</span>}</details>)}</div></div></GameDialog>
+ <GameDialog open={panel==='stats'&&!exiting} onClose={()=>onPanel(null)} title={c.stats} description={c.stats} className="mini-theme stats-modal stats-overview mini-stats" fullscreen><MiniStatistics all={all} date={date} language={lang} copy={c}/></GameDialog>
  </>;
 }
