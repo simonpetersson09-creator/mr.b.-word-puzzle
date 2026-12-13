@@ -16,10 +16,10 @@ Vocabulary and clues are original AI-assisted drafts, not material copied from N
 The 6×6 epoch has a full AI-assisted editorial pass on every retained answer and clue in all 32 languages, with separate frozen language approvals/exclusions. Each language has 62 unique connected grids, at least 24 white cells and no excluded answers. Romanian and Norwegian use additional separately reviewed replacement vocabulary. All grids are prepared before release; there is no runtime generation. Original catalogs remain untouched.
 
 ## Verified in this session
-- Full suite: 741 passing tests; targeted final checks also pass.
-- Browser input on all 32 languages; Swedish completion, statistics, reload and daily lock; 320×568, 360×640, 393×852, 430×932 and 844×390 with no horizontal spill.
-- Offline native web bundle compilation passed; generated outputs were restored afterward because this request does not deliver new signed phone packages.
-- Rollback-only Cloud test passed for older clients, stale completions, different-device recovery and Mini ad diagnostics. Private backups have RLS with no direct read policies.
+- Full suite: 797 passing tests, including both frozen catalog epochs, independent language approvals/exclusions, 6×6 loading, saved legacy grids and hint/result ad sequencing. Typecheck passes.
+- Fresh 6×6 browser start, input, hint, check and persistence on all 32 languages; Swedish completion, statistics, reload and daily lock. License download includes all 32 current catalogs and their attribution.
+- Native web bundle compiled outside the project; all 32 current catalog chunks are present and the admin reader is absent. The compiled app passed input, save/reload and layout checks with external requests blocked on 320×568, 393×706, 430×932, 844×390 and 1280×1800, plus Japanese and Bengali input. No horizontal spill or tiles outside the viewport. This does not test actual native keyboard, advertisements or signing.
+- Earlier Cloud integration: rollback-only tests passed for older clients, stale completions, different-device recovery and Mini ad diagnostics. Private backups have RLS with no direct read policies. The 6×6 catalog switch changes no Cloud tables or backup format.
 
 ## Release blockers
 - Native-speaker review of all 32 vocabulary/clue packs and new copy.
@@ -30,5 +30,6 @@ The 6×6 epoch has a full AI-assisted editorial pass on every retained answer an
 ## Repeatable checks
 - `bun run test --maxWorkers=2`
 - `src/lib/mini/backup.test.sql`: rollback-only Cloud backup/old-client/stale-snapshot/recovery/diagnostic regression.
-- Browser proof scripts in `/tmp/browser/mini-crossword` and `/tmp/browser/mini-languages` for this session only.
+- Browser proof scripts in `/tmp/browser/mini-six` and `/tmp/browser/mini-native-final` for this session only.
+- `bun run native:web --outDir /tmp/mini6-native-final` compiles a verification bundle without replacing the shipped native output.
 - `scripts/prepare-mini-crosswords.mjs` is an editorial preparation tool. Never regenerate existing committed dates; generate in a temporary destination and append reviewed future dates.
