@@ -40,6 +40,22 @@ const international: Partial<Record<Language, string>> = {
   ta: 'புண்டை சுன்னி ஓத்தா தேவடியா ஆபாசம்',
 };
 const denied = new Map<Language, Set<string>>();
+const approvalLoaders = import.meta.glob('./language-approvals/*.txt', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
+const approvals = new Map<Language, Set<string>>();
+const pendingApprovals = new Map<Language, Promise<void>>();
+const normalize = (word: string) => word.normalize('NFC').toUpperCase().normalize('NFC');
+
+/** Load only the active locale. A missing/failed policy never falls back to another language. */
+export function loadHuntLanguagePolicy(language: Language): Promise<void> {
+  if (approvals.has(language)) return Promise.resolve();
+  const pending = pendingApprovals.get(language);
+  if (pending) return pending;
+  const loader = approvalLoaders[`./language-approvals/${language}.txt`];
+  if (!loader) return Promise.reject(new Error(`Missing Ordjakt language approval: ${language}`));
+  const task = loader().then(raw => { approvals.set(language, new Set(raw.split('\n').filter(Boolean).map(normalize))); }).finally(() => { pendingApprovals.delete(language); });
+  pendingApprovals.set(language, task);
+  return task;
+}
 
 export function allowedHuntWord(word: string, language: Language): boolean {
   let words = denied.get(language);
@@ -48,7 +64,8 @@ export function allowedHuntWord(word: string, language: Language): boolean {
     words = new Set([...original, ...(reviewed[language] ?? [])].map(word => word.normalize('NFC').toUpperCase().normalize('NFC')));
     denied.set(language, words);
   }
-  return !words.has(word.normalize('NFC').toUpperCase().normalize('NFC'));
+  const normalized = normalize(word);
+  return approvals.get(language)?.has(normalized) === true && !words.has(normalized);
 }
 
 export function playableHuntWords(words: Set<string>, language: Language): Set<string> {

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { allowedHuntWord, loadHuntLanguagePolicy } from './word-policy';
 import packs from '@/lib/ord/words/packs.json';
 import { huntLanguages, huntSupported } from './languages';
 import { dailyBoard, solve, wordPoints } from './engine';
@@ -12,6 +13,7 @@ import legacyBoards from './legacy-schedules.test.json';
 import type { Language } from '@/lib/i18n/languages';
 
 describe('Ordjakt language parity', () => {
+  beforeAll(async () => { await Promise.all(huntLanguages.map(loadHuntLanguagePolicy)); });
   it('supports exactly the same 32 playable languages as Word Puzzle', () => {
     expect([...huntLanguages].sort()).toEqual(['sv', ...Object.keys(packs)].sort());
     expect(huntLanguages.length).toBe(32);
@@ -29,7 +31,10 @@ describe('Ordjakt language parity', () => {
     console.log(language, words.size, board.solutions.length, board.bonus);
     expect(board.board.length).toBe(16);
     expect(board.board.every(letter => huntLetters(letter).length === 1)).toBe(true);
-    expect(board.solutions.length).toBeGreaterThanOrEqual(30);
+    // The historical count includes rejected foreign words; never use it to approve vocabulary.
+    expect(dailyBoard('2026-12-11', language, words).solutions.length).toBeGreaterThanOrEqual(30);
+    expect(board.solutions.length).toBeGreaterThan(0);
+    expect(board.solutions).toEqual(dailyBoard('2026-12-11', language, words).solutions.filter(word => allowedHuntWord(word, language)));
     expect(board.solutions.every(word => words.has(word))).toBe(true);
     expect(solve(board.board, board.gold, words)).toEqual(dailyBoard('2026-12-11', language, words).solutions);
   }, 30000);
@@ -51,7 +56,9 @@ describe('Ordjakt language parity', () => {
     expect(bank.boards.length).toBe(16);
     for (const board of bank.boards) expect(solve(board.board, board.gold, words).length).toBeGreaterThanOrEqual(30);
     for (const date of ['2026-12-12', '2027-01-01']) {
-      expect(playableDailyBoard(date, language as Language, words).solutions.length).toBeGreaterThanOrEqual(30);
+      const playable = playableDailyBoard(date, language as Language, words);
+      expect(playable.solutions.length).toBeGreaterThan(0);
+      expect(playable.solutions).toEqual(dailyBoard(date, language as Language, words).solutions.filter(word => allowedHuntWord(word, language as Language)));
     }
   });
   it.each(Object.entries(legacyBoards))('preserves the prior assigned puzzle %s exactly', (key, fixture) => {

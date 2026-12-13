@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Ordjakt: lexikonfilter för alla 32 spelspråk, samma språkgranskade urval för gissningar och möjliga/missade ord; bräden och gamla resultat bevarade. Testsviten, svensk provspelning/omstart, ordlisteexport och offlinepaket kontrollerade. Äldre bräden kan få färre möjliga ord efter rensningen; ny signerad telefonversion och oberoende modersmålsgranskning återstår enligt befintliga punkter.
 - [ ] Mini Crossword: oberoende modersmålsgranskning av AI-assisterade ord/ledtrådar och telefonprov i nya signerade apppaket; kräver granskare och fysiska enheter. Fler granskade korsord behövs före 13 februari 2027, se MINI_CROSSWORD_RELEASE.md.
 - [x] Mr.B. Mini Crossword: tredje spelet i menyn, lila 5×5-bräde, ledtrådar, tangentbord, daglig omgång och privat sparning/återställning; befintliga vänner/topplistor oförändrade.
 - [x] Mini Crossword: egna ord/ledtrådar och språktexter för 32 spelspråk; 62 frysta dagliga bräden per språk, alla korsningar och dagsschema testade.

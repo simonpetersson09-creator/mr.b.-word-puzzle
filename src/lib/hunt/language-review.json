@@ -1,0 +1,491 @@
+[
+  {
+    "language": "sv",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 35781,
+    "approved": 26405,
+    "sha256": "4a318ed7fe019580f98582e23640eab8cd866f71cab9927e1294655bd151b113",
+    "dictionaryBase": "sv/index",
+    "sourceHashes": {
+      "sv/index.aff": "ff8ddb979daa9f128e7489ece5edd666ada7af787933221543b7cecb2b3ed478",
+      "sv/index.dic": "540ff8d0d9b05aae66dd919625d3a0bd25026d1e157027e6602e5dd11a07b645"
+    }
+  },
+  {
+    "language": "en",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/en/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/en/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 36639,
+    "approved": 25455,
+    "sha256": "cfb762c7e573618829d5ca7e5ca3f29ef8c9281ac0cb30f0cf353aa1a1d0fe48",
+    "dictionaryBase": "en/index",
+    "sourceHashes": {
+      "en/index.aff": "8ae1f19d4840d957728ad90555d5a8dff6cc5c046279c95ff0c00fc0a0136c7b",
+      "en/index.dic": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647"
+    }
+  },
+  {
+    "language": "no",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nb/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nb/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 34575,
+    "approved": 24621,
+    "sha256": "e57af871bab215db9064759bb847b9f751f85597acd12e581cd712079cc1ffd5",
+    "dictionaryBase": "no/index",
+    "sourceHashes": {
+      "no/index.aff": "515a1e5f32ffa555d253c827830420dc5bb1d9a59ea9f720729acb0874c6a8c3",
+      "no/index.dic": "e97fdf7f441b3c46e1d0761a8ad25fa1883d0977d70ea8cb04751cb1c47fa10e"
+    }
+  },
+  {
+    "language": "da",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/da/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/da/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 22243,
+    "approved": 17526,
+    "sha256": "a771959872245cbc5ed6d638b0016d94542ef8751d4d64625af880e8d4f8e830",
+    "dictionaryBase": "da/index",
+    "sourceHashes": {
+      "da/index.aff": "cb5ef704de0ab8575c883c97981d5d242260c7ebe47b28c15c205443aca15976",
+      "da/index.dic": "9a12345e1881c96f18cc460dbd062e47509571d5f2a2a9bf041da169856dc19e"
+    }
+  },
+  {
+    "language": "es",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/es/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/es/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 36432,
+    "approved": 27443,
+    "sha256": "380cf92b57f4c130e9ac8cd2bc067076d2450fdb478a352e17a85aed62820fd4",
+    "dictionaryBase": "es/index",
+    "sourceHashes": {
+      "es/index.aff": "892039d59db11d747061b81c3a92a52d48ba0e055b5835af1943cbd3c2fba85b",
+      "es/index.dic": "907f786a8ceb3456722b20ad91dd4dbe99c5c16e45015ea63155e36f26b06d2c"
+    }
+  },
+  {
+    "language": "fr",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/fr/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/fr/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 36975,
+    "approved": 27222,
+    "sha256": "d46c973bfb96003952f6f504b6d2016e5eefd8f4150a2c15884df3ab84474a5e",
+    "dictionaryBase": "fr/index",
+    "sourceHashes": {
+      "fr/index.aff": "05a735d34c912e4e381ff08ee7c747923ccf5cf9dca81d8467982fa1ca51c2b7",
+      "fr/index.dic": "984e933237bc1224a48f42828233be9b03228260ef67aa8e2bdddcd03a26230d"
+    }
+  },
+  {
+    "language": "it",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/it/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/it/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 34665,
+    "approved": 26414,
+    "sha256": "9e82d568f5fdb8a7fb5b7ebbab3b95d1be4c56d49316838412a548d2d41a8114",
+    "dictionaryBase": "it/index",
+    "sourceHashes": {
+      "it/index.aff": "5770cd3e16d494c045b4a9a4a9fcd7962577e642d0384a7129c020a12cdd2c79",
+      "it/index.dic": "b1348fbdb6f441ea9dd7e33b2cfcb96ead39ccd5e48bf894972774cd5aa86abb"
+    }
+  },
+  {
+    "language": "de",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/de/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/de/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 30277,
+    "approved": 22229,
+    "sha256": "934a64c2de1509917173c4aa02344a548ae810102b9a5598c169707b755692bd",
+    "dictionaryBase": "de/index",
+    "sourceHashes": {
+      "de/index.aff": "57fdd1b16aac2131003c91e0cf2a488becb970382a402a9ce089307301cb3ef0",
+      "de/index.dic": "b5c781a0cf6f285fb6b9b8ab02fbea104b987104a1efdda8a835837e89e3ec77"
+    }
+  },
+  {
+    "language": "nl",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 33384,
+    "approved": 22739,
+    "sha256": "a41966aa6d5b689fceda2e05eeaef765598ac862bda8c21b990216a9243689c9",
+    "dictionaryBase": "nl/index",
+    "sourceHashes": {
+      "nl/index.aff": "b430d9cf5f4170d9e5072397927e1402b34aa877d1f4c8fbc00dab6370d87312",
+      "nl/index.dic": "be192fdc36efd39dde0fb9a5a113143e0a906782e81ed68a74a710edced378d0"
+    }
+  },
+  {
+    "language": "ca",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ca/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ca/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 74993,
+    "approved": 44298,
+    "sha256": "5b2fbfe2b3b3c3c14b3122109181d87d2423373ac5fa4e90b45e64a83fdc6771",
+    "dictionaryBase": "ca/index",
+    "sourceHashes": {
+      "ca/index.aff": "bfc7d8412c9450ec63e00d13f2153191a11d04868b14d51cf6c50eace71efdb2",
+      "ca/index.dic": "e272aeff4b2d1a92b428a22b52c685292d04936e34dfe7786e27539175cbef2e"
+    }
+  },
+  {
+    "language": "ro",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ro/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ro/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 33679,
+    "approved": 25390,
+    "sha256": "681265c18b8d0fa7d55829618f98d8283fd268dea23c4c60afb2c445b4b679d2",
+    "dictionaryBase": "ro/index",
+    "sourceHashes": {
+      "ro/index.aff": "3ee127a667bdec829faee546ae32033e8f10f7c63117f9b572ef03ad9df2b76b",
+      "ro/index.dic": "c26a9356f598a0ae89e7be650f6bdd9ba70acce66b41d7ab14c0c68639b6ed33"
+    }
+  },
+  {
+    "language": "tr",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/tr/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/tr/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 44493,
+    "approved": 14005,
+    "sha256": "9989df1494c2965856ef5600bffd0957f37664fc8eb9123f18353cbc1c5f435e",
+    "dictionaryBase": "tr/index",
+    "sourceHashes": {
+      "tr/index.aff": "6a390c79b054ad427cf9a6bf6de43463953cc1918e7f727e9dd4ebd4f9702f42",
+      "tr/index.dic": "dc1d8f7724f4aefd117274678de431e4ea1765f2e02e6983b6ca48cbf5a7fc7c"
+    }
+  },
+  {
+    "language": "pl",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pl/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pl/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 70297,
+    "approved": 55897,
+    "sha256": "4550f1d4c046a14d9af96a362a348bde0b5cb2ad475da718c4c3e75d46ccfaf4",
+    "dictionaryBase": "pl/index",
+    "sourceHashes": {
+      "pl/index.aff": "de7b54a8fa37562d58b481cf3d87a63e3dcc2d74021f6403eb0e4f5df9ecc225",
+      "pl/index.dic": "74b6155391025419967c26913541b55b36d58e80b1028037d4a0b8ddcb18d0b7"
+    }
+  },
+  {
+    "language": "cs",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/cs/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/cs/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 79838,
+    "approved": 64883,
+    "sha256": "428002cd9820917d7ad3530c07123c3de3835cdfe73c73618cf31ced5a92e3fe",
+    "dictionaryBase": "cs/index",
+    "sourceHashes": {
+      "cs/index.aff": "175e02acb4786042a9c87e3cb6d3746e3a5b3079752118c2d4f0bb2c756ce72b",
+      "cs/index.dic": "bbc0a495671c29337279182799e171c173a21ae8968c89dd0fb7c713b40c7832"
+    }
+  },
+  {
+    "language": "sk",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sk/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sk/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 47131,
+    "approved": 39578,
+    "sha256": "865e2a9c7febb3dde85b1cb14234e83becbe44a745e31354f4309c0d046805e3",
+    "dictionaryBase": "sk/index",
+    "sourceHashes": {
+      "sk/index.aff": "a79dc992b849aa2355db38eea9c4722239993639d77bc81c9c1aa79f213e723c",
+      "sk/index.dic": "b6cdb6fb512c44881cc91329aea0b179840f5f9a3e6cb024c2ab8547f96f5d94"
+    }
+  },
+  {
+    "language": "sl",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sl/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sl/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 42655,
+    "approved": 35240,
+    "sha256": "4f3584ebec8aef78ee04622dd1ffe574cee6c913051766253b332aa7f9d2c7bf",
+    "dictionaryBase": "sl/index",
+    "sourceHashes": {
+      "sl/index.aff": "511043a4f9c64a966599e3d53fa1f4e9a172a87de4a7a0c2cf327098a3a605d1",
+      "sl/index.dic": "5bac615dbd301ddbefbdaafdae242a89e46605916d77958df22778e770a95b9e"
+    }
+  },
+  {
+    "language": "hr",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/hr/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/hr/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 44061,
+    "approved": 33091,
+    "sha256": "5dc7912cbc3edc55ef42d3ad02172ba609af95017663e33fb688f4be120d12e1",
+    "dictionaryBase": "hr/index",
+    "sourceHashes": {
+      "hr/index.aff": "230a7f0ca65159ecf8f3eea4afd79f7436415e83129b1d6b2424892074d8194d",
+      "hr/index.dic": "fb436f3a758cd4faf9ef4cd5c2e6e2a1e3abe535ee183095a2f59fd18dad0731"
+    }
+  },
+  {
+    "language": "hu",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/hu/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/hu/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 33715,
+    "approved": 27290,
+    "sha256": "d72384aae066550960bce2d891e0dec88c1ea5eecd192c9b9c4b9c779bf4d939",
+    "dictionaryBase": "hu/index",
+    "sourceHashes": {
+      "hu/index.aff": "da5cecde3c1afb67990030f1ffe8fb9859983c9305fc207abeb5475f8f002237",
+      "hu/index.dic": "3ac7aa0a100cabadddb4ace6c72ea3dcd6a5535aef63c8bf94f14073a71decd5"
+    }
+  },
+  {
+    "language": "pt",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt-PT/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt-PT/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 36989,
+    "approved": 24206,
+    "sha256": "1bde311f53571f4875fab8db6c743f89fceb2146c48c0ec2e93be866c2aa205d",
+    "dictionaryBase": "pt/index",
+    "sourceHashes": {
+      "pt/index.aff": "975a209fcc892cb382fa5f34a28c391a39668661ce373ae071287809c5fcae24",
+      "pt/index.dic": "fcac21564163586df74ba88cde362bb75560548b35bcaa780558c8f97f43de04"
+    }
+  },
+  {
+    "language": "pt-BR",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 74820,
+    "approved": 44957,
+    "sha256": "6f3791e82baa32a56fe6f6cdd6cf7e22f776fec91b289a4a6ab0784687fe0fb2",
+    "dictionaryBase": "pt-BR/index",
+    "sourceHashes": {
+      "pt-BR/index.aff": "a9f3621b94eb4d6838474bf9982027758e77dcb248815f49409b1a4a477dbd27",
+      "pt-BR/index.dic": "32e2edd83541d58613bcc83ef731a79aadf85ed57e977a16c6b5f711a7a36cee"
+    }
+  },
+  {
+    "language": "vi",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/vi/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/vi/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 9254,
+    "approved": 3813,
+    "sha256": "f6eec9e3180e57c6681c2b73828136402e938a06ada592ab937a77cedd5dfe9d",
+    "dictionaryBase": "vi/index",
+    "sourceHashes": {
+      "vi/index.aff": "0d836ebf1d4f1e9964d931fbb76464b24037b71995c73784166a07c43e2a7ae5",
+      "vi/index.dic": "9c56725b43e66de33d28aac8e58124e38247c8b2be34a8469b3113169110256c"
+    }
+  },
+  {
+    "language": "el",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/el/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/el/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 30667,
+    "approved": 23520,
+    "sha256": "1cd01177c7ec6a5efb968f0a798c5162c07b30d18aacf080c30f51f659dd52e7",
+    "dictionaryBase": "el/index",
+    "sourceHashes": {
+      "el/index.aff": "5d2e3580af6d3523ac4470335a4b05968e59dddc58e1a7f2b260c81342e80063",
+      "el/index.dic": "f08daefb302600beb1b345e4fd77f4ecf6617aa080a72efe6ae7eec0ad5b2ac7"
+    }
+  },
+  {
+    "language": "ru",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 66728,
+    "approved": 55647,
+    "sha256": "ad322ecd5a7e9343c88a4aee53649a50c2a8ba88e55bc35057ee7e115b640113",
+    "dictionaryBase": "ru/index",
+    "sourceHashes": {
+      "ru/index.aff": "38ce7d4af78e211e9bafe4bf7e3d6a2c420591136cb738ec6648f8fdf6524cd7",
+      "ru/index.dic": "f6047416a0204adbecf3a451b874ec8a97ee37e2cbc714466ef04d8dbcc0d6fc"
+    }
+  },
+  {
+    "language": "uk",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/uk/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/uk/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 66235,
+    "approved": 53262,
+    "sha256": "c906abf01da73b750f23cbc0ee4b0e19bf2a8b39cc53658b875a88d0dbc8fac8",
+    "dictionaryBase": "uk/index",
+    "sourceHashes": {
+      "uk/index.aff": "4243327a3aa19c6db5a4fb2e0c4e3eba6ad26e7ccb8a3f4e634c28d9a2d18956",
+      "uk/index.dic": "48cbe32567a2c3c98f83d437bcd84ad3c11310e9df4d6c15d888b1e67654be31"
+    }
+  },
+  {
+    "language": "ko",
+    "source": {
+      "aff": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ko/index.aff",
+      "dic": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ko/index.dic"
+    },
+    "method": "Hunspell 1.7.2 lowercase lookup with affix rules; German nouns additionally titlecase",
+    "candidates": 9116,
+    "approved": 5904,
+    "sha256": "452a01f0b364b53cd170f06edfe5a16f4ee48307a65fece956f3b4929334e803",
+    "dictionaryBase": "ko/index",
+    "sourceHashes": {
+      "ko/index.aff": "7b8930ce1357691591a3c38afc9cba787ec6dce0e30d0438bd156c4b4c94dbdf",
+      "ko/index.dic": "ea275b5fe256925a95f9192a173f7c3d3c2480fa748371c64b89d7e0cc531b1d"
+    }
+  },
+  {
+    "language": "fi",
+    "source": "https://github.com/fginter/hunspell-fi/releases/tag/0.2",
+    "approved": 25901,
+    "candidates": 32414,
+    "method": "Hunspell lowercase with affix rules",
+    "sha256": "e11bc5dfd696fca34c3147429ced26ea5e0d332c6d29c996ed8dede0c3694887",
+    "dictionaryBase": "fi/fi_FI",
+    "sourceHashes": {
+      "fi/fi_FI.aff": "027d87effa5c4c629e912d22e052d68fba450bd2849401f5459a3da09b86723d",
+      "fi/fi_FI.dic": "7015bf1eba98f52f29428117687e08d657ffc189c13960734ff3083d572c98db"
+    }
+  },
+  {
+    "language": "id",
+    "source": "https://raw.githubusercontent.com/shuLhan/hunspell-id/main/id_ID",
+    "approved": 13509,
+    "candidates": 25237,
+    "method": "Hunspell lowercase with affix rules",
+    "sha256": "235cbfae1864d5d417cedf80d0856d9171463c06daaabb001b39fe370e3c123c",
+    "dictionaryBase": "id/id_ID",
+    "sourceHashes": {
+      "id/id_ID.aff": "c625d5b237a489c452cf1f9c666600103e8093667dff89e7030a24217995dc79",
+      "id/id_ID.dic": "42cf27a0ba5966eaf72846419200a0318ef4db42066947bd840b140604b3385c"
+    }
+  },
+  {
+    "language": "ms",
+    "source": "https://raw.githubusercontent.com/syafiqhadzir/hunspell-ms/main/ms_MY",
+    "approved": 10793,
+    "candidates": 24220,
+    "method": "Hunspell lowercase with affix rules; repair commented-out entry count in staging only",
+    "sha256": "f8fac007b5f911a781802abe2a8358fbd47f86424b819df13d9c6f1a7b89ca3d",
+    "dictionaryBase": "ms/ms_MY",
+    "sourceHashes": {
+      "ms/ms_MY.aff": "779a5d93db80c0f89e77242604dd14edf9f45d409637f5c2feed40ce39322fb0",
+      "ms/ms_MY.dic": "ba9f3cd45667e59e58e44d4bf95b52c7363733dd4be253d998d195d5fbf75ce7"
+    }
+  },
+  {
+    "language": "hi",
+    "source": "https://github.com/Shreeshrii/hindi-hunspell",
+    "approved": 13436,
+    "candidates": 16687,
+    "method": "Hunspell lowercase with affix rules",
+    "sha256": "06251d5ea83775007235093609cf1f62ce4caaf1f16fb5e80834094719082601",
+    "dictionaryBase": "hi/hi_IN",
+    "sourceHashes": {
+      "hi/hi_IN.aff": "fc48034cca6a0133199727787a4d51f3601a4f384f831ec4763e81c9f114774d",
+      "hi/hi_IN.dic": "db2901f1235261cdcc17db1fd8117d1eaa702a2788c3743a0cbce5be5260111c"
+    }
+  },
+  {
+    "language": "bn",
+    "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/bn_BD/bn_BD",
+    "approved": 80032,
+    "candidates": 81673,
+    "method": "Hunspell lowercase with affix rules",
+    "sha256": "65ac136f2b70faaa40a7bcea03d25140ec73603416664cc28de0fb1eeefef655",
+    "dictionaryBase": "bn/bn_BD",
+    "sourceHashes": {
+      "bn/bn_BD.aff": "6beeacefab0f691cb415c9ab8de227091a3be65510c3d8c0479513b261e61b97",
+      "bn/bn_BD.dic": "cfc78b361861a726d22f0654d7c4e0b47f843c4a9e8b605c4c99e91ea683e116"
+    }
+  },
+  {
+    "language": "ta",
+    "source": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/ta_IN/ta_IN",
+    "approved": 59310,
+    "candidates": 60207,
+    "method": "Hunspell lowercase with affix rules",
+    "sha256": "8b99fc7e46cd1483ba150e80a51fdc6cb306cb3e6ecd1dc0fd0297348447ebf5",
+    "dictionaryBase": "ta/ta_IN",
+    "sourceHashes": {
+      "ta/ta_IN.aff": "e05c53e643a141efc1e9c00c5f6532a6fd8ac547b998e1347aa8aea5817f2e15",
+      "ta/ta_IN.dic": "4c079bde24d3232d4195e78bd33bbe5fcb887ceb6363065574cec048d04bc756"
+    }
+  },
+  {
+    "language": "ja",
+    "source": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+    "approved": 26793,
+    "candidates": 44725,
+    "method": "JMdict Japanese keb/reb exact match; no foreign glosses",
+    "sha256": "cdf70f00f368eec09318076327fa7f2173eeb764a7b8b1ff5b5cfc3d6edcfa28",
+    "sourceHashes": {
+      "JMdict_e.gz": "791eed477b3e133c5180d31e79853b249a41ef7d6521749e744348c7271e9788"
+    }
+  }
+]

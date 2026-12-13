@@ -4,7 +4,7 @@ import type { HuntSave } from './engine';
 
 vi.mock('./engine', async importOriginal => {
   const original = await importOriginal<typeof import('./engine')>();
-  return { ...original, loadHuntWords: vi.fn().mockResolvedValue(new Set(['VERBALT'])), dailyBoard: vi.fn().mockReturnValue({ bonus: 'VERBALT' }) };
+  return { ...original, loadHuntScheduleWords: vi.fn().mockResolvedValue(new Set(['VERBALT'])), dailyBoard: vi.fn().mockReturnValue({ bonus: 'VERBALT' }) };
 });
 const game: HuntSave = { date: '2026-12-10', language: 'sv', startedAt: 0, found: ['VERBALT', 'SOL'], finished: true };
 describe('saved Ordjakt statistics', () => {

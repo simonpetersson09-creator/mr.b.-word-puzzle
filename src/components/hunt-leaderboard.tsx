@@ -31,7 +31,7 @@ export function HuntLeaderboard({ appLanguage, gameLanguage, date, open }: { app
   const current = date.slice(0, 7);
   const [month, setMonth] = useState(current);
   const [scope, setScope] = useState<'world' | 'friends'>('world');
-  const language = huntSupported(gameLanguage) ? gameLanguage : 'en';
+  const language = gameLanguage;
   const [state, setState] = useState<{ key: string; board: HuntBoardData } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
@@ -43,7 +43,7 @@ export function HuntLeaderboard({ appLanguage, gameLanguage, date, open }: { app
 
   useEffect(() => { setMonth(current); }, [current]);
   useEffect(() => {
-    if (!open || !native) return;
+    if (!open || !native || !huntSupported(language)) return;
     let live = true;
     setBusy(true); setError(false);
     void huntBoard(month, date, scope, language).then(board => {

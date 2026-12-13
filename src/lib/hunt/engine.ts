@@ -3,6 +3,7 @@ import { huntSupported, legacyHuntLanguage } from './languages';
 import { huntLetters } from './graphemes';
 import { expandedHuntBoard } from './expanded-board';
 import { neighbours, solve } from './solver';
+import { loadHuntLanguagePolicy } from './word-policy';
 export { huntLanguages, huntSupported } from './languages';
 export { neighbours, solve } from './solver';
 
@@ -18,6 +19,13 @@ export const BONUS_POINTS = 10;
 const loaders = import.meta.glob('./words/*.txt', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const cache = new Map<string, Set<string>>();
 export async function loadHuntWords(l: Language): Promise<Set<string> | null> {
+  if (!huntSupported(l)) return null;
+  await loadHuntLanguagePolicy(l);
+  return loadHuntScheduleWords(l);
+}
+
+/** Historical schedule inputs are independent of today's playable-word policy. */
+export async function loadHuntScheduleWords(l: Language): Promise<Set<string> | null> {
   if (!huntSupported(l)) return null;
   if (!cache.has(l)) {
     const loader = loaders[`./words/${l}.txt`];
@@ -58,7 +66,7 @@ export function validPath(path: number[], gold: number) { return path.length >= 
 /** Rotate the grid 90° clockwise: returns new index for each old index. */
 export const rotateIndex = (i: number) => { const r = Math.floor(i / HUNT_SIZE), c = i % HUNT_SIZE; return c * HUNT_SIZE + (HUNT_SIZE - 1 - r); };
 
-export type HuntSave = { date: string; language: Language; startedAt: number; found: string[]; finished: boolean; bonus?: string | null; gaveUp?: boolean };
+export type HuntSave = { date: string; language: Language; startedAt: number; found: string[]; finished: boolean; bonus?: string | null; gaveUp?: boolean; total?: number };
 /** Given-up rounds use up the day but never count in statistics or rankings. */
 export const countsInStats = (s: HuntSave | undefined | null) => !!s?.finished && !s.gaveUp;
 const KEY = 'mrb-word-puzzle:hunt-v1';

@@ -1,12 +1,31 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { allowedHuntWord, playableHuntWords } from './word-policy';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { allowedHuntWord, playableHuntWords, loadHuntLanguagePolicy } from './word-policy';
+import { huntLanguages } from './languages';
 import { dailyBoard, huntScore, solve } from './engine';
 import { playableDailyBoard } from './playable-board';
 import type { Language } from '@/lib/i18n/languages';
 import reviewedExclusions from './reviewed-exclusions.json';
 
 describe('Ordjakt word cleaning', () => {
+  beforeAll(async () => { await Promise.all(huntLanguages.map(loadHuntLanguagePolicy)); });
+  it('never substitutes another language when a locale has no approval snapshot', async () => {
+    await expect(loadHuntLanguagePolicy('th')).rejects.toThrow('Missing Ordjakt language approval: th');
+    expect(allowedHuntWord('ABOUT', 'th')).toBe(false);
+  });
+  it('rejects foreign English entries in Swedish without rejecting Swedish homographs', () => {
+    expect([...playableHuntWords(new Set(['ABOUT', 'THIS', 'WITH', 'YOUR', 'THE', 'KATT', 'HUND', 'SOL', 'AND', 'DOG']), 'sv')]).toEqual(['KATT', 'HUND', 'SOL', 'AND', 'DOG']);
+    expect(allowedHuntWord('ABOUT', 'en')).toBe(true);
+    expect(allowedHuntWord('KATT', 'en')).toBe(false);
+  });
+  it.each(huntLanguages)('accepts only the locale approval list for %s', language => {
+    const raw = new Set(readFileSync(`src/lib/hunt/words/${language}.txt`, 'utf8').trim().split('\n'));
+    const approved = new Set(readFileSync(`src/lib/hunt/language-approvals/${language}.txt`, 'utf8').trim().split('\n'));
+    expect(approved.size).toBeGreaterThan(100);
+    expect([...approved].every(word => raw.has(word))).toBe(true);
+    expect([...playableHuntWords(raw, language)].every(word => approved.has(word))).toBe(true);
+    expect(allowedHuntWord('NOTAREALWORDXYZ', language)).toBe(false);
+  });
   for (const [language, entries] of Object.entries(reviewedExclusions)) {
     const dictionary = new Set(readFileSync(`src/lib/hunt/words/${language}.txt`, 'utf8').trim().split('\n'));
     it.each(entries)('excludes reviewed ' + language + ' entry %s without changing the snapshot', word => {

@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { rankingIdentity } from '@/lib/ranking/identity';
-import { countsInStats, loadHunt, loadHuntWords, dailyBoard, type HuntSave } from './engine';
+import { countsInStats, loadHunt, loadHuntScheduleWords, dailyBoard, type HuntSave } from './engine';
 import { savedHuntScore } from './statistics';
 import type { Language } from '@/lib/i18n/languages';
 
@@ -28,9 +28,9 @@ export async function syncHuntResults() {
   if (!games.length) return;
   const results = [];
   for (const g of games) {
-    const words = await loadHuntWords(g.language); if (!words) continue;
+    const words = await loadHuntScheduleWords(g.language); if (!words) continue;
     const daily = dailyBoard(g.date, g.language, words);
-    results.push({ day: g.date, language: g.language, score: await savedHuntScore(g), words: g.found.length, total: daily.solutions.length });
+    results.push({ day: g.date, language: g.language, score: await savedHuntScore(g), words: g.found.length, total: g.total ?? daily.solutions.length });
   }
   const identity = await rankingIdentity();
   const { supabase } = await import('@/integrations/supabase/client');

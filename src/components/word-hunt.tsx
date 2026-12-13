@@ -26,7 +26,7 @@ export function useHuntBoard(date: string, language: Language) {
   useEffect(() => { setSave(loadHunt()[date] ?? null); }, [date]);
   const lang = save?.language ?? language;
   const [scheduleWords, setScheduleWords] = useState<Set<string> | null | undefined>(undefined);
-  useEffect(() => { let live = true; setScheduleWords(undefined); loadHuntWords(lang).then(w => live && setScheduleWords(w)); return () => { live = false; }; }, [lang]);
+  useEffect(() => { let live = true; setScheduleWords(undefined); loadHuntWords(lang).then(w => live && setScheduleWords(w)).catch(() => { if (live) setScheduleWords(null); }); return () => { live = false; }; }, [lang]);
   const words = useMemo(() => scheduleWords ? playableHuntWords(scheduleWords, lang) : scheduleWords, [scheduleWords, lang]);
   const daily = useMemo(() => scheduleWords ? playableDailyBoard(date, lang, scheduleWords) : null, [scheduleWords, date, lang]);
   const canReplay = import.meta.env.DEV && !Capacitor.isNativePlatform();
@@ -75,7 +75,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: 
       const r = remaining(current); setLeft(r); if (r <= 0) finish(current);
     }; tick(); const id = setInterval(tick, 250); return () => clearInterval(id); }, [playing, save?.startedAt]);
 
-  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false, bonus: daily.bonus }; saveHunt(s); setSave(s); void initializeAds().then(() => dailyAds.preload(adKey(s.date), 1)); };
+  const start = () => { if (!daily) return; const s: HuntSave = { date, language: hunt.lang, startedAt: Date.now(), found: [], finished: false, bonus: daily.bonus, total: daily.solutions.length }; saveHunt(s); setSave(s); void initializeAds().then(() => dailyAds.preload(adKey(s.date), 1)); };
   const show = (text: string, ok: boolean) => { setFlash({ text, ok }); setTimeout(() => setFlash(f => f?.text === text ? null : f), 1800); };
   const submit = (p: number[]) => {
     setPath([]); if (!daily || !save || !words || !playing || ending.current || p.length === 0) return;
