@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { mergeMini, type MiniSave } from './engine';
+import { mergeMini, miniSaveSchema, type MiniSave } from './engine';
 export const MINI_KEY = 'mrb-word-puzzle:mini-v1';
 let saves: Record<string, MiniSave> = {};
 let initialized: Promise<void> | null = null;
@@ -17,7 +17,9 @@ export async function initializeMini() {
     if (Capacitor.isNativePlatform()) {
       const { Preferences } = await import('@capacitor/preferences');
       const raw = (await Preferences.get({ key: MINI_KEY })).value;
-      saves = mergeMini(saves, raw ? JSON.parse(raw) : {});
+      const decoded: unknown = raw ? JSON.parse(raw) : {};
+      if (!decoded || typeof decoded !== 'object' || Array.isArray(decoded) || Object.entries(decoded).some(([day,value])=>{const item=miniSaveSchema.safeParse(value);return !item.success || item.data.date!==day;})) throw new Error('Unsupported native mini snapshot');
+      saves = mergeMini(saves, decoded);
       nativeReadable = true;
     }
     notify();

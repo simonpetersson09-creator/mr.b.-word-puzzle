@@ -556,7 +556,7 @@
     "copy": {
       "daily": "Ô chữ hằng ngày",
       "time": "Thời gian",
-      "solved": "Đã giải xong",
+      "solved": "Từ đã giải",
       "across": "Hàng ngang",
       "down": "Hàng dọc",
       "hint": "Gợi ý",
@@ -577,7 +577,7 @@
       "helped": "Đã giải có trợ giúp",
       "best": "Thời gian tốt nhất",
       "played": "Số lượt chơi",
-      "empty": "Trống",
+      "empty": "Nhập chữ cái",
       "loading": "Đang tải…",
       "unavailable": "Không khả dụng",
       "saveError": "Không thể lưu tiến độ."

@@ -15,11 +15,11 @@ describe('Mini Crossword result exit',()=>{
  let dismiss=()=>{};state.ad.mockImplementationOnce(()=>new Promise<void>(resolve=>{dismiss=resolve;}));
  const s=startMini(day,puzzle);s.letters=puzzle.cells.map(c=>c??'');const last=puzzle.cells.findIndex(Boolean);s.letters[last]='';state.saves={[day]:s};
  const panel=vi.fn(),busy=vi.fn();const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={panel} onBusy={busy} onSave={()=>{}}/>);
- const cell=await view.findByRole('button',{name:`${Math.floor(last/5)+1}, ${last%5+1}: ${sv.copy.empty}`});fireEvent.click(cell);fireEvent.click(view.getByRole('button',{name:puzzle.cells[last]!,exact:true}));
+ const cell=await view.findByRole('button',{name:`${Math.floor(last/5)+1}, ${last%5+1}: ${sv.copy.empty}`});fireEvent.click(cell);fireEvent.click(view.getByRole('button',{name:puzzle.cells[last]!}));
  await waitFor(()=>expect(state.ad).toHaveBeenCalledWith(`mini:${day}`,true));expect(state.saves[day]?.finished).toBe(true);expect(view.queryByRole('heading',{name:sv.copy.done})).toBeNull();expect(panel).not.toHaveBeenCalled();expect(busy).toHaveBeenCalledWith(true);
  await act(async()=>dismiss());expect(panel).toHaveBeenCalledWith('stats');expect(busy).toHaveBeenLastCalledWith(false);
  });
  it('opens results when no ad is available and never replays ads for restored games',async()=>{
- const completed={...startMini(day,puzzle),letters:puzzle.cells.map(c=>c??''),finished:true};state.saves={[day]:completed};const panel=vi.fn();const view=render(<MiniCrossword date={day} language="en" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);await view.findByRole('heading',{name:sv.copy.done});expect(state.ad).not.toHaveBeenCalled();fireEvent.click(view.getByRole('button',{name:sv.copy.stats,exact:true}));expect(panel).toHaveBeenCalledWith('stats');expect(view.queryByRole('button',{name:sv.copy.start})).toBeNull();
+ const completed={...startMini(day,puzzle),letters:puzzle.cells.map(c=>c??''),finished:true};state.saves={[day]:completed};const panel=vi.fn();const view=render(<MiniCrossword date={day} language="en" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);await view.findByRole('heading',{name:sv.copy.done});expect(state.ad).not.toHaveBeenCalled();fireEvent.click(view.getByRole('button',{name:sv.copy.stats}));expect(panel).toHaveBeenCalledWith('stats');expect(view.queryByRole('button',{name:sv.copy.start})).toBeNull();
  });
 });

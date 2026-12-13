@@ -19,7 +19,7 @@ export function GameMenu({ language, disabled, onRules, game, onGame }: { langua
         <SheetHeader><SheetTitle>Mr.B. Word Puzzle</SheetTitle><SheetDescription className="sr-only">{c.menu}</SheetDescription></SheetHeader>
         <Button variant="ghost" className="game-menu-item h-auto whitespace-normal" onClick={() => { setOpen(false); onRules(); }}><CircleHelp /><span>{c.how}</span></Button>
         <h3 className="game-menu-heading">{c.games}</h3>
-        {([['word', 'Mr.B. Word Puzzle', Gamepad2, null], ['hunt', huntCopy(language).title, Grid2x2, c.daily], ['mini', 'Mr.B. Mini Crossword', Grid2x2, c.daily]] as const).map(([id, name, Icon, sub]) =>
+        {([['word', 'Mr.B. Word Puzzle', Gamepad2, null], ['hunt', huntCopy(language).title, Grid2x2, c.daily], ['mini', 'Mr.B. Mini Crossword', Grid2x2, null]] as const).map(([id, name, Icon, sub]) =>
           <Button key={id} variant="ghost" className={`game-menu-item h-auto whitespace-normal ${game === id ? 'game-menu-current' : ''}`} aria-current={game === id ? 'page' : undefined} onClick={() => { setOpen(false); onGame(id); }}><Icon /><span>{name}</span>{game === id ? <small><Check size={14} /> {c.current}</small> : sub && <small>{sub}</small>}</Button>)}
       </SheetContent>
     </Sheet>

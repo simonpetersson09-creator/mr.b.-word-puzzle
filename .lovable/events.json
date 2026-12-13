@@ -2,7 +2,7 @@
   "schema_version": 1,
   "events": {
     "project.ad_diagnostic": {
-      "event_schema_version": 1,
+      "event_schema_version": 2,
       "description": "A native ad load, presentation or skipped result exit emits a classified diagnostic without player identifiers.",
       "privacy": {
         "contains_pii": false,
@@ -14,7 +14,8 @@
           "game": {
             "enum": [
               "hunt",
-              "word_puzzle"
+              "word_puzzle",
+              "mini_crossword"
             ],
             "type": "string"
           },

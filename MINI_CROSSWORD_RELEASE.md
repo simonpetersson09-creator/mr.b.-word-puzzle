@@ -1,0 +1,32 @@
+# Mr.B. Mini Crossword
+
+## Current scope
+- Third game under Ordjakt in the existing native-safe game screen; original 5×5 grids and lilac styling.
+- One crossword per local game day, using the existing 03.00 boundary; no difficulty selector.
+- 32 playable languages, with separate original clue vocabulary and 62 unique frozen grids per language: 13 December 2026–12 February 2027. No silent rotation after the last date.
+- Across/down selection, physical keyboard, in-game keyboard with extra accent letters, and native text input for syllabic scripts.
+- Hints/checks mark assisted solves; best time uses only unassisted completions. No time limit.
+- Preferences/local recovery and existing private Cloud backup/recovery code include full dated puzzle snapshots.
+- Shared ad preload on start/resume and saved completion before result exit; no-fill permits results. Restored completions do not replay ads. Mini events have separate private diagnostics.
+- Own statistics only. Mini Crossword is not connected to friends' result cards or world rankings in this version; those existing features remain unchanged.
+
+## Editorial quality
+Vocabulary and clues are original AI-assisted drafts, not material copied from NYT. Structural checks cover every scheduled crossword, grapheme length, numbering/crossing references, all contiguous word runs and connected white cells. These checks do not certify the linguistic accuracy, naturalness or difficulty of clues. Independent native-speaker editorial review is needed for every language before store release. Limited seed vocabulary repeats across different daily grids, although no entire grid repeats in the 62-day schedule.
+
+## Verified in this session
+- Full suite: 741 passing tests; targeted final checks also pass.
+- Browser input on all 32 languages; Swedish completion, statistics, reload and daily lock; 320×568, 360×640, 393×852, 430×932 and 844×390 with no horizontal spill.
+- Offline native web bundle compilation passed; generated outputs were restored afterward because this request does not deliver new signed phone packages.
+- Rollback-only Cloud test passed for older clients, stale completions, different-device recovery and Mini ad diagnostics. Private backups have RLS with no direct read policies.
+
+## Release blockers
+- Native-speaker review of all 32 vocabulary/clue packs and new copy.
+- More frozen content before 13 February 2027; append new dates without regenerating assigned dates.
+- Fresh synced/signed iOS and Android packages, unused store build numbers, physical-device ad/ATT, input/composition, offline/update/recovery checks.
+- A physical-phone check of recovery code transfer including Mini, Word Puzzle and Ordjakt. The existing Ordjakt ownership move is deliberately preserved.
+
+## Repeatable checks
+- `bun run test --maxWorkers=2`
+- `src/lib/mini/backup.test.sql`: rollback-only Cloud backup/old-client/stale-snapshot/recovery/diagnostic regression.
+- Browser proof scripts in `/tmp/browser/mini-crossword` and `/tmp/browser/mini-languages` for this session only.
+- `scripts/prepare-mini-crosswords.mjs` is an editorial preparation tool. Never regenerate existing committed dates; generate in a temporary destination and append reviewed future dates.

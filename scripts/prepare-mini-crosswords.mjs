@@ -63,7 +63,9 @@ for(const file of fs.readdirSync(input).filter(f=>f.endsWith('.json')).sort()){
    const date=new Date(Date.UTC(2026,11,13+index)).toISOString().slice(0,10);
    puzzles[date]={id:`mini-v1:${language}:${date}`,language,...options[index]};
   }
-  fs.writeFileSync(path.join(output,`${language}.json`),JSON.stringify({copy:pack.copy,puzzles}));
+  const destination=path.join(output,`${language}.json`);
+  if(fs.existsSync(destination))throw new Error(`Refusing to replace frozen catalog: ${destination}. Generate into a fresh temporary folder and append reviewed future dates.`);
+  fs.writeFileSync(destination,JSON.stringify({copy:pack.copy,puzzles}));
   console.log(language,options.length,'unique grids;',options[0].entries.length,'to',options[61].entries.length,'words');
  }
 }
