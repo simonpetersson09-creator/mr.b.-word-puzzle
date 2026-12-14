@@ -4,13 +4,14 @@ import { Button } from './ui/button';
 import { GameDialog } from './ui/game-dialog';
 import { MiniStatistics } from './mini-statistics';
 import type { Language } from '@/lib/i18n/languages';
-import { loadMiniCatalog,miniFallback,type MiniCatalog } from '@/lib/mini/catalog';
+import { loadMiniCatalog,type MiniCatalog } from '@/lib/mini/catalog';
 import { entrySolved,hintMini,miniSize,miniLetters,miniTime,startMini,writeMiniLetter,wrongMiniCells,type MiniEntry,type MiniSave } from '@/lib/mini/engine';
 import { initializeMini,loadMini,saveMini,subscribeMini } from '@/lib/mini/storage';
 import { keyboardRows,uppercase } from '@/lib/ord/words/localized';
+import { miniCopy } from '@/lib/mini/copy';
 import { dailyAds,initializeAds } from '@/lib/native/interstitial';
 
-export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
+export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;appLanguage?:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
  const [catalog,setCatalog]=useState<MiniCatalog|null>(null),[loaded,setLoaded]=useState(false);
  const [all,setAll]=useState<Record<string,MiniSave>>({});
  const [storageReady,setStorageReady]=useState(false),[error,setError]=useState(false);
@@ -18,7 +19,7 @@ export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave,onCanc
  const [wrong,setWrong]=useState<number[]>([]),[message,setMessage]=useState(''),[exiting,setExiting]=useState(false);
  const current=all[date] ?? null; const lang=(current?.puzzle.language ?? language) as Language;
  const puzzle=current?.puzzle ?? catalog?.puzzles[date] ?? null;
- const c=catalog?.copy ?? miniFallback;
+ const c=miniCopy(appLanguage);
  const size=puzzle?miniSize(puzzle):6;
  const hintAd=(s:MiniSave|null)=>`mini:${date}:h${(s?.hints ?? 0)+1}`;
  const latest=useRef(current);latest.current=current;
@@ -27,6 +28,7 @@ export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave,onCanc
  useEffect(()=>{let live=true;const update=()=>{if(live)setAll({...loadMini()});};const unsubscribe=subscribeMini(update);void initializeMini().then(()=>{update();if(live)setStorageReady(true);}).catch(()=>{if(live)setError(true);});return()=>{live=false;unsubscribe();};},[]);
  useEffect(()=>{if(puzzle){setCell(puzzle.entries[0]?.cells[0] ?? 0);setDirection(puzzle.entries[0]?.direction ?? 'across');setWrong([]);setMessage('');}},[puzzle?.id]);
  const entry=puzzle?.entries.find(e=>e.direction===direction && e.cells.includes(cell)) ?? puzzle?.entries.find(e=>e.cells.includes(cell));
+ useEffect(()=>setMessage(''),[appLanguage]);
  const playing=!!current && !current.finished && !exiting;
  const persist=(s:MiniSave)=>{latest.current=s;void saveMini(s).then(()=>{setError(false);onSave();}).catch(()=>setError(true));};
  const commit=(s:MiniSave)=>{
@@ -60,6 +62,6 @@ export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave,onCanc
  </>}
  </main>
  <GameDialog open={panel==='rules'} onClose={()=>onPanel(null)} title={c.rules} description={c.rulesText} className="mini-theme" fullscreen><h2>Mr.B. Mini Crossword</h2><p className="mini-rules">{c.rulesText}</p></GameDialog>
- <GameDialog open={panel==='stats'&&!exiting} onClose={()=>onPanel(null)} title={c.stats} description={c.stats} className="mini-theme stats-modal stats-overview mini-stats" fullscreen><MiniStatistics all={all} date={date} language={lang} copy={c}/></GameDialog>
+ <GameDialog open={panel==='stats'&&!exiting} onClose={()=>onPanel(null)} title={c.stats} description={c.stats} className="mini-theme stats-modal stats-overview mini-stats" fullscreen><MiniStatistics all={all} date={date} language={appLanguage} copy={c}/></GameDialog>
  </>;
 }

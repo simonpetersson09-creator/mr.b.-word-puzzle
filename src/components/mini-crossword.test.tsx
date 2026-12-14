@@ -12,6 +12,17 @@ import {dailyAds} from '@/lib/native/interstitial';
 afterEach(()=>{cleanup();state.saves={};state.ad.mockReset();state.save.mockReset();});
 const day='2026-12-13',puzzle=sv.puzzles[day] as MiniPuzzle;
 describe('Mini Crossword result exit',()=>{
+ it('keeps the saved Swedish puzzle and guesses when the menu language changes',async()=>{
+ const saved=startMini(day,puzzle);saved.letters[puzzle.entries[0]!.cells[0]!]=puzzle.entries[0]!.answer[0]!;state.saves={[day]:saved};
+ const props={date:day,language:'en' as const,panel:null,onPanel:()=>{},onBusy:()=>{},onSave:()=>{}};
+ const view=render(<MiniCrossword {...props} appLanguage="en"/>);
+ await view.findByRole('button',{name:'Hint'});
+ const before=structuredClone(state.saves[day]);
+ view.rerender(<MiniCrossword {...props} appLanguage="sv"/>);
+ await view.findByRole('button',{name:sv.copy.hint});
+ expect(state.saves[day]?.puzzle).toEqual(before?.puzzle);expect(state.saves[day]?.letters).toEqual(before?.letters);expect(state.saves[day]?.puzzle.language).toBe('sv');expect(state.ad).not.toHaveBeenCalled();
+ });
+
  it.each(['close','Escape'])('cancels the start dialog with %s without starting or requesting ads',async method=>{
  const cancel=vi.fn();vi.mocked(dailyAds.preload).mockClear();
  const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}} onCancelStart={cancel}/>);
@@ -29,7 +40,7 @@ describe('Mini Crossword result exit',()=>{
  await act(async()=>dismiss());expect(panel).toHaveBeenCalledWith('stats');expect(busy).toHaveBeenLastCalledWith(false);
  });
  it('opens results when no ad is available and never replays ads for restored games',async()=>{
- const completed={...startMini(day,puzzle),letters:puzzle.cells.map(c=>c??''),finished:true};state.saves={[day]:completed};const panel=vi.fn();const view=render(<MiniCrossword date={day} language="en" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);await view.findByRole('heading',{name:sv.copy.done});expect(state.ad).not.toHaveBeenCalled();fireEvent.click(view.getByRole('button',{name:sv.copy.stats}));expect(panel).toHaveBeenCalledWith('stats');expect(view.queryByRole('button',{name:sv.copy.start})).toBeNull();
+ const completed={...startMini(day,puzzle),letters:puzzle.cells.map(c=>c??''),finished:true};state.saves={[day]:completed};const panel=vi.fn();const view=render(<MiniCrossword date={day} language="en" appLanguage="sv" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);await view.findByRole('heading',{name:sv.copy.done});expect(state.ad).not.toHaveBeenCalled();fireEvent.click(view.getByRole('button',{name:sv.copy.stats}));expect(panel).toHaveBeenCalledWith('stats');expect(view.queryByRole('button',{name:sv.copy.start})).toBeNull();
  });
  it('addresses the sixth row and column and never wraps arrows across a row',async()=>{
  const dense:MiniPuzzle={id:'mini-v2:sv:test',language:'sv',cells:Array<string>(36).fill('A'),entries:[
