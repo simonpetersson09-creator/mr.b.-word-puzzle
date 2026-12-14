@@ -15,7 +15,7 @@ import { WordCelebration } from '@/components/word-celebration';
 import { GuessTile } from '@/components/guess-tile';
 import { DailyCountdown } from '@/components/daily-countdown';
 import { useGuessReveal } from '@/hooks/use-guess-reveal';
-import { emptySave, evaluate, hasWon, isFinished, keyboardMarks, newRound, gameDate, submitGuess, activeSlot, roundKey, DAILY_WORDS, type Save } from '@/lib/ord/engine';
+import { emptySave, evaluate, hasWon, isFinished, keyboardMarks, newRound, gameDate, submitGuess, activeSlot, roundKey, DAILY_WORDS, completedDailyWords, type Save } from '@/lib/ord/engine';
 import { initializeSave, loadSave, mergeRound, persistSave, flushNativeSave, retrySave, onSaveError, SAVE_KEY } from '@/lib/ord/storage';
 import { installViewportSync } from '@/lib/native/viewport';
 import { feedback } from '@/lib/native/feedback';
@@ -295,7 +295,7 @@ function Index() {
   return (
     <div className={`app-screen ${game === 'hunt' ? 'hunt-theme' : game === 'mini' ? 'mini-theme' : ''} ${rows && rows.length > 4 ? 'many-key-rows' : ''}`}>
       <header className="app-header"><nav className="header-tools header-tools-left" aria-label={t('rules')}>
-        <GameMenu language={language} disabled={reveal.row!==null || huntExiting || exitingResult} game={game} onGame={g=>{setGame(g);setPanel(null);setHuntPanel(null);setMiniPanel(null);}} onRules={() => game==='mini' ? setMiniPanel('rules') : game==='hunt' ? setHuntPanel('rules') : setPanel('rules')} />
+        <GameMenu language={language} date={date} wordCompleted={completedDailyWords(save.rounds,date)} huntDone={hunt.save?.date===date && hunt.save.finished} disabled={reveal.row!==null || huntExiting || exitingResult} game={game} onGame={g=>{setGame(g);setPanel(null);setHuntPanel(null);setMiniPanel(null);}} onRules={() => game==='mini' ? setMiniPanel('rules') : game==='hunt' ? setHuntPanel('rules') : setPanel('rules')} />
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || !ready || huntExiting || exitingResult} aria-label={friendCopy(language).friends} title={friendCopy(language).friends} onClick={()=>setFriendsOpen(true)}><Users /></Button><span className="tool-label">{friendCopy(language).friends}</span></span>
       </nav><div className="brand"><div className="brand-label"><h1>{game==='mini' ? 'Mr.B. Mini Crossword' : game==='hunt' ? huntCopy(language).title : 'Mr.B. Word Puzzle'}</h1><small>{game==='mini' ? formatted : game==='hunt' ? `${huntCopy(language).oneADay.split(' · ')[0]} · ${formatted}` : `${t('word')} ${slot+1}/${DAILY_WORDS} · ${formatted}`}</small></div></div><nav className="header-tools header-tools-right" aria-label={t('settings')}>
         <span className="tool-with-label"><Button className="tool-button" variant="ghost" disabled={reveal.row!==null || huntExiting || exitingResult} aria-label={gameStatsLabel[language]} title={gameStatsLabel[language]} onClick={() => game==='mini' ? setMiniPanel('stats') : game==='hunt' ? setHuntPanel('stats') : done ? void openResult() : setPanel('stats')}><ChartNoAxesColumnIncreasing /></Button><span className="tool-label">{gameStatsLabel[language]}</span></span>

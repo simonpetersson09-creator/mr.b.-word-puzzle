@@ -1,6 +1,6 @@
 {
   "sv": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Hitta så många ord du kan på 2 minuter. Dra över bokstäver som ligger bredvid varandra. Varje ord måste ha minst 3 bokstäver.",
     "start": "Starta",
     "giveUp": "Ge upp",
@@ -56,7 +56,7 @@
     "goldDouble": "Ord som går genom den orange bokstaven ger dubbla poäng."
   },
   "en": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Find as many words as you can in 2 minutes. Swipe across neighbouring letters. Every word must have at least 3 letters.",
     "start": "Start",
     "giveUp": "Give up",
@@ -112,7 +112,7 @@
     "goldDouble": "Words that use the orange letter score double points."
   },
   "no": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Finn så mange ord du kan på 2 minutter. Dra over bokstaver som ligger ved siden av hverandre. Hvert ord må ha minst 3 bokstaver.",
     "start": "Start",
     "giveUp": "Gi opp",
@@ -168,7 +168,7 @@
     "goldDouble": "Ord som går gjennom den oransje bokstaven gir dobbelt poeng."
   },
   "da": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Find så mange ord, du kan, på 2 minutter. Træk hen over bogstaver, der ligger ved siden af hinanden. Hvert ord skal have mindst 3 bogstaver.",
     "start": "Start",
     "giveUp": "Giv op",
@@ -224,7 +224,7 @@
     "goldDouble": "Ord, der går gennem det orange bogstav, giver dobbelt point."
   },
   "fi": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Löydä 2 minuutissa niin monta sanaa kuin pystyt. Vedä vierekkäisten kirjainten yli. Jokaisessa sanassa on oltava vähintään 3 kirjainta.",
     "start": "Aloita",
     "giveUp": "Luovuta",
@@ -280,7 +280,7 @@
     "goldDouble": "Oranssin kirjaimen kautta kulkevat sanat antavat tuplapisteet."
   },
   "es": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Encuentra tantas palabras como puedas en 2 minutos. Desliza por letras contiguas. Cada palabra debe tener al menos 3 letras.",
     "start": "Empezar",
     "giveUp": "Rendirse",
@@ -336,7 +336,7 @@
     "goldDouble": "Las palabras que usan la letra naranja valen el doble."
   },
   "fr": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Trouvez autant de mots que possible en 2 minutes. Glissez sur des lettres voisines. Chaque mot doit avoir au moins 3 lettres.",
     "start": "Jouer",
     "giveUp": "Abandonner",
@@ -392,7 +392,7 @@
     "goldDouble": "Les mots qui passent par la lettre orange rapportent le double de points."
   },
   "it": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Trova più parole che puoi in 2 minuti. Scorri sulle lettere vicine. Ogni parola deve avere almeno 3 lettere.",
     "start": "Inizia",
     "giveUp": "Abbandona",
@@ -448,7 +448,7 @@
     "goldDouble": "Le parole che usano la lettera arancione valgono il doppio."
   },
   "de": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Finde in 2 Minuten so viele Wörter wie möglich. Wische über benachbarte Buchstaben. Jedes Wort muss mindestens 3 Buchstaben haben.",
     "start": "Starten",
     "giveUp": "Aufgeben",
@@ -504,7 +504,7 @@
     "goldDouble": "Wörter mit dem orangefarbenen Buchstaben zählen doppelt."
   },
   "nl": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Vind zoveel mogelijk woorden in 2 minuten. Veeg over aangrenzende letters. Elk woord moet minstens 3 letters hebben.",
     "start": "Starten",
     "giveUp": "Opgeven",
@@ -560,7 +560,7 @@
     "goldDouble": "Woorden met de oranje letter leveren dubbele punten op."
   },
   "ca": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Troba tantes paraules com puguis en 2 minuts. Llisca per lletres veïnes. Cada paraula ha de tenir com a mínim 3 lletres.",
     "start": "Comença",
     "giveUp": "Abandona",
@@ -616,7 +616,7 @@
     "goldDouble": "Les paraules que fan servir la lletra taronja valen el doble."
   },
   "ro": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Găsește cât mai multe cuvinte în 2 minute. Glisează peste litere vecine. Fiecare cuvânt trebuie să aibă cel puțin 3 litere.",
     "start": "Începe",
     "giveUp": "Renunță",
@@ -672,7 +672,7 @@
     "goldDouble": "Cuvintele care folosesc litera portocalie primesc puncte duble."
   },
   "tr": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 dakikada bulabildiğin kadar çok kelime bul. Yan yana olan harflerin üzerinden kaydır. Her kelime en az 3 harfli olmalı.",
     "start": "Başla",
     "giveUp": "Vazgeç",
@@ -728,7 +728,7 @@
     "goldDouble": "Turuncu harfi kullanan kelimeler çift puan kazandırır."
   },
   "pl": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Znajdź jak najwięcej słów w 2 minuty. Przesuwaj palcem po sąsiednich literach. Każde słowo musi mieć co najmniej 3 litery.",
     "start": "Zacznij",
     "giveUp": "Poddaj się",
@@ -784,7 +784,7 @@
     "goldDouble": "Słowa przechodzące przez pomarańczową literę dają podwójne punkty."
   },
   "cs": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Najdi za 2 minuty co nejvíce slov. Táhni přes sousední písmena. Každé slovo musí mít alespoň 3 písmena.",
     "start": "Začít",
     "giveUp": "Vzdát se",
@@ -840,7 +840,7 @@
     "goldDouble": "Slova, která vedou přes oranžové písmeno, mají dvojnásobek bodů."
   },
   "sk": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Nájdi za 2 minúty čo najviac slov. Ťahaj cez susedné písmená. Každé slovo musí mať aspoň 3 písmená.",
     "start": "Začať",
     "giveUp": "Vzdať sa",
@@ -896,7 +896,7 @@
     "goldDouble": "Slová, ktoré vedú cez oranžové písmeno, majú dvojnásobok bodov."
   },
   "sl": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "V 2 minutah najdi čim več besed. Povleci čez sosednje črke. Vsaka beseda mora imeti vsaj 3 črke.",
     "start": "Začni",
     "giveUp": "Odnehaj",
@@ -952,7 +952,7 @@
     "goldDouble": "Besede, ki gredo skozi oranžno črko, prinesejo dvojne točke."
   },
   "hr": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Pronađi što više riječi u 2 minute. Povuci preko susjednih slova. Svaka riječ mora imati najmanje 3 slova.",
     "start": "Započni",
     "giveUp": "Odustani",
@@ -1008,7 +1008,7 @@
     "goldDouble": "Riječi koje prolaze kroz narančasto slovo donose dvostruke bodove."
   },
   "hu": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Találj minél több szót 2 perc alatt. Húzd az ujjad a szomszédos betűkön. Minden szó legalább 3 betűs legyen.",
     "start": "Kezdés",
     "giveUp": "Feladás",
@@ -1064,7 +1064,7 @@
     "goldDouble": "A narancssárga betűt tartalmazó szavak dupla pontot érnek."
   },
   "pt": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Encontra o máximo de palavras que conseguires em 2 minutos. Desliza por letras vizinhas. Cada palavra tem de ter pelo menos 3 letras.",
     "start": "Começar",
     "giveUp": "Desistir",
@@ -1120,7 +1120,7 @@
     "goldDouble": "As palavras que usam a letra laranja valem o dobro."
   },
   "pt-BR": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Encontre o máximo de palavras que puder em 2 minutos. Deslize por letras vizinhas. Cada palavra precisa ter pelo menos 3 letras.",
     "start": "Começar",
     "giveUp": "Desistir",
@@ -1176,7 +1176,7 @@
     "goldDouble": "Palavras que usam a letra laranja valem o dobro."
   },
   "id": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Temukan sebanyak mungkin kata dalam 2 menit. Geser melewati huruf yang bersebelahan. Setiap kata harus terdiri dari minimal 3 huruf.",
     "start": "Mulai",
     "giveUp": "Menyerah",
@@ -1232,7 +1232,7 @@
     "goldDouble": "Kata yang memakai huruf oranye mendapat poin ganda."
   },
   "ms": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Cari seberapa banyak perkataan yang boleh dalam 2 minit. Leret merentasi huruf yang bersebelahan. Setiap perkataan mesti mempunyai sekurang-kurangnya 3 huruf.",
     "start": "Mula",
     "giveUp": "Mengalah",
@@ -1288,7 +1288,7 @@
     "goldDouble": "Perkataan yang menggunakan huruf oren mendapat mata berganda."
   },
   "vi": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Tìm càng nhiều từ càng tốt trong 2 phút. Vuốt qua các chữ cái liền kề. Mỗi từ phải có ít nhất 3 chữ cái.",
     "start": "Bắt đầu",
     "giveUp": "Bỏ cuộc",
@@ -1344,7 +1344,7 @@
     "goldDouble": "Từ đi qua chữ cái màu cam được nhân đôi điểm."
   },
   "el": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Βρες όσες περισσότερες λέξεις μπορείς σε 2 λεπτά. Σύρε πάνω από γειτονικά γράμματα. Κάθε λέξη πρέπει να έχει τουλάχιστον 3 γράμματα.",
     "start": "Έναρξη",
     "giveUp": "Εγκατάλειψη",
@@ -1400,7 +1400,7 @@
     "goldDouble": "Οι λέξεις που περνούν από το πορτοκαλί γράμμα παίρνουν διπλούς πόντους."
   },
   "ru": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Найди как можно больше слов за 2 минуты. Проводи пальцем по соседним буквам. В каждом слове должно быть не меньше 3 букв.",
     "start": "Начать",
     "giveUp": "Сдаться",
@@ -1456,7 +1456,7 @@
     "goldDouble": "Слова с оранжевой буквой приносят двойные очки."
   },
   "uk": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "Знайди якомога більше слів за 2 хвилини. Проводь пальцем по сусідніх літерах. У кожному слові має бути щонайменше 3 літери.",
     "start": "Почати",
     "giveUp": "Здатися",
@@ -1512,7 +1512,7 @@
     "goldDouble": "Слова з помаранчевою літерою дають подвійні бали."
   },
   "ja": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2分間でできるだけ多くの言葉を見つけよう。隣り合う文字をなぞってください。各言葉は3文字以上が必要です。",
     "start": "開始",
     "giveUp": "あきらめる",
@@ -1568,7 +1568,7 @@
     "goldDouble": "オレンジの文字を通る言葉は得点が2倍になります。"
   },
   "ko": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2분 안에 최대한 많은 단어를 찾으세요. 이웃한 글자를 따라 밀어 주세요. 단어는 3글자 이상이어야 합니다.",
     "start": "시작",
     "giveUp": "포기",
@@ -1624,7 +1624,7 @@
     "goldDouble": "주황색 글자를 지나는 단어는 점수가 두 배입니다."
   },
   "th": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "หาคำให้ได้มากที่สุดภายใน 2 นาที ลากผ่านตัวอักษรที่อยู่ติดกัน แต่ละคำต้องมีอย่างน้อย 3 ตัวอักษร",
     "start": "เริ่ม",
     "giveUp": "ยอมแพ้",
@@ -1680,7 +1680,7 @@
     "goldDouble": "คำที่ผ่านตัวอักษรสีส้มได้คะแนนสองเท่า"
   },
   "hi": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 मिनट में जितने हो सकें उतने शब्द खोजें। पास-पास के अक्षरों पर उंगली फिराएँ। हर शब्द में कम से कम 3 अक्षर होने चाहिए।",
     "start": "शुरू करें",
     "giveUp": "हार मानें",
@@ -1736,7 +1736,7 @@
     "goldDouble": "नारंगी अक्षर से गुज़रने वाले शब्दों पर दोगुने अंक मिलते हैं।"
   },
   "bn": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "২ মিনিটে যত বেশি সম্ভব শব্দ খুঁজুন। পাশাপাশি অক্ষরের ওপর দিয়ে টানুন। প্রতিটি শব্দে অন্তত ৩টি অক্ষর থাকতে হবে।",
     "start": "শুরু করুন",
     "giveUp": "হাল ছাড়ুন",
@@ -1792,7 +1792,7 @@
     "goldDouble": "কমলা অক্ষর দিয়ে যাওয়া শব্দে দ্বিগুণ পয়েন্ট মেলে।"
   },
   "gu": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 મિનિટમાં શક્ય તેટલા શબ્દો શોધો. બાજુબાજુના અક્ષરો પર આંગળી ફેરવો. દરેક શબ્દમાં ઓછામાં ઓછા 3 અક્ષર હોવા જોઈએ.",
     "start": "શરૂ કરો",
     "giveUp": "હાર માનો",
@@ -1848,7 +1848,7 @@
     "goldDouble": "નારંગી અક્ષરમાંથી પસાર થતા શબ્દોને બમણા પોઈન્ટ મળે છે."
   },
   "kn": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 ನಿಮಿಷಗಳಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು ಪದಗಳನ್ನು ಹುಡುಕಿ. ಪಕ್ಕದ ಅಕ್ಷರಗಳ ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ. ಪ್ರತಿಯೊಂದು ಪದದಲ್ಲಿ ಕನಿಷ್ಠ 3 ಅಕ್ಷರಗಳಿರಬೇಕು.",
     "start": "ಪ್ರಾರಂಭಿಸಿ",
     "giveUp": "ಕೈಬಿಡಿ",
@@ -1904,7 +1904,7 @@
     "goldDouble": "ಕಿತ್ತಳೆ ಅಕ್ಷರದ ಮೂಲಕ ಹೋಗುವ ಪದಗಳಿಗೆ ದ್ವಿಗುಣ ಅಂಕಗಳು."
   },
   "ml": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 മിനിറ്റിൽ കഴിയുന്നത്ര വാക്കുകൾ കണ്ടെത്തൂ. അടുത്തടുത്തുള്ള അക്ഷരങ്ങളിലൂടെ സ്വൈപ്പ് ചെയ്യൂ. ഓരോ വാക്കിനും കുറഞ്ഞത് 3 അക്ഷരങ്ങൾ വേണം.",
     "start": "തുടങ്ങുക",
     "giveUp": "പിന്മാറുക",
@@ -1960,7 +1960,7 @@
     "goldDouble": "ഓറഞ്ച് അക്ഷരത്തിലൂടെ പോകുന്ന വാക്കുകൾക്ക് ഇരട്ടി പോയിന്റ്."
   },
   "mr": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 मिनिटांत शक्य तितके शब्द शोधा. शेजारच्या अक्षरांवरून बोट फिरवा. प्रत्येक शब्दात किमान 3 अक्षरे असावीत.",
     "start": "सुरू करा",
     "giveUp": "हार माना",
@@ -2016,7 +2016,7 @@
     "goldDouble": "नारिंगी अक्षरातून जाणाऱ्या शब्दांना दुप्पट गुण मिळतात."
   },
   "or": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 ମିନିଟରେ ଯେତେ ସମ୍ଭବ ଶବ୍ଦ ଖୋଜନ୍ତୁ। ପାଖାପାଖି ଅକ୍ଷର ଉପରେ ସ୍ୱାଇପ୍ କରନ୍ତୁ। ପ୍ରତ୍ୟେକ ଶବ୍ଦରେ ଅତି କମରେ 3ଟି ଅକ୍ଷର ରହିବା ଆବଶ୍ୟକ।",
     "start": "ଆରମ୍ଭ କରନ୍ତୁ",
     "giveUp": "ହାର ମାନନ୍ତୁ",
@@ -2072,7 +2072,7 @@
     "goldDouble": "କମଳା ଅକ୍ଷର ଦେଇ ଯାଉଥିବା ଶବ୍ଦକୁ ଦୁଇଗୁଣ ପଏଣ୍ଟ ମିଳେ।"
   },
   "pa": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 ਮਿੰਟਾਂ ਵਿੱਚ ਜਿੰਨੇ ਹੋ ਸਕਣ ਸ਼ਬਦ ਲੱਭੋ। ਨਾਲ-ਨਾਲ ਦੇ ਅੱਖਰਾਂ ਉੱਤੇ ਉਂਗਲ ਫੇਰੋ। ਹਰ ਸ਼ਬਦ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ 3 ਅੱਖਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
     "start": "ਸ਼ੁਰੂ ਕਰੋ",
     "giveUp": "ਹਾਰ ਮੰਨੋ",
@@ -2128,7 +2128,7 @@
     "goldDouble": "ਸੰਤਰੀ ਅੱਖਰ ਵਿੱਚੋਂ ਲੰਘਣ ਵਾਲੇ ਸ਼ਬਦਾਂ ਨੂੰ ਦੁੱਗਣੇ ਅੰਕ ਮਿਲਦੇ ਹਨ।"
   },
   "ta": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 நிமிடங்களில் முடிந்தவரை பல சொற்களைக் கண்டுபிடியுங்கள். அருகிலுள்ள எழுத்துகளின் மேல் இழுக்கவும். ஒவ்வொரு சொல்லிலும் குறைந்தது 3 எழுத்துகள் இருக்க வேண்டும்.",
     "start": "தொடங்கு",
     "giveUp": "கைவிடு",
@@ -2184,7 +2184,7 @@
     "goldDouble": "ஆரஞ்சு எழுத்து வழியாகச் செல்லும் சொற்களுக்கு இரட்டிப்பு புள்ளிகள்."
   },
   "te": {
-    "title": "Mr.B. Ordjakt",
+    "title": "Mr.B. Word Grid",
     "intro": "2 నిమిషాల్లో వీలైనన్ని పదాలను కనుగొనండి. పక్కపక్కనే ఉన్న అక్షరాలపై స్వైప్ చేయండి. ప్రతి పదంలో కనీసం 3 అక్షరాలు ఉండాలి.",
     "start": "ప్రారంభించండి",
     "giveUp": "వదిలేయండి",

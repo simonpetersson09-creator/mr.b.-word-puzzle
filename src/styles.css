@@ -812,6 +812,17 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .game-menu-item small { grid-column: 2; display: flex; align-items: center; gap: 4px; font-size: 10px; opacity: 0.7; font-weight: 500; }
 .game-menu-current { border-color: rgb(212 175 55 / 0.45); }
 .game-menu-heading { margin: 10px 4px 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
+.game-menu-games { display: grid; grid-auto-rows: 1fr; gap: 8px; }
+.game-menu-card { grid-template-columns: 28px minmax(0,1fr) 18px; min-height: 82px; padding: 12px 10px; font-size: 13px; line-height: 1.35; }
+.game-menu-icon { display: grid; place-items: center; width: 28px; height: 32px; border-radius: 8px; background: rgb(232 193 90 / 0.08); }
+.game-menu-card-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.game-menu-card-copy small { display: block; grid-column: auto; line-height: 1.4; }
+.game-menu-active { width: 7px; height: 7px; border-radius: 50%; background: #e8c15a; justify-self: center; }
+.game-menu-done { background: linear-gradient(120deg,rgb(64 155 113 / 0.2),rgb(64 155 113 / 0.07)); border-color: rgb(101 203 155 / 0.38); }
+.game-menu-done .game-menu-icon { background: rgb(101 203 155 / 0.12); }
+.game-menu-done svg, .game-menu-done .game-menu-card-copy small { color: #a0e4c0; opacity: 1; }
+.game-menu-card .game-menu-check { width: 18px; height: 18px; }
+.game-menu-done.game-menu-current { box-shadow: inset 3px 0 #e8c15a; }
 
 .hunt-theme {
   --primary: hsl(24 94% 59%);
