@@ -10,7 +10,7 @@ import { initializeMini,loadMini,saveMini,subscribeMini } from '@/lib/mini/stora
 import { keyboardRows,uppercase } from '@/lib/ord/words/localized';
 import { dailyAds,initializeAds } from '@/lib/native/interstitial';
 
-export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave }: { date:string;language:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void }) {
+export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
  const [catalog,setCatalog]=useState<MiniCatalog|null>(null),[loaded,setLoaded]=useState(false);
  const [all,setAll]=useState<Record<string,MiniSave>>({});
  const [storageReady,setStorageReady]=useState(false),[error,setError]=useState(false);
@@ -56,7 +56,7 @@ export function MiniCrossword({ date,language,panel,onPanel,onBusy,onSave }: { d
  <div className="mini-status" role="status">{error?<button onClick={()=>{if(latest.current)persist(latest.current);}}>{c.saveError}</button>:exiting?c.loading:message||'\u00a0'}</div>
  {rows?<div className="mini-keyboard" aria-label={c.empty}>{rows.map((row,i)=><div className="mini-key-row" key={i}>{row.map(letter=><Button key={letter} variant="secondary" disabled={!playing} onClick={()=>type(letter)}>{letter}</Button>)}{i===rows.length-1&&<Button variant="secondary" disabled={!playing} aria-label={c.erase} onClick={erase}><Delete/></Button>}</div>)}</div>:<div className="mini-native-input"><input aria-label={c.empty} placeholder={c.empty} disabled={!playing} autoComplete="off" autoCorrect="off" autoCapitalize="characters" spellCheck={false} onCompositionStart={()=>{composition.current=true;}} onCompositionEnd={e=>{composition.current=false;type(e.currentTarget.value);e.currentTarget.value='';}} onChange={e=>{if(!composition.current){type(e.currentTarget.value);e.currentTarget.value='';}}}/><Button variant="secondary" disabled={!playing} aria-label={c.erase} onClick={erase}><Delete/></Button></div>}
  </>}
- <GameDialog open={!current&&loaded&&storageReady&&!panel} onClose={()=>{}} title={c.ready} description={c.intro} className="mini-theme"><div className="mini-start"><small>Mr.B. Mini Crossword</small><h2>{c.ready}</h2><p>{c.intro}</p><Button onClick={start}><Play/>{c.start}</Button><small>{c.again}</small></div></GameDialog>
+ <GameDialog open={!current&&loaded&&storageReady&&!panel} onClose={()=>onCancelStart?.()} title={c.ready} description={c.intro} className="mini-theme"><div className="mini-start"><small>Mr.B. Mini Crossword</small><h2>{c.ready}</h2><p>{c.intro}</p><Button onClick={start}><Play/>{c.start}</Button><small>{c.again}</small></div></GameDialog>
  </>}
  </main>
  <GameDialog open={panel==='rules'} onClose={()=>onPanel(null)} title={c.rules} description={c.rulesText} className="mini-theme" fullscreen><h2>Mr.B. Mini Crossword</h2><p className="mini-rules">{c.rulesText}</p></GameDialog>

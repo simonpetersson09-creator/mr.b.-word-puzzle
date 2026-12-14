@@ -8,9 +8,18 @@ vi.mock('@/lib/mini/storage',()=>({initializeMini:async()=>{},loadMini:()=>state
 vi.mock('@/lib/mini/catalog',async original=>({...await original<typeof import('@/lib/mini/catalog')>(),loadMiniCatalog:async()=>sv as MiniCatalog}));
 vi.mock('@/lib/native/interstitial',()=>({initializeAds:async()=>{},dailyAds:{preload:vi.fn(),retarget:vi.fn(),afterResult:state.ad}}));
 import {MiniCrossword} from './mini-crossword';
+import {dailyAds} from '@/lib/native/interstitial';
 afterEach(()=>{cleanup();state.saves={};state.ad.mockReset();state.save.mockReset();});
 const day='2026-12-13',puzzle=sv.puzzles[day] as MiniPuzzle;
 describe('Mini Crossword result exit',()=>{
+ it.each(['close','Escape'])('cancels the start dialog with %s without starting or requesting ads',async method=>{
+ const cancel=vi.fn();vi.mocked(dailyAds.preload).mockClear();
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}} onCancelStart={cancel}/>);
+ const dialog=await view.findByRole('dialog',{name:sv.copy.ready});
+ if(method==='close')fireEvent.click(view.getByRole('button',{name:'Stäng'}));else fireEvent.keyDown(dialog,{key:'Escape'});
+ expect(cancel).toHaveBeenCalledTimes(1);expect(state.saves).toEqual({});expect(state.save).not.toHaveBeenCalled();expect(state.ad).not.toHaveBeenCalled();expect(dailyAds.preload).not.toHaveBeenCalled();
+ });
+
  it('persists the completed crossword and hides results until the ad is dismissed',async()=>{
  let dismiss=()=>{};state.ad.mockImplementationOnce(()=>new Promise<void>(resolve=>{dismiss=resolve;}));
  const s=startMini(day,puzzle);s.letters=puzzle.cells.map(c=>c??'');const last=puzzle.cells.findIndex(Boolean);s.letters[last]='';state.saves={[day]:s};
