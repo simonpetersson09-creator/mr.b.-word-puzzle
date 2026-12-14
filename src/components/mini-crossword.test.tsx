@@ -6,6 +6,7 @@ import type {MiniCatalog} from '@/lib/mini/catalog';
 const state=vi.hoisted(()=>({saves:{} as Record<string,MiniSave>,notify:()=>{},ad:vi.fn(async()=>{}),save:vi.fn(async()=>{})}));
 vi.mock('@/lib/mini/storage',()=>({initializeMini:async()=>{},loadMini:()=>state.saves,subscribeMini:(fn:()=>void)=>{state.notify=fn;return()=>{};},saveMini:async(s:MiniSave)=>{state.saves={...state.saves,[s.date]:s};state.notify();await state.save();}}));
 vi.mock('@/lib/mini/catalog',async original=>({...await original<typeof import('@/lib/mini/catalog')>(),loadMiniCatalog:async()=>sv as MiniCatalog}));
+vi.mock('@/lib/mini/social',()=>({syncMiniResults:async()=>{}}));
 vi.mock('@/lib/native/interstitial',()=>({initializeAds:async()=>{},dailyAds:{preload:vi.fn(),retarget:vi.fn(),afterResult:state.ad}}));
 import {MiniCrossword} from './mini-crossword';
 import {dailyAds} from '@/lib/native/interstitial';

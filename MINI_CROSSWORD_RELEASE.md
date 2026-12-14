@@ -1,14 +1,14 @@
 # Mr.B. Mini Crossword
 
 ## Current scope
-- Third game under Ordjakt in the existing native-safe game screen; new 6×6 grids and lilac styling. Saved original 5×5 rounds retain their full snapshots.
+- Third game under Mr.B. Word Grid in the existing native-safe game screen; new 6×6 grids and lilac styling. Saved original 5×5 rounds retain their full snapshots.
 - One crossword per local game day, using the existing 03.00 boundary; no difficulty selector.
 - 32 playable languages, with separate original clue vocabulary and 62 unique frozen grids per language: 13 December 2026–12 February 2027. No silent rotation after the last date.
 - Across/down selection, physical keyboard, in-game keyboard with extra accent letters, and native text input for syllabic scripts.
 - Hints/checks mark assisted solves; best time uses only unassisted completions. No time limit.
 - Preferences/local recovery and existing private Cloud backup/recovery code include full dated puzzle snapshots.
 - Shared ad preload on start/resume and saved completion before result exit; no-fill permits results. Restored completions do not replay ads. Mini events have separate private diagnostics.
-- Own statistics only. Mini Crossword is not connected to friends' result cards or world rankings in this version; those existing features remain unchanged.
+- Own statistics and language-scoped monthly top 20, reached from the statistics header with the same monthly summary, World/Friends filters and previous-month navigation as the other games. Only completed solves without Hint or Check contribute; lowest raw mean time wins, then more solves. Existing friends' result cards remain unchanged.
 
 ## Editorial quality
 Vocabulary and clues are original AI-assisted drafts, not material copied from NYT. Structural checks cover every scheduled crossword, grapheme length, numbering/crossing references, all contiguous word runs and connected white cells. These checks do not certify the linguistic accuracy, naturalness or difficulty of clues. Independent native-speaker editorial review is needed for every language before store release. Limited seed vocabulary repeats across different daily grids, although no entire grid repeats in the 62-day schedule.
@@ -16,6 +16,9 @@ Vocabulary and clues are original AI-assisted drafts, not material copied from N
 The 6×6 epoch has a full AI-assisted editorial pass on every retained answer and clue in all 32 languages, with separate frozen language approvals/exclusions. Each language has 62 unique connected grids, at least 24 white cells and no excluded answers. Romanian and Norwegian use additional separately reviewed replacement vocabulary. All grids are prepared before release; there is no runtime generation. Original catalogs remain untouched.
 
 ## Verified in this session
+- Monthly ranking follow-up: 876 tests pass. Rollback-only Cloud checks cover help/unfinished exclusion, app-only capability checks, first result, language/month filters, accepted friends, exact top-20 limit including ties, hidden players and different-device ranking restoration. Public RPC endpoints reject web requests. RLS blocks direct reads/writes and no test players remain.
+- Ranking view tested in Swedish, English, German and Japanese at 320×568, 393×706, 393×852, 844×390 and 1280×1800: World/Friends, month navigation, refresh, back to statistics/game and no horizontal clipping. Preview players are presentation-only fixtures. Fresh native web bundle includes both Mini ranking RPCs and excludes admin; real phones still require a new signed version.
+
 - Full suite: 797 passing tests, including both frozen catalog epochs, independent language approvals/exclusions, 6×6 loading, saved legacy grids and hint/result ad sequencing. Typecheck passes.
 - Fresh 6×6 browser start, input, hint, check and persistence on all 32 languages; Swedish completion, statistics, reload and daily lock. License download includes all 32 current catalogs and their attribution.
 - Native web bundle compiled outside the project; all 32 current catalog chunks are present and the admin reader is absent. The compiled app passed input, save/reload and layout checks with external requests blocked on 320×568, 393×706, 430×932, 844×390 and 1280×1800, plus Japanese and Bengali input. No horizontal spill or tiles outside the viewport. This does not test actual native keyboard, advertisements or signing.
@@ -30,6 +33,7 @@ The 6×6 epoch has a full AI-assisted editorial pass on every retained answer an
 
 ## Repeatable checks
 - `bun run test --maxWorkers=2`
+- `src/lib/mini/ranking.test.sql`: rollback-only ranking, capability, help, language, month, tie/cutoff, friend visibility and recovery regression.
 - `src/lib/mini/backup.test.sql`: rollback-only Cloud backup/old-client/stale-snapshot/recovery/diagnostic regression.
 - Browser proof scripts in `/tmp/browser/mini-six` and `/tmp/browser/mini-native-final` for this session only.
 - `bun run native:web --outDir /tmp/mini6-native-final` compiles a verification bundle without replacing the shipped native output.

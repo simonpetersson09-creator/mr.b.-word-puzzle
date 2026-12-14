@@ -9,7 +9,7 @@ const approvals = reviewFiles['./catalog-review-v2.json']!;
 const epochs = { legacy: import.meta.glob('./catalogs/*.json',{eager:true,import:'default'}) as Record<string,MiniCatalog>, current: import.meta.glob('./catalogs-v2/*.json',{eager:true,import:'default'}) as Record<string,MiniCatalog> };
 describe.each(Object.entries(epochs))('Frozen %s daily mini crosswords',(epoch,catalogs)=>{
  it('has the exact same 32 playable languages and 62 different dated boards per language',()=>{expect(Object.keys(catalogs)).toHaveLength(32);for(const lang of huntLanguages){const catalog=catalogs[`./${epoch==='legacy'?'catalogs':'catalogs-v2'}/${lang}.json`];expect(catalog).toBeDefined();const puzzles=Object.values(catalog!.puzzles);expect(puzzles).toHaveLength(62);expect(new Set(puzzles.map(p=>JSON.stringify(p.cells))).size).toBe(62);}});
- it('gives every crossing and white cell a real clued word, with no unlisted accidental words',()=>{for(const catalog of Object.values(catalogs))for(const puzzle of Object.values(catalog.puzzles)){
+ it.each(huntLanguages)('gives every crossing and white cell a real clued word, with no unlisted accidental words: %s',(lang)=>{const catalog=catalogs[`./${epoch==='legacy'?'catalogs':'catalogs-v2'}/${lang}.json`]!;for(const puzzle of Object.values(catalog.puzzles)){
   expect(puzzleSchema.safeParse(puzzle).success,puzzle.id).toBe(true);
   expect(puzzle.cells,puzzle.id).toHaveLength(epoch==='legacy'?25:36);
   if(epoch==='current'){expect(puzzle.cells.filter(c=>c===null).length,puzzle.id).toBeLessThanOrEqual(12);expect(puzzle.id).toMatch(/^mini-v2:/);}

@@ -6,3 +6,6 @@
 - Record hints/checks separately, exclude assisted solves from best time, and persist completion before shared ad exit; restored completions never replay an ad.
 - Derive completed-only statistics in statistics.ts using dated calendar keys; assistance stays in solve counts/streaks but not best or latest-30 unassisted averages, so UI and history agree without changing saved rounds.
 - Keep lightweight UI translations independent of puzzle catalogs; app language controls labels/statistics while saved puzzle language controls clues and keyboard, preventing menu changes from rerolling games.
+
+- Upload only completed unassisted saves through capability-checked app-only RPCs; rank each language/month by raw mean time then solve count, retain the first dated result, and transfer ownership with backup restoration so retries never rerank old solves.
+- Reuse monthly leaderboard classes and UI-language labels with the saved puzzle language as the pool; preview players stay display-only and never enter live ranking.

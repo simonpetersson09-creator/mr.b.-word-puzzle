@@ -4,6 +4,7 @@ const mocks=vi.hoisted(()=>({cache:vi.fn(),friends:vi.fn(),monthly:vi.fn(),nativ
 vi.mock('./friends',()=>({cachedFriends:mocks.cache,friendsAction:mocks.friends}));
 vi.mock('./ranking/monthly',()=>({monthlyBoard:mocks.monthly,currentMonth:(day:string)=>day.slice(0,7)}));
 vi.mock('./ord/cloud-backup',()=>({syncCloudBackup:mocks.backup}));
+vi.mock('./mini/social',()=>({syncMiniResults:async()=>{}}));
 vi.mock('@capacitor/core',()=>({Capacitor:{isNativePlatform:mocks.native}}));
 import {syncSocialResults} from './social-sync';
 describe('automatic social results',()=>{

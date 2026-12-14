@@ -690,6 +690,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .monthly-list-heading { display: grid; grid-template-columns: 22px minmax(0,1fr) 50px 56px; gap: 6px; align-items: end; padding: 8px 2px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font-size: 9px; line-height: 1.35; }
 .monthly-list-heading.monthly-list-heading-today { grid-template-columns: 22px minmax(0,1fr) 52px 50px 56px; }
 .monthly-list-heading > span { min-width: 0; overflow-wrap: anywhere; }
+.mini-monthly .monthly-list-heading { grid-template-columns: 22px minmax(0,1fr) 50px 56px; }
+.mini-monthly .monthly-list-heading > span:nth-child(2) { text-align: left; }
+.mini-monthly .monthly-list li { grid-template-columns: 22px 22px minmax(0,1fr) 50px 56px; }
 .monthly-list-heading > span:first-child { text-align: center; }
 .monthly-list-heading > span:nth-last-child(-n+3) { text-align: right; }
 .monthly-list small { display: block; color: var(--muted-foreground); font-size: 10px; margin-top: 2px; }

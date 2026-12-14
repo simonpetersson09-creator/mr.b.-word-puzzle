@@ -3,6 +3,9 @@ import { ArrowLeft,ArrowRight,Check,Delete,Lightbulb,Play } from 'lucide-react';
 import { Button } from './ui/button';
 import { GameDialog } from './ui/game-dialog';
 import { MiniStatistics } from './mini-statistics';
+import { MiniLeaderboard } from './mini-leaderboard';
+import { monthlyCopy } from '@/lib/i18n/monthly-copy';
+import { syncMiniResults } from '@/lib/mini/social';
 import type { Language } from '@/lib/i18n/languages';
 import { loadMiniCatalog,type MiniCatalog } from '@/lib/mini/catalog';
 import { entrySolved,hintMini,miniSize,miniLetters,miniTime,startMini,writeMiniLetter,wrongMiniCells,type MiniEntry,type MiniSave } from '@/lib/mini/engine';
@@ -12,6 +15,9 @@ import { miniCopy } from '@/lib/mini/copy';
 import { dailyAds,initializeAds } from '@/lib/native/interstitial';
 
 export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;appLanguage?:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
+ const [monthlyOpen,setMonthlyOpen]=useState(false);
+ const [worldTitle,monthlyTitle]=monthlyCopy[appLanguage];
+ useEffect(()=>{if(panel!=='stats')setMonthlyOpen(false);},[panel]);
  const [catalog,setCatalog]=useState<MiniCatalog|null>(null),[loaded,setLoaded]=useState(false);
  const [all,setAll]=useState<Record<string,MiniSave>>({});
  const [storageReady,setStorageReady]=useState(false),[error,setError]=useState(false);
@@ -23,6 +29,7 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  const size=puzzle?miniSize(puzzle):6;
  const hintAd=(s:MiniSave|null)=>`mini:${date}:h${(s?.hints ?? 0)+1}`;
  const latest=useRef(current);latest.current=current;
+ useEffect(()=>{if(!storageReady)return;const sync=()=>{void syncMiniResults().catch(()=>{});};sync();window.addEventListener('online',sync);return()=>window.removeEventListener('online',sync);},[storageReady,current?.finished,date]);
  const busy=useRef(false); const composition=useRef(false);
  useEffect(()=>{let live=true;setLoaded(false);void loadMiniCatalog(lang).then(value=>{if(live){setCatalog(value);setLoaded(true);}}).catch(()=>{if(live)setLoaded(true);});return()=>{live=false;};},[lang]);
  useEffect(()=>{let live=true;const update=()=>{if(live)setAll({...loadMini()});};const unsubscribe=subscribeMini(update);void initializeMini().then(()=>{update();if(live)setStorageReady(true);}).catch(()=>{if(live)setError(true);});return()=>{live=false;unsubscribe();};},[]);
@@ -62,6 +69,6 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  </>}
  </main>
  <GameDialog open={panel==='rules'} onClose={()=>onPanel(null)} title={c.rules} description={c.rulesText} className="mini-theme" fullscreen><h2>Mr.B. Mini Crossword</h2><p className="mini-rules">{c.rulesText}</p></GameDialog>
- <GameDialog open={panel==='stats'&&!exiting} onClose={()=>onPanel(null)} title={c.stats} description={c.stats} className="mini-theme stats-modal stats-overview mini-stats" fullscreen><MiniStatistics all={all} date={date} language={appLanguage} copy={c}/></GameDialog>
+ <GameDialog open={panel==='stats'&&!exiting} onClose={monthlyOpen?()=>setMonthlyOpen(false):()=>onPanel(null)} title={monthlyOpen?monthlyTitle:c.stats} description={monthlyOpen?monthlyTitle:c.stats} className={`mini-theme stats-modal ${monthlyOpen?'':'stats-overview mini-stats'}`} fullscreen headerAction={!monthlyOpen&&<Button variant="secondary" className="monthly-header-button" title={monthlyTitle} onClick={()=>setMonthlyOpen(true)}>{worldTitle}</Button>}>{monthlyOpen?<MiniLeaderboard appLanguage={appLanguage} gameLanguage={lang} date={date} open/>:<MiniStatistics all={all} date={date} language={appLanguage} copy={c}/>}</GameDialog>
  </>;
 }

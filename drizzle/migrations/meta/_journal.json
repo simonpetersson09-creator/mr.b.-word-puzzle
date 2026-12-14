@@ -281,6 +281,13 @@
       "when": 1797180767353,
       "tag": "0039_mini_hint_ad_diagnostics",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797237735239,
+      "tag": "0040_mini_crossword_monthly_ranking",
+      "breakpoints": true
     }
   ]
 }

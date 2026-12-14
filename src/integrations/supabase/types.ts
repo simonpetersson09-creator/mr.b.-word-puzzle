@@ -166,6 +166,39 @@ export type Database = {
           },
         ]
       }
+      mini_results: {
+        Row: {
+          created_at: string
+          day: string
+          device_id: string
+          language: string
+          time_ms: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          device_id: string
+          language: string
+          time_ms: number
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          device_id?: string
+          language?: string
+          time_ms?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mini_results_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "friend_devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       monthly_players: {
         Row: {
           country: string
@@ -513,6 +546,27 @@ export type Database = {
         Returns: undefined
       }
       hunt_submit: {
+        Args: {
+          p_device: string
+          p_platform: string
+          p_results: Json
+          p_token: string
+        }
+        Returns: Json
+      }
+      mini_monthly_board: {
+        Args: {
+          p_device: string
+          p_language: string
+          p_month: string
+          p_platform: string
+          p_scope: string
+          p_today: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      mini_submit: {
         Args: {
           p_device: string
           p_platform: string
