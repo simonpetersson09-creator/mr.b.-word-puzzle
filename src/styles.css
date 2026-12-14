@@ -971,6 +971,17 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-cell.mini-word { background:linear-gradient(180deg,hsl(262 60% 93%),hsl(260 50% 86%));border-color:hsl(260 45% 72%);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .7); }
 .mini-cell.mini-selected { background:var(--gold-fill);border-color:var(--primary);color:hsl(258 50% 16%);transform:translateY(-1px);box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--primary),0 6px 14px hsl(260 80% 70% / .35),inset 0 1px 0 hsl(0 0% 100% / .6);z-index:1; }
 .mini-cell.mini-selected > small { opacity:.8; }
+.mini-cell.mini-solved { background:linear-gradient(180deg,color-mix(in srgb,var(--correct) 88%,white),var(--correct));border-color:color-mix(in srgb,var(--correct) 75%,var(--mini-ink));color:var(--primary-foreground);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .25); }
+.mini-cell.mini-solved.mini-selected { border-color:var(--primary);box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--primary),inset 0 1px 0 hsl(0 0% 100% / .25); }
+.mini-cell.mini-flipping { --mini-flip-from:var(--mini-cell);animation:mini-word-turn 560ms cubic-bezier(.4,0,.2,1) var(--mini-flip-delay,0ms) both;will-change:transform; }
+.mini-cell.mini-flipping.mini-word { --mini-flip-from:hsl(260 50% 86%); }
+.mini-cell.mini-flipping.mini-selected { --mini-flip-from:var(--primary); }
+@keyframes mini-word-turn {
+  0% { transform:perspective(700px) rotateX(0deg);background:var(--mini-flip-from);color:var(--mini-ink); }
+  49% { transform:perspective(700px) rotateX(90deg);background:var(--mini-flip-from);color:var(--mini-ink); }
+  50% { transform:perspective(700px) rotateX(-90deg);background:var(--correct);color:var(--primary-foreground); }
+  100% { transform:perspective(700px) rotateX(0deg);background:var(--correct);color:var(--primary-foreground); }
+}
 .mini-cell.mini-wrong { color:var(--destructive);box-shadow:inset 0 0 0 2px var(--destructive); }
 .mini-cell:disabled { cursor:default; }
 .mini-clue { flex-shrink:0;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;width:100%;align-items:center;border:1px solid color-mix(in srgb,var(--primary) 40%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--primary) 8%,var(--card));min-height:66px; }

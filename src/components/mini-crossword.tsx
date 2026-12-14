@@ -15,6 +15,7 @@ import { miniCopy } from '@/lib/mini/copy';
 import { dailyAds,initializeAds } from '@/lib/native/interstitial';
 import { OtherGameInstructions } from './other-game-instructions';
 import { startMiniActiveTime } from '@/lib/mini/active-time';
+import { miniWordReveal, solvedMiniCells } from '@/lib/mini/word-reveal';
 
 export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;appLanguage?:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
  const [monthlyOpen,setMonthlyOpen]=useState(false);
@@ -26,6 +27,7 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  const [cell,setCell]=useState(0),[direction,setDirection]=useState<'across'|'down'>('across');
  const [wrong,setWrong]=useState<number[]>([]),[message,setMessage]=useState(''),[exiting,setExiting]=useState(false);
  const [checkCorrect,setCheckCorrect]=useState(false);
+ const [flips,setFlips]=useState<Record<number,number>>({});
  useEffect(()=>setCheckCorrect(false),[date,appLanguage,panel]);
  const current=all[date] ?? null; const lang=(current?.puzzle.language ?? language) as Language;
  const puzzle=current?.puzzle ?? catalog?.puzzles[date] ?? null;
@@ -37,7 +39,7 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  const busy=useRef(false); const composition=useRef(false);
  useEffect(()=>{let live=true;setLoaded(false);void loadMiniCatalog(lang).then(value=>{if(live){setCatalog(value);setLoaded(true);}}).catch(()=>{if(live)setLoaded(true);});return()=>{live=false;};},[lang]);
  useEffect(()=>{let live=true;const update=()=>{if(live)setAll({...loadMini()});};const unsubscribe=subscribeMini(update);void initializeMini().then(()=>{update();if(live)setStorageReady(true);}).catch(()=>{if(live)setError(true);});return()=>{live=false;unsubscribe();};},[]);
- useEffect(()=>{if(puzzle){setCell(puzzle.entries[0]?.cells[0] ?? 0);setDirection(puzzle.entries[0]?.direction ?? 'across');setWrong([]);setMessage('');}},[puzzle?.id]);
+ useEffect(()=>{if(puzzle){setCell(puzzle.entries[0]?.cells[0] ?? 0);setDirection(puzzle.entries[0]?.direction ?? 'across');setWrong([]);setMessage('');setFlips({});}},[puzzle?.id]);
  const entry=puzzle?.entries.find(e=>e.direction===direction && e.cells.includes(cell)) ?? puzzle?.entries.find(e=>e.cells.includes(cell));
  useEffect(()=>setMessage(''),[appLanguage]);
  const playing=!!current && !current.finished && !exiting;
@@ -48,6 +50,9 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
   if(busy.current)return;
   activeTime.current?.refresh();
   s={...s,elapsed:Math.max(s.elapsed,latest.current?.elapsed ?? 0)};
+  const green=solvedMiniCells(s.puzzle,s.letters);
+  const reveal=miniWordReveal(s.puzzle,latest.current?.letters ?? [],s.letters);
+  setFlips(previous=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?{}:{...Object.fromEntries(Object.entries(previous).filter(([cell])=>green.has(Number(cell)))),...reveal});
   persist(s);
   if(s.finished && !current?.finished){dailyAds.retarget(hintAd(current),`mini:${date}`);busy.current=true;setExiting(true);onBusy(true);void dailyAds.afterResult(`mini:${date}`,true).catch(()=>{}).finally(()=>{busy.current=false;setExiting(false);onBusy(false);onPanel('stats');});}
  };
@@ -61,13 +66,14 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  useEffect(()=>{if(!playing||panel)return;const keydown=(event:KeyboardEvent)=>{const target=event.target as HTMLElement|null;if(target?.closest('input,textarea,[role="dialog"]')||document.querySelector('[role="dialog"]')||event.ctrlKey||event.metaKey||event.altKey)return;if(event.key==='Backspace'){event.preventDefault();erase();}else if(event.key==='Tab'){event.preventDefault();if(puzzle&&entry){const index=puzzle.entries.indexOf(entry);selectEntry(puzzle.entries[(index+(event.shiftKey?-1:1)+puzzle.entries.length)%puzzle.entries.length]!);}}else if(event.key==='ArrowRight'||event.key==='ArrowLeft'||event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();if(puzzle){const n=miniSize(puzzle),total=puzzle.cells.length;const step=event.key==='ArrowLeft'?-1:event.key==='ArrowRight'?1:event.key==='ArrowDown'?n:-n;const row=Math.floor(cell/n);let at=cell+step;const inside=(i:number)=>i>=0&&i<total&&(Math.abs(step)===n||Math.floor(i/n)===row);while(inside(at)&&!puzzle.cells[at])at+=step;if(inside(at)&&puzzle.cells[at]){setCell(at);setDirection(Math.abs(step)===n?'down':'across');}}}else if(miniLetters(event.key).length===1&&/\p{L}/u.test(event.key)){event.preventDefault();type(event.key);}};window.addEventListener('keydown',keydown);return()=>window.removeEventListener('keydown',keydown);});
  const rows=useMemo(()=>{const base=keyboardRows(lang);if(!base)return null;const used=new Set(base.flat());const extra=[...new Set([...Object.values(catalog?.puzzles ?? {}),...(puzzle?[puzzle]:[])].flatMap(p=>p.cells.filter((c):c is string=>!!c)))].filter(c=>!used.has(c));const result=base.map(r=>[...r]);for(let i=0;i<extra.length;i+=11)result.push(extra.slice(i,i+11));return result;},[lang,catalog,puzzle]);
  const numbers=new Map(puzzle?.entries.map(e=>[e.cells[0],e.number]));
+ const greenCells=useMemo(()=>puzzle?solvedMiniCells(puzzle,current?.letters ?? []):new Set<number>(),[puzzle,current?.letters]);
  const navigate=(delta:number)=>{if(!puzzle||!entry)return;selectEntry(puzzle.entries[(puzzle.entries.indexOf(entry)+delta+puzzle.entries.length)%puzzle.entries.length]!);};
  const start=()=>{if(puzzle&&storageReady){commit(startMini(date,puzzle));void initializeAds().then(()=>dailyAds.preload(hintAd(latest.current),1)).catch(()=>{});}};
  return <>
  <main className="game mini-game" aria-busy={exiting}>
  {!loaded||!storageReady ? <p role="status">{error?c.saveError:c.loading}</p> : !puzzle ? <div className="mini-unavailable"><h2>{c.ready}</h2><p>{c.unavailable}</p></div> : <>
  <div className="mini-metrics"><div><small>{c.time}</small><strong>{miniTime(current?.elapsed ?? 0)}</strong></div><div><small>{c.solved}</small><strong>{puzzle.entries.filter(e=>entrySolved(e,current?.letters ?? [])).length}<span> / {puzzle.entries.length}</span></strong></div></div>
- <div className="mini-board-zone"><div className="mini-board" style={{"--mini-size":miniSize(puzzle)} as CSSProperties} role="group" aria-label="Mr.B. Mini Crossword">{puzzle.cells.map((letter,i)=>letter===null?<div key={i} className="mini-block" aria-hidden="true"/>:<button key={i} type="button" className={`mini-cell ${entry?.cells.includes(i)?'mini-word':''} ${cell===i?'mini-selected':''} ${wrong.includes(i)?'mini-wrong':''}`} disabled={!current||current.finished||exiting} aria-label={`${Math.floor(i/size)+1}, ${i%size+1}: ${current?.letters[i]||c.empty}`} aria-pressed={cell===i} onClick={()=>{if(cell===i){setDirection(d=>d==='across'?'down':'across');}else{setCell(i);const e=puzzle.entries.find(e=>e.direction===direction&&e.cells.includes(i))??puzzle.entries.find(e=>e.cells.includes(i));if(e)setDirection(e.direction);}}}>{numbers.has(i)&&<small>{numbers.get(i)}</small>}<span>{current?.letters[i]??''}</span></button>)}</div></div>
+ <div className="mini-board-zone"><div className="mini-board" style={{"--mini-size":miniSize(puzzle)} as CSSProperties} role="group" aria-label="Mr.B. Mini Crossword">{puzzle.cells.map((letter,i)=>letter===null?<div key={i} className="mini-block" aria-hidden="true"/>:<button key={i} type="button" className={`mini-cell ${entry?.cells.includes(i)?'mini-word':''} ${cell===i?'mini-selected':''} ${wrong.includes(i)?'mini-wrong':''} ${greenCells.has(i)?'mini-solved':''} ${flips[i]!==undefined&&greenCells.has(i)?'mini-flipping':''}`} style={{'--mini-flip-delay':`${flips[i] ?? 0}ms`} as CSSProperties} onAnimationEnd={event=>{if(event.target===event.currentTarget)setFlips(previous=>{const next={...previous};delete next[i];return next;});}} disabled={!current||current.finished||exiting} aria-label={`${Math.floor(i/size)+1}, ${i%size+1}: ${current?.letters[i]||c.empty}`} aria-pressed={cell===i} onClick={()=>{if(cell===i){setDirection(d=>d==='across'?'down':'across');}else{setCell(i);const e=puzzle.entries.find(e=>e.direction===direction&&e.cells.includes(i))??puzzle.entries.find(e=>e.cells.includes(i));if(e)setDirection(e.direction);}}}>{numbers.has(i)&&<small>{numbers.get(i)}</small>}<span>{current?.letters[i]??''}</span></button>)}</div></div>
  {current?.finished && !exiting ? <section className="mini-completed"><Check/><h2>{c.done}</h2><p>{miniTime(current.elapsed)} · {current.hints||current.checks?c.helped:c.correct}</p><Button onClick={()=>onPanel('stats')}>{c.stats}</Button><small>{c.again}</small></section> : <>
  <section className="mini-clue" aria-live="polite"><Button variant="ghost" aria-label={c.previous} onClick={()=>navigate(-1)}><ArrowLeft/></Button><div><small>{entry?.number} {entry?.direction==='down'?c.down:c.across} · {entry?.cells.length}</small><p>{entry?.clue}</p></div><Button variant="ghost" aria-label={c.next} onClick={()=>navigate(1)}><ArrowRight/></Button></section>
  <div className="mini-actions"><div className="mini-direction"><Button variant={entry?.direction==='across'?'default':'ghost'} onClick={()=>{const e=puzzle.entries.find(e=>e.direction==='across'&&e.cells.includes(cell))??puzzle.entries.find(e=>e.direction==='across');if(e)selectEntry(e);}}>{c.across}</Button><Button variant={entry?.direction==='down'?'default':'ghost'} onClick={()=>{const e=puzzle.entries.find(e=>e.direction==='down'&&e.cells.includes(cell))??puzzle.entries.find(e=>e.direction==='down');if(e)selectEntry(e);}}>{c.down}</Button></div><Button variant="outline" disabled={!playing} onClick={hint}><Lightbulb/>{c.hint}</Button><Button variant="outline" disabled={!playing} onClick={()=>{const s=latest.current;if(s){const bad=wrongMiniCells(s);setWrong(bad);setMessage(bad.length?c.incorrect:'');setCheckCorrect(!bad.length);commit({...s,checks:s.checks+1,updatedAt:Date.now()});}}}><Check/>{c.check}</Button></div>
