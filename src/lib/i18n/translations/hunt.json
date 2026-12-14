@@ -53,7 +53,9 @@
     "gamesMenu": "Våra spel",
     "current": "Spelas nu",
     "pathRule": "Du kan också dra diagonalt. Använd varje ruta högst en gång per ord.",
-    "goldDouble": "Ord som går genom den orange bokstaven ger dubbla poäng."
+    "goldDouble": "Ord som går genom den orange bokstaven ger dubbla poäng.",
+    "todayPoints": "Dagens poäng",
+    "wordsTotal": "Ord totalt"
   },
   "en": {
     "title": "Mr.B. Word Grid",
@@ -109,7 +111,9 @@
     "gamesMenu": "Our games",
     "current": "Playing now",
     "pathRule": "Diagonals count too. Use each tile only once per word.",
-    "goldDouble": "Words that use the orange letter score double points."
+    "goldDouble": "Words that use the orange letter score double points.",
+    "todayPoints": "Today's points",
+    "wordsTotal": "Total words"
   },
   "no": {
     "title": "Mr.B. Word Grid",
@@ -165,7 +169,9 @@
     "gamesMenu": "Spillene våre",
     "current": "Spiller nå",
     "pathRule": "Diagonaler teller også. Bruk hver rute bare én gang per ord.",
-    "goldDouble": "Ord som går gjennom den oransje bokstaven gir dobbelt poeng."
+    "goldDouble": "Ord som går gjennom den oransje bokstaven gir dobbelt poeng.",
+    "todayPoints": "Dagens poeng",
+    "wordsTotal": "Ord totalt"
   },
   "da": {
     "title": "Mr.B. Word Grid",
@@ -221,7 +227,9 @@
     "gamesMenu": "Vores spil",
     "current": "Spiller nu",
     "pathRule": "Diagonaler tæller også. Brug hvert felt kun én gang pr. ord.",
-    "goldDouble": "Ord, der går gennem det orange bogstav, giver dobbelt point."
+    "goldDouble": "Ord, der går gennem det orange bogstav, giver dobbelt point.",
+    "todayPoints": "Dagens point",
+    "wordsTotal": "Ord i alt"
   },
   "fi": {
     "title": "Mr.B. Word Grid",
@@ -277,7 +285,9 @@
     "gamesMenu": "Pelimme",
     "current": "Nyt pelissä",
     "pathRule": "Myös vinottain voi kulkea. Käytä kutakin ruutua vain kerran sanassa.",
-    "goldDouble": "Oranssin kirjaimen kautta kulkevat sanat antavat tuplapisteet."
+    "goldDouble": "Oranssin kirjaimen kautta kulkevat sanat antavat tuplapisteet.",
+    "todayPoints": "Päivän pisteet",
+    "wordsTotal": "Sanoja yht."
   },
   "es": {
     "title": "Mr.B. Word Grid",
@@ -333,7 +343,9 @@
     "gamesMenu": "Nuestros juegos",
     "current": "Jugando ahora",
     "pathRule": "Las diagonales también cuentan. Usa cada casilla solo una vez por palabra.",
-    "goldDouble": "Las palabras que usan la letra naranja valen el doble."
+    "goldDouble": "Las palabras que usan la letra naranja valen el doble.",
+    "todayPoints": "Puntos de hoy",
+    "wordsTotal": "Palabras totales"
   },
   "fr": {
     "title": "Mr.B. Word Grid",
@@ -389,7 +401,9 @@
     "gamesMenu": "Nos jeux",
     "current": "En cours de jeu",
     "pathRule": "Les diagonales comptent aussi. Utilisez chaque case une seule fois par mot.",
-    "goldDouble": "Les mots qui passent par la lettre orange rapportent le double de points."
+    "goldDouble": "Les mots qui passent par la lettre orange rapportent le double de points.",
+    "todayPoints": "Points du jour",
+    "wordsTotal": "Mots au total"
   },
   "it": {
     "title": "Mr.B. Word Grid",
@@ -445,7 +459,9 @@
     "gamesMenu": "I nostri giochi",
     "current": "In gioco ora",
     "pathRule": "Valgono anche le diagonali. Usa ogni casella una sola volta per parola.",
-    "goldDouble": "Le parole che usano la lettera arancione valgono il doppio."
+    "goldDouble": "Le parole che usano la lettera arancione valgono il doppio.",
+    "todayPoints": "Punti di oggi",
+    "wordsTotal": "Parole totali"
   },
   "de": {
     "title": "Mr.B. Word Grid",
@@ -501,7 +517,9 @@
     "gamesMenu": "Unsere Spiele",
     "current": "Wird gerade gespielt",
     "pathRule": "Diagonalen zählen auch. Nutze jedes Feld nur einmal pro Wort.",
-    "goldDouble": "Wörter mit dem orangefarbenen Buchstaben zählen doppelt."
+    "goldDouble": "Wörter mit dem orangefarbenen Buchstaben zählen doppelt.",
+    "todayPoints": "Heutige Punkte",
+    "wordsTotal": "Wörter gesamt"
   },
   "nl": {
     "title": "Mr.B. Word Grid",
@@ -557,7 +575,9 @@
     "gamesMenu": "Onze spellen",
     "current": "Nu aan het spelen",
     "pathRule": "Diagonaal mag ook. Gebruik elk vakje maar één keer per woord.",
-    "goldDouble": "Woorden met de oranje letter leveren dubbele punten op."
+    "goldDouble": "Woorden met de oranje letter leveren dubbele punten op.",
+    "todayPoints": "Punten vandaag",
+    "wordsTotal": "Woorden totaal"
   },
   "ca": {
     "title": "Mr.B. Word Grid",
@@ -613,7 +633,9 @@
     "gamesMenu": "Els nostres jocs",
     "current": "Jugant ara",
     "pathRule": "Les diagonals també compten. Fes servir cada casella només un cop per paraula.",
-    "goldDouble": "Les paraules que fan servir la lletra taronja valen el doble."
+    "goldDouble": "Les paraules que fan servir la lletra taronja valen el doble.",
+    "todayPoints": "Punts d'avui",
+    "wordsTotal": "Paraules totals"
   },
   "ro": {
     "title": "Mr.B. Word Grid",
@@ -669,7 +691,9 @@
     "gamesMenu": "Jocurile noastre",
     "current": "În joc acum",
     "pathRule": "Sunt permise și diagonalele. Folosește fiecare căsuță o singură dată pe cuvânt.",
-    "goldDouble": "Cuvintele care folosesc litera portocalie primesc puncte duble."
+    "goldDouble": "Cuvintele care folosesc litera portocalie primesc puncte duble.",
+    "todayPoints": "Puncte azi",
+    "wordsTotal": "Total cuvinte"
   },
   "tr": {
     "title": "Mr.B. Word Grid",
@@ -725,7 +749,9 @@
     "gamesMenu": "Oyunlarımız",
     "current": "Şu an oynanıyor",
     "pathRule": "Çapraz bağlantılar da geçerli. Her kareyi bir kelimede yalnızca bir kez kullan.",
-    "goldDouble": "Turuncu harfi kullanan kelimeler çift puan kazandırır."
+    "goldDouble": "Turuncu harfi kullanan kelimeler çift puan kazandırır.",
+    "todayPoints": "Bugünkü puan",
+    "wordsTotal": "Toplam kelime"
   },
   "pl": {
     "title": "Mr.B. Word Grid",
@@ -781,7 +807,9 @@
     "gamesMenu": "Nasze gry",
     "current": "Teraz w grze",
     "pathRule": "Możesz łączyć też po skosie. Każdego pola użyj tylko raz w jednym słowie.",
-    "goldDouble": "Słowa przechodzące przez pomarańczową literę dają podwójne punkty."
+    "goldDouble": "Słowa przechodzące przez pomarańczową literę dają podwójne punkty.",
+    "todayPoints": "Punkty dziś",
+    "wordsTotal": "Słowa łącznie"
   },
   "cs": {
     "title": "Mr.B. Word Grid",
@@ -837,7 +865,9 @@
     "gamesMenu": "Naše hry",
     "current": "Právě se hraje",
     "pathRule": "Spojovat můžeš i šikmo. Každé políčko použij ve slově jen jednou.",
-    "goldDouble": "Slova, která vedou přes oranžové písmeno, mají dvojnásobek bodů."
+    "goldDouble": "Slova, která vedou přes oranžové písmeno, mají dvojnásobek bodů.",
+    "todayPoints": "Body dnes",
+    "wordsTotal": "Slov celkem"
   },
   "sk": {
     "title": "Mr.B. Word Grid",
@@ -893,7 +923,9 @@
     "gamesMenu": "Naše hry",
     "current": "Práve sa hrá",
     "pathRule": "Spájať môžeš aj šikmo. Každé políčko použi v slove len raz.",
-    "goldDouble": "Slová, ktoré vedú cez oranžové písmeno, majú dvojnásobok bodov."
+    "goldDouble": "Slová, ktoré vedú cez oranžové písmeno, majú dvojnásobok bodov.",
+    "todayPoints": "Body dnes",
+    "wordsTotal": "Slov spolu"
   },
   "sl": {
     "title": "Mr.B. Word Grid",
@@ -949,7 +981,9 @@
     "gamesMenu": "Naše igre",
     "current": "Trenutno v igri",
     "pathRule": "Povezuješ lahko tudi diagonalno. Vsako polje uporabi le enkrat na besedo.",
-    "goldDouble": "Besede, ki gredo skozi oranžno črko, prinesejo dvojne točke."
+    "goldDouble": "Besede, ki gredo skozi oranžno črko, prinesejo dvojne točke.",
+    "todayPoints": "Današnje točke",
+    "wordsTotal": "Besed skupaj"
   },
   "hr": {
     "title": "Mr.B. Word Grid",
@@ -1005,7 +1039,9 @@
     "gamesMenu": "Naše igre",
     "current": "Trenutačno u igri",
     "pathRule": "Možeš povezivati i dijagonalno. Svako polje upotrijebi samo jednom po riječi.",
-    "goldDouble": "Riječi koje prolaze kroz narančasto slovo donose dvostruke bodove."
+    "goldDouble": "Riječi koje prolaze kroz narančasto slovo donose dvostruke bodove.",
+    "todayPoints": "Današnji bodovi",
+    "wordsTotal": "Ukupno riječi"
   },
   "hu": {
     "title": "Mr.B. Word Grid",
@@ -1061,7 +1097,9 @@
     "gamesMenu": "Játékaink",
     "current": "Most játékban",
     "pathRule": "Átlósan is haladhatsz. Egy szón belül minden mezőt csak egyszer használj.",
-    "goldDouble": "A narancssárga betűt tartalmazó szavak dupla pontot érnek."
+    "goldDouble": "A narancssárga betűt tartalmazó szavak dupla pontot érnek.",
+    "todayPoints": "Mai pontok",
+    "wordsTotal": "Összes szó"
   },
   "pt": {
     "title": "Mr.B. Word Grid",
@@ -1117,7 +1155,9 @@
     "gamesMenu": "Os nossos jogos",
     "current": "A jogar agora",
     "pathRule": "As diagonais também contam. Usa cada casa apenas uma vez por palavra.",
-    "goldDouble": "As palavras que usam a letra laranja valem o dobro."
+    "goldDouble": "As palavras que usam a letra laranja valem o dobro.",
+    "todayPoints": "Pontos de hoje",
+    "wordsTotal": "Total de palavras"
   },
   "pt-BR": {
     "title": "Mr.B. Word Grid",
@@ -1173,7 +1213,9 @@
     "gamesMenu": "Nossos jogos",
     "current": "Jogando agora",
     "pathRule": "As diagonais também contam. Use cada casa apenas uma vez por palavra.",
-    "goldDouble": "Palavras que usam a letra laranja valem o dobro."
+    "goldDouble": "Palavras que usam a letra laranja valem o dobro.",
+    "todayPoints": "Pontos de hoje",
+    "wordsTotal": "Total de palavras"
   },
   "id": {
     "title": "Mr.B. Word Grid",
@@ -1229,7 +1271,9 @@
     "gamesMenu": "Game kami",
     "current": "Sedang dimainkan",
     "pathRule": "Diagonal juga boleh. Gunakan setiap petak hanya sekali per kata.",
-    "goldDouble": "Kata yang memakai huruf oranye mendapat poin ganda."
+    "goldDouble": "Kata yang memakai huruf oranye mendapat poin ganda.",
+    "todayPoints": "Poin hari ini",
+    "wordsTotal": "Total kata"
   },
   "ms": {
     "title": "Mr.B. Word Grid",
@@ -1285,7 +1329,9 @@
     "gamesMenu": "Permainan kami",
     "current": "Sedang dimainkan",
     "pathRule": "Laluan pepenjuru juga dibenarkan. Gunakan setiap petak sekali sahaja bagi setiap perkataan.",
-    "goldDouble": "Perkataan yang menggunakan huruf oren mendapat mata berganda."
+    "goldDouble": "Perkataan yang menggunakan huruf oren mendapat mata berganda.",
+    "todayPoints": "Mata hari ini",
+    "wordsTotal": "Jumlah perkataan"
   },
   "vi": {
     "title": "Mr.B. Word Grid",
@@ -1341,7 +1387,9 @@
     "gamesMenu": "Trò chơi của chúng tôi",
     "current": "Đang chơi",
     "pathRule": "Có thể nối chéo. Mỗi ô chỉ được dùng một lần trong mỗi từ.",
-    "goldDouble": "Từ đi qua chữ cái màu cam được nhân đôi điểm."
+    "goldDouble": "Từ đi qua chữ cái màu cam được nhân đôi điểm.",
+    "todayPoints": "Điểm hôm nay",
+    "wordsTotal": "Tổng số từ"
   },
   "el": {
     "title": "Mr.B. Word Grid",
@@ -1397,7 +1445,9 @@
     "gamesMenu": "Τα παιχνίδια μας",
     "current": "Παίζεις τώρα",
     "pathRule": "Μετράνε και οι διαγώνιες κινήσεις. Χρησιμοποίησε κάθε πλακίδιο μόνο μία φορά ανά λέξη.",
-    "goldDouble": "Οι λέξεις που περνούν από το πορτοκαλί γράμμα παίρνουν διπλούς πόντους."
+    "goldDouble": "Οι λέξεις που περνούν από το πορτοκαλί γράμμα παίρνουν διπλούς πόντους.",
+    "todayPoints": "Σημερινοί πόντοι",
+    "wordsTotal": "Σύνολο λέξεων"
   },
   "ru": {
     "title": "Mr.B. Word Grid",
@@ -1453,7 +1503,9 @@
     "gamesMenu": "Наши игры",
     "current": "Сейчас играете",
     "pathRule": "Можно двигаться и по диагонали. Каждую плитку можно использовать лишь один раз в каждом слове.",
-    "goldDouble": "Слова с оранжевой буквой приносят двойные очки."
+    "goldDouble": "Слова с оранжевой буквой приносят двойные очки.",
+    "todayPoints": "Очки сегодня",
+    "wordsTotal": "Всего слов"
   },
   "uk": {
     "title": "Mr.B. Word Grid",
@@ -1509,7 +1561,9 @@
     "gamesMenu": "Наші ігри",
     "current": "Зараз граєте",
     "pathRule": "Можна рухатися й по діагоналі. Кожну плитку можна використати лише один раз у кожному слові.",
-    "goldDouble": "Слова з помаранчевою літерою дають подвійні бали."
+    "goldDouble": "Слова з помаранчевою літерою дають подвійні бали.",
+    "todayPoints": "Бали сьогодні",
+    "wordsTotal": "Усього слів"
   },
   "ja": {
     "title": "Mr.B. Word Grid",
@@ -1565,7 +1619,9 @@
     "gamesMenu": "ゲーム一覧",
     "current": "プレイ中",
     "pathRule": "斜めにもつなげられます。1つの単語で同じマスを使えるのは1回だけです。",
-    "goldDouble": "オレンジの文字を通る言葉は得点が2倍になります。"
+    "goldDouble": "オレンジの文字を通る言葉は得点が2倍になります。",
+    "todayPoints": "今日のポイント",
+    "wordsTotal": "合計単語数"
   },
   "ko": {
     "title": "Mr.B. Word Grid",
@@ -1621,7 +1677,9 @@
     "gamesMenu": "다른 게임",
     "current": "플레이 중",
     "pathRule": "대각선으로도 연결할 수 있습니다. 한 단어에서 각 칸은 한 번만 사용할 수 있습니다.",
-    "goldDouble": "주황색 글자를 지나는 단어는 점수가 두 배입니다."
+    "goldDouble": "주황색 글자를 지나는 단어는 점수가 두 배입니다.",
+    "todayPoints": "오늘 점수",
+    "wordsTotal": "총 단어"
   },
   "th": {
     "title": "Mr.B. Word Grid",
@@ -1677,7 +1735,9 @@
     "gamesMenu": "เกมของเรา",
     "current": "กำลังเล่น",
     "pathRule": "เชื่อมแนวทแยงได้ด้วย แต่ละช่องใช้ได้เพียงครั้งเดียวต่อคำ",
-    "goldDouble": "คำที่ผ่านตัวอักษรสีส้มได้คะแนนสองเท่า"
+    "goldDouble": "คำที่ผ่านตัวอักษรสีส้มได้คะแนนสองเท่า",
+    "todayPoints": "คะแนนวันนี้",
+    "wordsTotal": "คำทั้งหมด"
   },
   "hi": {
     "title": "Mr.B. Word Grid",
@@ -1733,7 +1793,9 @@
     "gamesMenu": "हमारे खेल",
     "current": "अभी खेल रहे हैं",
     "pathRule": "तिरछे भी जोड़ सकते हैं। हर शब्द में हर खाने का सिर्फ़ एक बार इस्तेमाल करें।",
-    "goldDouble": "नारंगी अक्षर से गुज़रने वाले शब्दों पर दोगुने अंक मिलते हैं।"
+    "goldDouble": "नारंगी अक्षर से गुज़रने वाले शब्दों पर दोगुने अंक मिलते हैं।",
+    "todayPoints": "आज के अंक",
+    "wordsTotal": "कुल शब्द"
   },
   "bn": {
     "title": "Mr.B. Word Grid",
@@ -1789,7 +1851,9 @@
     "gamesMenu": "আমাদের খেলা",
     "current": "এখন খেলছেন",
     "pathRule": "তির্যকভাবেও জোড়া যায়। প্রতি শব্দে প্রতিটি ঘর মাত্র একবার ব্যবহার করুন।",
-    "goldDouble": "কমলা অক্ষর দিয়ে যাওয়া শব্দে দ্বিগুণ পয়েন্ট মেলে।"
+    "goldDouble": "কমলা অক্ষর দিয়ে যাওয়া শব্দে দ্বিগুণ পয়েন্ট মেলে।",
+    "todayPoints": "আজকের পয়েন্ট",
+    "wordsTotal": "মোট শব্দ"
   },
   "gu": {
     "title": "Mr.B. Word Grid",
@@ -1845,7 +1909,9 @@
     "gamesMenu": "અમારી રમતો",
     "current": "હાલ રમી રહ્યા છો",
     "pathRule": "ત્રાંસા પણ જોડી શકાય છે. દરેક શબ્દમાં દરેક ખાનાનો માત્ર એક જ વાર ઉપયોગ કરો.",
-    "goldDouble": "નારંગી અક્ષરમાંથી પસાર થતા શબ્દોને બમણા પોઈન્ટ મળે છે."
+    "goldDouble": "નારંગી અક્ષરમાંથી પસાર થતા શબ્દોને બમણા પોઈન્ટ મળે છે.",
+    "todayPoints": "આજના પોઇન્ટ",
+    "wordsTotal": "કુલ શબ્દો"
   },
   "kn": {
     "title": "Mr.B. Word Grid",
@@ -1901,7 +1967,9 @@
     "gamesMenu": "ನಮ್ಮ ಆಟಗಳು",
     "current": "ಈಗ ಆಡುತ್ತಿರುವುದು",
     "pathRule": "ಕರ್ಣೀಯವಾಗಿಯೂ ಜೋಡಿಸಬಹುದು. ಪ್ರತಿ ಪದದಲ್ಲಿ ಪ್ರತಿ ಚೌಕವನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಬಳಸಿ.",
-    "goldDouble": "ಕಿತ್ತಳೆ ಅಕ್ಷರದ ಮೂಲಕ ಹೋಗುವ ಪದಗಳಿಗೆ ದ್ವಿಗುಣ ಅಂಕಗಳು."
+    "goldDouble": "ಕಿತ್ತಳೆ ಅಕ್ಷರದ ಮೂಲಕ ಹೋಗುವ ಪದಗಳಿಗೆ ದ್ವಿಗುಣ ಅಂಕಗಳು.",
+    "todayPoints": "ಇಂದಿನ ಅಂಕಗಳು",
+    "wordsTotal": "ಒಟ್ಟು ಪದಗಳು"
   },
   "ml": {
     "title": "Mr.B. Word Grid",
@@ -1957,7 +2025,9 @@
     "gamesMenu": "ഞങ്ങളുടെ കളികൾ",
     "current": "ഇപ്പോൾ കളിക്കുന്നത്",
     "pathRule": "കോണോടുകോണായും ബന്ധിപ്പിക്കാം. ഓരോ വാക്കിലും ഓരോ കളവും ഒരിക്കൽ മാത്രം ഉപയോഗിക്കുക.",
-    "goldDouble": "ഓറഞ്ച് അക്ഷരത്തിലൂടെ പോകുന്ന വാക്കുകൾക്ക് ഇരട്ടി പോയിന്റ്."
+    "goldDouble": "ഓറഞ്ച് അക്ഷരത്തിലൂടെ പോകുന്ന വാക്കുകൾക്ക് ഇരട്ടി പോയിന്റ്.",
+    "todayPoints": "ഇന്നത്തെ പോയിന്റ്",
+    "wordsTotal": "ആകെ വാക്കുകൾ"
   },
   "mr": {
     "title": "Mr.B. Word Grid",
@@ -2013,7 +2083,9 @@
     "gamesMenu": "आमचे खेळ",
     "current": "सध्या खेळत आहात",
     "pathRule": "तिरपेही जोडता येते. प्रत्येक शब्दात प्रत्येक चौकट फक्त एकदाच वापरा.",
-    "goldDouble": "नारिंगी अक्षरातून जाणाऱ्या शब्दांना दुप्पट गुण मिळतात."
+    "goldDouble": "नारिंगी अक्षरातून जाणाऱ्या शब्दांना दुप्पट गुण मिळतात.",
+    "todayPoints": "आजचे गुण",
+    "wordsTotal": "एकूण शब्द"
   },
   "or": {
     "title": "Mr.B. Word Grid",
@@ -2069,7 +2141,9 @@
     "gamesMenu": "ଆମ ଖେଳ",
     "current": "ଏବେ ଖେଳୁଛନ୍ତି",
     "pathRule": "ତିର୍ଯ୍ୟକ ଭାବରେ ମଧ୍ୟ ଯୋଡ଼ିପାରିବେ। ପ୍ରତି ଶବ୍ଦରେ ପ୍ରତ୍ୟେକ ଘରକୁ କେବଳ ଥରେ ବ୍ୟବହାର କରନ୍ତୁ।",
-    "goldDouble": "କମଳା ଅକ୍ଷର ଦେଇ ଯାଉଥିବା ଶବ୍ଦକୁ ଦୁଇଗୁଣ ପଏଣ୍ଟ ମିଳେ।"
+    "goldDouble": "କମଳା ଅକ୍ଷର ଦେଇ ଯାଉଥିବା ଶବ୍ଦକୁ ଦୁଇଗୁଣ ପଏଣ୍ଟ ମିଳେ।",
+    "todayPoints": "ଆଜିର ପଏଣ୍ଟ",
+    "wordsTotal": "ମୋଟ ଶବ୍ଦ"
   },
   "pa": {
     "title": "Mr.B. Word Grid",
@@ -2125,7 +2199,9 @@
     "gamesMenu": "ਸਾਡੀਆਂ ਖੇਡਾਂ",
     "current": "ਹੁਣ ਖੇਡ ਰਹੇ ਹੋ",
     "pathRule": "ਤਿਰਛੇ ਵੀ ਜੋੜ ਸਕਦੇ ਹੋ। ਹਰ ਸ਼ਬਦ ਵਿੱਚ ਹਰ ਖਾਨੇ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਵਰਤੋ।",
-    "goldDouble": "ਸੰਤਰੀ ਅੱਖਰ ਵਿੱਚੋਂ ਲੰਘਣ ਵਾਲੇ ਸ਼ਬਦਾਂ ਨੂੰ ਦੁੱਗਣੇ ਅੰਕ ਮਿਲਦੇ ਹਨ।"
+    "goldDouble": "ਸੰਤਰੀ ਅੱਖਰ ਵਿੱਚੋਂ ਲੰਘਣ ਵਾਲੇ ਸ਼ਬਦਾਂ ਨੂੰ ਦੁੱਗਣੇ ਅੰਕ ਮਿਲਦੇ ਹਨ।",
+    "todayPoints": "ਅੱਜ ਦੇ ਅੰਕ",
+    "wordsTotal": "ਕੁੱਲ ਸ਼ਬਦ"
   },
   "ta": {
     "title": "Mr.B. Word Grid",
@@ -2181,7 +2257,9 @@
     "gamesMenu": "எங்கள் விளையாட்டுகள்",
     "current": "இப்போது விளையாடுவது",
     "pathRule": "குறுக்காகவும் இணைக்கலாம். ஒவ்வொரு சொல்லிலும் ஒவ்வொரு கட்டத்தையும் ஒருமுறை மட்டுமே பயன்படுத்தவும்.",
-    "goldDouble": "ஆரஞ்சு எழுத்து வழியாகச் செல்லும் சொற்களுக்கு இரட்டிப்பு புள்ளிகள்."
+    "goldDouble": "ஆரஞ்சு எழுத்து வழியாகச் செல்லும் சொற்களுக்கு இரட்டிப்பு புள்ளிகள்.",
+    "todayPoints": "இன்றைய புள்ளிகள்",
+    "wordsTotal": "மொத்த சொற்கள்"
   },
   "te": {
     "title": "Mr.B. Word Grid",
@@ -2237,6 +2315,8 @@
     "gamesMenu": "మా ఆటలు",
     "current": "ప్రస్తుతం ఆడుతున్నది",
     "pathRule": "వికర్ణంగా కూడా కలపవచ్చు. ప్రతి పదంలో ప్రతి గడిని ఒక్కసారి మాత్రమే వాడండి.",
-    "goldDouble": "నారింజ అక్షరం గుండా వెళ్లే పదాలకు రెట్టింపు పాయింట్లు."
+    "goldDouble": "నారింజ అక్షరం గుండా వెళ్లే పదాలకు రెట్టింపు పాయింట్లు.",
+    "todayPoints": "నేటి పాయింట్లు",
+    "wordsTotal": "మొత్తం పదాలు"
   }
 }
