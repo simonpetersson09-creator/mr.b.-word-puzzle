@@ -13,6 +13,14 @@ vi.mock('@/lib/hunt/social', () => ({ huntBoard: vi.fn() }));
 afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); vi.clearAllMocks(); });
 
 describe('Ordjakt automatic finish', () => {
+  it('shows next-release countdown on a restored finished game without replaying ads', () => {
+    const save: HuntSave = { date:'2026-12-14', language:'sv', startedAt:1, found:['SOL'], finished:true };
+    const hunt: HuntBoard = { save, setSave:vi.fn(), words:new Set(['SOL']), lang:'sv', canReplay:false, replay:()=>false, daily:{board:'SOLXXXXXXXXXXXXX'.split(''),gold:0,solutions:['SOL'],bonus:null} };
+    const view=render(<WordHunt appLanguage="sv" hunt={hunt} date={save.date} onFinished={vi.fn()}/>);
+    expect(view.getByRole('timer').textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    expect(dailyAds.afterResult).not.toHaveBeenCalled();
+    expect(dailyAds.preload).not.toHaveBeenCalled();
+  });
   it('cancels the unstarted round without saving or requesting an ad', () => {
     const hunt: HuntBoard = { save: null, setSave: vi.fn(), words: new Set(['SOL']), lang: 'sv', canReplay: false, replay: () => false, daily: { board: 'SOLXXXXXXXXXXXXX'.split(''), gold: 0, solutions: ['SOL'], bonus: null } };
     const cancel = vi.fn();
@@ -63,7 +71,7 @@ describe('Ordjakt automatic finish', () => {
     expect(dailyAds.afterResult).toHaveBeenCalledWith('hunt:2026-12-11',true);
     expect(onFinished).not.toHaveBeenCalled(); expect(busy).toHaveBeenCalledWith(true);
     view.rerender(<WordHunt appLanguage="sv" hunt={{ ...hunt, save: { ...initial, finished: true } }} date={initial.date} onFinished={onFinished} onExitChange={busy} />);
-    expect(view.queryByRole('dialog')).toBeNull();
+    expect(view.queryByRole('dialog')).toBeNull(); expect(view.queryByRole('timer')).toBeNull();
     await act(async () => { vi.advanceTimersByTime(120000); }); expect(onFinished).not.toHaveBeenCalled();
     await act(async () => { dismiss(); }); expect(onFinished).toHaveBeenCalledTimes(1); expect(busy).toHaveBeenLastCalledWith(false);
   });

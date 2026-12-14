@@ -37,11 +37,11 @@ describe('Mini Crossword result exit',()=>{
  const s=startMini(day,puzzle);s.letters=puzzle.cells.map(c=>c??'');const last=puzzle.cells.findIndex(Boolean);s.letters[last]='';state.saves={[day]:s};
  const panel=vi.fn(),busy=vi.fn();const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={panel} onBusy={busy} onSave={()=>{}}/>);
  const cell=await view.findByRole('button',{name:`${Math.floor(last/miniSize(puzzle))+1}, ${last%miniSize(puzzle)+1}: ${sv.copy.empty}`});fireEvent.click(cell);fireEvent.click(view.getByRole('button',{name:puzzle.cells[last]!}));
- await waitFor(()=>expect(state.ad).toHaveBeenCalledWith(`mini:${day}`,true));expect(state.saves[day]?.finished).toBe(true);expect(view.queryByRole('heading',{name:sv.copy.done})).toBeNull();expect(panel).not.toHaveBeenCalled();expect(busy).toHaveBeenCalledWith(true);
+ await waitFor(()=>expect(state.ad).toHaveBeenCalledWith(`mini:${day}`,true));expect(state.saves[day]?.finished).toBe(true);expect(view.queryByRole('heading',{name:sv.copy.done})).toBeNull();expect(panel).not.toHaveBeenCalled();expect(view.queryByRole('timer')).toBeNull();expect(busy).toHaveBeenCalledWith(true);
  await act(async()=>dismiss());expect(panel).toHaveBeenCalledWith('stats');expect(busy).toHaveBeenLastCalledWith(false);
  });
  it('opens results when no ad is available and never replays ads for restored games',async()=>{
- const completed={...startMini(day,puzzle),letters:puzzle.cells.map(c=>c??''),finished:true};state.saves={[day]:completed};const panel=vi.fn();const view=render(<MiniCrossword date={day} language="en" appLanguage="sv" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);await view.findByRole('heading',{name:sv.copy.done});expect(state.ad).not.toHaveBeenCalled();fireEvent.click(view.getByRole('button',{name:sv.copy.stats}));expect(panel).toHaveBeenCalledWith('stats');expect(view.queryByRole('button',{name:sv.copy.start})).toBeNull();
+ const completed={...startMini(day,puzzle),letters:puzzle.cells.map(c=>c??''),finished:true};state.saves={[day]:completed};const panel=vi.fn();const view=render(<MiniCrossword date={day} language="en" appLanguage="sv" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);await view.findByRole('heading',{name:sv.copy.done});expect(view.getByRole('timer').textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/);expect(state.ad).not.toHaveBeenCalled();fireEvent.click(view.getByRole('button',{name:sv.copy.stats}));expect(panel).toHaveBeenCalledWith('stats');expect(view.queryByRole('button',{name:sv.copy.start})).toBeNull();
  });
  it('addresses the sixth row and column and never wraps arrows across a row',async()=>{
  const dense:MiniPuzzle={id:'mini-v2:sv:test',language:'sv',cells:Array<string>(36).fill('A'),entries:[

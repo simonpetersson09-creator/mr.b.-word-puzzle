@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Likadana resultatkort för Word Grid/Mini Crossword bland vänner; fem skärm-/språkfall godkända. Slutnedräkning till 03.00 för båda spelen; tio skärmfall och 31 tester av sparade slutlägen, annonsordning och tidszoner godkända. Installerade appar kräver ny version och telefonprov.
 - [x] Mini Crossword: dagens tid och hjälpstatus visas bland accepterade vänner, även hjälpta lösningar; månadsranking oförändrad. Cloud-prov av åtkomst, dubletter, webbspärr och återställning godkända; 33 riktade tester och fem skärm-/språkfall utan spill. Förhandsvisning använder exempel; appresultat kräver nästa telefonversion.
 - [x] Mini Crossword: resultatannons förladdas vid två återstående ord; redo ledtrådsannons återanvänds och ny resultatannons laddas efter ledtråd. 21 riktade tester godkända; faktisk annonsleverans kräver ny appversion och telefonprov.
 - [x] Mini Crossword: Kontrollera och dess popup borttagna; Vågrätt, Lodrätt och Ledtråd jämnbreda. Äldre kontroller förblir hjälpmarkerade. Fem skärmfall, Ledtråd, färdiglöst korsord och 17 riktade tester godkända.

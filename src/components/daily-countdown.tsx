@@ -4,7 +4,7 @@ import { countdownCopy } from '@/lib/i18n/countdown-copy';
 import { gameDate } from '@/lib/ord/engine';
 import { nextWordRelease, releaseCountdown } from '@/lib/ord/next-release';
 
-export function DailyCountdown() {
+export function DailyCountdown({ title: customTitle, releaseLabel }: { title?: string; releaseLabel?: string } = {}) {
   const { t, language } = useTranslation();
   const [remaining, setRemaining] = useState<string | null>(null);
   useEffect(() => {
@@ -32,11 +32,12 @@ export function DailyCountdown() {
       document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
-  const [title, subtitle] = countdownCopy(language);
+  const [defaultTitle, subtitle] = countdownCopy(language);
+  const title = customTitle ?? defaultTitle;
   return <section className="daily-countdown" aria-label={title}>
     <h2>{title}</h2>
     <p>{subtitle}</p>
     <time className="daily-countdown-time" role="timer" aria-live="off" dir="ltr">{remaining ?? '—:—:—'}</time>
-    <p className="daily-countdown-release">{t('next')}</p>
+    <p className="daily-countdown-release">{releaseLabel ?? t('next')}</p>
   </section>;
 }

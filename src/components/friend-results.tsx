@@ -31,7 +31,7 @@ export function FriendResults({person,day,language,busy,onRemove,onBlock,test=fa
       {result&&<span className={`friend-result-golf ${result.score<0?'under-par':result.score>0?'over-par':'at-par'}`}>{result.won?golfName(result.score):t('missedWord')} {result.score>0?'+':result.score<0?'−':''}{Math.abs(result.score)}</span>}{!result&&<span className="friend-result-golf waiting">—</span>}
     </div>)}</div>
     {today.complete && today.results.every(result=>result!==null)&&<div className="friend-day-total"><Trophy /><span>{text.total}</span><strong>{(()=>{const sum=today.results.reduce((total,result)=>total+(result?.score??0),0);return `${sum>0?'+':''}${sum}`;})()}</strong></div>}
-    {(()=>{const h=person.hunt?.day===day?person.hunt:null;const c=huntCopy(language);return <div className={`friend-hunt ${h?'played':''}`}><strong>{c.title}</strong><span>{h?`${h.score} ${c.points} · ${h.words}/${h.total}`:'—'}</span></div>;})()}
+    {(()=>{const h=person.hunt?.day===day?person.hunt:null;const c=huntCopy(language);return <div className={`friend-hunt ${h?'played':''}`}><strong>{c.title}</strong><span>{h?`${h.score} ${c.points} · ${h.words}/${h.total} ${c.words}`:c.notPlayed}</span></div>;})()}
     <div className={`friend-hunt friend-mini ${mini.completed?'played':''}`}><strong>Mr.B. Mini Crossword</strong><span>{mini.text}</span></div>
     {!today.current&&person.day&&<p className="friend-last-update">{text.lastDay}: {person.day}</p>}
   </article>;

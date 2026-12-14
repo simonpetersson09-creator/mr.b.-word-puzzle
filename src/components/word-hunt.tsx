@@ -16,6 +16,7 @@ import { resetPreviewHunt } from '@/lib/hunt/preview';
 import { extendHuntPath, huntTileAt } from '@/lib/hunt/selection';
 import { savedHuntScore, huntStatistics } from '@/lib/hunt/statistics';
 import { OtherGameInstructions } from './other-game-instructions';
+import { DailyCountdown } from './daily-countdown';
 
 import { huntCopy } from '@/lib/i18n/hunt-copy';
 export { huntCopy } from '@/lib/i18n/hunt-copy';
@@ -41,7 +42,7 @@ export function useHuntBoard(date: string, language: Language) {
 export type HuntBoard = ReturnType<typeof useHuntBoard>;
 
 /** Game page for Ordjakt; responsive four-by-four board, start popup over a hidden board, ad before the result. */
-export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange, onCancelStart }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void; onExitChange?: (busy: boolean) => void; onCancelStart?: () => void }) {
+export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange, onCancelStart, obscured = false }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void; onExitChange?: (busy: boolean) => void; onCancelStart?: () => void; obscured?: boolean }) {
   const c = huntCopy(appLanguage); const { save, setSave, words, daily } = hunt;
   const latestSave = useRef(save);
   latestSave.current = save;
@@ -110,8 +111,9 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange, on
   const mm = `${Math.floor((playing ? left : save?.finished ? 0 : HUNT_SECONDS) / 60)}:${String((playing ? left : save?.finished ? 0 : HUNT_SECONDS) % 60).padStart(2, '0')}`;
   if (words === null) return <main className="game"><p className="game-message">{c.unsupported}</p></main>;
   if (save?.finished && daily && !exiting) return <main className="game hunt-complete" data-hunt-language={hunt.lang}>
-    <div className="hunt-start-content"><img src={mrB} alt="" /><h2>{c.done}</h2><p><b>{score}</b> {c.points} · {save.found.length} {c.of} {daily.solutions.length} {c.words}</p>
-      <Button className="welcome-play" onClick={onFinished}>{c.stats}</Button><small>{c.again}</small>
+    <div className="board-zone hunt-zone"><div className="board hunt-grid" role="grid" aria-label={c.title}>{daily.board.map((letter,i)=><div key={i} className={`tile hunt-tile filled ${i===daily.gold?'present':''}`}>{letter}</div>)}</div>{!obscured&&<DailyCountdown title={c.done} releaseLabel={c.again} />}</div>
+    <div className="hunt-start-content"><p><b>{score}</b> {c.points} · {save.found.length} {c.of} {daily.solutions.length} {c.words}</p>
+      <Button className="welcome-play" onClick={onFinished}>{c.stats}</Button>
       {hunt.canReplay && <Button variant="secondary" onClick={hunt.replay}><RotateCw />{c.replay}</Button>}
     </div>
   </main>;
