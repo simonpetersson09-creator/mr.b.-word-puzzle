@@ -1001,9 +1001,9 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-direction button { flex:1;padding:0 4px; }
 .mini-status { min-height:16px;font-size:10px;text-align:center;flex-shrink:0; }
 .mini-status button { border:0;background:none;color:var(--primary);font:inherit; }
-.modal.mini-check-modal { width: min(280px, calc(100% - 32px)); padding: 38px 24px 30px; border-radius: 22px; border-color: var(--correct); background: var(--correct); color: var(--primary-foreground); text-align: center; }
-.mini-check-modal .mini-check-icon { display: block; width: 54px; height: 54px; margin: 0 auto 12px; stroke-width: 3; }
-.mini-check-modal h2 { font-size: 26px; margin: 0; overflow-wrap: anywhere; }
+.modal.mini-check-modal { width: min(220px, calc(100% - 32px)); padding: 28px 16px 16px; border-radius: 14px; border-color: var(--correct); background: var(--correct); color: var(--primary-foreground); text-align: center; }
+.mini-check-modal .mini-check-icon { display: block; width: 28px; height: 28px; margin: 0 auto 6px; stroke-width: 3; }
+.mini-check-modal h2 { font-size: 16px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
 .mini-check-modal .modal-close { width: 44px; height: 44px; top: 2px; right: 2px; color: inherit; }
 .mini-keyboard { width:100%;display:flex;flex-direction:column;gap:5px;flex-shrink:0; }
 .mini-key-row { display:flex;justify-content:center;gap:4px; }
