@@ -30,6 +30,7 @@ import {monthlyCopy} from '@/lib/i18n/monthly-copy';
 import {monthlyBoard,currentMonth,isPlayerNameTakenError} from '@/lib/ranking/monthly';
 import {restoreMonthlyCache} from '@/lib/ranking/monthly-cache';
 import { updatedPlayerSettings } from '@/lib/player-name';
+import { OtherGameInstructions } from './other-game-instructions';
 
 const PRIVACY_POLICY_URL = 'https://mr-b-word-puzzle-legal-guide.lovable.app';
 
@@ -154,6 +155,7 @@ export function OrdDialogs({ panel, close, save, round, setSettings, restoreSave
          </figure>
          {([['correct','rulesGreen'],['present','rulesYellow'],['absent','rulesGrey']] as const).map(([mark,label])=><div className="rule-label" key={mark}><i className={mark} aria-hidden="true" /><span>{t(label)}</span></div>)}
          <section className="rules-notes"><h3>{t('rulesGoodToKnow')}</h3><ul><li>{t('rulesValid')}</li><li>{t('rulesDuplicates')}</li><li>{t('rulesDaily')}</li></ul></section>
+         <OtherGameInstructions language={language} current="word" />
          <Button className="guess-button rules-continue" onClick={close}><ArrowRight />{t('resume')}</Button>
        </div>
     </GameDialog>

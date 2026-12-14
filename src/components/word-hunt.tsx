@@ -15,6 +15,7 @@ import { Capacitor } from '@capacitor/core';
 import { resetPreviewHunt } from '@/lib/hunt/preview';
 import { extendHuntPath, huntTileAt } from '@/lib/hunt/selection';
 import { savedHuntScore, huntStatistics } from '@/lib/hunt/statistics';
+import { OtherGameInstructions } from './other-game-instructions';
 
 import { huntCopy } from '@/lib/i18n/hunt-copy';
 export { huntCopy } from '@/lib/i18n/hunt-copy';
@@ -193,5 +194,6 @@ export function HuntRules({ open, onClose, appLanguage }: { open: boolean; onClo
   const c = huntCopy(appLanguage);
   return <GameDialog open={open} onClose={onClose} title={c.title} description={c.intro} className="hunt-theme">
     <div className="hunt-rules"><img src={mrB} alt="" /><h2>{c.title}</h2><p>{c.intro}</p><p>{c.pathRule}</p><p>{c.goldDouble}</p><p>{c.intro2}</p><p className="hunt-note">3 = 1 · 4 = 2 · 5 = 4 · 6 = 6 · 7 = 10 · 8+ = 15 {c.points}</p><p className="next-puzzle">{c.oneADay}</p></div>
+    <OtherGameInstructions language={appLanguage} current="hunt" />
   </GameDialog>;
 }

@@ -13,6 +13,7 @@ import { initializeMini,loadMini,saveMini,subscribeMini } from '@/lib/mini/stora
 import { keyboardRows,uppercase } from '@/lib/ord/words/localized';
 import { miniCopy } from '@/lib/mini/copy';
 import { dailyAds,initializeAds } from '@/lib/native/interstitial';
+import { OtherGameInstructions } from './other-game-instructions';
 
 export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;appLanguage?:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
  const [monthlyOpen,setMonthlyOpen]=useState(false);
@@ -68,7 +69,7 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  <GameDialog open={!current&&loaded&&storageReady&&!panel} onClose={()=>onCancelStart?.()} title={c.ready} description={c.intro} className="mini-theme"><div className="mini-start"><small>Mr.B. Mini Crossword</small><h2>{c.ready}</h2><p>{c.intro}</p><Button onClick={start}><Play/>{c.start}</Button><small>{c.again}</small></div></GameDialog>
  </>}
  </main>
- <GameDialog open={panel==='rules'} onClose={()=>onPanel(null)} title={c.rules} description={c.rulesText} className="mini-theme" fullscreen><h2>Mr.B. Mini Crossword</h2><p className="mini-rules">{c.rulesText}</p></GameDialog>
+ <GameDialog open={panel==='rules'} onClose={()=>onPanel(null)} title={c.rules} description={c.rulesText} className="mini-theme" fullscreen><h2>Mr.B. Mini Crossword</h2><p className="mini-rules">{c.rulesText}</p><OtherGameInstructions language={appLanguage} current="mini" /></GameDialog>
  <GameDialog open={panel==='stats'&&!exiting} onClose={monthlyOpen?()=>setMonthlyOpen(false):()=>onPanel(null)} title={monthlyOpen?monthlyTitle:c.stats} description={monthlyOpen?monthlyTitle:c.stats} className={`mini-theme stats-modal ${monthlyOpen?'':'stats-overview mini-stats'}`} fullscreen headerAction={!monthlyOpen&&<Button variant="secondary" className="monthly-header-button" title={monthlyTitle} onClick={()=>setMonthlyOpen(true)}>{worldTitle}</Button>}>{monthlyOpen?<MiniLeaderboard appLanguage={appLanguage} gameLanguage={lang} date={date} open/>:<MiniStatistics all={all} date={date} language={appLanguage} copy={c}/>}</GameDialog>
  </>;
 }
