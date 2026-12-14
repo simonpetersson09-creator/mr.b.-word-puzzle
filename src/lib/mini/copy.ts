@@ -2,6 +2,17 @@ import type { Language } from '@/lib/i18n/languages';
 import type { MiniCopy } from './catalog';
 import translations from './copy.json';
 
+// The game counter counts entries, not completed crosswords.
+export const miniSolvedWordsCopy: Record<Language, string> = {
+ sv:'Lösta ord', en:'Words solved', no:'Løste ord', da:'Løste ord', fi:'Ratkaistut sanat',
+ es:'Palabras resueltas', fr:'Mots résolus', it:'Parole risolte', de:'Gelöste Wörter', nl:'Opgeloste woorden',
+ ca:'Paraules resoltes', ro:'Cuvinte rezolvate', tr:'Çözülen kelimeler', pl:'Rozwiązane słowa', cs:'Vyřešená slova',
+ sk:'Vyriešené slová', sl:'Rešene besede', hr:'Riješene riječi', hu:'Megoldott szavak', pt:'Palavras resolvidas', 'pt-BR':'Palavras resolvidas',
+ id:'Kata terpecahkan', ms:'Perkataan diselesaikan', vi:'Từ đã giải', el:'Λυμένες λέξεις', ru:'Разгаданные слова', uk:'Розгадані слова',
+ ja:'解けた単語', ko:'완성한 단어', th:'คำที่แก้ได้', hi:'हल किए गए शब्द', bn:'সমাধান করা শব্দ', gu:'ઉકેલાયેલા શબ્દો',
+ kn:'ಬಿಡಿಸಿದ ಪದಗಳು', ml:'പൂരിപ്പിച്ച വാക്കുകൾ', mr:'सोडवलेले शब्द', or:'ସମାଧାନ ହୋଇଥିବା ଶବ୍ଦ', pa:'ਹੱਲ ਕੀਤੇ ਸ਼ਬਦ', ta:'தீர்க்கப்பட்ட சொற்கள்', te:'పరిష్కరించిన పదాలు',
+};
+
 // Check describes only filled cells, not a completed crossword.
 export const miniCheckClearCopy: Record<Language, string> = {
  sv:'Inga fel hittades', en:'No errors found', no:'Ingen feil funnet', da:'Ingen fejl fundet', fi:'Virheitä ei löytynyt',
