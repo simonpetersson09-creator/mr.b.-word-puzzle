@@ -1,5 +1,6 @@
 # Roadmap
-- [x] Mini Crossword: lösta ord hoppas över vid rutval, riktning och ledtrådspilar; olöst korsande ord prioriteras. Kontrollera/ Ledtråd på rymligare knapprad utan textradbrytning och med 44 px tryckytor. Sju skärm-/språkfall och 16 riktade tester godkända; fysisk telefon kräver nästa appversion.
+- [x] Mini Crossword: dämpad gammelrosa ersätter ljusblått; kompakt knapprad och tidigare brädutrymme återställda. Kontrollera på en textrad med ikon ovanför; automatval av olösta ord bevarat. Sju skärm-/språkfall godkända.
+- [x] Mini Crossword: lösta ord hoppas över vid rutval, riktning och ledtrådspilar; olöst korsande ord prioriteras. Kontrollera/Ledtråd har en textrad och 44 px tryckytor; kompakt knapprad enligt senaste layoutönskemålet. Sju skärm-/språkfall och 16 riktade tester godkända; fysisk telefon kräver nästa appversion.
 - [x] Mini Crossword: Lösta ord på alla 40 menyspråk; riktning, Ledtråd/Kontrollera och pilar har minst 44 px höga tryckytor. Åtta skärm-/språkfall samt smala knappar provade utan överlapp eller hopp; 12 befintliga tester godkända. Hjälpregler oförändrade.
 - [x] Mini Crossword: brädet ligger stilla när ledtråd eller vågrätt/lodrätt ändras; samtliga dagens ledtrådar provade på fyra små/stora och stående/liggande skärmstorlekar.
 - [x] Vänner: rubriken Mr.B. Mini Crossword visas direkt under Mr.B. Word Grid på varje vänkort; fyra skärmstorlekar och 11 befintliga tester godkända. Resultatsynkning är oförändrad.

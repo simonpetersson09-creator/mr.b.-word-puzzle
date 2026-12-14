@@ -13,3 +13,5 @@
 - Derive green cells from whole solved entries; reveal only newly solved cells with transient, reduced-motion-aware flips, never replay on restored saves or persist animation state.
 
 - Resolve entry selection through unfinishedMiniEntry for cells, direction controls and navigation so solved clues do not trap players.
+
+- Keep the direction and assistance controls in one compact row, with assistance icons above single-line labels, to preserve board space and touch targets.
