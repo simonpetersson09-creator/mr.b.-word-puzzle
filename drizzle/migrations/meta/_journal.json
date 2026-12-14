@@ -288,6 +288,13 @@
       "when": 1797237735239,
       "tag": "0040_mini_crossword_monthly_ranking",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797243917020,
+      "tag": "0041_mini_crossword_friend_results",
+      "breakpoints": true
     }
   ]
 }

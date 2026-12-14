@@ -16,3 +16,4 @@
 
 - Keep the three direction/hint controls equally wide in one compact row; retain saved legacy checks as assistance so removing the Check control never rewrites history.
 - Select completion ad inventory from actual unsolved entries near completion, reuse ready hint inventory, and refresh after hint consumption; progress restoration uses the same policy without replaying completed ads.
+- Keep completed friend summaries (including assisted solves) in private capability-written rows separate from unassisted ranking; expose only date/time/help status to accepted friends and transfer them with backup ownership.

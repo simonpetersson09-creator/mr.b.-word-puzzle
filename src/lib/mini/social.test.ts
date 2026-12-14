@@ -1,5 +1,5 @@
 import { beforeEach,describe,expect,it,vi } from 'vitest';
-import { miniBoard,miniRankingResults,syncMiniResults } from './social';
+import { miniBoard,miniFriendResults,miniRankingResults,syncMiniResults } from './social';
 import { startMini,type MiniSave,type MiniPuzzle } from './engine';
 const mocks=vi.hoisted(()=>({rpc:vi.fn(),native:vi.fn(),saves:{} as Record<string,MiniSave>}));
 vi.mock('@/lib/ranking/identity',()=>({rankingIdentity:async()=>({id:'test-device',token:'test-token'})}));
@@ -10,6 +10,9 @@ const puzzle:MiniPuzzle={id:'test',language:'sv',cells:['S','O','L',...Array<nul
 const result=(day:string,elapsed=90,hints=0,checks=0)=>({...startMini(day,puzzle),finished:true,letters:puzzle.cells.map(c=>c??''),elapsed,hints,checks});
 beforeEach(()=>{vi.useRealTimers();mocks.rpc.mockReset();mocks.rpc.mockResolvedValue({data:{month:'2026-12',leaders:[],self:null},error:null});mocks.native.mockReturnValue(true);mocks.saves={};});
 describe('Mini ranking without help',()=>{
+ it('includes helped solves for friends while ranking stays unassisted-only',()=>{const saves=[result('2026-12-10'),result('2026-12-11',154,1),result('2026-12-12',196,0,1),startMini('2026-12-13',puzzle)];const all=Object.fromEntries(saves.map(s=>[s.date,s]));expect(miniFriendResults(all,'2026-12-14')).toEqual([{day:'2026-12-10',language:'sv',time_ms:90000,hints:0,checks:0,finished:true},{day:'2026-12-11',language:'sv',time_ms:154000,hints:1,checks:0,finished:true},{day:'2026-12-12',language:'sv',time_ms:196000,hints:0,checks:1,finished:true}]);expect(miniRankingResults(all,'2026-12-14')).toHaveLength(1);});
+ it('uploads helped completions only to the private friend summary endpoint',async()=>{vi.useFakeTimers();vi.setSystemTime(new Date('2026-12-14T12:00:00Z'));mocks.saves={'2026-12-14':result('2026-12-14',154,1)};await syncMiniResults();expect(mocks.rpc).toHaveBeenCalledTimes(1);expect(mocks.rpc).toHaveBeenCalledWith('mini_friend_submit',expect.objectContaining({p_results:[{day:'2026-12-14',language:'sv',time_ms:154000,hints:1,checks:0,finished:true}]}));});
+ it('still attempts ranking if friend summary delivery fails',async()=>{vi.useFakeTimers();vi.setSystemTime(new Date('2026-12-14T12:00:00Z'));mocks.saves={'2026-12-14':result('2026-12-14')};mocks.rpc.mockResolvedValueOnce({error:new Error('friends offline')});await expect(syncMiniResults()).rejects.toThrow('friends offline');expect(mocks.rpc).toHaveBeenCalledWith('mini_submit',expect.anything());});
  it('includes only solved rounds with zero hints and zero checks',()=>{const saves=[result('2026-12-10'),result('2026-12-11',5,1),result('2026-12-12',5,0,1),startMini('2026-12-13',puzzle)];expect(miniRankingResults(Object.fromEntries(saves.map(s=>[s.date,s])),'2026-12-14')).toEqual([{day:'2026-12-10',language:'sv',time_ms:90000,hints:0,checks:0,finished:true}]);});
  it('retains millisecond precision and excludes future and older months',()=>{const saves=[result('2026-10-31'),result('2026-11-01',65.125),result('2026-12-15')];expect(miniRankingResults(Object.fromEntries(saves.map(s=>[s.date,s])),'2026-12-14')).toEqual([{day:'2026-11-01',language:'sv',time_ms:65125,hints:0,checks:0,finished:true}]);});
  it('does not upload a forged completion with wrong letters',()=>{const s=result('2026-12-14');s.letters[0]='X';expect(miniRankingResults({[s.date]:s},'2026-12-14')).toEqual([]);});

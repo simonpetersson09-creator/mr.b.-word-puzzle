@@ -166,6 +166,39 @@ export type Database = {
           },
         ]
       }
+      mini_friend_results: {
+        Row: {
+          day: string
+          device_id: string
+          helped: boolean
+          language: string
+          time_ms: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          device_id: string
+          helped: boolean
+          language: string
+          time_ms: number
+        }
+        Update: {
+          day?: string
+          device_id?: string
+          helped?: boolean
+          language?: string
+          time_ms?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mini_friend_results_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "friend_devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mini_results: {
         Row: {
           created_at: string
@@ -546,6 +579,15 @@ export type Database = {
         Returns: undefined
       }
       hunt_submit: {
+        Args: {
+          p_device: string
+          p_platform: string
+          p_results: Json
+          p_token: string
+        }
+        Returns: Json
+      }
+      mini_friend_submit: {
         Args: {
           p_device: string
           p_platform: string
