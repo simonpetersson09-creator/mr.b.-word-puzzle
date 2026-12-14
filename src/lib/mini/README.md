@@ -4,6 +4,8 @@
 
 The fixed 62-day schedule runs from 13 December 2026 to 12 February 2027 on each of the 32 playable languages. Grids are connected, every white cell belongs to a clued word, every contiguous run of two or more cells is listed, and no grid repeats within a language. Each grid has 24–32 letter cells (at most 12 black cells), using whole Unicode graphemes. Individual words may repeat across days; there is no runtime generation or random rotation. Future content must append reviewed dates instead of rewriting this epoch.
 
+Elapsed time now records foreground, unobscured gameplay only. Native background/foreground, browser visibility, shared dialogs/menus, Mini panels and ad transitions pause/resume a monotonic timer. Partial seconds are flushed on pause, unmount and completion; resume never adds absence. The existing elapsed field and recorded results are preserved, so previously inflated times cannot be reconstructed or rewritten.
+
 ## Vocabulary and editorial provenance
 
 Candidate words were selected from **wordfreq 3.1.1** by Robyn Speer, filtered through the existing language-scoped approvals in `../hunt/language-approvals/`, and screened with exact language-scoped editorial exclusions. See `../hunt/README.md` and `../hunt/language-review.json` for the independent spelling sources, source hashes and limitations. Only filtered candidate vocabulary is included, not the reference Hunspell dictionaries. Japanese candidates use kana. Croatian uses the sh corpus and Brazilian Portuguese the pt corpus, with separate original puzzles and clue packs.

@@ -14,6 +14,7 @@ import { keyboardRows,uppercase } from '@/lib/ord/words/localized';
 import { miniCopy } from '@/lib/mini/copy';
 import { dailyAds,initializeAds } from '@/lib/native/interstitial';
 import { OtherGameInstructions } from './other-game-instructions';
+import { startMiniActiveTime } from '@/lib/mini/active-time';
 
 export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;appLanguage?:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
  const [monthlyOpen,setMonthlyOpen]=useState(false);
@@ -40,13 +41,18 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  const entry=puzzle?.entries.find(e=>e.direction===direction && e.cells.includes(cell)) ?? puzzle?.entries.find(e=>e.cells.includes(cell));
  useEffect(()=>setMessage(''),[appLanguage]);
  const playing=!!current && !current.finished && !exiting;
+ const timeEnabled=useRef(false);timeEnabled.current=playing&&!panel&&!checkCorrect;
+ const activeTime=useRef<ReturnType<typeof startMiniActiveTime>|null>(null);
  const persist=(s:MiniSave)=>{latest.current=s;void saveMini(s).then(()=>{setError(false);onSave();}).catch(()=>setError(true));};
  const commit=(s:MiniSave)=>{
   if(busy.current)return;
+  activeTime.current?.refresh();
+  s={...s,elapsed:Math.max(s.elapsed,latest.current?.elapsed ?? 0)};
   persist(s);
   if(s.finished && !current?.finished){dailyAds.retarget(hintAd(current),`mini:${date}`);busy.current=true;setExiting(true);onBusy(true);void dailyAds.afterResult(`mini:${date}`,true).catch(()=>{}).finally(()=>{busy.current=false;setExiting(false);onBusy(false);onPanel('stats');});}
  };
- useEffect(()=>{if(!playing)return;let at=Date.now();void initializeAds().then(()=>dailyAds.preload(hintAd(latest.current),1)).catch(()=>{});const tick=()=>{const now=Date.now(),s=latest.current;if(s&&!s.finished&&!busy.current){const delta=Math.max(0,(now-at)/1000);at=now;const next={...s,elapsed:s.elapsed+delta,updatedAt:now};latest.current=next;setAll(a=>({...a,[date]:next}));}};const id=setInterval(tick,1000);const save=()=>{const s=latest.current;if(s)persist(s);};window.addEventListener('pagehide',save);const visibility=()=>{if(document.hidden)save();at=Date.now();};document.addEventListener('visibilitychange',visibility);return()=>{clearInterval(id);window.removeEventListener('pagehide',save);document.removeEventListener('visibilitychange',visibility);const s=latest.current;if(s&&!s.finished)void saveMini(s).then(onSave).catch(()=>{});};},[playing,date]);
+ useEffect(()=>{if(!playing)return;void initializeAds().then(()=>dailyAds.preload(hintAd(latest.current),1)).catch(()=>{});const clock=startMiniActiveTime(()=>timeEnabled.current&&!busy.current,seconds=>{const s=latest.current;if(!s||s.date!==date||s.finished)return;const next={...s,elapsed:s.elapsed+seconds,updatedAt:Date.now()};latest.current=next;setAll(a=>({...a,[date]:next}));},()=>{const s=latest.current;if(s?.date===date&&!s.finished)persist(s);});activeTime.current=clock;return()=>{clock.stop();activeTime.current=null;};},[playing,date]);
+ useEffect(()=>{activeTime.current?.refresh();},[panel,checkCorrect,exiting]);
  const hint=()=>{const s=latest.current;if(!s||!playing||busy.current)return;const at=cell,e=entry;busy.current=true;setExiting(true);onBusy(true);void dailyAds.afterResult(hintAd(s),true).catch(()=>{}).finally(()=>{busy.current=false;setExiting(false);onBusy(false);const now=latest.current;if(!now||now.finished)return;const next=hintMini(now,at);commit(next);if(e)advance(at,e);if(!next.finished)dailyAds.preload(hintAd(next),1);});};
  const selectEntry=(e:MiniEntry)=>{setDirection(e.direction);setCell(e.cells.find(i=>!current?.letters[i]) ?? e.cells[0] ?? 0);};
  const advance=(from:number,e:MiniEntry)=>{const pos=e.cells.indexOf(from);const next=e.cells.slice(pos+1).find(i=>!latest.current?.letters[i]) ?? e.cells[pos+1];if(next!==undefined)setCell(next);};
