@@ -40,7 +40,7 @@ export function useHuntBoard(date: string, language: Language) {
 export type HuntBoard = ReturnType<typeof useHuntBoard>;
 
 /** Game page for Ordjakt; responsive four-by-four board, start popup over a hidden board, ad before the result. */
-export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void; onExitChange?: (busy: boolean) => void }) {
+export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange, onCancelStart }: { appLanguage: Language; hunt: HuntBoard; date: string; onFinished: () => void; onExitChange?: (busy: boolean) => void; onCancelStart?: () => void }) {
   const c = huntCopy(appLanguage); const { save, setSave, words, daily } = hunt;
   const latestSave = useRef(save);
   latestSave.current = save;
@@ -132,7 +132,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange }: 
         onPointerCancel={() => { dragging.current = false; pointer.current = null; dragPath.current = []; setPath([]); }}>
         {layout.map((o, d) => <div key={d} data-hunt={o} className={`tile hunt-tile ${shown ? 'filled' : ''} ${shown && daily && o === daily.gold ? 'present' : ''} ${path.includes(o) ? 'correct' : ''}`}>{shown && daily ? daily.board[o] : ''}</div>)}
       </div>
-      <GameDialog open={!save && !!daily} onClose={() => {}} title={c.ready} description={c.intro} className="hunt-theme hunt-start-modal">
+      <GameDialog open={!save && !!daily} onClose={() => onCancelStart?.()} title={c.ready} description={c.intro} className="hunt-theme hunt-start-modal">
       <div className="hunt-start-content">
         <img src={mrB} alt="" /><h2>{c.ready}</h2><p>{c.intro}</p><p className="hunt-note">{c.goldDouble}</p>{daily?.bonus && <p className="hunt-note">{c.intro2}</p>}
         <Button className="welcome-play" onClick={start}><Play />{c.start}</Button><small>{c.oneADay}</small>

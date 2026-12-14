@@ -13,6 +13,25 @@ vi.mock('@/lib/hunt/social', () => ({ huntBoard: vi.fn() }));
 afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); vi.clearAllMocks(); });
 
 describe('Ordjakt automatic finish', () => {
+  it('cancels the unstarted round without saving or requesting an ad', () => {
+    const hunt: HuntBoard = { save: null, setSave: vi.fn(), words: new Set(['SOL']), lang: 'sv', canReplay: false, replay: () => false, daily: { board: 'SOLXXXXXXXXXXXXX'.split(''), gold: 0, solutions: ['SOL'], bonus: null } };
+    const cancel = vi.fn();
+    const view = render(<WordHunt appLanguage="sv" hunt={hunt} date="2026-12-14" onFinished={vi.fn()} onCancelStart={cancel} />);
+    fireEvent.click(view.getByRole('button', { name: 'Stäng' }));
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(loadHunt()['2026-12-14']).toBeUndefined();
+    expect(hunt.setSave).not.toHaveBeenCalled();
+    expect(initializeAds).not.toHaveBeenCalled();
+    expect(dailyAds.preload).not.toHaveBeenCalled();
+  });
+  it('routes Escape back without consuming the round', () => {
+    const hunt: HuntBoard = { save: null, setSave: vi.fn(), words: new Set(['SOL']), lang: 'sv', canReplay: false, replay: () => false, daily: { board: 'SOLXXXXXXXXXXXXX'.split(''), gold: 0, solutions: ['SOL'], bonus: null } };
+    const cancel = vi.fn();
+    const view = render(<WordHunt appLanguage="sv" hunt={hunt} date="2026-12-14" onFinished={vi.fn()} onCancelStart={cancel} />);
+    fireEvent.keyDown(view.getByRole('dialog'), { key: 'Escape' });
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(loadHunt()['2026-12-14']).toBeUndefined();
+  });
   it('opens the saved result even if the ad is unavailable', async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-11T08:00:00Z'));
     vi.mocked(dailyAds.afterResult).mockRejectedValueOnce(new Error('no fill'));
