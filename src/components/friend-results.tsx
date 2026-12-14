@@ -30,6 +30,7 @@ export function FriendResults({person,day,language,busy,onRemove,onBlock,test=fa
     </div>)}</div>
     {today.complete && today.results.every(result=>result!==null)&&<div className="friend-day-total"><Trophy /><span>{text.total}</span><strong>{(()=>{const sum=today.results.reduce((total,result)=>total+(result?.score??0),0);return `${sum>0?'+':''}${sum}`;})()}</strong></div>}
     {(()=>{const h=person.hunt?.day===day?person.hunt:null;const c=huntCopy(language);return <div className={`friend-hunt ${h?'played':''}`}><strong>{c.title}</strong><span>{h?`${h.score} ${c.points} · ${h.words}/${h.total}`:'—'}</span></div>;})()}
+    <div className="friend-hunt friend-mini"><strong>Mr.B. Mini Crossword</strong></div>
     {!today.current&&person.day&&<p className="friend-last-update">{text.lastDay}: {person.day}</p>}
   </article>;
 }

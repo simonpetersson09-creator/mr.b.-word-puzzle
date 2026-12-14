@@ -986,6 +986,10 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-cell:disabled { cursor:default; }
 .mini-clue { flex-shrink:0;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;width:100%;align-items:center;border:1px solid color-mix(in srgb,var(--primary) 40%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--primary) 8%,var(--card));min-height:66px; }
 .mini-clue > div { min-width:0;padding:9px 2px; }
+.mini-clue-copy,.mini-clue-sizing { display:grid; }
+.mini-clue-copy > div,.mini-clue-sizing > div { grid-area:1 / 1;min-width:0; }
+.mini-clue-sizing { visibility:hidden;pointer-events:none; }
+.mini-clue-current { align-self:center; }
 .mini-clue small { font-size:10px;font-weight:700;color:var(--primary); }
 .mini-clue p { margin:4px 0 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere; }
 .mini-clue button { padding:0;width:36px;color:var(--primary); }
