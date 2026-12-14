@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Mini Crossword: mycket mindre kontrollpopup och kontroll av spelknappar på alla 40 menyspråk utan spill eller radbrytning.
+- [x] Mini Crossword: Kontrollera och dess popup borttagna; Vågrätt, Lodrätt och Ledtråd jämnbreda. Äldre kontroller förblir hjälpmarkerade. Fem skärmfall, Ledtråd, färdiglöst korsord och 17 riktade tester godkända.
+- Tidigare fullständigt språkprov avbröts av användaren; startas inte om utan ny begäran.
 - [x] Mini Crossword: dämpad gammelrosa ersätter ljusblått; kompakt knapprad och tidigare brädutrymme återställda. Kontrollera på en textrad med ikon ovanför; automatval av olösta ord bevarat. Sju skärm-/språkfall godkända.
 - [x] Mini Crossword: lösta ord hoppas över vid rutval, riktning och ledtrådspilar; olöst korsande ord prioriteras. Kontrollera/Ledtråd har en textrad och 44 px tryckytor; kompakt knapprad enligt senaste layoutönskemålet. Sju skärm-/språkfall och 16 riktade tester godkända; fysisk telefon kräver nästa appversion.
 - [x] Mini Crossword: Lösta ord på alla 40 menyspråk; riktning, Ledtråd/Kontrollera och pilar har minst 44 px höga tryckytor. Åtta skärm-/språkfall samt smala knappar provade utan överlapp eller hopp; 12 befintliga tester godkända. Hjälpregler oförändrade.

@@ -993,18 +993,12 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-clue small { font-size:10px;font-weight:700;color:var(--primary); }
 .mini-clue p { margin:4px 0 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere; }
 .mini-clue button { padding:0;width:44px;height:44px;color:var(--primary); }
-.mini-actions { display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:5px;width:100%;flex-shrink:0; }
+.mini-actions { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;flex-shrink:0; }
 .mini-actions button { min-width:44px;min-height:44px;height:auto;padding:6px 8px;font-size:12px;line-height:1.25;white-space:nowrap;gap:4px; }
-.mini-actions > button { flex-direction:column;gap:2px;padding:4px; }
+.mini-actions > button { min-width:0;gap:4px;padding:4px; }
 .mini-actions button svg { width:15px;height:15px;flex-shrink:0; }
-.mini-direction { display:flex;border-radius:5px;background:var(--card); }
-.mini-direction button { flex:1;padding:0 4px; }
 .mini-status { min-height:16px;font-size:10px;text-align:center;flex-shrink:0; }
 .mini-status button { border:0;background:none;color:var(--primary);font:inherit; }
-.modal.mini-check-modal { width: min(220px, calc(100% - 32px)); padding: 28px 16px 16px; border-radius: 14px; border-color: var(--correct); background: var(--correct); color: var(--primary-foreground); text-align: center; }
-.mini-check-modal .mini-check-icon { display: block; width: 28px; height: 28px; margin: 0 auto 6px; stroke-width: 3; }
-.mini-check-modal h2 { font-size: 16px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
-.mini-check-modal .modal-close { width: 44px; height: 44px; top: 2px; right: 2px; color: inherit; }
 .mini-keyboard { width:100%;display:flex;flex-direction:column;gap:5px;flex-shrink:0; }
 .mini-key-row { display:flex;justify-content:center;gap:4px; }
 .mini-key-row button { flex:1;max-width:45px;min-width:0;padding:0;height:40px;font:700 15px var(--font-display);box-shadow:var(--key-shadow); }

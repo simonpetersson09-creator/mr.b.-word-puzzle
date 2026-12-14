@@ -14,4 +14,4 @@
 
 - Resolve entry selection through unfinishedMiniEntry for cells, direction controls and navigation so solved clues do not trap players.
 
-- Keep the direction and assistance controls in one compact row, with assistance icons above single-line labels, to preserve board space and touch targets.
+- Keep the three direction/hint controls equally wide in one compact row; retain saved legacy checks as assistance so removing the Check control never rewrites history.
