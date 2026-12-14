@@ -16,6 +16,7 @@ import { dailyAds,initializeAds } from '@/lib/native/interstitial';
 import { OtherGameInstructions } from './other-game-instructions';
 import { startMiniActiveTime } from '@/lib/mini/active-time';
 import { miniWordReveal, solvedMiniCells } from '@/lib/mini/word-reveal';
+import { miniPreloadRound } from '@/lib/mini/ad-policy';
 
 export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel,onBusy,onSave,onCancelStart }: { date:string;language:Language;appLanguage?:Language;panel:'stats'|'rules'|null;onPanel:(panel:'stats'|'rules'|null)=>void;onBusy:(busy:boolean)=>void;onSave:()=>void;onCancelStart?:()=>void }) {
  const [monthlyOpen,setMonthlyOpen]=useState(false);
@@ -54,9 +55,11 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
   persist(s);
   if(s.finished && !current?.finished){dailyAds.retarget(hintAd(current),`mini:${date}`);busy.current=true;setExiting(true);onBusy(true);void dailyAds.afterResult(`mini:${date}`,true).catch(()=>{}).finally(()=>{busy.current=false;setExiting(false);onBusy(false);onPanel('stats');});}
  };
- useEffect(()=>{if(!playing)return;void initializeAds().then(()=>dailyAds.preload(hintAd(latest.current),1)).catch(()=>{});const clock=startMiniActiveTime(()=>timeEnabled.current&&!busy.current,seconds=>{const s=latest.current;if(!s||s.date!==date||s.finished)return;const next={...s,elapsed:s.elapsed+seconds,updatedAt:Date.now()};latest.current=next;setAll(a=>({...a,[date]:next}));},()=>{const s=latest.current;if(s?.date===date&&!s.finished)persist(s);});activeTime.current=clock;return()=>{clock.stop();activeTime.current=null;};},[playing,date]);
+ const preloadRound=current?miniPreloadRound(current):null;
+ useEffect(()=>{if(!playing||!preloadRound)return;let live=true;void initializeAds().then(()=>{if(!live)return;dailyAds.retarget(hintAd(latest.current),preloadRound);dailyAds.preload(preloadRound,1);}).catch(()=>{});return()=>{live=false;};},[playing,preloadRound]);
+ useEffect(()=>{if(!playing)return;const clock=startMiniActiveTime(()=>timeEnabled.current&&!busy.current,seconds=>{const s=latest.current;if(!s||s.date!==date||s.finished)return;const next={...s,elapsed:s.elapsed+seconds,updatedAt:Date.now()};latest.current=next;setAll(a=>({...a,[date]:next}));},()=>{const s=latest.current;if(s?.date===date&&!s.finished)persist(s);});activeTime.current=clock;return()=>{clock.stop();activeTime.current=null;};},[playing,date]);
  useEffect(()=>{activeTime.current?.refresh();},[panel,exiting]);
- const hint=()=>{const s=latest.current;if(!s||!playing||busy.current)return;const at=cell,e=entry;busy.current=true;setExiting(true);onBusy(true);void dailyAds.afterResult(hintAd(s),true).catch(()=>{}).finally(()=>{busy.current=false;setExiting(false);onBusy(false);const now=latest.current;if(!now||now.finished)return;const next=hintMini(now,at);commit(next);if(e)advance(at,e);if(!next.finished)dailyAds.preload(hintAd(next),1);});};
+ const hint=()=>{const s=latest.current;if(!s||!playing||busy.current)return;const at=cell,e=entry;dailyAds.retarget(`mini:${date}`,hintAd(s));busy.current=true;setExiting(true);onBusy(true);void dailyAds.afterResult(hintAd(s),true).catch(()=>{}).finally(()=>{busy.current=false;setExiting(false);onBusy(false);const now=latest.current;if(!now||now.finished)return;const next=hintMini(now,at);commit(next);if(e)advance(at,e);});};
  const selectEntry=(requested:MiniEntry,at?:number,delta=1)=>{if(!puzzle)return;const e=unfinishedMiniEntry(puzzle,latest.current?.letters ?? [],requested,at,delta);setDirection(e.direction);setCell(e===requested&&at!==undefined?at:e.cells.find(i=>!latest.current?.letters[i]) ?? e.cells[0] ?? 0);};
  const selectCell=(at:number,d=direction)=>{if(!puzzle)return;const e=puzzle.entries.find(e=>e.direction===d&&e.cells.includes(at))??puzzle.entries.find(e=>e.cells.includes(at));if(e)selectEntry(e,at);};
  const advance=(from:number,e:MiniEntry)=>{const pos=e.cells.indexOf(from);const next=e.cells.slice(pos+1).find(i=>!latest.current?.letters[i]) ?? e.cells[pos+1];if(next!==undefined)setCell(next);};
@@ -67,7 +70,7 @@ export function MiniCrossword({ date,language,appLanguage=language,panel,onPanel
  const numbers=new Map(puzzle?.entries.map(e=>[e.cells[0],e.number]));
  const greenCells=useMemo(()=>puzzle?solvedMiniCells(puzzle,current?.letters ?? []):new Set<number>(),[puzzle,current?.letters]);
  const navigate=(delta:number)=>{if(!puzzle||!entry)return;selectEntry(puzzle.entries[(puzzle.entries.indexOf(entry)+delta+puzzle.entries.length)%puzzle.entries.length]!,undefined,delta);};
- const start=()=>{if(puzzle&&storageReady){commit(startMini(date,puzzle));void initializeAds().then(()=>dailyAds.preload(hintAd(latest.current),1)).catch(()=>{});}};
+ const start=()=>{if(puzzle&&storageReady){commit(startMini(date,puzzle));}};
  return <>
  <main className="game mini-game" aria-busy={exiting}>
  {!loaded||!storageReady ? <p role="status">{error?c.saveError:c.loading}</p> : !puzzle ? <div className="mini-unavailable"><h2>{c.ready}</h2><p>{c.unavailable}</p></div> : <>

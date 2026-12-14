@@ -15,3 +15,4 @@
 - Resolve entry selection through unfinishedMiniEntry for cells, direction controls and navigation so solved clues do not trap players.
 
 - Keep the three direction/hint controls equally wide in one compact row; retain saved legacy checks as assistance so removing the Check control never rewrites history.
+- Select completion ad inventory from actual unsolved entries near completion, reuse ready hint inventory, and refresh after hint consumption; progress restoration uses the same policy without replaying completed ads.

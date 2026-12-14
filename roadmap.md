@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Mini Crossword: resultatannons förladdas vid två återstående ord; redo ledtrådsannons återanvänds och ny resultatannons laddas efter ledtråd. 21 riktade tester godkända; faktisk annonsleverans kräver ny appversion och telefonprov.
 - [x] Mini Crossword: Kontrollera och dess popup borttagna; Vågrätt, Lodrätt och Ledtråd jämnbreda. Äldre kontroller förblir hjälpmarkerade. Fem skärmfall, Ledtråd, färdiglöst korsord och 17 riktade tester godkända.
 - Tidigare fullständigt språkprov avbröts av användaren; startas inte om utan ny begäran.
 - [x] Mini Crossword: dämpad gammelrosa ersätter ljusblått; kompakt knapprad och tidigare brädutrymme återställda. Kontrollera på en textrad med ikon ovanför; automatval av olösta ord bevarat. Sju skärm-/språkfall godkända.
