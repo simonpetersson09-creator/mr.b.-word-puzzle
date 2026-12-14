@@ -11,6 +11,18 @@ export const puzzleSchema = z.object({ id: z.string(), language: z.string(), cel
 export const miniSaveSchema = z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), puzzle: puzzleSchema, letters: z.array(z.string().refine(s=>s==='' || miniLetters(s).length===1)), elapsed: z.number().nonnegative(), hints: z.number().int().nonnegative(), checks: z.number().int().nonnegative(), finished: z.boolean(), updatedAt: z.number().nonnegative() }).refine(s=>s.letters.length===s.puzzle.cells.length).refine(s=>!s.finished || s.puzzle.cells.every((c,i)=>c===null || c===s.letters[i]));
 export type MiniSave = z.infer<typeof miniSaveSchema>;
 export const entrySolved = (entry: MiniEntry, letters: string[]) => entry.cells.map(i => letters[i] ?? '').join('') === entry.answer;
+/** Prefer an unfinished crossing, then scan in navigation order; completed grids keep their selection. */
+export function unfinishedMiniEntry(puzzle: MiniPuzzle, letters: string[], requested: MiniEntry, cell = requested.cells[0], delta = 1): MiniEntry {
+  if (!entrySolved(requested, letters)) return requested;
+  const crossing = puzzle.entries.find(e => e !== requested && cell !== undefined && e.cells.includes(cell) && !entrySolved(e, letters));
+  if (crossing) return crossing;
+  const index = puzzle.entries.indexOf(requested);
+  for (let offset = 1; offset < puzzle.entries.length; offset++) {
+    const candidate = puzzle.entries[(index + delta * offset + puzzle.entries.length) % puzzle.entries.length];
+    if (candidate && !entrySolved(candidate, letters)) return candidate;
+  }
+  return requested;
+}
 export const miniSolved = (puzzle: MiniPuzzle, letters: string[]) => puzzle.cells.every((letter,i) => letter === null || letters[i] === letter);
 export function startMini(date: string, puzzle: MiniPuzzle, now = Date.now()): MiniSave {
   return { date, puzzle, letters: Array<string>(puzzle.cells.length).fill(''), elapsed: 0, hints: 0, checks: 0, finished: false, updatedAt: now };

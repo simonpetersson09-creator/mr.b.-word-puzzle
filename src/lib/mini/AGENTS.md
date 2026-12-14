@@ -11,3 +11,5 @@
 - Reuse monthly leaderboard classes and UI-language labels with the saved puzzle language as the pool; preview players stay display-only and never enter live ranking.
 - Measure only foreground, unobscured Mini gameplay with a monotonic clock; flush on pause/exit/completion and reset the interval on resume so absence cannot inflate saved times. Keep previous recorded times unchanged.
 - Derive green cells from whole solved entries; reveal only newly solved cells with transient, reduced-motion-aware flips, never replay on restored saves or persist animation state.
+
+- Resolve entry selection through unfinishedMiniEntry for cells, direction controls and navigation so solved clues do not trap players.
