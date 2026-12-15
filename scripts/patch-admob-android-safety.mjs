@@ -20,7 +20,7 @@ export function patchAndroidPlugin(source) {
 ${anchor}`);
 }
 export function patchAndroidExecutor(source) {
-  if(source.includes('MRB_ANDROID_SAFETY'))return source.replaceAll('InterstitialAdPluginPluginEvent.Showed','InterstitialAdPluginPluginEvent.INSTANCE.getShowed()').replaceAll('InterstitialAdPluginPluginEvent.Dismissed','InterstitialAdPluginPluginEvent.INSTANCE.getDismissed()').replaceAll('InterstitialAdPluginPluginEvent.FailedToShow','InterstitialAdPluginPluginEvent.INSTANCE.getFailedToShow()');
+  if(source.includes('MRB_ANDROID_SAFETY'))return source.replace('        final Double deadline = call.getDouble("deadline");','        final double deadline = call.getData().optDouble("deadline", 0);').replace('if (deadline == null || System.currentTimeMillis() >= deadline','if (deadline <= 0 || System.currentTimeMillis() >= deadline').replaceAll('InterstitialAdPluginPluginEvent.Showed','InterstitialAdPluginPluginEvent.INSTANCE.getShowed()').replaceAll('InterstitialAdPluginPluginEvent.Dismissed','InterstitialAdPluginPluginEvent.INSTANCE.getDismissed()').replaceAll('InterstitialAdPluginPluginEvent.FailedToShow','InterstitialAdPluginPluginEvent.INSTANCE.getFailedToShow()');
   source=source.replace('    public static String lastPreparedAdId;',`    public static String lastPreparedAdId;
     // MRB_ANDROID_SAFETY: main-thread inventory ownership and presentation deadline.
     public static long inventoryGeneration = 0;
@@ -37,10 +37,11 @@ export function patchAndroidExecutor(source) {
   if(start<0 || !source.includes('final long generation'))throw new Error('Android executor anchors missing');
   return source.slice(0,start)+`    public void showInterstitial(final PluginCall call, BiConsumer<String, JSObject> notifyListenersFunction) {
         final long generation = inventoryGeneration;
-        final Double deadline = call.getDouble("deadline");
+        // Date.now() arrives as a JSON Long, which PluginCall.getDouble ignores; read it as a Number.
+        final double deadline = call.getData().optDouble("deadline", 0);
         try {
             activitySupplier.get().runOnUiThread(() -> {
-                if (deadline == null || System.currentTimeMillis() >= deadline || generation != inventoryGeneration || showing) {
+                if (deadline <= 0 || System.currentTimeMillis() >= deadline || generation != inventoryGeneration || showing) {
                     call.reject("Interstitial presentation expired or busy"); return;
                 }
                 final Activity activity = activitySupplier.get();

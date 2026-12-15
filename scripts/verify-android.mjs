@@ -18,6 +18,7 @@ try {
   const base='node_modules/@capacitor-community/admob/android/src/main/java/com/getcapacitor/community/admob/';
   assert(read(base+'AdMob.java').includes('getConsentEligibility') && read(base+'AdMob.java').includes('privacyOptionsRequirementStatus') && read(base+'AdMob.java').includes('getWordPuzzleInterstitialState'),'Android consent/safety patch missing');
   assert(read(base+'interstitial/AdInterstitialExecutor.java').includes('System.currentTimeMillis() >= deadline'),'Presentation deadline missing');
+  assert(read(base+'interstitial/AdInterstitialExecutor.java').includes('optDouble("deadline", 0)'),'Presentation deadline must be read as a JSON number, not getDouble');
   assert(read(base+'interstitial/InterstitialAdCallbackAndListeners.kt').includes('generation != AdInterstitialExecutor.inventoryGeneration'),'Inventory protection missing');
   for(const folder of readdirSync('resources/android/res')) {
     for(const file of readdirSync(join('resources/android/res',folder))) {

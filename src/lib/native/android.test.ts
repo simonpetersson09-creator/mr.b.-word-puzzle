@@ -63,6 +63,12 @@ describe('Android release preparation',()=>{
     expect(patchAndroidExecutor(executor)).toBe(executor);expect(patchAndroidCallback(callback)).toBe(callback);
     expect(()=>patchAndroidExecutor('wrong version')).toThrow();
   });
+  it('reads the millisecond deadline as a JSON number so a Long timestamp cannot cancel every Android ad',()=>{
+    const legacy='// MRB_ANDROID_SAFETY\n        final Double deadline = call.getDouble("deadline");\n                if (deadline == null || System.currentTimeMillis() >= deadline || showing) {';
+    const upgraded=patchAndroidExecutor(legacy);
+    expect(upgraded).toContain('call.getData().optDouble("deadline", 0)');expect(upgraded).toContain('deadline <= 0 || System.currentTimeMillis() >= deadline');
+    expect(upgraded).not.toContain('call.getDouble("deadline")');
+  });
 });
 describe('Android Back',()=>{
   it('closes the topmost view without minimizing or saving again',async()=>{const actions={busy:()=>false,dismissOverlay:()=>true,save:vi.fn(),minimize:vi.fn()};await createAndroidBackHandler(actions)();expect(actions.save).not.toHaveBeenCalled();expect(actions.minimize).not.toHaveBeenCalled();});
