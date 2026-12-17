@@ -107,6 +107,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange, on
   };
 
   const score = save ? huntScore(save.found, save.bonus === undefined ? daily?.bonus ?? null : save.bonus, save.golden) : 0;
+  const lastFound = save?.found.at(-1);
   const shown = playing || !!save?.finished;
   const mm = `${Math.floor((playing ? left : save?.finished ? 0 : HUNT_SECONDS) / 60)}:${String((playing ? left : save?.finished ? 0 : HUNT_SECONDS) % 60).padStart(2, '0')}`;
   if (words === null) return <main className="game"><p className="game-message">{c.unsupported}</p></main>;
@@ -126,7 +127,7 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange, on
     <div className="hunt-clock" role="progressbar" aria-label={c.timeLeft} aria-valuemin={0} aria-valuemax={HUNT_SECONDS} aria-valuenow={playing ? left : save?.finished ? 0 : HUNT_SECONDS}><span style={{ transform: `scaleX(${(playing ? left : save?.finished ? 0 : HUNT_SECONDS) / HUNT_SECONDS})` }} /></div>
     <GameDialog open={confirmGiveUp && playing} onClose={() => setConfirmGiveUp(false)} title={c.confirmTitle} description={c.confirmText} className="hunt-theme"><h2 className="hunt-confirm-title">{c.confirmTitle}</h2><p className="hunt-confirm-text">{c.confirmText}</p><div className="hunt-confirm"><Button variant="secondary" onClick={() => setConfirmGiveUp(false)}>{c.confirmNo}</Button><Button variant="destructive" onClick={() => { const cur = latestSave.current; if (cur && !cur.finished) finish(cur, true); }}>{c.confirmYes}</Button></div></GameDialog>
     <p className="hunt-progress">{daily ? daily.bonus && <><span>{c.bonus} · {save?.found.includes(daily.bonus) ? '✓' : `${huntLetters(daily.bonus).length} ${c.letters}`}</span><b>+{BONUS_POINTS} {c.points}</b></> : c.loading}</p>
-    <div className="hunt-current" role="status" aria-live="polite" aria-atomic="true">{flash ? <span className={`hunt-feedback ${flash.ok ? 'ok' : 'bad'}`}>{flash.ok ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}<span>{flash.text}</span></span> : (daily && pathWord(daily.board, path)) || '\u00a0'}</div>
+    <div className="hunt-current" role="status" aria-live="polite" aria-atomic="true">{flash ? <span className={`hunt-feedback ${flash.ok ? 'ok' : 'bad'}`}>{flash.ok ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}<span>{flash.text}</span></span> : path.length ? (daily && pathWord(daily.board, path)) || '\u00a0' : lastFound ? <span className="hunt-feedback ok"><Check aria-hidden="true" /><span>{lastFound} +{foundWordPoints(lastFound, save?.bonus === undefined ? daily?.bonus ?? null : save.bonus, !!save?.golden?.includes(lastFound))}{save?.golden?.includes(lastFound) ? ' ×2' : ''}</span></span> : '\u00a0'}</div>
     <div className="board-zone hunt-zone">
       <div ref={grid} className="board hunt-grid" role="grid" aria-label={c.title} style={{ touchAction: 'none' }}
         onPointerDown={e => { if (!playing || pointer.current !== null) return; const o = tileAt(e.clientX, e.clientY, false); if (o === null) return; e.preventDefault(); dragging.current = true; pointer.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); dragPath.current = [o]; setPath([o]); }}
@@ -145,7 +146,6 @@ export function WordHunt({ appLanguage, hunt, date, onFinished, onExitChange, on
       <Button variant="secondary" className="hunt-rotate" disabled={!playing} onClick={() => setRot(r => (r + 1) % 4)}><RotateCw /> {c.rotate}</Button>
       <Button variant="outline" className="hunt-give-up" disabled={!playing} onClick={() => setConfirmGiveUp(true)}>{c.giveUp}</Button>
     </div>
-    <section className="hunt-found" aria-labelledby="hunt-found-heading"><header><h2 id="hunt-found-heading">{c.found}</h2><small>{save?.found.length ?? 0} {c.words}</small></header><div className="hunt-found-scroll"><div className="hunt-words">{save?.found.map(w => <span key={w} className={save.golden?.includes(w) ? 'gold' : undefined}>{w}{save.golden?.includes(w) ? ' ×2' : ''}</span>)}</div></div></section>
   </main>;
 }
 
