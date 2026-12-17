@@ -207,6 +207,27 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .welcome-saved { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--primary-light); margin: 0 0 16px; }
 .welcome-saved svg { width: 14px; height: 14px; flex-shrink: 0; }
 .welcome-refreshed .welcome-play { justify-content: space-between; padding-inline: 18px; }
+.welcome-modal .welcome-brand { margin-bottom: 8px; }
+.welcome-modal .welcome-symbol { width: 32px; height: 32px; margin-bottom: 8px; }
+.welcome-modal .welcome-symbol svg { width: 28px; height: 28px; }
+.modal.welcome-modal h2 { font-size: 23px; margin-bottom: 8px; }
+.welcome-modal .welcome-intro { line-height: 1.5; margin-bottom: 16px; }
+.welcome-modal .welcome-progress { margin-bottom: 14px; }
+.welcome-modal .welcome-saved { margin-bottom: 10px; }
+.welcome-games { text-align: left; margin: 0 0 16px; display: grid; gap: 7px; }
+.welcome-games h3 { font-size: 12px; margin: 0 0 2px; color: var(--foreground); }
+.welcome-games h3 span { color: var(--muted-foreground); font-weight: 400; }
+.welcome-game { --welcome-accent: hsl(38 72% 68%); display: grid; grid-template-columns: 34px minmax(0,1fr) 18px; gap: 10px; width: 100%; height: auto; min-height: 60px; padding: 9px 12px; text-align: left; white-space: normal; border: 1px solid color-mix(in srgb,var(--welcome-accent) 35%,var(--border)); border-radius: 9px; background: color-mix(in srgb,var(--welcome-accent) 5%,var(--card)); }
+.welcome-game-hunt { --welcome-accent: hsl(27 96% 72%); }
+.welcome-game-mini { --welcome-accent: #D4B478; }
+.welcome-game-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: color-mix(in srgb,var(--welcome-accent) 12%,transparent); color: var(--welcome-accent); }
+.welcome-game-copy { min-width: 0; display: grid; gap: 3px; }
+.welcome-game-copy strong { font-size: 13px; line-height: 1.3; color: var(--foreground); overflow-wrap: anywhere; }
+.welcome-game-copy small { font-size: 11px; font-weight: 400; line-height: 1.35; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.welcome-game > svg { width: 18px; color: var(--welcome-accent); }
+.welcome-game-done { border-color: color-mix(in srgb,var(--correct) 60%,var(--border)); background: color-mix(in srgb,var(--correct) 8%,var(--card)); }
+.welcome-game-done .welcome-game-copy small,.welcome-game > .welcome-game-check { color: var(--correct); }
+@media (max-height: 650px) { .welcome-modal .welcome-symbol { display: none; } .welcome-modal .welcome-intro { margin-bottom: 10px; } .welcome-modal .welcome-word-marker { width: 32px; height: 32px; } .welcome-modal .welcome-word-line { top: 16px; } .welcome-modal .welcome-word { gap: 4px; } .welcome-modal .welcome-game { min-height: 54px; padding-block: 7px; } .welcome-modal .welcome-games { margin-bottom: 10px; gap: 5px; } }
 .welcome-word-header { display: block; width: 100%; aspect-ratio: 1435 / 767; max-width: 340px; object-fit: contain; margin: 0 auto 18px; }
 .welcome-mrb { width: 64px; height: 84px; object-fit: contain; margin: 0 auto 10px; }
 .welcome-brand { display: block; font-family: var(--font-display); color: var(--primary); font-size: 12px; margin-bottom: 18px; }

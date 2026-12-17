@@ -1,9 +1,10 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { emptySave, type Round, type Settings } from '@/lib/ord/engine';
 import { setAppLanguage } from '@/lib/i18n';
 
-const mocks=vi.hoisted(()=>({monthly:vi.fn()}));
+const mocks=vi.hoisted(()=>({monthly:vi.fn(),mini:vi.fn(()=>({}))}));
+vi.mock('@/lib/mini/storage',()=>({loadMini:()=>mocks.mini(),initializeMini:async()=>{},subscribeMini:()=>()=>{}}));
 vi.mock('@capacitor/core',()=>({Capacitor:{isNativePlatform:()=>true,getPlatform:()=>'ios'}}));
 vi.mock('@/lib/ranking/monthly',async importOriginal=>({...(await importOriginal<typeof import('@/lib/ranking/monthly')>()),monthlyBoard:mocks.monthly}));
 vi.mock('@/lib/ranking/monthly-cache',()=>({restoreMonthlyCache:async()=>null}));
@@ -27,7 +28,7 @@ function renderSettings(setSettings:(settings:Settings)=>void) {
   return save;
 }
 
-beforeEach(()=>{setAppLanguage('sv');mocks.monthly.mockReset();});
+beforeEach(()=>{setAppLanguage('sv');mocks.monthly.mockReset();mocks.mini.mockReturnValue({});});
 afterEach(()=>cleanup());
 
 it('keeps the old name and explains when another active player already uses the new name',async()=>{
@@ -43,4 +44,35 @@ it('saves the new name after the leaderboard accepts it',async()=>{
   renderSettings(setSettings);
   await waitFor(()=>expect(setSettings).toHaveBeenCalledWith(expect.objectContaining({playerName:'Alex'})));
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('opens each chosen welcome game without changing settings or dismissing into Word Puzzle statistics',async()=>{
+  const onWelcomeGame=vi.fn(),dismissWelcome=vi.fn(),setSettings=vi.fn();
+  render(<OrdDialogs panel={null} close={()=>{}} save={emptySave()} round={round} setSettings={setSettings} restoreSave={async()=>{}} welcome dismissWelcome={dismissWelcome} onWelcomeGame={onWelcomeGame} phoneLanguage="sv" nextWord={()=>{}} dailyDone={false} />);
+  await act(async()=>{});
+  fireEvent.click(screen.getByRole('button',{name:/Mr.B. Word Puzzle/}));
+  fireEvent.click(screen.getByRole('button',{name:/Mr.B. Word Grid/}));
+  fireEvent.click(screen.getByRole('button',{name:/Mr.B. Mini Crossword/}));
+  expect(onWelcomeGame.mock.calls).toEqual([['word'],['hunt'],['mini']]);
+  expect(dismissWelcome).not.toHaveBeenCalled();
+  expect(setSettings).not.toHaveBeenCalled();
+  expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+});
+
+it('uses actual dated results, not preview statistics, for welcome completion',async()=>{
+  const save=emptySave();save.rounds[round.date]={...round,guesses:['KANEL']};
+  mocks.mini.mockReturnValue({[round.date]:{finished:true}});
+  render(<OrdDialogs panel={null} close={()=>{}} save={save} round={round} setSettings={()=>{}} restoreSave={async()=>{}} welcome dismissWelcome={()=>{}} phoneLanguage="sv" nextWord={()=>{}} dailyDone={false} huntDone />);
+  await act(async()=>{});
+  expect(screen.getByRole('button',{name:/Mr.B. Word Puzzle/})).toHaveTextContent('1 av 3 ord');
+  expect(screen.getByRole('button',{name:/Mr.B. Word Grid/})).toHaveTextContent('Dagens runda är avslutad');
+  expect(screen.getByRole('button',{name:/Mr.B. Mini Crossword/})).toHaveTextContent('Dagens runda är avslutad');
+});
+
+it('does not mark today complete from yesterday’s crossword and offers resume for a started grid',async()=>{
+  mocks.mini.mockReturnValue({'2026-12-02':{finished:true}});
+  render(<OrdDialogs panel={null} close={()=>{}} save={emptySave()} round={round} setSettings={()=>{}} restoreSave={async()=>{}} welcome dismissWelcome={()=>{}} phoneLanguage="sv" nextWord={()=>{}} dailyDone={false} huntStarted />);
+  await act(async()=>{});
+  expect(screen.getByRole('button',{name:/Mr.B. Mini Crossword/})).toHaveTextContent('Inte spelat idag');
+  expect(screen.getByRole('button',{name:/Mr.B. Word Grid/})).toHaveTextContent('Fortsätt');
 });

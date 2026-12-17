@@ -4,7 +4,7 @@ import { playerCopy, PLAYER_NAME_MAX, cleanPlayerName, defaultPlayerName } from 
 import { playerNameTakenCopy } from '@/lib/i18n/player-name-error-copy';
 import { friendCopy } from '@/lib/i18n/friends-copy';
 import * as Switch from '@radix-ui/react-switch';
-import { Vibrate, Check, ArrowRight, Globe2, ShieldCheck, ChevronRight, Sparkles, LockKeyhole, X } from 'lucide-react';
+import { Vibrate, Check, ArrowRight, Globe2, ShieldCheck, ChevronRight, Sparkles, LockKeyhole, X, Gamepad2, Grid2x2 } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import mrB from '@/assets/mr-b.png';
 import { Button } from './ui/button';
@@ -31,12 +31,22 @@ import {monthlyBoard,currentMonth,isPlayerNameTakenError} from '@/lib/ranking/mo
 import {restoreMonthlyCache} from '@/lib/ranking/monthly-cache';
 import { updatedPlayerSettings } from '@/lib/player-name';
 import { OtherGameInstructions } from './other-game-instructions';
+import { huntCopy } from '@/lib/i18n/hunt-copy';
+import { initializeMini, loadMini, subscribeMini } from '@/lib/mini/storage';
 
 const PRIVACY_POLICY_URL = 'https://mr-b-word-puzzle-legal-guide.lovable.app';
 
 export type Panel = 'rules' | 'stats' | 'settings' | null;
-export function OrdDialogs({ panel, close, save, round, setSettings, restoreSave, welcome, dismissWelcome, phoneLanguage, nextWord, dailyDone, monthlyRequest = 0 }: { panel: Panel; close: () => void | Promise<void>; save: Save; round: Round; setSettings: (settings: Settings) => void; restoreSave:(save:Save)=>Promise<void>; welcome:boolean; dismissWelcome:()=>void; phoneLanguage:Language; nextWord:()=>void; dailyDone:boolean; monthlyRequest?:number }) {
+export function OrdDialogs({ panel, close, save, round, setSettings, restoreSave, welcome, dismissWelcome, phoneLanguage, nextWord, dailyDone, monthlyRequest = 0, onWelcomeGame, huntStarted = false, huntDone = false }: { panel: Panel; close: () => void | Promise<void>; save: Save; round: Round; setSettings: (settings: Settings) => void; restoreSave:(save:Save)=>Promise<void>; welcome:boolean; dismissWelcome:()=>void; phoneLanguage:Language; nextWord:()=>void; dailyDone:boolean; monthlyRequest?:number; onWelcomeGame?:(game:'word'|'hunt'|'mini')=>void; huntStarted?:boolean; huntDone?:boolean }) {
   const {t,language}=useTranslation();
+  const [miniToday,setMiniToday]=useState({started:false,done:false});
+  useEffect(()=>{
+    let live=true;
+    const update=()=>{const saved=loadMini()[round.date];if(live)setMiniToday({started:!!saved,done:!!saved?.finished});};
+    const unsubscribe=subscribeMini(update);
+    update();void initializeMini().then(update).catch(()=>{});
+    return()=>{live=false;unsubscribe();};
+  },[round.date]);
   const [monthlyOpen,setMonthlyOpen]=useState(false);
   const [monthlyPreparing,setMonthlyPreparing]=useState(false);
   useEffect(()=>{
@@ -126,11 +136,18 @@ export function OrdDialogs({ panel, close, save, round, setSettings, restoreSave
   const done = isFinished(round), started=Object.values(save.rounds).some(r=>r.date===round.date && r.guesses.length>0);
   const openingState = welcomeState(save,round);
   const welcomeCopy = openingState === 'complete' ? 'welcomeWarmDone' : openingState === 'next' || (openingState === 'new' && started) ? 'welcomeWarmNext' : openingState === 'resume' ? 'welcomeWarmResume' : 'welcomeFresh';
+  const c=huntCopy(language);
+  const wordCompleted=completedDailyWords(save.rounds,round.date);
+  const welcomeGames=[
+    {id:'word',name:'Mr.B. Word Puzzle',Icon:Gamepad2,done:wordCompleted===DAILY_WORDS,status:`${wordCompleted} ${c.of} ${DAILY_WORDS} ${c.words}`},
+    {id:'hunt',name:'Mr.B. Word Grid',Icon:Grid2x2,done:huntDone,status:huntStarted?t('resume'):c.notPlayed},
+    {id:'mini',name:'Mr.B. Mini Crossword',Icon:Grid2x2,done:miniToday.done,status:miniToday.started?t('resume'):c.notPlayed},
+  ] as const;
   function languagePicker(kind:'language'|'gameLanguage') {
     return <Select value={save.settings[kind] ?? 'auto'} disabled={kind==='gameLanguage' && started} onValueChange={value=>{if (value==='auto' || value in languages) setSettings({...save.settings,[kind]:value});}}><SelectTrigger className="language-select" aria-label={t(kind)}><SelectValue /></SelectTrigger><SelectContent className="language-options"><SelectItem value="auto">{languageFlags[phoneLanguage]} {t('automatic')} · {languages[phoneLanguage]}</SelectItem>{Object.entries(languages).map(([code,label])=><SelectItem key={code} value={code} disabled={kind==='gameLanguage' && code!=='sv' && !wordPacks[code as Language]}>{languageFlags[code as Language]} {label}</SelectItem>)}</SelectContent></Select>;
   }
   return <>
-    <GameDialog open={welcome} onClose={dismissWelcome} title={started ? t('welcomeBack') : t('welcomeReady')} description={t(welcomeCopy)}>
+    <GameDialog open={welcome} onClose={dismissWelcome} title={started ? t('welcomeBack') : t('welcomeReady')} description={t(welcomeCopy)} className="welcome-modal">
       <div className="welcome-body welcome-refreshed">
         <span className="welcome-brand">Mr.B. Word Puzzle</span>
         <div className="welcome-symbol" aria-hidden="true"><Sparkles /></div>
@@ -140,7 +157,14 @@ export function OrdDialogs({ panel, close, save, round, setSettings, restoreSave
           {today.map((r,i)=><div role="listitem" key={i} className={`welcome-word ${r && isFinished(r) ? hasWon(r) ? 'won' : 'lost' : i===(round.slot ?? 0) ? 'current' : ''}`}><span className="welcome-word-marker">{r && isFinished(r) ? hasWon(r) ? <Check /> : <X /> : i===(round.slot ?? 0) ? <Sparkles /> : <LockKeyhole />}</span><small>{t('word')} {i+1}</small><span className="welcome-word-line" aria-hidden="true" /></div>)}
         </div>
         {started && <p className="welcome-saved"><ShieldCheck />{t('welcomeSaved')}</p>}
-        <div className="welcome-language"><Globe2 /><span>{t('gameLanguage')}</span>{languagePicker('gameLanguage')}</div>
+        <section className="welcome-games" aria-label={`${c.gamesMenu} · ${c.today}`}>
+          <h3>{c.gamesMenu} <span>· {c.today}</span></h3>
+          {welcomeGames.map(({id,name,Icon,done:gameDone,status})=><Button key={id} variant="ghost" className={`welcome-game welcome-game-${id} ${gameDone?'welcome-game-done':''}`} onClick={()=>onWelcomeGame?onWelcomeGame(id):dismissWelcome()}>
+            <span className="welcome-game-icon"><Icon aria-hidden="true" /></span>
+            <span className="welcome-game-copy"><strong>{name}</strong><small>{gameDone?t('finished'):status}</small></span>
+            {gameDone?<Check className="welcome-game-check" aria-hidden="true" />:<ChevronRight aria-hidden="true" />}
+          </Button>)}
+        </section>
         <Button className="welcome-play" onClick={dismissWelcome}>{t(done ? 'result' : started ? 'resume' : 'welcomeBegin')}<ArrowRight /></Button>
         <p className="next-puzzle">{t('next')}</p>
       </div>
