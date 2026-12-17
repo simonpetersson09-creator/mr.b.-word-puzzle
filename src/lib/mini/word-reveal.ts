@@ -16,3 +16,15 @@ export function miniWordReveal(puzzle: MiniPuzzle, before: string[], after: stri
   }
   return delays;
 }
+
+/** Reject changed, fully filled words as a whole; never identify individual wrong letters. */
+export function miniWordReject(puzzle: MiniPuzzle, before: string[], after: string[]) {
+  const green = solvedMiniCells(puzzle, after);
+  const rejected = new Set<number>();
+  for (const entry of puzzle.entries) {
+    if (!entry.cells.every(cell => !!after[cell]) || entrySolved(entry, after)) continue;
+    if (!entry.cells.some(cell => before[cell] !== after[cell])) continue;
+    for (const cell of entry.cells) if (!green.has(cell)) rejected.add(cell);
+  }
+  return [...rejected];
+}

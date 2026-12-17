@@ -13,6 +13,20 @@ import {dailyAds} from '@/lib/native/interstitial';
 afterEach(()=>{cleanup();state.saves={};state.ad.mockReset();state.save.mockReset();});
 const day='2026-12-13',puzzle=sv.puzzles[day] as MiniPuzzle;
 describe('Mini Crossword result exit',()=>{
+ it('briefly rejects a filled wrong word without revealing letters or recording assistance',async()=>{
+ const saved=startMini(day,puzzle),word=puzzle.entries[0]!;
+ for(const at of word.cells.slice(0,-1))saved.letters[at]='Q';
+ state.saves={[day]:saved};
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
+ const last=word.cells[word.cells.length-1]!;
+ fireEvent.click(await view.findByRole('button',{name:`${Math.floor(last/miniSize(puzzle))+1}, ${last%miniSize(puzzle)+1}: ${sv.copy.empty}`}));
+ fireEvent.click(view.getByRole('button',{name:/^Q$/}));
+ await waitFor(()=>expect(view.container.querySelectorAll('.mini-reject').length).toBe(word.cells.length));
+ expect(word.cells.map(at=>state.saves[day]?.letters[at])).toEqual(word.cells.map(()=>'Q'));
+ expect(state.saves[day]?.hints).toBe(0);expect(state.saves[day]?.checks).toBe(0);
+ expect(state.saves[day]?.finished).toBe(false);expect(state.ad).not.toHaveBeenCalled();
+ await waitFor(()=>expect(view.container.querySelectorAll('.mini-reject').length).toBe(0));
+ });
  it('keeps the saved Swedish puzzle and guesses when the menu language changes',async()=>{
  const saved=startMini(day,puzzle);saved.letters[puzzle.entries[0]!.cells[0]!]=puzzle.entries[0]!.answer[0]!;state.saves={[day]:saved};
  const props={date:day,language:'en' as const,panel:null,onPanel:()=>{},onBusy:()=>{},onSave:()=>{}};
