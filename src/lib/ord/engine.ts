@@ -3,7 +3,7 @@ import { answers } from './words/answers';
 import inflections from './words/inflections.json';
 import { acceptsWord, letters, localizedAnswer, uppercase, wordPacks } from './words/localized';
 import type { Language } from '@/lib/i18n/languages';
-import { scheduledPool, unsavedAnswerPool, SCHEDULE_V2_EPOCH, KOREAN_V3_EPOCH } from './words/answer-policy';
+import { scheduledPool, unsavedAnswerPool, SCHEDULE_V2_EPOCH, KOREAN_V3_EPOCH, SWEDISH_V3_EPOCH } from './words/answer-policy';
 
 export type Mark = 'correct' | 'present' | 'absent';
 export interface Round { date: string; answer: string; guesses: string[]; language?: Language; slot?: number }
@@ -98,7 +98,11 @@ export function rotationAnswer(date: string, language: Language, slot: number): 
   if (!pool.length) return '';
   if (language === 'ko' && date >= KOREAN_V3_EPOCH) {
     const index = (dayNumber(date) - dayNumber(KOREAN_V3_EPOCH)) * DAILY_WORDS + slot;
-    return koreanCycle(pool, Math.floor(index / pool.length))[index % pool.length] ?? '';
+    return expansionCycle(pool, 'ko', 'ko-v3', KOREAN_V3_EPOCH, Math.floor(index / pool.length))[index % pool.length] ?? '';
+  }
+  if (language === 'sv' && date >= SWEDISH_V3_EPOCH) {
+    const index = (dayNumber(date) - dayNumber(SWEDISH_V3_EPOCH)) * DAILY_WORDS + slot;
+    return expansionCycle(pool, 'sv', 'sv-v3', SWEDISH_V3_EPOCH, Math.floor(index / pool.length))[index % pool.length] ?? '';
   }
   if (date >= SCHEDULE_V2_EPOCH) {
     // Fresh v2 rotation; words played under v1 move to the end of its first cycle.
@@ -109,17 +113,18 @@ export function rotationAnswer(date: string, language: Language, slot: number): 
   const index = (dayNumber(date) - dayNumber(ROTATION_EPOCH)) * DAILY_WORDS + slot;
   return cycleOrder(pool, language, Math.floor(index / pool.length))[index % pool.length] ?? '';
 }
-function koreanCycle(pool: readonly string[], cycle: number): string[] {
-  const key = `ko-v3|${cycle}|${pool.length}`;
+// Language-scoped expansion rotation: words played before the epoch move to the end of the first cycle.
+function expansionCycle(pool: readonly string[], language: Language, tag: string, epoch: string, cycle: number): string[] {
+  const key = `${tag}|${cycle}|${pool.length}`;
   const hit = cycleCache.get(key); if (hit) return hit;
   const gap = Math.floor(pool.length / 2);
   const recent = new Set<string>();
-  if (cycle > 0) koreanCycle(pool, cycle - 1).slice(-gap).forEach(word => recent.add(word));
-  else for (let day = dayNumber('2026-11-12'); day < dayNumber(KOREAN_V3_EPOCH); day++) {
+  if (cycle > 0) expansionCycle(pool, language, tag, epoch, cycle - 1).slice(-gap).forEach(word => recent.add(word));
+  else for (let day = dayNumber('2026-11-12'); day < dayNumber(epoch); day++) {
     const date = new Date(day * 86400000).toISOString().slice(0, 10);
-    for (let slot = 0; slot < DAILY_WORDS; slot++) recent.add(newRound(date, 'ko', slot).answer);
+    for (let slot = 0; slot < DAILY_WORDS; slot++) recent.add(newRound(date, language, slot).answer);
   }
-  const shuffled = shuffledCycle(pool, 'ko-v3', cycle);
+  const shuffled = shuffledCycle(pool, tag, cycle);
   const order = [...shuffled.filter(word => !recent.has(word)), ...shuffled.filter(word => recent.has(word))];
   cycleCache.set(key, order);
   return order;

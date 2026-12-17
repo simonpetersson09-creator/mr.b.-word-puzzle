@@ -1,5 +1,6 @@
 import type { Language } from '@/lib/i18n/languages';
 import koreanV3 from './schedule-korean-v3.json';
+import swedishV3 from './schedule-swedish-v3.json';
 
 // Frozen positive list (v1 + v2 additions appended): only these neutral candidates can become new answers.
 // Additions require editorial review; never automatically promote dictionary entries.
@@ -542,7 +543,8 @@ export const approvedAnswers: Partial<Record<Language, readonly string[]>> = {
   "KASSE",
   "KASTA",
   "KAVAJ",
-  "KAVEL"
+  "KAVEL",
+  ...swedishV3.additions
  ],
  "en": [
   "WATER",

@@ -1,5 +1,9 @@
 # Swedish word lists
 
+## Swedish expansion (2026-12-24)
+
+`schedule-swedish-v3.json` appends 20 harder, editorially chosen family-friendly answers to the 537 Swedish answers. All 20 already exist in `guesses.json` (same LGPL-3.0 source). The new Swedish rotation starts on 2026-12-24; earlier dates, saved answers and other languages are unchanged.
+
 ## Korean expansion (2026-11-20)
 
 `schedule-korean-v3.json` adds exactly 300 Korean dictionary headwords to the existing 56 answers, independently of the immutable v1/v2 schedules. Each addition has five NFC Hangul syllable blocks and an original dictionary URL. They are also accepted as guesses. The new rotation starts on 2026-11-20 (local game day at 03:00); historical assignments and saved answers are unchanged. Other languages retain their schedules.
