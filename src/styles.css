@@ -958,7 +958,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 /* Third game: muted rose distinguishes selection from green solves in the shared Mr.B. shell. */
 .mini-theme { --primary: #D4B478; --primary-light: color-mix(in srgb,var(--primary) 70%,white); --gold-fill: linear-gradient(135deg,var(--primary-light),var(--primary)); --mini-cell: hsl(38 30% 90%); --mini-ink: hsl(195 50% 14%); --mini-word: color-mix(in srgb,var(--primary) 65%,white); }
 .mini-theme .brand-label small { letter-spacing: .3px; white-space: normal; }
-.mini-game { display:flex;gap: 9px; padding-top: 12px; overflow-y: auto; }
+.mini-game { display:flex;gap: 5px; padding-top: 8px; overflow-y: auto; }
 .mini-metrics { display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;flex-shrink:0; }
 .mini-metrics > div + div { border-left:1px solid var(--border); }
 .mini-metrics small { display:block;font-size:11px;color:var(--muted-foreground); }
@@ -989,20 +989,20 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 }
 .mini-cell.mini-wrong { color:var(--destructive);box-shadow:inset 0 0 0 2px var(--destructive); }
 .mini-cell:disabled { cursor:default; }
-.mini-clue { flex-shrink:0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;width:100%;align-items:center;border:1px solid color-mix(in srgb,var(--primary) 40%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--primary) 8%,var(--card));min-height:66px; }
-.mini-clue > div { min-width:0;padding:9px 2px; }
+.mini-clue { flex-shrink:0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;width:100%;align-items:center;border:1px solid color-mix(in srgb,var(--primary) 40%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--primary) 8%,var(--card));min-height:58px; }
+.mini-clue > div { min-width:0;padding:6px 2px; }
 .mini-clue-copy,.mini-clue-sizing { display:grid; }
 .mini-clue-copy > div,.mini-clue-sizing > div { grid-area:1 / 1;min-width:0; }
 .mini-clue-sizing { visibility:hidden;pointer-events:none; }
 .mini-clue-current { align-self:center; }
 .mini-clue small { font-size:10px;font-weight:700;color:var(--primary); }
-.mini-clue p { margin:4px 0 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere; }
+.mini-clue p { margin:3px 0 0;font-size:13px;line-height:1.3;overflow-wrap:anywhere; }
 .mini-clue button { padding:0;width:44px;height:44px;color:var(--primary); }
 .mini-actions { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;flex-shrink:0; }
 .mini-actions button { min-width:44px;min-height:44px;height:auto;padding:6px 8px;font-size:12px;line-height:1.25;white-space:nowrap;gap:4px; }
 .mini-actions > button { min-width:0;gap:4px;padding:4px; }
 .mini-actions button svg { width:15px;height:15px;flex-shrink:0; }
-.mini-status { min-height:16px;font-size:10px;text-align:center;flex-shrink:0; }
+.mini-status { min-height:12px;font-size:10px;line-height:1.2;text-align:center;flex-shrink:0; }
 .mini-status button { border:0;background:none;color:var(--primary);font:inherit; }
 .mini-keyboard { width:100%;display:flex;flex-direction:column;gap:5px;flex-shrink:0; }
 .mini-key-row { display:flex;justify-content:center;gap:4px; }
@@ -1063,7 +1063,7 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-clue-list summary { cursor:pointer; }
 .mini-clue-list strong { display:block;color:var(--primary);margin-top:8px; }
 .mini-unavailable { text-align:center;margin:auto; }
-@media(max-width:370px),(max-height:650px) { .mini-game { gap:6px;padding-top:6px; }.mini-key-row button { height:32px;font-size:13px; }.mini-clue { min-height:54px; }.mini-clue p { font-size:12px; }.mini-metrics strong { font-size:23px; }.mini-actions button { font-size:11px;padding-inline:5px; } }
+@media(max-width:370px),(max-height:650px) { .mini-game { gap:4px;padding-top:4px; }.mini-key-row button { height:32px;font-size:13px; }.mini-clue { min-height:54px; }.mini-clue p { font-size:12px; }.mini-metrics strong { font-size:23px; }.mini-actions button { font-size:11px;padding-inline:5px; } }
 @media(orientation:landscape) and (max-height:600px) {
  .mini-game { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);gap:4px 18px;align-items:start;width:100%;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px)); }
  .mini-board-zone { grid-column:1;grid-row:1 / 6;align-self:center;min-height:170px;height:min(280px,calc(var(--app-dvh,100dvh) - 100px)); }
