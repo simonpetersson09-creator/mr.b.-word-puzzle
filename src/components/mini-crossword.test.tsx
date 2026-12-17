@@ -13,6 +13,24 @@ import {dailyAds} from '@/lib/native/interstitial';
 afterEach(()=>{cleanup();state.saves={};state.ad.mockReset();state.save.mockReset();});
 const day='2026-12-13',puzzle=sv.puzzles[day] as MiniPuzzle;
 describe('Mini Crossword result exit',()=>{
+ it.each(['button','Escape'])('closes the hint confirmation with %s without an ad or assistance',async method=>{
+ state.saves={[day]:startMini(day,puzzle)};
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
+ fireEvent.click(await view.findByRole('button',{name:sv.copy.hint}));
+ const dialog=view.getByRole('dialog',{name:sv.copy.hint});
+ expect(state.ad).not.toHaveBeenCalled();
+ if(method==='button')fireEvent.click(view.getByText('Stäng'));else fireEvent.keyDown(dialog,{key:'Escape'});
+ await waitFor(()=>expect(view.queryByRole('dialog',{name:sv.copy.hint})).toBeNull());
+ expect(state.ad).not.toHaveBeenCalled();expect(state.saves[day]?.hints).toBe(0);expect(state.saves[day]?.letters.every(c=>!c)).toBe(true);
+ });
+ it('reveals exactly one new letter even if the selected letter is already correct',async()=>{
+ const saved=startMini(day,puzzle),first=puzzle.entries[0]!.cells[0]!;saved.letters[first]=puzzle.cells[first]!;state.saves={[day]:saved};
+ const view=render(<MiniCrossword date={day} language="sv" appLanguage="en" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
+ fireEvent.click(await view.findByRole('button',{name:'Hint'}));
+ fireEvent.click(view.getByRole('button',{name:'Watch ad for hint'}));
+ await waitFor(()=>expect(state.saves[day]?.hints).toBe(1));
+ expect(state.saves[day]?.letters.filter(Boolean)).toHaveLength(2);expect(state.saves[day]?.letters[first]).toBe(puzzle.cells[first]);
+ });
  it('briefly rejects a filled wrong word without revealing letters or recording assistance',async()=>{
  const saved=startMini(day,puzzle),word=puzzle.entries[0]!;
  for(const at of word.cells.slice(0,-1))saved.letters[at]='Q';
@@ -74,7 +92,8 @@ describe('Mini Crossword result exit',()=>{
  let dismiss=()=>{};state.ad.mockImplementationOnce(()=>new Promise<void>(resolve=>{dismiss=resolve;}));
  const saved=startMini(day,puzzle);state.saves={[day]:saved};const busy=vi.fn();
  const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={busy} onSave={()=>{}}/>);
- const hint=await view.findByRole('button',{name:sv.copy.hint});fireEvent.click(hint);fireEvent.click(hint);
+ const hint=await view.findByRole('button',{name:sv.copy.hint});fireEvent.click(hint);
+ expect(state.ad).not.toHaveBeenCalled();const watch=view.getByRole('button',{name:'Se annons för ledtråd'});fireEvent.click(watch);fireEvent.click(watch);
  expect(state.ad).toHaveBeenCalledTimes(1);expect(state.ad).toHaveBeenCalledWith(`mini:${day}:h1`,true);expect(state.saves[day]?.hints).toBe(0);expect(state.saves[day]?.letters.every(c=>!c)).toBe(true);
  await act(async()=>dismiss());await waitFor(()=>expect(state.saves[day]?.hints).toBe(1));const first=puzzle.entries[0]!.cells[0]!;expect(state.saves[day]?.letters[first]).toBe(puzzle.cells[first]);expect(busy).toHaveBeenLastCalledWith(false);
  });
@@ -82,7 +101,7 @@ describe('Mini Crossword result exit',()=>{
  let closeHint=()=>{},closeResult=()=>{};state.ad.mockImplementationOnce(()=>new Promise<void>(r=>{closeHint=r;})).mockImplementationOnce(()=>new Promise<void>(r=>{closeResult=r;}));
  const saved=startMini(day,puzzle);saved.letters=puzzle.cells.map(c=>c??'');const last=puzzle.entries[0]!.cells[0]!;saved.letters[last]='';state.saves={[day]:saved};const panel=vi.fn();
  const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={panel} onBusy={()=>{}} onSave={()=>{}}/>);
- fireEvent.click(await view.findByRole('button',{name:sv.copy.hint}));await act(async()=>closeHint());
+ fireEvent.click(await view.findByRole('button',{name:sv.copy.hint}));fireEvent.click(view.getByRole('button',{name:'Se annons för ledtråd'}));await act(async()=>closeHint());
  await waitFor(()=>expect(state.ad).toHaveBeenCalledWith(`mini:${day}`,true));expect(state.saves[day]?.finished).toBe(true);expect(state.saves[day]?.hints).toBe(1);expect(panel).not.toHaveBeenCalled();expect(view.queryByRole('heading',{name:sv.copy.done})).toBeNull();
  await act(async()=>closeResult());expect(panel).toHaveBeenCalledWith('stats');
  });

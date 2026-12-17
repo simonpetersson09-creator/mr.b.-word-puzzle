@@ -1019,6 +1019,12 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-start p,.mini-rules { font-size:14px;line-height:1.7; }
 .mini-start > small { color:var(--muted-foreground);font-size:11px; }
 .mini-start button { min-height:48px; }
+.modal.mini-hint-dialog { width:min(340px,calc(100% - 32px));padding:28px 20px 14px; }
+.mini-hint-confirm { display:grid;gap:10px;text-align:center; }
+.mini-hint-confirm > svg { width:28px;height:28px;justify-self:center;color:var(--primary); }
+.mini-hint-confirm h2 { font-size:19px;margin:0; }
+.mini-hint-confirm p { font-size:13px;line-height:1.5;color:var(--muted-foreground);margin:0 0 4px; }
+.mini-hint-confirm button { min-height:44px;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3;padding:10px 12px; }
 .mini-completed { display:grid;justify-items:center;text-align:center;gap:8px;padding:12px 0;flex-shrink:0; }
 .mini-completed > svg { color:var(--primary); }
 .mini-completed h2 { font:700 20px var(--font-display);margin:0; }
