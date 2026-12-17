@@ -955,8 +955,8 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
   .hunt-found header { margin-bottom: 4px; }
 }
 
-/* Third game: muted rose distinguishes selection from green solves in the shared Mr.B. shell. */
-.mini-theme { --primary: #D4B478; --primary-light: color-mix(in srgb,var(--primary) 70%,white); --gold-fill: linear-gradient(135deg,var(--primary-light),var(--primary)); --mini-cell: var(--secondary); --mini-ink: var(--foreground); --mini-word-ink: hsl(195 50% 14%); --mini-word: var(--primary); --mini-depth: inset 0 1px 0 hsl(0 0% 100% / .16),inset 0 -2px 0 hsl(195 60% 3% / .3),0 1px 2px hsl(195 60% 3% / .18); }
+/* Third game: beveled teal tiles and champagne selection in the shared Mr.B. shell. */
+.mini-theme { --primary: #D4B478; --primary-light: color-mix(in srgb,var(--primary) 70%,white); --gold-fill: linear-gradient(135deg,var(--primary-light),var(--primary)); --mini-cell: var(--secondary); --mini-ink: var(--foreground); --mini-word-ink: hsl(195 50% 14%); --mini-word: var(--primary); --mini-depth: inset 0 2px 1px hsl(0 0% 100% / .25),inset 2px 0 1px hsl(0 0% 100% / .08),inset 0 -3px 1px hsl(195 60% 3% / .4),inset -2px 0 1px hsl(195 60% 3% / .16),0 2px 2px hsl(195 60% 3% / .28); }
 .mini-theme .brand-label small { letter-spacing: .3px; white-space: normal; }
 .mini-game { display:flex;gap: 4px; padding-top: 8px; overflow-y: auto; }
 .mini-metrics { display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;flex-shrink:0; }
@@ -967,18 +967,18 @@ button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .mini-metrics strong span { color:var(--muted-foreground);font-size:15px; }
 .mini-board-zone { position:relative;display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:170px;container-type:size; }
 .mini-board { display:grid;grid-template-columns:repeat(var(--mini-size,5),minmax(0,1fr));gap:4px;width:min(100cqw,100cqh);aspect-ratio:1; }
-.mini-cell,.mini-block { aspect-ratio:1;min-width:0;border-radius:4px; }
+.mini-cell,.mini-block { aspect-ratio:1;min-width:0;border-radius:6px; }
 .mini-block { background:color-mix(in srgb,var(--background) 70%,black); }
-.mini-cell { position:relative;border:1px solid color-mix(in srgb,var(--foreground) 28%,var(--mini-cell));background:linear-gradient(180deg,color-mix(in srgb,var(--mini-cell) 94%,white),var(--mini-cell));color:var(--mini-ink);box-shadow:var(--mini-depth);cursor:pointer;display:grid;place-items:center;padding:8px 0 0; }
-.mini-cell > span { font:700 clamp(18px,5cqw,30px)/1 var(--font-display); }
+.mini-cell { position:relative;border:1px solid color-mix(in srgb,var(--foreground) 40%,var(--mini-cell));background:linear-gradient(145deg,color-mix(in srgb,var(--mini-cell) 90%,white),var(--mini-cell) 55%,color-mix(in srgb,var(--mini-cell) 88%,black));color:var(--mini-ink);box-shadow:var(--mini-depth);cursor:pointer;display:grid;place-items:center;padding:8px 0 0; }
+.mini-cell > span { font:700 clamp(18px,5cqw,30px)/1 var(--font-display);text-shadow:0 1px 0 hsl(38 40% 96% / .18),0 -1px 0 hsl(195 50% 4% / .3); }
 .mini-cell > small { position:absolute;left:5px;top:4px;font:600 10px/1 var(--font-sans); }
 .mini-cell { transition:background .15s ease,box-shadow .15s ease,transform .15s ease; }
 .mini-cell > small { opacity:.8; }
-.mini-cell.mini-word { background:linear-gradient(180deg,color-mix(in srgb,var(--mini-word) 85%,white),var(--mini-word));border-color:var(--primary);color:var(--mini-word-ink);box-shadow:var(--mini-depth); }
-.mini-cell.mini-selected { background:var(--gold-fill);border-color:var(--primary);color:var(--mini-word-ink);transform:translateY(-1px);box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--primary),var(--mini-depth);z-index:1; }
+.mini-cell.mini-word { background:linear-gradient(145deg,color-mix(in srgb,var(--mini-word) 78%,white),var(--mini-word) 55%,color-mix(in srgb,var(--mini-word) 90%,black));border-color:var(--primary-light);color:var(--mini-word-ink);box-shadow:var(--mini-depth); }
+.mini-cell.mini-selected { border-color:var(--primary-light);color:var(--mini-word-ink);box-shadow:0 0 0 1px var(--background),0 0 0 3px var(--primary),var(--mini-depth);z-index:1; }
 .mini-cell.mini-selected > small { opacity:.8; }
-.mini-cell.mini-solved { background:linear-gradient(180deg,color-mix(in srgb,var(--correct) 88%,white),var(--correct));border-color:color-mix(in srgb,var(--correct) 75%,var(--foreground));color:var(--foreground);box-shadow:var(--mini-depth); }
-.mini-cell.mini-solved.mini-selected { border-color:var(--primary);box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--primary),var(--mini-depth); }
+.mini-cell.mini-solved { background:linear-gradient(145deg,color-mix(in srgb,var(--correct) 78%,var(--background)),color-mix(in srgb,var(--correct) 64%,var(--background)));border-color:color-mix(in srgb,var(--correct) 65%,var(--foreground));color:var(--foreground);box-shadow:var(--mini-depth); }
+.mini-cell.mini-solved.mini-selected { border-color:var(--primary);box-shadow:0 0 0 1px var(--background),0 0 0 3px var(--primary),var(--mini-depth); }
 .mini-cell.mini-flipping { --mini-flip-from:var(--mini-cell);--mini-flip-ink:var(--mini-ink);animation:mini-word-turn 560ms cubic-bezier(.4,0,.2,1) var(--mini-flip-delay,0ms) both;will-change:transform; }
 .mini-cell.mini-flipping.mini-word { --mini-flip-from:var(--mini-word);--mini-flip-ink:var(--mini-word-ink); }
 .mini-cell.mini-flipping.mini-selected { --mini-flip-from:var(--primary); }
