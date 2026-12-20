@@ -13,6 +13,21 @@ import {dailyAds} from '@/lib/native/interstitial';
 afterEach(()=>{cleanup();state.saves={};state.ad.mockReset();state.save.mockReset();});
 const day='2026-12-13',puzzle=sv.puzzles[day] as MiniPuzzle;
 describe('Mini Crossword result exit',()=>{
+ it.each(['next','previous','Tab','ShiftTab'])('visits every unfinished clue using %s without looping at solved crossings',async method=>{
+ const dense:MiniPuzzle={id:'clue-cycle',language:'sv',cells:Array<string>(36).fill('A'),entries:[
+ ...Array.from({length:6},(_,row)=>({number:row+1,direction:'across' as const,cells:Array.from({length:6},(_,col)=>row*6+col),answer:'AAAAAA',clue:`Rad ${row+1}`})),
+ ...Array.from({length:6},(_,col)=>({number:col+7,direction:'down' as const,cells:Array.from({length:6},(_,row)=>row*6+col),answer:'AAAAAA',clue:`Kolumn ${col+1}`}))]};
+ const saved=startMini(day,dense);for(let i=6;i<18;i++)saved.letters[i]='A';state.saves={[day]:saved};
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
+ await view.findByRole('button',{name:sv.copy.hint});
+ const remaining=dense.entries.filter(e=>!['Rad 2','Rad 3'].includes(e.clue));
+ const ordered=method==='previous'||method==='ShiftTab'?[remaining[0]!,...remaining.slice(1).reverse()]:remaining;
+ for(let i=0;i<=ordered.length;i++){
+ expect(view.container.querySelector('.mini-clue-current p')?.textContent).toBe(ordered[i%ordered.length]!.clue);
+ if(method==='Tab'||method==='ShiftTab')fireEvent.keyDown(document.body,{key:'Tab',shiftKey:method==='ShiftTab'});
+ else fireEvent.click(view.getByRole('button',{name:method==='next'?sv.copy.next:sv.copy.previous}));
+ }
+ });
  it.each(['button','keyboard'])('preserves green crossings and hinted letters when erasing with %s',async method=>{
  const dense:MiniPuzzle={id:'locked-cells',language:'sv',cells:Array<string>(36).fill('A'),entries:[
  {number:1,direction:'across',cells:[0,1,2,3,4,5],answer:'AAAAAA',clue:'Grönt ord'},

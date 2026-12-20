@@ -7,6 +7,14 @@ const other = { number: 3, direction: 'across' as const, cells: [10,11], answer:
 const puzzle: MiniPuzzle = { id: 'selection', language: 'sv', cells: Array<string|null>(25).fill(null), entries: [across,down,other] };
 
 describe('Mini unfinished selection', () => {
+  it('scans in either direction without jumping to a crossing when browsing clues', () => {
+    const solved = { number: 4, direction: 'across' as const, cells: [2,3], answer: 'LA', clue: 'Löst' };
+    const ordered = { ...puzzle, entries: [down, solved, other, across] };
+    const letters = Array<string>(25).fill(''); letters[2]='L'; letters[3]='A';
+    expect(unfinishedMiniEntry(ordered, letters, solved, undefined, 1)).toBe(other);
+    expect(unfinishedMiniEntry(ordered, letters, solved, undefined, -1)).toBe(down);
+    expect(unfinishedMiniEntry(ordered, letters, solved, 2)).toBe(down);
+  });
   it('selects the unfinished crossing instead of the solved horizontal word', () => {
     expect(unfinishedMiniEntry(puzzle, ['S','O','L'], across, 2)).toBe(down);
   });

@@ -13,8 +13,8 @@ export type MiniSave = z.infer<typeof miniSaveSchema>;
 export const entrySolved = (entry: MiniEntry, letters: string[]) => entry.cells.map(i => letters[i] ?? '').join('') === entry.answer;
 /** Derive solved locks from the saved grid; hint locks persist independently of whole words. */
 export const miniCellLocked = (save: MiniSave, cell: number) => (save.hintedCells ?? []).includes(cell) || save.puzzle.entries.some(entry => entry.cells.includes(cell) && entrySolved(entry, save.letters));
-/** Prefer an unfinished crossing, then scan in navigation order; completed grids keep their selection. */
-export function unfinishedMiniEntry(puzzle: MiniPuzzle, letters: string[], requested: MiniEntry, cell = requested.cells[0], delta = 1): MiniEntry {
+/** Cell taps prefer an unfinished crossing; clue navigation only scans in order. */
+export function unfinishedMiniEntry(puzzle: MiniPuzzle, letters: string[], requested: MiniEntry, cell?: number, delta = 1): MiniEntry {
   if (!entrySolved(requested, letters)) return requested;
   const crossing = puzzle.entries.find(e => e !== requested && cell !== undefined && e.cells.includes(cell) && !entrySolved(e, letters));
   if (crossing) return crossing;
