@@ -8,9 +8,11 @@ export type MiniEntry = { number: number; direction: Direction; cells: number[];
 export type MiniPuzzle = { id: string; language: string; cells: (string | null)[]; entries: MiniEntry[] };
 const entrySchema = z.object({ number: z.number().int().positive(), direction: z.enum(['across','down']), cells: z.array(z.number().int().min(0).max(35)).min(2).max(6), answer: z.string(), clue: z.string().min(1) });
 export const puzzleSchema = z.object({ id: z.string(), language: z.string(), cells: z.array(z.string().nullable()).refine(c=>c.length===25||c.length===36), entries: z.array(entrySchema).min(2) }).refine(p=>p.entries.every(e=>e.cells.every(i=>i<p.cells.length)));
-export const miniSaveSchema = z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), puzzle: puzzleSchema, letters: z.array(z.string().refine(s=>s==='' || miniLetters(s).length===1)), elapsed: z.number().nonnegative(), hints: z.number().int().nonnegative(), checks: z.number().int().nonnegative(), finished: z.boolean(), updatedAt: z.number().nonnegative() }).refine(s=>s.letters.length===s.puzzle.cells.length).refine(s=>!s.finished || s.puzzle.cells.every((c,i)=>c===null || c===s.letters[i]));
+export const miniSaveSchema = z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), puzzle: puzzleSchema, letters: z.array(z.string().refine(s=>s==='' || miniLetters(s).length===1)), hintedCells: z.array(z.number().int().min(0).max(35)).optional(), elapsed: z.number().nonnegative(), hints: z.number().int().nonnegative(), checks: z.number().int().nonnegative(), finished: z.boolean(), updatedAt: z.number().nonnegative() }).refine(s=>s.letters.length===s.puzzle.cells.length).refine(s=>(s.hintedCells ?? []).every(i=>!!s.puzzle.cells[i] && s.letters[i]===s.puzzle.cells[i])).refine(s=>!s.finished || s.puzzle.cells.every((c,i)=>c===null || c===s.letters[i]));
 export type MiniSave = z.infer<typeof miniSaveSchema>;
 export const entrySolved = (entry: MiniEntry, letters: string[]) => entry.cells.map(i => letters[i] ?? '').join('') === entry.answer;
+/** Derive solved locks from the saved grid; hint locks persist independently of whole words. */
+export const miniCellLocked = (save: MiniSave, cell: number) => (save.hintedCells ?? []).includes(cell) || save.puzzle.entries.some(entry => entry.cells.includes(cell) && entrySolved(entry, save.letters));
 /** Prefer an unfinished crossing, then scan in navigation order; completed grids keep their selection. */
 export function unfinishedMiniEntry(puzzle: MiniPuzzle, letters: string[], requested: MiniEntry, cell = requested.cells[0], delta = 1): MiniEntry {
   if (!entrySolved(requested, letters)) return requested;
@@ -28,14 +30,14 @@ export function startMini(date: string, puzzle: MiniPuzzle, now = Date.now()): M
   return { date, puzzle, letters: Array<string>(puzzle.cells.length).fill(''), elapsed: 0, hints: 0, checks: 0, finished: false, updatedAt: now };
 }
 export function writeMiniLetter(save: MiniSave, cell: number, text: string, now = Date.now()): MiniSave {
-  if (save.finished || !save.puzzle.cells[cell] || (text && miniLetters(text).length !== 1)) return save;
+  if (save.finished || !save.puzzle.cells[cell] || miniCellLocked(save, cell) || (text && miniLetters(text).length !== 1)) return save;
   const letters = [...save.letters]; letters[cell] = text;
   return { ...save, letters, finished: miniSolved(save.puzzle, letters), updatedAt: now };
 }
 export function hintMini(save: MiniSave, cell: number): MiniSave {
   const answer = save.puzzle.cells[cell];
   if (!answer || save.finished || save.letters[cell] === answer) return save;
-  return { ...writeMiniLetter(save, cell, answer), hints: save.hints + 1 };
+  return { ...writeMiniLetter(save, cell, answer), hintedCells: [...new Set([...(save.hintedCells ?? []), cell])], hints: save.hints + 1 };
 }
 export const wrongMiniCells = (save: MiniSave) => save.puzzle.cells.flatMap((letter,i) => letter && save.letters[i] && save.letters[i] !== letter ? [i] : []);
 export function miniStatistics(saves: Record<string, MiniSave>) {

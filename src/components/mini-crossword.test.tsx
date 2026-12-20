@@ -1,7 +1,7 @@
 import {act,cleanup,fireEvent,render,waitFor} from '@testing-library/react';
 import {afterEach,describe,it,expect,vi} from 'vitest';
 import sv from '@/lib/mini/catalogs/sv.json';
-import {miniSize,startMini,type MiniSave,type MiniPuzzle} from '@/lib/mini/engine';
+import {hintMini,miniSize,startMini,type MiniSave,type MiniPuzzle} from '@/lib/mini/engine';
 import type {MiniCatalog} from '@/lib/mini/catalog';
 const state=vi.hoisted(()=>({saves:{} as Record<string,MiniSave>,notify:()=>{},ad:vi.fn(async()=>{}),save:vi.fn(async()=>{})}));
 vi.mock('@/lib/mini/storage',()=>({initializeMini:async()=>{},loadMini:()=>state.saves,subscribeMini:(fn:()=>void)=>{state.notify=fn;return()=>{};},saveMini:async(s:MiniSave)=>{state.saves={...state.saves,[s.date]:s};state.notify();await state.save();}}));
@@ -13,6 +13,21 @@ import {dailyAds} from '@/lib/native/interstitial';
 afterEach(()=>{cleanup();state.saves={};state.ad.mockReset();state.save.mockReset();});
 const day='2026-12-13',puzzle=sv.puzzles[day] as MiniPuzzle;
 describe('Mini Crossword result exit',()=>{
+ it.each(['button','keyboard'])('preserves green crossings and hinted letters when erasing with %s',async method=>{
+ const dense:MiniPuzzle={id:'locked-cells',language:'sv',cells:Array<string>(36).fill('A'),entries:[
+ {number:1,direction:'across',cells:[0,1,2,3,4,5],answer:'AAAAAA',clue:'Grönt ord'},
+ {number:1,direction:'down',cells:[0,6,12,18,24,30],answer:'AAAAAA',clue:'Olöst korsande ord'}]};
+ let saved=startMini(day,dense);for(let i=0;i<6;i++)saved.letters[i]='A';saved=hintMini(saved,6);state.saves={[day]:saved};
+ const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
+ fireEvent.click(await view.findByRole('button',{name:`3, 1: ${sv.copy.empty}`}));
+ const erase=()=>method==='button'?fireEvent.click(view.getByRole('button',{name:sv.copy.erase})):fireEvent.keyDown(document.body,{key:'Backspace'});
+ erase();expect(state.saves[day]?.letters.slice(0,7)).toEqual(Array<string>(7).fill('A'));
+ fireEvent.click(view.getByRole('button',{name:'2, 1: A'}));erase();expect(state.saves[day]?.letters[6]).toBe('A');
+ fireEvent.click(view.getByRole('button',{name:'1, 1: A'}));erase();expect(state.saves[day]?.letters[0]).toBe('A');
+ if(method==='button')fireEvent.click(view.getByRole('button',{name:/^B$/}));else fireEvent.keyDown(document.body,{key:'B'});
+ await waitFor(()=>expect(state.saves[day]?.letters[12]).toBe('B'));expect(state.saves[day]?.letters[0]).toBe('A');expect(state.saves[day]?.letters[6]).toBe('A');
+ erase();await waitFor(()=>expect(state.saves[day]?.letters[12]).toBe(''));expect(state.saves[day]?.hintedCells).toEqual([6]);expect(state.saves[day]?.hints).toBe(1);
+ });
  it.each(['button','Escape'])('closes the hint confirmation with %s without an ad or assistance',async method=>{
  state.saves={[day]:startMini(day,puzzle)};
  const view=render(<MiniCrossword date={day} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
