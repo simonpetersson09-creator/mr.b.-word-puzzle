@@ -4,6 +4,12 @@
 
 The fixed 62-day schedule runs from 13 December 2026 to 12 February 2027 on each of the 32 playable languages. Grids are connected, every white cell belongs to a clued word, every contiguous run of two or more cells is listed, and no grid repeats within a language. Each grid has 24–32 letter cells (at most 12 black cells), using whole Unicode graphemes. Individual words may repeat across days; there is no runtime generation or random rotation. Future content must append reviewed dates instead of rewriting this epoch.
 
+## Swedish content expansion
+
+`expansions/sv-v3.json` is a separate frozen Swedish epoch from 24 December 2026. It inserts 30 new 6×6 grids, using 119 answers absent from the old Swedish daily catalog, and retains all 62 original grids. Its full daily schedule ends on 14 March 2027 (92 days). Dates before the new epoch and saved full puzzle snapshots remain unchanged; the other 31 languages retain the first spread schedule. Each pair of dates no more than seven days apart, where the later date is in the new epoch, shares at most one answer. Individual words can still recur; this is not a promise of zero repetition.
+
+`editorial-sv-v3.json` records original Swedish clue drafts for familiar, family-friendly vocabulary. The separate `catalog-review-sv-v3.json` freezes the additional Swedish editorial approvals; old answers remain subject to their original Swedish approval set. These additions received an AI-assisted Swedish editorial pass, not an independent native-speaker certification. Newly arranged grids and original clues are supplied under the same CC BY-SA 4.0 terms as the base catalog. The expansion is lazily loaded only for Swedish and is included in the offline bundle and the word-license export.
+
 Elapsed time now records foreground, unobscured gameplay only. Native background/foreground, browser visibility, shared dialogs/menus, Mini panels and ad transitions pause/resume a monotonic timer. Partial seconds are flushed on pause, unmount and completion; resume never adds absence. The existing elapsed field and recorded results are preserved, so previously inflated times cannot be reconstructed or rewritten.
 
 ## Vocabulary and editorial provenance

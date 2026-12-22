@@ -25,6 +25,7 @@ const documents: Record<string, string> = { 'Sources & attribution': sources + '
 const huntLoaders = import.meta.glob('../lib/hunt/words/*.txt', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const huntApprovalLoaders = import.meta.glob('../lib/hunt/language-approvals/*.txt', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const miniLoaders = import.meta.glob('../lib/mini/catalogs-v2/*.json', { import: 'default' }) as Record<string, () => Promise<unknown>>;
+const miniExpansionLoaders = import.meta.glob('../lib/mini/expansions/*.json', {import:'default'}) as Record<string,()=>Promise<unknown>>;
 export function WordLicenses() {
   const { t } = useTranslation();
   const [selected, setSelected] = useState('Sources & attribution');
@@ -32,7 +33,8 @@ export function WordLicenses() {
     const huntWords = Object.fromEntries(await Promise.all(Object.entries(huntLoaders).map(async ([path, load]) => [path.split('/').pop()?.replace('.txt', '') ?? path, await load()])));
     const huntLanguageApprovals = Object.fromEntries(await Promise.all(Object.entries(huntApprovalLoaders).map(async ([path, load]) => [path.split('/').pop()?.replace('.txt', '') ?? path, await load()])));
     const miniCrosswords = Object.fromEntries(await Promise.all(Object.entries(miniLoaders).map(async ([path, load]) => [path.split('/').pop()?.replace('.json', '') ?? path, await load()])));
-    const blob = new Blob([JSON.stringify({ documents, guesses, inflections, answers, packs, koreanV3, huntWords, huntExpansion, huntLanguageApprovals, huntLanguageReview, miniCrosswords })], { type: 'application/json' });
+    const miniCrosswordExpansions = Object.fromEntries(await Promise.all(Object.entries(miniExpansionLoaders).map(async ([path,load])=>[path.split('/').pop()?.replace('.json','') ?? path,await load()])));
+    const blob = new Blob([JSON.stringify({ documents, guesses, inflections, answers, packs, koreanV3, huntWords, huntExpansion, huntLanguageApprovals, huntLanguageReview, miniCrosswords, miniCrosswordExpansions })], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url; link.download = 'mr-b-word-puzzle-wordlists-licenses.json'; link.click();

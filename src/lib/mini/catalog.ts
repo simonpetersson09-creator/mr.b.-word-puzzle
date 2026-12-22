@@ -4,10 +4,10 @@ import spreadSchedule from './schedule-spread-v1.json';
 export type MiniCopy = Record<'daily'|'time'|'solved'|'across'|'down'|'hint'|'check'|'erase'|'start'|'intro'|'next'|'previous'|'ready'|'done'|'again'|'stats'|'rules'|'rulesText'|'correct'|'incorrect'|'helped'|'best'|'played'|'empty'|'loading'|'unavailable'|'saveError',string>;
 export type MiniCatalog = { copy: MiniCopy; puzzles: Record<string,MiniPuzzle> };
 const loaders = import.meta.glob('./catalogs-v2/*.json', { import:'default' }) as Record<string,()=>Promise<MiniCatalog>>;
-export async function loadMiniCatalog(language: Language): Promise<MiniCatalog | null> {
- const loader = loaders[`./catalogs-v2/${language}.json`];
- if (!loader) return null;
- const catalog = await loader();
+type MiniExpansion = {epoch:string;language:string;puzzles:Record<string,MiniPuzzle>};
+const expansions = import.meta.glob('./expansions/*.json', {import:'default'}) as Record<string,()=>Promise<MiniExpansion>>;
+/** The first frozen permutation remains intact underneath later content epochs. */
+export function spreadMiniCatalog(catalog:MiniCatalog,language:Language):MiniCatalog {
  const schedules: Record<string,Record<string,string>> = spreadSchedule.languages;
  const schedule = schedules[language];
  if (!schedule) return catalog;
@@ -15,6 +15,20 @@ export async function loadMiniCatalog(language: Language): Promise<MiniCatalog |
  for (const [date,source] of Object.entries(schedule)) {
   const puzzle = catalog.puzzles[source];
   if (date >= spreadSchedule.epoch && puzzle) puzzles[date] = puzzle;
+ }
+ return {...catalog,puzzles};
+}
+export async function loadMiniCatalog(language: Language): Promise<MiniCatalog | null> {
+ const loader = loaders[`./catalogs-v2/${language}.json`];
+ if (!loader) return null;
+ const catalog = spreadMiniCatalog(await loader(),language);
+ const expansionLoader = expansions[`./expansions/${language}-v3.json`];
+ if (!expansionLoader) return catalog;
+ const expansion = await expansionLoader();
+ if (expansion.language !== language) return catalog;
+ const puzzles = {...catalog.puzzles};
+ for (const [date,puzzle] of Object.entries(expansion.puzzles)) {
+  if (date >= expansion.epoch) puzzles[date] = puzzle;
  }
  return {...catalog,puzzles};
 }
