@@ -14,27 +14,27 @@ const originalWords=new Set(Object.values(originalPuzzles).flatMap(p=>p.entries.
 const answers=(p:MiniPuzzle)=>new Set(p.entries.map(e=>e.answer));
 
 describe('Swedish Mini Crossword content expansion',()=>{
- it('adds 40 unique new boards and 217 additional answers without discarding an old board',async()=>{
+ it('adds 40 unique new boards and 217 additional answers and retires near-duplicate old boards from future dates',async()=>{
   const catalog=(await loadMiniCatalog('sv'))!;
   expect(newBoards).toHaveLength(40);
-  expect(Object.keys(catalog.puzzles)).toHaveLength(102);
+  expect(Object.keys(catalog.puzzles)).toHaveLength(82);
   const ids=Object.values(catalog.puzzles).map(p=>p.id);
-  for(const puzzle of Object.values(originalPuzzles))expect(ids).toContain(puzzle.id);
-  expect(new Set(ids).size).toBe(102);
-  expect(new Set(Object.values(catalog.puzzles).map(p=>JSON.stringify(p.cells))).size).toBe(102);
+  expect(Object.values(additions).filter(p=>!p.id.startsWith('mini-sv-v3:'))).toHaveLength(31);
+  expect(new Set(ids).size).toBe(82);
+  expect(new Set(Object.values(catalog.puzzles).map(p=>JSON.stringify(p.cells))).size).toBe(82);
   const added=new Set(newBoards.flatMap(p=>p.entries.map(e=>e.answer)).filter(word=>!originalWords.has(word)));
   expect(added.size).toBe(217);
   for(const puzzle of newBoards)expect([...answers(puzzle)].filter(word=>!originalWords.has(word)).length).toBeGreaterThanOrEqual(4);
  });
- it('starts on December 24, preserves earlier dates and supplies every day through March 24',async()=>{
+ it('starts on December 24, preserves earlier dates and supplies every day through March 4',async()=>{
   const catalog=(await loadMiniCatalog('sv'))!;
   expect(expansion.epoch).toBe('2026-12-24');
   for(const [date,puzzle] of Object.entries(originalPuzzles))if(date<expansion.epoch)expect(catalog.puzzles[date]).toEqual(puzzle);
   expect(catalog.puzzles[expansion.epoch]!.id).toMatch(/^mini-sv-v3:/);
   const dates=Object.keys(catalog.puzzles).sort();
-  expect(dates[0]).toBe('2026-12-13');expect(dates.at(-1)).toBe('2027-03-24');
+  expect(dates[0]).toBe('2026-12-13');expect(dates.at(-1)).toBe('2027-03-04');
   for(let i=1;i<dates.length;i++)expect(Date.parse(dates[i]!)-Date.parse(dates[i-1]!)).toBe(86400000);
-  expect(catalog.puzzles['2027-03-25']).toBeUndefined();
+  expect(catalog.puzzles['2027-03-05']).toBeUndefined();
   expect(await loadMiniCatalog('sv')).toEqual(catalog);
  });
  it('uses separate Swedish editorial approvals and the correct exact clue for every new answer',()=>{
@@ -97,6 +97,17 @@ describe('Swedish Mini Crossword content expansion',()=>{
   for(let i=1;i<dates.length;i++)if(dates[i]!>=expansion.epoch){
    const previous=answers(catalog.puzzles[dates[i-1]!]!);
    expect([...answers(catalog.puzzles[dates[i]!]!)].filter(word=>previous.has(word)),`${dates[i-1]} → ${dates[i]}`).toEqual([]);
+  }
+ });
+ it('keeps rounds that share five or more answers at least 28 days apart after the new epoch',async()=>{
+  const catalog=(await loadMiniCatalog('sv'))!;
+  const dates=Object.keys(catalog.puzzles).sort();
+  for(let i=0;i<dates.length;i++)if(dates[i]!>=expansion.epoch){
+   const current=answers(catalog.puzzles[dates[i]!]!);
+   for(let j=Math.max(0,i-27);j<i;j++){
+    const previous=answers(catalog.puzzles[dates[j]!]!);
+    expect([...current].filter(word=>previous.has(word)).length,`${dates[j]} → ${dates[i]}`).toBeLessThan(5);
+   }
   }
  });
  it('restores started old puzzles and hint locks without adopting the new dated crossword',async()=>{
