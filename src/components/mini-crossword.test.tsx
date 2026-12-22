@@ -13,6 +13,17 @@ import {dailyAds} from '@/lib/native/interstitial';
 afterEach(()=>{cleanup();state.saves={};state.ad.mockReset();state.save.mockReset();});
 const day='2026-12-13',puzzle=sv.puzzles[day] as MiniPuzzle;
 describe('Mini Crossword result exit',()=>{
+ it('keeps a started future puzzle instead of replacing it with the dated catalog puzzle',async()=>{
+ const future='2026-12-24';
+ const saved=startMini(future,puzzle);saved.letters[puzzle.entries[0]!.cells[0]!]='X';
+ state.saves={[future]:saved};
+ const view=render(<MiniCrossword date={future} language="sv" panel={null} onPanel={()=>{}} onBusy={()=>{}} onSave={()=>{}}/>);
+ await view.findByRole('button',{name:sv.copy.hint});
+ expect(view.container.querySelector('.mini-clue-current p')?.textContent).toBe(puzzle.entries[0]!.clue);
+ expect(state.saves[future]).toEqual(saved);
+ expect(state.save).not.toHaveBeenCalled();
+ expect(state.ad).not.toHaveBeenCalled();
+ });
  it.each(['next','previous','Tab','ShiftTab'])('visits every unfinished clue using %s without looping at solved crossings',async method=>{
  const dense:MiniPuzzle={id:'clue-cycle',language:'sv',cells:Array<string>(36).fill('A'),entries:[
  ...Array.from({length:6},(_,row)=>({number:row+1,direction:'across' as const,cells:Array.from({length:6},(_,col)=>row*6+col),answer:'AAAAAA',clue:`Rad ${row+1}`})),
