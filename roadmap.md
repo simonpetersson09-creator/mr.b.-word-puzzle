@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Mini Crossword: fler korsord med fler olika svar för mindre upprepning. Väntar på val mellan alla 32 språk eller svenska först; påbörjade spel och historik ska bevaras.
 - [x] Mini Crossword: fryst omfördelning från 24 december på alla 32 språk, utan nya ord eller ändrade gamla kataloger. Svenska veckoupprepningar minskar 233→68; alla språk förbättras. Datumgräns, innehåll, stabil omladdning och påbörjade spel kontrollerade; 184 tester godkända. Kräver nästa appversion, äldre versioner behåller tidigare schema.
 - [x] Välkomstrutan: tre lika stora spelrader med dagens riktiga statusar och direktval; språkval i inställningar. Fem skärmstorlekar utan scroll samt alla tre direktval provade; status-/datumtester och befintliga annonsflöden godkända. Installerade appar behöver nästa version.
 - [x] Mini Crossword: liten centrerad ledtrådsbekräftelse med texter på 40 menyspråk; annons först efter godkännande, exakt en ny bokstav och Stäng utan hjälp. 21 tester och fem mobilvyer på svenska/tyska/franska inklusive tidspaus godkända; riktiga annonser kräver ny appversion och telefonprov.
